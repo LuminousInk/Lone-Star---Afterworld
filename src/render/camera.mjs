@@ -1,4 +1,5 @@
 import * as T from '../../vendor/three.module.min.js';
+import {orderFrame} from './order-frame.mjs';
 import {boardGestures} from './gestures.mjs';
 import {ground,berths} from './geo.mjs';
 import {chest,cameraRange} from './approach.mjs';
@@ -78,6 +79,13 @@ export function tabletop(canvas,terrain,handlers){
     dest.copy(worldPoint(id));zoom=d;tilt=d<2?21:d<3.9?35:d<8?47:58;
     dest.x+=d*.01;dest.z+=d*.023;clamp();tilt=arrivalTilt(id,tilt);
     if(immediate){yaw=azimuth=0;focus.copy(dest);distance=zoom;pitch=tilt;update(0)}
+  }
+  function plan(from,to,box){
+    const shot=orderFrame({width:canvas.clientWidth,height:canvas.clientHeight,box,
+      yaw:azimuth,fov:camera.fov,ground,from:worldPoint(from,.26),to:worldPoint(to,.105)});
+    if(!shot)return;
+    tracking=null;atOverview=false;
+    dest.set(shot.x,0,shot.z);zoom=shot.distance;tilt=shot.tilt;clamp();
   }
   function follow(obj,immediate=false){
     if(!obj)return;
@@ -226,5 +234,5 @@ export function tabletop(canvas,terrain,handlers){
   addEventListener('blur',()=>held.clear());
   resize();overview(true);
   function following(id){return !!id&&tracking?.userData.band===id}
-  return {camera,update,screen,resize,interacting,moving,center,follow,following,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
+  return {camera,update,screen,resize,interacting,moving,center,plan,follow,following,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
 }

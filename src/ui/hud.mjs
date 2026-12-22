@@ -65,6 +65,8 @@ function sector(s,u,b){
   const path=pathTo(b.regionId,id,f);
   const trip=!here&&free(b)&&planJourney(s,b,path,{type:'Move'}),eta=trip?.days;
   const alert=warning(trip);
+  const travel=trip?(trip.fuel?trip.fuel+' fuel'+(trip.foot?' + walking':''):'On foot'):'';
+  const duration=eta?' · '+eta+(eta===1?' day':' days'):'';
   const vault=known&&vaultAt(s,id);
   const category=!known?'Unsurveyed':own?id===f.capital?'Capital':'Settlement':t?'Trade settlement':r.ruin||area.wreck?'Pre-war ruin':hostile?'Hostile camp':'Surveyed';
   const title2=known?[r.node?'Trade node':null,r.river?r.river+' River':null].filter(Boolean).join(' · '):'';
@@ -87,13 +89,15 @@ function sector(s,u,b){
     actions='<div class="order-text">'+esc(status(b))+'<br>Next report in '+b.order.daysLeft+'d</div>'+meter(1000-Math.floor(b.order.daysLeft*1000/b.order.legDays));
   }else if(!here){
     if(alert)actions+='<button class="road-alert" data-do="route">'+icon('warn')+'<span>'+esc(alert)+' Review packs</span></button>';
-    actions+=cmd('Move',(known?'Move band':'Explore')+(eta?' · '+eta+'d':''),'footsteps','primary',{},path?
+    actions+=cmd('Move',(known?'Move band':'Explore')+duration,'footsteps','primary',{},path?
       'Route via '+path.map(sites).join(' → ')+'\\n'+trip.fuel+' fuel · '+fmt(trip.pack.rations)+' rations and '+fmt(trip.pack.water)+' water projected.'+(alert?'\\n'+alert:''):'');
   }
   else{
     if(known&&r.site)actions+=btn('field',area.field?'Inspect site':'Field work & salvage','gear-hammer','primary');
-    else if(known)actions+=cmd('Scavenge','Scavenge · 3d','gear-hammer','primary',{},'Recover gear and supplies. Loose goods stay in a field cache until collected.');
-    actions+=btn('route','Choose destination','map');
+    const home=own&&s.day===1&&!r.site;
+    if(home)actions+=btn('route','Choose destination','map','primary');
+    if(known&&!r.site)actions+=cmd('Scavenge','Scavenge · 3 days','gear-hammer',home?'':'primary',{},'Recover gear and supplies. Loose goods stay in a field cache until collected.');
+    if(!home)actions+=btn('route','Choose destination','map');
     if(area.wanderer)actions+=cmd('Enlist','Recruit · 35 caps','three-friends');
     if(t&&!own&&isMutant(t.owner)&&!f.talks?.includes(t.owner))actions+=cmd('Parley','Parley · 3 water','water-drop','',{},'Give 3 water from your pack. Gain 15 reputation and hear the council.');
     if(t&&!own&&r.node)actions+=cmd('Charter',f.charters[id]?'Charter signed':'Sign charter','book-cover','','','Earn 25 reputation by trading, then return to sign.');
@@ -103,14 +107,14 @@ function sector(s,u,b){
   if(known&&!here&&free(b))actions+=btn('convoy','Convoy or migration','truck');
   const info=[category,title2].filter(Boolean).join(' · ');
   const expanded=u.intel===id;
-  return `<section class="plate sector" aria-label="Orders for ${esc(bname(b))}">
+  return `<section class="plate sector ${trip&&!known?'survey':''}" aria-label="Orders for ${esc(bname(b))}">
     <div class="region-info">
       <div class="region-title">
         <h2>${esc(r.name)}</h2>${iconBtn('locate','target','Center on '+r.name)}
       </div>
       ${details?`<button class="region-summary" data-do="intel" aria-controls="region-details" aria-expanded="${expanded}">
         <span>${esc(info)}</span>${icon('next')}
-      </button>`:`<span class="region-summary">${known?esc(info):'Uncharted · Scout to reveal'}</span>`}
+      </button>`:`<span class="region-summary">${known?esc(info):'Uncharted'+(travel?' · '+travel:'')}</span>`}
       ${findings?'<div class="findings">'+findings+'</div>':''}
       ${details?`<div id="region-details" class="details" ${expanded?'':'hidden'}>${details}</div>`:''}
     </div>
@@ -127,6 +131,7 @@ export function hud(s,u){
   const f=s.factions[s.player],o=ORIGINS[f.id],t=capital(s),b=chosen(s,u);
   if(!t||!b)return '';
   const pace=u.pace||u.speed||1,next=pace===4?1:pace*2;
+  const playing=u.speed>0,ready=playing||bandsOf(s).some(b=>!free(b));
   const ideas=f.ideas.filter(i=>i.unlocked&&!i.researched).length,customs=bandsOf(s).filter(x=>x.offers.length).length;
   const actions=[['band','Bands','three-friends',customs,'B'],['equipment','Equipment','rifle',0,'G'],
     ['convoy','Convoys','truck',0,'C'],['ideas','Ideas','light-bulb',ideas,'I'],['laws','Laws','scales',0,'L'],['log','Log','book-cover',0,'J']];
@@ -164,9 +169,9 @@ export function hud(s,u){
     <nav id="campaign-menu" aria-label="Campaign" class="${u.tray==='nav'?'menu-open':''}">${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+' · '+key)}>${icon(glyph)}${name}${n?'<i>'+n+'</i>':''}</button>`).join('')}</nav>
     <div class="time-row">
       <div class="today"><b>Day ${s.day}</b><small>${u.speed?'Running':'Paused'}</small></div>
-      <button aria-label="${u.speed?'Pause':'Play'}" data-speed="${u.speed?0:pace}" ${hint((u.speed?'Pause':'Play')+' · Space')}>${icon(u.speed?'pause':'play')}</button>
+      <button class="transport${ready?' active':''}" aria-label="${playing?'Pause':'Play'}" aria-keyshortcuts="Space" data-speed="${u.speed?0:pace}" ${hint((u.speed?'Pause':'Play')+' · Space')}>${icon(playing?'pause':'play')}<span>${playing?'Pause':'Play'}</span></button>
       <button class="pace" data-do="pace" aria-label="Change speed to ${next}×" ${hint('Time speed · '+pace+'×\nChange to '+next+'× · Keys 1, 2, 4')}>${pace}×</button>
-      ${btn('day','Next day','skip','primary','Advance one day · Enter')}
+      ${btn('day','Next day','skip','advance','Advance one day · Enter')}
     </div>
   </footer>`;
 }

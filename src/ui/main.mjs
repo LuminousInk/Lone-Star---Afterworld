@@ -17,7 +17,7 @@ import {createScene} from '../render/scene.mjs';
 import {titleScreen,PAGE} from './title.mjs';
 import {photoBar,photoAction} from './photography.mjs';
 import {navigation} from './focus.mjs';
-import {hideTip,showTip} from './tooltips.mjs';
+import {explainTouch,hideTip,showTip} from './tooltips.mjs';
 import {compactDisplay} from './command-dock.mjs';
 import {hud} from './hud.mjs';
 import {panel,destinations} from './panels.mjs';
@@ -50,6 +50,7 @@ function toast(text,duration=3200){
   const t=$('toasts');clearTimeout(toastTimer);t.textContent=text;t.classList.add('show');
   toastTimer=setTimeout(()=>t.classList.remove('show'),duration);
 }
+explainTouch(toast);
 function saved(){
   try{recent=loadLocal('auto')}catch{recent=null}
 }
@@ -216,7 +217,12 @@ function execute(cmd){
   if(workOrder(cmd)||['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
     const b=bandById(s,cmd.bandId);
     u.modal='';u.tray='';modalHistory=[];audio('march');
-    if(b){u.region=b.order.targetRegionId;toast(cmd.type+(compactDisplay()?' ordered. Tap ▶ or Next day.':' ordered. Press Space to run time or choose Next day.'))}
+    if(b){
+      u.region=b.order.targetRegionId;
+      const action=cmd.type==='Move'?bname(b)+' to '+sites(u.region):bname(b)+' · '+cmd.type;
+      const prompt=u.speed?'':compactDisplay()?'Tap ▶ or Next day.':'Choose Play or Next day.';
+      toast(action+(prompt?'\n'+prompt:''));
+    }
   }else if(cmd.type==='CrisisChoice'){
     u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
   }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('chime')}

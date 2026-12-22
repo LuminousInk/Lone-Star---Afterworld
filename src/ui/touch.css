@@ -61,6 +61,13 @@
    padding:3px 7px 3px 15px;background:var(--card);border-bottom:1px solid var(--strong)}
  .drawer-head b{font:500 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
  .drawer-head button{width:39px;min-height:39px;border:none}
+ /* Put Close beside the town name for a short survey. A long list of
+    local orders still gets a sticky header when scrolling. */
+ .hud-right.drawn:has(.sector.survey) .drawer-head{position:absolute;top:8px;right:7px;padding:0;border:none;background:none}
+ .hud-right.drawn:has(.sector.survey) .drawer-head b{display:none}
+ .drawn .sector.survey .region-title{padding-right:38px}
+ .drawn .sector.survey .region-summary{min-height:24px}
+ .drawn .sector.survey .orders{padding-top:7px}
  .drawn .plate{display:block;border-width:0 0 1px}
  .drawn .plate.mandate{display:flex}
  .drawn .region-summary,.drawn .order-unit{min-height:40px}

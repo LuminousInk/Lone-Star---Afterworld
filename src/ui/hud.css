@@ -79,7 +79,7 @@ kbd{font:500 12px var(--mono);background:#0005;border:1px solid var(--strong);pa
 .crt.playing:not([data-theme=contrast]) .raster{display:block;background:repeating-linear-gradient(transparent 0 2px,#0509020c 2px 3px)}
 #toasts,#tip{position:fixed;z-index:30;pointer-events:none;max-width:345px;color:var(--paper);box-shadow:0 8px 25px #0009;
  padding:11px 14px;background:var(--base);border:1px solid var(--strong);font:500 15px/1.35 var(--body);white-space:pre-line}
-#tip{border-color:var(--rule)}
+#tip{border-color:var(--rule);max-width:min(345px,calc(100vw - 24px))}
 #toasts{bottom:125px;left:50%;transform:translate(-50%,12px);opacity:0;transition:opacity .2s,transform .2s;max-width:460px;text-align:center}
 #toasts.show{opacity:1;transform:translate(-50%,0)}
 #overlay.visible~#toasts{bottom:16px}
@@ -221,7 +221,15 @@ body.diorama #markers,body.diorama .raster,body.diorama .vignette,body.diorama #
 .today b{display:block;font-size:21px;letter-spacing:.01em}
 .today small{display:block;font-size:13px;line-height:1.1;color:var(--muted);margin-top:2px}
 .time-row button:not(.btn){display:flex;align-items:center;justify-content:center;min-width:39px;height:38px;font:600 18px var(--heading)}
-.time-row button[data-speed] .ico{width:20px;height:20px}
+.time-row .transport{gap:7px;padding:0 6px;border:1px solid transparent}
+.time-row .transport span{display:none}
+.time-row button.transport.active{background:var(--accent);color:var(--ink);border-color:var(--lit)}
+.time-row button.transport.active:hover{background:var(--lit);color:var(--ink)}
+.time-row button[data-speed] .ico{width:18px;height:18px}
+@media(min-width:1080px) and (min-height:667px){
+ .time-row button.transport{min-width:86px}
+ .time-row .transport span{display:inline}
+}
 .time-row .pace{color:var(--muted)}
 .time-row .btn{margin-left:8px;min-height:39px;text-transform:none;font-size:17px;letter-spacing:.02em}
 .review-bar{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:9px}

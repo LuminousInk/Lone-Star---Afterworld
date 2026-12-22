@@ -1,3 +1,5 @@
+import {previewPath} from './preview-path.mjs';
+import {pathMarker} from './path-marker.mjs';
 import {edenCanopy} from './foliage.mjs';
 import * as T from '../../vendor/three.module.min.js';
 import {REGIONS} from '../sim/canon_texas.mjs';
@@ -63,6 +65,7 @@ function routeArc(a,b,color,time,high){
 export function makeEntities(scene,environment){
   const time=environment.time;
   const objects=new Map(),traces=new T.Group(),alarms=new T.Group();scene.add(traces,alarms);
+  const preview=pathMarker(scene);
   const target=ring(0xffdf85);scene.add(target);
   let selected,alarmKey='',arcKey='',photo=false,justLoaded=true;
   function set(key,type,build,load=''){
@@ -79,6 +82,7 @@ export function makeEntities(scene,environment){
   function refresh(s,ui){
     const f=s.factions[s.player],paths=[],alarmlist=[];
     selected=ui.band;photo=ui.photo;
+    preview.set(previewPath(s,ui));
     for(const o of objects.values())o.userData.active=false;
     for(const id of f.seen){
       const t=townAt(s,id),r=REGIONS[id],a=s.regions[id];
@@ -252,6 +256,7 @@ export function makeEntities(scene,environment){
     const unit=objects.get('band-'+selected);
     castContact(environment,unit,distance,ground);
     target.visible=!!unit&&!photo&&(unit.userData.axles||distance>1.06);
+    preview.show(distance>1.15&&!photo);
     traces.visible=distance>.76&&(!photo||distance>1.35);
     alarms.visible=!photo;
     if(unit){target.position.copy(unit.position);target.position.y+=unit.userData.axles?.009:plinth+.002;
@@ -282,7 +287,7 @@ export function makeEntities(scene,environment){
     return Math.hypot(g.position.x-x,g.position.z-z);
   }
   const metrics=()=>({sites:[...objects.values()].filter(g=>g.userData.place).map(g=>g.userData.place),vehicles:[...objects.values()].filter(g=>g.userData.type==='truck').map(g=>({
-      load:g.userData.load,clearance:g.userData.clearance,laneOffset:laneOffset(g),axles:g.userData.axles.length,rotation:g.userData.axles[0].rotation.x})),objects:objects.size,arcs:traces.children.length,alarms:alarms.children.length,
+      load:g.userData.load,clearance:g.userData.clearance,laneOffset:laneOffset(g),axles:g.userData.axles.length,rotation:g.userData.axles[0].rotation.x})),objects:objects.size,preview:preview.read(),arcs:traces.children.length,alarms:alarms.children.length,
     details:[...objects.values()].filter(g=>g.userData.detail?.visible).map(g=>({id:g.userData.band,
       look:g.userData.detail.userData.style.look||'',ink:!!g.userData.detail.userData.style.ink,fine:g.userData.fine,stand:g.userData.base.visible,
       escorts:g.userData.team?.visible?g.userData.team.children.filter(a=>a.visible).length:0,
@@ -291,5 +296,5 @@ export function makeEntities(scene,environment){
     traffic:[...objects].filter(([,g])=>g.userData.moving).map(([key])=>key.slice(5)).sort(),
     moving:[...objects.values()].filter(g=>g.userData.moving).length,
     trucks:[...objects.values()].filter(g=>g.userData.type==='truck').length});
-  return {refresh,advance,update,pick,objects,track,metrics,reset(){justLoaded=true}};
+  return {refresh,advance,update,pick,objects,track,metrics,dispose:preview.dispose,reset(){justLoaded=true}};
 }

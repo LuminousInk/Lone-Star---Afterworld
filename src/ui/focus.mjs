@@ -4,6 +4,7 @@ const actions=['do','field','tab','cmd','inspect','band','preview','group','idea
 const controls='button:enabled,select:enabled,input:enabled,textarea:enabled,a[href],[tabindex="0"]';
 function reference(element){
   if(!element)return '';
+  if(element.dataset.speed!=null)return '[data-speed]';
   if(element.id)return '#'+CSS.escape(element.id);
   const key=actions.find(k=>element.dataset[k]!=null);
   return key?'[data-'+key+'="'+CSS.escape(element.dataset[key])+'"]':'';

@@ -7,12 +7,17 @@ import {bandsOf} from '../src/sim/world.mjs';
 import {titleScreen,PAGE} from '../src/ui/title.mjs';
 import {panel} from '../src/ui/panels.mjs';
 import {hud} from '../src/ui/hud.mjs';
+import {firstSurvey} from '../src/ui/first-orders.mjs';
 const main=document.querySelector('#main'),modal=document.querySelector('#overlay');
 const list=new Map();
 for(const [i,key] of window.layout.names.entries())list.set(key,()=>window.layout.load(i));
 list.set('Moment title',()=>{main.innerHTML=titleScreen({origin:'eden',seed:4294967295})});
 for(const [i,origin] of FACTIONS.entries()){
   const u={origin,seed:4294967295,preview:origin,page:Math.floor(i/PAGE),query:'',group:'all',modal:'nations'};
+  list.set('Survey '+origin,()=>{
+    const s=newGame(2077,origin),b=bandsOf(s)[0];
+    main.innerHTML=hud(s,{origin,band:b.id,region:firstSurvey(s,b),tray:'orders',speed:0,pace:1});
+  });
   list.set('Title '+origin,()=>{main.innerHTML=titleScreen(u,{day:245})});
   list.set('Catalogue '+origin,()=>{
     modal.dataset.modal='nations';modal.innerHTML=panel(null,u);modal.classList.add('visible');

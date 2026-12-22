@@ -1,4 +1,5 @@
 import * as T from '../../vendor/three.module.min.js';
+import {clearBoard} from './order-frame.mjs';
 import {resolution} from './resolution.mjs';
 import {photograph} from './print.mjs';
 import {lightRig} from './light.mjs';
@@ -73,7 +74,7 @@ function labels(container,cam,hooks){
     ];
     for(const [name,x,z,cls] of stampsGeo){
       const el=document.createElement('span');el.className='map-note '+cls;el.textContent=name;
-      add(el,new T.Vector3(x,cls==='gulf'?0:ground(x,z)+.12,z),cls==='interstate'?9:4,{note:cls});
+      add(el,new T.Vector3(x,cls==='gulf'?0:ground(x,z)+.12,z),cls==='interstate'?9:4,{note:cls,road:cls==='interstate'?name:''});
     }
     stamps.sort((a,b)=>b.prio-a.prio);
     for(const m of stamps){m.width=m.el.offsetWidth;m.height=m.el.offsetHeight}
@@ -81,10 +82,13 @@ function labels(container,cam,hooks){
   function layout(){
     if(compass)compass.style.transform='rotate('+cam.yaw+'rad)';
     const boxes=exclusion.slice(),dist=cam.distance;
+    // Keep one legible shield per highway. A hidden marker should never
+    // claim the road or obstruct a town that has room on screen.
+    const roads=new Set(),towns=[];
     for(const m of stamps){
       const p=cam.screen(m.p);
       let ok=dist>1.15&&p.visible&&p.y>62&&p.y<innerHeight-61;
-      if(m.note==='geo'&&dist<8||m.note==='river'&&dist>12||m.note==='interstate'&&dist>16)ok=false;
+      if(m.note==='geo'&&dist<8||m.note==='river'&&dist>12||m.road&&(dist>16||dist<2.5||roads.has(m.road)))ok=false;
       let x=p.x,y=p.y-(m.city?15:0);
       const w=m.width/2+4,h=m.height/2+4;
       let dx=0,dy=0;
@@ -93,13 +97,25 @@ function labels(container,cam,hooks){
         for(const shift of m.note?[[0,0]]:[[0,0],[0,-31],[0,31],[w*.94,-18],[-w*.94,18],[w*.94,23],[-w*.94,-34]]){
           const [a,b]=shift;
           if(x+a-w<0||x+a+w>innerWidth||y+b-h<59||y+b+h>innerHeight-59)continue;
-          if(boxes.some(box=>Math.abs(x+a-box.x)<w+box.w&&Math.abs(y+b-box.y)<h+box.h))continue;
+          const overlaps=box=>Math.abs(x+a-box.x)<w+box.w&&Math.abs(y+b-box.y)<h+box.h;
+          if(boxes.some(overlaps))continue;
+          // Aim labels clear of the actual town and its patrol. Always try
+          // the original hit area again if the alternative would hide a pin.
+          if(!m.force&&towns.some(overlaps))continue;
           dx=a;dy=b;ok=true;break;
         }
+        if(!ok&&m.id&&towns.length&&x>=w&&x+w<=innerWidth&&y-h>=59&&y+h<innerHeight-59)
+          ok=!boxes.some(box=>Math.abs(x-box.x)<w+box.w&&Math.abs(y-box.y)<h+box.h);
       }
       const xy='translate3d('+(x+dx)+'px,'+(y+dy)+'px,0) translate(-50%,-50%)'+(m.note==='river'?' rotate(8deg)':'');
       if(m.visible!==ok){m.el.style.visibility=ok?'visible':'hidden';m.visible=ok}
       if(ok){
+        if(m.road)roads.add(m.road);
+        if(m.city&&dist<9){
+          const base=cam.screen(m.base);
+          const span=Math.min(108,innerHeight*.335/dist);
+          if(base.visible)towns.push({x:base.x,y:base.y,w:span,h:span*.52});
+        }
         boxes.push({x:x+dx,y:y+dy,w,h});
         if(m.xy!==xy){m.el.style.transform=xy;m.xy=xy}
       }
@@ -128,7 +144,20 @@ export function createScene(canvas,container,hooks) {
     hooks.hover(hit,e);
   }};
   const cam=tabletop(canvas,map.terrain,events),pins=labels(container,cam,events);
-  const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);lens.resize();cam.resize();pins.measure();dirty=2};
+  let lastPlan='';
+  function frameOrders(){
+    const drawer=ui?.tray==='orders'&&!ui.modal&&document.querySelector('.hud-right.drawn');
+    const b=drawer&&bandById(current,ui.band);
+    if(!b||b.regionId===ui.region){lastPlan='';return}
+    const rect=drawer.getBoundingClientRect(),top=document.querySelector('.hud-top').getBoundingClientRect().bottom;
+    const bottom=document.querySelector('.command-dock').getBoundingClientRect().top;
+    const box=clearBoard(innerWidth,innerHeight,rect,top+12,bottom-6);
+    const next=[ui.region,b.regionId,innerWidth,innerHeight,...Object.values(box)].join('/');
+    if(next===lastPlan)return;
+    lastPlan=next;
+    cam.plan(b.regionId,ui.region,box);
+  }
+  const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);lens.resize();cam.resize();pins.measure();frameOrders();dirty=2};
   addEventListener('resize',resize);
   let frames=0,last=0,active=false,slow=false,current=null,ui=null,glError=0,dirty=2;
   let measure=false,mode='auto';
@@ -137,7 +166,7 @@ export function createScene(canvas,container,hooks) {
     if(s!==current){entities.reset();dirty=2}current=s;ui=choice;
     if(mode!==(ui.detail||'auto')){mode=ui.detail||'auto';dirty=2;measure=false}
     lights.select(ui.photo?ui.lighting:null);
-    map.refresh(s,ui);entities.refresh(s,ui);pins.refresh(s,ui);pins.layout();
+    map.refresh(s,ui);entities.refresh(s,ui);pins.refresh(s,ui);frameOrders();pins.layout();
   }
   const draw=()=>lens.render(scene,cam,map.uniforms,lights.disc);
   function frame(now){
@@ -180,5 +209,5 @@ export function createScene(canvas,container,hooks) {
     dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose()});
       for(const u of Object.values(map.uniforms))if(u.value?.isTexture)u.value.dispose();
-      wilds.dispose();lens.dispose();lights.dispose();renderer.dispose()}};
+      entities.dispose();wilds.dispose();lens.dispose();lights.dispose();renderer.dispose()}};
 }
