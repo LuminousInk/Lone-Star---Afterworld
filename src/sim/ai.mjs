@@ -3,7 +3,7 @@
 import {REGIONS,ORIGINS,NODES,HOSTILES} from './canon_texas.mjs';
 import {U,knows,div} from './constants.mjs';
 import {roll,choose} from './rng.mjs';
-import {free,explored,townAt,townsOf,bandsOf,capital,log,pathTo} from './world.mjs';
+import {free,explored,townAt,townsOf,bandsOf,capital,log,pathTo,unity} from './world.mjs';
 import {issue,explain} from './commands.mjs';
 import {defenses,power} from './combat.mjs';
 import {bestOf,surveyUtility,attackUtility,traditionUtility} from './utility.mjs';
@@ -48,7 +48,11 @@ function replenish(s,b,act){
 }
 function expedition(s,b,f,act,home,auto){
   const h=home.regionId,r=b.regionId,here=s.regions[r],loc=REGIONS[r],t=townAt(s,r);
-  const diplomatic=auto?((s.seed%3===0)?195:55):s.dominion.day+30+(f.id==='shale'?45:0);
+  // Societies that depend on commerce seek partners first. A council
+  // needs time to establish its own stores before costly foreign charters.
+  const merchant=b.coreNorms.some(n=>n==='Convoy Runners'||n==='Frontier Mercantile');
+  const aggressive=b.coreNorms.some(n=>n==='Attis Supremacy'||n==='Raider Brutality');
+  const diplomatic=auto?110+(aggressive?10:merchant?-12:0):s.dominion.day+35+(f.id==='shale'?15:0);
   const willing=s.day>=diplomatic;
   const go=(type,targetRegionId,other={})=>act(type,{bandId:b.id,targetRegionId,...other});
   const field=r!==h,scarce=b.pack.water<35||b.pack.rations<30;
@@ -62,6 +66,18 @@ function expedition(s,b,f,act,home,auto){
     if(willing&&loc.node&&go('Charter',r))return;
   }
   if(field&&(b.health<530||scarce)&&go('Move',h))return;
+  if(auto&&s.dominion.active&&!s.dominion.tribute&&b.health>730&&b.motivation>=570&&b.gear.ammo>=7&&s.dominion.attacks>=1&&(aggressive||s.dominion.attacks>=2)){
+    const target=ORIGINS[s.dominion.id].home;
+    if(!explored(f,target)){
+      // Use public roads toward the announced seat, scouting one unseen leg.
+      const stop=pathTo(r,target)?.find(k=>!explored(f,k));
+      if(stop&&go('Move',stop))return;
+    }else if(!b.rest&&townAt(s,target)?.owner!==f.id){
+      const rival=townAt(s,target)?.owner;
+      const feasible=power(s,b,false,rival)*100>=defenses(s,target,f.id).value*94;
+      if(feasible&&go('Attack',target))return;
+    }
+  }
   if(field&&loc.ruin&&here.salvage&&b.since>0&&here.salvage>=2&&go('Scavenge',r))return;
   if(field&&HOSTILES.includes(r)&&!here.cleared&&power(s,b)>160&&go('Attack',r))return;
   const known=f.seen.filter(k=>NODES[k]&&townAt(s,k)?.owner!==f.id&&!f.charters[k]);
@@ -76,7 +92,7 @@ function expedition(s,b,f,act,home,auto){
     const ready=known.find(k=>(f.relations[townAt(s,k).owner]||0)>=25&&!f.wars.includes(townAt(s,k).owner));
     if(willing&&ready&&knows(f,'convoys')&&home.stock.caps>U(60)&&go('Move',ready))return;
   }
-  if(s.day>(auto?65:s.dominion.day+15)&&b.health>730&&b.gear.ammo>=4&&known.length&&roll(s,'ai',100)<(auto?40:13)){
+  if(s.day>(auto?112:s.dominion.day+15)&&b.health>730&&b.gear.ammo>=4&&known.length&&roll(s,'ai',100)<(auto?40:13)){
     const weak=known.filter(k=>{
       const rival=townAt(s,k).owner;
       if(!auto&&rival===s.player&&!f.wars.includes(rival)&&s.day<170)return false;
@@ -107,6 +123,10 @@ export function aiTurn(s,id,auto=false){
   const act=(type,params={})=>issue(s,{type,...params},id).ok;
   const bands=bandsOf(s,id);if(!bands.length)return;
   govern(s,f,bands,home,act);
+  if(auto&&s.dominion.tribute&&s.day>=s.dominion.day+60){
+    const ready=unity(s,id).nodes.length>=3&&bands.every(b=>b.health>690&&b.motivation>=600);
+    if(ready)act('Resist');
+  }
   const d=s.dominion;
   for(const [i,b] of bands.entries()){
     if(!free(b))continue;

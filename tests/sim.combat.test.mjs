@@ -62,3 +62,29 @@ test('capturing the opposing seat after mobilization ends the war in either dire
     assert.equal(tick(s),false);assert.ok(explain(s,{type:'Law',slot:1,choice:1}));
   }
 });
+
+test('mobilization converts finite scrap into defenses once and tribute protects the rival seat',()=>{
+  for(const [id,target] of [['eden','stockton'],['shale','dallas']]){
+    const {s,b,f,order}=camp(id);
+    const d=s.dominion,t=townAt(s,target);
+    f.seen.push(target);b.regionId=target;t.stock.scrap=734;
+    const before=t.guard;s.day=d.day;events(s);
+    assert.equal(t.stock.scrap,4);assert.equal(t.guard,before+55+4*73);
+    const now=t.guard;events(s);assert.equal(t.guard,now);
+    order('CrisisChoice',{choice:1});
+    const c={type:'Attack',bandId:b.id,targetRegionId:target};
+    assert.match(explain(s,c),/Renounce tribute/);
+    order('Resist');assert.ok(issue(s,c).ok);
+  }
+});
+test('a foreign band that takes the last player town wins even if a third party led the score',()=>{
+  const {s,f,t,b,b2}=camp();
+  s.factions.lon_star.renown=10000;t.guard=0;f.seen.push('waco');
+  b.regionId='waco';b2.regionId='waco';
+  const intruder=bandsOf(s,'shale')[0];intruder.regionId='dallas';
+  s.factions.shale.seen.push('dallas');
+  assert.ok(issue(s,{type:'Attack',targetRegionId:'dallas',bandId:intruder.id},'shale').ok);
+  tick(s);
+  assert.equal(s.result.cause,'collapse');assert.equal(s.result.winner,'shale');
+  assert.equal(s.result.ranking[0].id,'lon_star');
+});

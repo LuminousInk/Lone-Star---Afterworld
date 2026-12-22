@@ -104,6 +104,7 @@ export function explain(s,c,id=s.player){
   if(c.type==='Attack'){
     if(!explored(f,dest)&&!(s.dominion.active&&id===s.dominion.id&&dest===s.factions[s.player].capital))return 'Survey the target before an assault.';
     if(to?.owner===id)return 'You already hold this settlement.';
+    if(id===s.player&&s.dominion.tribute&&to?.owner===s.dominion.id)return 'Renounce tribute in Campaign objectives before attacking your overlord.';
     if(!to&&(!HOSTILES.includes(dest)||s.regions[dest].cleared))return 'There is no hostile force here.';
     return '';
   }

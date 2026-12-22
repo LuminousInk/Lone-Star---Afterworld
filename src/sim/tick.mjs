@@ -42,7 +42,13 @@ function checkUnion(s){
 function verdict(s){
   const player=s.factions[s.player],d=s.dominion,rank=leaders(s);
   const outcome=(winner,cause)=>({winner,cause,day:s.day,victory:winner===s.player,ranking:rank});
-  if(!player.alive)return outcome(rank[0]?.id||null,player.stats.mutinies?'mutiny':'collapse');
+  if(!player.alive){
+    // An enemy seizing the last town wins the conquest even if a neutral
+    // trader had the highest leadership score going into the battle.
+    const last=s.battles[0];
+    const conqueror=last?.day===s.day&&!last.won&&last.defender===s.player&&s.factions[last.attacker]?.alive?last.attacker:null;
+    return outcome(conqueror||rank[0]?.id||null,!conqueror&&player.stats.mutinies?'mutiny':'collapse');
+  }
   if(d.active&&townAt(s,ORIGINS[d.id].home)?.owner===s.player)return outcome(s.player,'dominion');
   const united=rank.find(r=>s.factions[r.id].unionDays>=MANDATE.days);
   if(united)return outcome(united.id,'republic');

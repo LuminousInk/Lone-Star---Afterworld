@@ -1,6 +1,6 @@
 import {EXTRAS,LEGACIES} from './origins.mjs';
 import {ORIGINS} from './canon_texas.mjs';
-import {U,clamp,law,makeSlot} from './constants.mjs';
+import {U,div,clamp,law,makeSlot} from './constants.mjs';
 import {bandsOf,capital,log,remember,declareWar} from './world.mjs';
 import {roll} from './rng.mjs';
 import {pride} from './bands.mjs';
@@ -204,7 +204,11 @@ export function events(s){
   if(!d.active&&s.day>=d.day){
     d.active=true;d.next=s.day+12;
     if(s.factions[d.id].alive){
-      const t=capital(s,d.id);t.stock.ammo+=50;t.stock.fuel+=32;t.guard+=55;
+      const t=capital(s,d.id);
+      const works=Math.min(100,div(t.stock.scrap,10));
+      t.stock.scrap-=U(works);
+      t.stock.ammo+=50;t.stock.fuel+=32;t.guard+=55+4*works;
+      log(s,player,ORIGINS[d.id].name+' fortified its capital with '+works+' scrap.','danger');
       return launch(s,player==='shale'?'coalition':'dominion');
     }
   }
