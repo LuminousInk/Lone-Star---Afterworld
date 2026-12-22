@@ -8,7 +8,7 @@ import {instrument} from './instruments.mjs';
 import {openCover} from './headgear.mjs';
 
 let heads;
-function baseHead(index){
+export function baseHead(index){
   if(!heads){
     const bytes=files.slice().buffer;
     const [count,length,n]=new Uint16Array(bytes,0,4);

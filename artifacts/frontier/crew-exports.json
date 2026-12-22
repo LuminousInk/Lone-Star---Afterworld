@@ -1,0 +1,225 @@
+{
+  "validator": "Khronos 2.0.0-dev.3.10",
+  "models": [
+    {
+      "file": "scout.glb",
+      "name": "Feather scout",
+      "vertices": 343906,
+      "triangles": 324862,
+      "joints": 16,
+      "materials": 17,
+      "bytes": 23876204,
+      "sha256": "90781215f02a9a36c2249402c9c27a231aec2b6521b29d0b65d19928640cfb30",
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "imports": [
+        {
+          "app": "Blender 4.3",
+          "bones": 16,
+          "triangles": 324862,
+          "images": 4,
+          "materials": 17,
+          "clips": [
+            "March_Feather scout • rig",
+            "Watch_Feather scout • rig"
+          ],
+          "clip_change_m": 0.37243784976058525,
+          "restored_error_m": 0
+        },
+        {
+          "app": "Blender 5.3",
+          "bones": 16,
+          "triangles": 324862,
+          "images": 4,
+          "materials": 17,
+          "clips": [
+            "March",
+            "Watch"
+          ],
+          "clip_change_m": 0.37243784976058525,
+          "restored_error_m": 0
+        }
+      ]
+    },
+    {
+      "file": "mohawk.glb",
+      "name": "Ridge gunner",
+      "vertices": 273145,
+      "triangles": 282254,
+      "joints": 15,
+      "materials": 20,
+      "bytes": 18851860,
+      "sha256": "f84fa9a3115fffe16de88389d6746a6f8e62e1914d99f587e5b3ffaccbbccf57",
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "imports": [
+        {
+          "app": "Blender 4.3",
+          "bones": 15,
+          "triangles": 282254,
+          "images": 4,
+          "materials": 20,
+          "clips": [
+            "March_Ridge gunner • rig",
+            "Watch_Ridge gunner • rig"
+          ],
+          "clip_change_m": 0.37243801230033297,
+          "restored_error_m": 0
+        },
+        {
+          "app": "Blender 5.3",
+          "bones": 15,
+          "triangles": 282254,
+          "images": 4,
+          "materials": 20,
+          "clips": [
+            "March",
+            "Watch"
+          ],
+          "clip_change_m": 0.37243801230033297,
+          "restored_error_m": 0
+        }
+      ]
+    },
+    {
+      "file": "rose.glb",
+      "name": "Rose Assaultron",
+      "vertices": 274342,
+      "triangles": 278530,
+      "joints": 22,
+      "materials": 9,
+      "bytes": 20093808,
+      "sha256": "b6fa00412c15eddf39812c0784cd98014b9dfa1e7ede0afe064093a482774a11",
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "imports": [
+        {
+          "app": "Blender 4.3",
+          "bones": 22,
+          "triangles": 278530,
+          "images": 4,
+          "materials": 9,
+          "clips": [
+            "March_Rose Assaultron • rig",
+            "Watch_Rose Assaultron • rig"
+          ],
+          "clip_change_m": 0.5178535632720472,
+          "restored_error_m": 0
+        },
+        {
+          "app": "Blender 5.3",
+          "bones": 22,
+          "triangles": 278530,
+          "images": 4,
+          "materials": 9,
+          "clips": [
+            "March",
+            "Watch"
+          ],
+          "clip_change_m": 0.5178535632720472,
+          "restored_error_m": 0
+        }
+      ]
+    },
+    {
+      "file": "halo.glb",
+      "name": "Halo commander",
+      "vertices": 312105,
+      "triangles": 333522,
+      "joints": 18,
+      "materials": 25,
+      "bytes": 21522252,
+      "sha256": "4cb158d9c40352342a6448b4408126dda3ae88c7bcc900b34c26a39b2a8bbc9a",
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "imports": [
+        {
+          "app": "Blender 4.3",
+          "bones": 18,
+          "triangles": 333522,
+          "images": 4,
+          "materials": 25,
+          "clips": [
+            "March_Halo commander • rig",
+            "Watch_Halo commander • rig"
+          ],
+          "clip_change_m": 0.31925040930764986,
+          "restored_error_m": 0
+        },
+        {
+          "app": "Blender 5.3",
+          "bones": 18,
+          "triangles": 333522,
+          "images": 4,
+          "materials": 25,
+          "clips": [
+            "March",
+            "Watch"
+          ],
+          "clip_change_m": 0.31925040930764986,
+          "restored_error_m": 0
+        }
+      ]
+    },
+    {
+      "file": "oracle.glb",
+      "name": "Signal mystic",
+      "vertices": 485402,
+      "triangles": 544560,
+      "joints": 22,
+      "materials": 22,
+      "bytes": 34691924,
+      "sha256": "618022b0f3ee54014f498dabe6f0190904cf49b0e9e0f70d58533d56e6c43397",
+      "counts": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "imports": [
+        {
+          "app": "Blender 4.3",
+          "bones": 22,
+          "triangles": 544560,
+          "images": 4,
+          "materials": 22,
+          "clips": [
+            "March_Signal mystic • rig",
+            "Watch_Signal mystic • rig"
+          ],
+          "clip_change_m": 0.37243801230033297,
+          "restored_error_m": 0
+        },
+        {
+          "app": "Blender 5.3",
+          "bones": 22,
+          "triangles": 544560,
+          "images": 4,
+          "materials": 22,
+          "clips": [
+            "March",
+            "Watch"
+          ],
+          "clip_change_m": 0.37243801230033297,
+          "restored_error_m": 0
+        }
+      ]
+    }
+  ]
+}

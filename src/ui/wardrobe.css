@@ -1,0 +1,99 @@
+dialog.wardrobe{--g:#f6bc63;--type:#fff1d4;--light:#bfb5a0;--line:#e2c08a3d;--ink:#111412;
+ box-sizing:border-box;position:fixed;inset:0;padding:0;border:0;margin:0;width:100%;height:100%;max-height:none;max-width:none;
+ background:#111412;color:var(--type);font:500 17px/1.32 barlow-semi-condensed,Arial,sans-serif;color-scheme:dark;overflow:hidden}
+dialog.wardrobe::backdrop{background:#111412}
+dialog.wardrobe [hidden]{display:none}
+.wardrobe *{box-sizing:border-box}
+.wardrobe button{cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  font:600 16px/1.12 barlow-condensed,sans-serif;letter-spacing:.04em;text-align:center;text-transform:uppercase;
+  min-width:40px;min-height:40px;border:1px solid var(--line);color:var(--type);padding:7px;background:#131612ec;border-radius:2px;touch-action:manipulation}
+.wardrobe button:hover,.wardrobe button:focus-visible{border-color:var(--g);color:var(--g)}
+.wardrobe button[aria-pressed=true],.wardrobe button[data-ward=wear]{color:#272016;background:var(--g);border-color:var(--g)}
+.wardrobe button[data-ward=wear]:hover{background:#ffd493}
+.wardrobe button:focus-visible{outline:2px solid var(--type);outline-offset:1px}
+.wardrobe svg{width:18px;height:18px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.9}
+.ward-shell{display:grid;width:100%;height:100%;grid-template-columns:minmax(0,1fr) clamp(290px,28vw,420px);grid-template-rows:52px minmax(0,1fr);user-select:none}
+.ward-head{grid-column:1/-1;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:23px;padding:0 20px;
+  background:linear-gradient(110deg,#252821,#151a17)}
+.ward-head .ward-logo{font:600 20px/1 barlow-condensed,sans-serif;letter-spacing:.15em;display:flex;align-items:center;gap:13px}
+.ward-logo span,.ward-logo i{color:var(--g);font-style:normal}
+.ward-logo span{font-size:29px}
+.ward-head .ward-ticker,.ward-spec,.ward-code,.ward-hint,.ward-index span{font:500 12px/1.25 ibm-plex-mono,monospace;letter-spacing:.06em}
+.ward-head .ward-ticker{margin-left:auto;color:var(--light)}
+.ward-view{position:relative;isolation:isolate;min-width:0;min-height:0;
+  background:radial-gradient(ellipse at 53% 34%,#746d60,#46464a 38%,#23252c 68%,#0f1216 100%);overflow:hidden}
+.ward-view::before{content:"";pointer-events:none;position:absolute;inset:10% 5% 9%;
+  background:linear-gradient(90deg,transparent 49.91%,#ffffff08 50%,transparent 50.09%),
+    repeating-linear-gradient(0deg,#ffffff10 0px,#ffffff10 1px,transparent 1px,transparent 9px) left center/8px 100% no-repeat,
+    repeating-linear-gradient(0deg,#ffffff10 0px,#ffffff10 1px,transparent 1px,transparent 9px) right center/8px 100% no-repeat}
+.ward-view canvas{position:absolute;display:block;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;outline:0}
+.ward-view canvas:active{cursor:grabbing}
+.ward-aim,.ward-motion,.ward-framing{position:absolute;display:flex;gap:3px}
+.ward-aim{top:16px;left:16px;flex-direction:column}
+.ward-motion{left:16px;bottom:16px}
+.ward-framing{top:16px;right:16px}
+.ward-framing button{padding-inline:15px}
+.ward-hint{position:absolute;right:20px;bottom:23px;pointer-events:none;color:#ddd2bebe}
+.ward-controls{display:flex;flex-direction:column;padding:clamp(14px,2vw,32px);background:linear-gradient(153deg,#262922,#151a17 71%);border-left:1px solid var(--line);
+  overflow:auto;overscroll-behavior:contain;scrollbar-color:#756142 #151a17;gap:clamp(12px,2vh,22px)}
+.ward-apply{display:grid;gap:6px;margin-top:auto}
+.ward-apply small{font-size:15px;color:var(--light)}
+.ward-navigator{display:flex;align-items:center;gap:6px}
+.ward-navigator button{display:none}
+.ward-code{color:var(--g)}
+.ward-navigator h2{font:400 clamp(32px,3.35vw,56px)/1.08 anton,sans-serif;color:var(--type);margin:8px 0 0;letter-spacing:0;text-transform:uppercase}
+.ward-notes,.ward-spec{color:var(--light);margin:0}
+.ward-spec{font-size:11px}
+.ward-option{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.ward-option strong{font:600 18px/1.22 barlow-condensed,sans-serif;letter-spacing:.035em}
+.ward-option>div{display:flex;gap:3px;width:62%}
+.ward-option button{flex:1}
+.ward-index{display:grid;gap:4px;border-top:1px solid var(--line);padding-top:16px}
+.ward-index button{justify-content:start;gap:15px;padding-inline:14px}
+.ward-index span{color:var(--light)}
+.ward-index button[aria-pressed=true] span{color:#40321d}
+@media(max-height:780px) and (min-width:761px){
+ .ward-controls{gap:11px;padding:18px 19px}.ward-spec{font-size:10px}
+ .ward-index button,.ward-option button,.ward-apply button{min-height:35px}
+ .ward-index{padding-top:11px}.ward-navigator h2{font-size:clamp(28px,3.12vw,42px)}
+ .ward-notes{font-size:16px}
+}
+@media(max-width:990px){.ward-hint{display:none}}
+@media(max-width:760px) and (orientation:portrait){
+ .ward-shell{grid-template-columns:100%;grid-template-rows:41px minmax(0,1fr) auto}
+ .ward-head{gap:5px;padding-inline:12px}.ward-head .ward-logo{font-size:16px;gap:7px;letter-spacing:.085em}
+ .ward-head .ward-ticker{font-size:10px;letter-spacing:0}.ward-head button{min-height:36px;min-width:36px}
+ .ward-controls{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-left:0;padding:11px 12px max(13px,env(safe-area-inset-bottom));gap:10px}
+ .ward-controls .ward-notes,.ward-controls .ward-index,.ward-spec,.ward-apply small{display:none}
+ .ward-navigator,.ward-apply{grid-column:1/-1;text-align:center}
+ .ward-navigator{justify-content:space-between}.ward-navigator button{display:flex}
+ .ward-code{font-size:10px}.ward-navigator h2{margin-top:2px;font-size:clamp(21px,6.9vw,32px)}
+ .ward-controls .ward-option{flex-direction:column;gap:6px}.ward-option strong{font-size:15px}
+ .ward-option>div{width:100%}.ward-apply{grid-template-columns:1fr 1fr}
+ .ward-view .ward-motion{left:8px;bottom:8px}.ward-aim{left:8px;top:9px}
+ .ward-framing{top:auto;bottom:8px;right:8px}.ward-framing button{padding-inline:10px}
+ .ward-view button{font-size:15px;min-height:37px;min-width:37px}
+ .ward-option button,.ward-apply button{font-size:14px;min-height:38px}
+ .ward-view canvas{height:calc(100% - 40px)}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .ward-shell{grid-template-columns:minmax(0,1fr) 246px;grid-template-rows:41px minmax(0,1fr)}
+ .ward-head{padding-inline:13px}.ward-head .ward-logo{font-size:17px}
+ .ward-head button{min-height:32px}.ward-controls{padding:9px 11px;gap:9px}
+ .ward-navigator h2{margin-top:3px;font-size:22px}.ward-navigator button{display:flex}.ward-navigator{text-align:center;justify-content:space-between}
+ .ward-code{font-size:10px}.wardrobe button{font-size:14px;min-width:32px;min-height:32px}
+ .ward-notes,.ward-index,.ward-hint,.ward-spec{display:none}.ward-option strong{font-size:15px}
+ .ward-motion{bottom:8px;left:8px}.ward-aim{left:8px;top:8px}.ward-framing{top:8px;right:8px;flex-direction:column}
+ .ward-framing button{padding-inline:6px}
+}
+.ward-view.ward-plate{background:linear-gradient(92.3deg,#000 49.8%,#aaa5a0 50.4%)}
+.ward-view.ward-plate::before{display:none}
+.ward-view.ward-plate .ward-hint{color:#211f20;font-weight:600}
+@media(max-width:760px) and (orientation:portrait){
+  .ward-framing button{padding-inline:7px}
+  .ward-plate .ward-motion,.ward-plate .ward-framing{bottom:5px}
+  .ward-view.ward-plate canvas{height:calc(100% - 48px)}
+}
+@media(max-width:359px) and (orientation:portrait){
+  .wardrobe .ward-view button{min-width:32px;padding-inline:5px;font-size:13px}
+}

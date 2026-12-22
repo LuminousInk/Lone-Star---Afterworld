@@ -1,0 +1,120 @@
+import {looks} from '../render/figures/atelier/index.mjs';
+import {stage} from '../render/figures/atelier/stage.mjs';
+const notes={
+  scout:['Feather scout','A split dust coat, stitched riding leathers and a hand-wrapped fan. Brass fittings anchor two breathing hoses to the back.'],
+  mohawk:['Ridge gunner','Armored sleeves and a raised crest frame the respirator. The induction rifle rests across both hands.'],
+  rose:['Rose Assaultron','A rose sits below the single optic. Each claw has three hinged fingers. Choose Art to return to the illustrated pose.'],
+  halo:['Halo commander','A spiked brass frame follows the collar of the powered suit. A wax seal holds a strip of weathered parchment to the shoulder.'],
+  oracle:['Signal mystic','A copper veil and an openwork crown conceal the eyes. The cabled staff moves with the gauntlet.']
+};
+const glyphs={
+  before:'M15 4l-8 8 8 8',after:'M9 4l8 8-8 8',close:'M5 5l14 14M5 19L19 5',
+  home:'M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5M12 8v8M8 12h8',
+  turn:'M7 6c-3 1-5 3-5 6 0 3 4 6 10 6s10-3 10-6c0-4-4-6-10-6m3-4-4 4 4 4',
+  play:'M7 4l13 8-13 8Z',pause:'M8 5v14M16 5v14',
+  step:'M5 5l10 7L5 19ZM19 5v14',left:'M18 5l-8 7 8 7M4 5v14',
+  closer:'M4 12h16M12 4v16',farther:'M4 12h16',
+  paint:'M12 2a10 10 0 0 1 0 20A10 10 0 0 1 12 2ZM12 2v20M12 7h8M12 12h10M12 17h8'
+};
+function icon(glyph){
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+glyphs[glyph]+'"/></svg>';
+}
+const button=(key,label,glyph='',tip=label)=>'<button type="button" data-ward="'+key+'" title="'+tip+'" aria-label="'+tip+'">'+(glyph?icon(glyph):'')+label+'</button>';
+const number=i=>String(i+1).padStart(2,'0');
+
+export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',leave}={}){
+  if(document.querySelector('dialog.wardrobe'))return;
+  const root=document.createElement('dialog');root.className='wardrobe';root.setAttribute('aria-label','Survivor models');
+  root.innerHTML=`<div class="ward-shell">
+    <div class="ward-head"><div class="ward-logo"><span>✦</span> TEXAS <i>/</i> FIELD MODELS</div>
+      <span class="ward-ticker"></span>
+      ${leave?button('close','','close','Close model viewer'):''}</div>
+    <div class="ward-view">
+      <canvas tabindex="0" aria-label="3D model. Drag to turn, pinch or scroll to zoom, hold Shift and drag to pan."></canvas>
+      <div class="ward-aim">${button('closer','','closer','Zoom in')}${button('farther','','farther','Zoom out')}${button('home','','home','Reset camera')}</div>
+      <div class="ward-motion">${button('play','','play','Play animation')}${button('step','','step','Step one pose')}${button('turn','','turn','Rotate automatically')}</div>
+      <div class="ward-framing">${button('reference','Art','','Restore illustration view')}${button('all','Full')}${button('upper','Kit')}${button('face','Head')}</div>
+      <div class="ward-hint">Drag to rotate &nbsp; · &nbsp; Pinch or scroll to zoom</div>
+    </div>
+    <div class="ward-controls">
+      <div class="ward-navigator">${button('before','','before','Previous model')}<div aria-live="polite"><span class="ward-code"></span><h2></h2></div>${button('after','','after','Next model')}</div>
+      <p class="ward-notes"></p>
+      <div class="ward-option"><strong>Motion</strong><div>${button('idle','Watch')}${button('march','March')}</div></div>
+      <div class="ward-option"><strong>Finish</strong><div>${button('ink','Ink')}${button('metal','Metal')}</div></div>
+      <div class="ward-index">${list.map((id,i)=>`<button type="button" data-ward="item" data-model="${id}"><span>${number(i)}</span>${looks[id]}</button>`).join('')}</div>
+      <p class="ward-spec"></p>
+      ${apply?'<div class="ward-apply"><small></small>'+button('wear','Assign model')+button('standard','Use standard kit')+'</div>':''}
+    </div>
+  </div>`;
+  const one=q=>root.querySelector(q),act=a=>one('[data-ward="'+a+'"]');
+  const press=(el,b)=>el.setAttribute('aria-pressed',String(b));
+  const canvas=one('canvas');
+  let index=Math.max(0,list.indexOf(start)),view,key='',disposed=false;
+  if(apply)one('.ward-apply small').textContent=band;
+  function render(s){
+    if(!s.id)return;
+    if(s.id!==key){
+      key=s.id;one('h2').textContent=notes[key][0];one('.ward-notes').textContent=notes[key][1];
+      one('.ward-code').textContent='MODEL '+number(index)+'   /   '+number(list.length-1);
+      one('.ward-spec').textContent=s.triangles.toLocaleString('en-US')+' triangles   /   '+s.joints+' joints';
+      for(const el of root.querySelectorAll('[data-model]'))press(el,el.dataset.model===key);
+    }
+    act('reference').hidden=key!=='rose';
+    one('.ward-view').classList.toggle('ward-plate',s.crop===3&&s.material===0);
+    const play=act('play'),label=(s.paused?'Play':'Pause')+' animation';
+    if(play.title!==label){play.title=label;play.setAttribute('aria-label',label);play.innerHTML=icon(s.paused?'play':'pause')}
+    for(const [n,on] of Object.entries({turn:s.spin,idle:!s.walking,march:s.walking,ink:!s.material,metal:s.material}))press(act(n),on);
+    ['all','upper','face','reference'].forEach((x,i)=>press(act(x),i===s.crop));
+    one('.ward-ticker').textContent=(s.material?'METAL':'INK')+'  /  '+(s.walking?'MARCH':'WATCH');
+  }
+  const finish=(selected)=>{
+    if(disposed)return;
+    disposed=true;view?.dispose();root.close();root.remove();
+    if(selected!==undefined)apply?.(selected);
+    leave?.();
+  };
+  function command(name,id){
+    if(name==='close')return finish();
+    if(!view)return;
+    if(name==='wear'||name==='standard')return finish(name==='wear'?list[index]:'');
+    if(name==='before'||name==='after'||name==='item'){
+      index=name==='item'?list.indexOf(id):(index+(name==='before'?-1:1)+list.length)%list.length;
+      if(list[index]!==key){
+        view.select(list[index]);
+        // Link directly to one figure in the standalone viewer.
+        if(!leave&&!apply&&history.replaceState){
+          try{history.replaceState(null,'','#'+list[index])}catch{}
+        }
+      }
+      return;
+    }
+    if(name==='reference'&&key!=='rose')return;
+    if(name==='idle'||name==='march'){
+      if(view.stats().walking!==(name==='march'))view.act('walk');
+    }else if(name==='ink'||name==='metal'){
+      if(view.stats().material!==Number(name==='metal'))view.act('paint');
+    }else view.act(name);
+  }
+  root.addEventListener('click',e=>{
+    e.stopPropagation();
+    const b=e.target.closest('[data-ward]');if(b)command(b.dataset.ward,b.dataset.model);
+  });
+  root.addEventListener('keydown',e=>{
+    e.stopPropagation();
+    if(e.key==='Escape'&&leave){e.preventDefault();finish();return}
+    if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
+    const name=({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'closer',ArrowDown:'farther',' ':'play',
+      Home:'home','0':'reference','1':'all','2':'upper','3':'face',',':'before','.':'after',r:'turn',m:'paint'})[e.key];
+    if(name){e.preventDefault();command(name)}
+  });
+  root.addEventListener('cancel',e=>{e.preventDefault();if(leave)finish()});
+  document.body.append(root);root.showModal();
+  try{
+    view=stage(canvas,render);view.select(list[index]);canvas.focus({preventScroll:true});
+  }catch(err){
+    const message=document.createElement('p');
+    message.textContent='Could not start the 3D viewer. Enable WebGL2 in your browser and try again.';
+    one('.ward-view').replaceChildren(message);console.error(err);
+  }
+  return {close:finish,stats:()=>view?.stats()};
+}

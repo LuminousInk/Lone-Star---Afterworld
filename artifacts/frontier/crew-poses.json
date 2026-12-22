@@ -1,0 +1,215 @@
+{
+  "units": "centimetres",
+  "clips": {
+    "Watch": {
+      "seconds": 4,
+      "samples": 80
+    },
+    "March": {
+      "seconds": 1.2,
+      "samples": 96
+    }
+  },
+  "models": {
+    "scout": {
+      "inspection": {
+        "triangles": 324862,
+        "joints": 16,
+        "meshes": 17,
+        "clips": {
+          "Watch": {
+            "tested": 81,
+            "minHeight": 0.0202,
+            "maxSupportGap": 0.0202,
+            "loop": true
+          },
+          "March": {
+            "tested": 97,
+            "minHeight": 0.00889,
+            "maxSupportGap": 0.0202,
+            "loop": true
+          }
+        }
+      },
+      "map": {
+        "triangles": 72724,
+        "joints": 16,
+        "meshes": 17,
+        "clips": {
+          "Watch": {
+            "tested": 13,
+            "minHeight": 0.02117,
+            "maxSupportGap": 0.02117,
+            "loop": true
+          },
+          "March": {
+            "tested": 13,
+            "minHeight": 0.00891,
+            "maxSupportGap": 0.02117,
+            "loop": true
+          }
+        }
+      }
+    },
+    "mohawk": {
+      "inspection": {
+        "triangles": 282254,
+        "joints": 15,
+        "meshes": 19,
+        "clips": {
+          "Watch": {
+            "tested": 81,
+            "minHeight": 0.0202,
+            "maxSupportGap": 0.0202,
+            "loop": true
+          },
+          "March": {
+            "tested": 97,
+            "minHeight": 0.00889,
+            "maxSupportGap": 0.0202,
+            "loop": true
+          }
+        }
+      },
+      "map": {
+        "triangles": 79028,
+        "joints": 15,
+        "meshes": 19,
+        "clips": {
+          "Watch": {
+            "tested": 13,
+            "minHeight": 0.02117,
+            "maxSupportGap": 0.02117,
+            "loop": true
+          },
+          "March": {
+            "tested": 13,
+            "minHeight": 0.00891,
+            "maxSupportGap": 0.02117,
+            "loop": true
+          }
+        }
+      }
+    },
+    "rose": {
+      "inspection": {
+        "triangles": 278536,
+        "joints": 22,
+        "meshes": 22,
+        "clips": {
+          "Watch": {
+            "tested": 81,
+            "minHeight": 0,
+            "maxSupportGap": 0,
+            "loop": true
+          },
+          "March": {
+            "tested": 97,
+            "minHeight": 0.0119,
+            "maxSupportGap": 0.012,
+            "loop": true
+          }
+        }
+      },
+      "map": {
+        "triangles": 72044,
+        "joints": 22,
+        "meshes": 22,
+        "clips": {
+          "Watch": {
+            "tested": 13,
+            "minHeight": 0,
+            "maxSupportGap": 0,
+            "loop": true
+          },
+          "March": {
+            "tested": 13,
+            "minHeight": 0.01191,
+            "maxSupportGap": 0.012,
+            "loop": true
+          }
+        }
+      }
+    },
+    "halo": {
+      "inspection": {
+        "triangles": 333558,
+        "joints": 18,
+        "meshes": 18,
+        "clips": {
+          "Watch": {
+            "tested": 81,
+            "minHeight": 0.02028,
+            "maxSupportGap": 0.02028,
+            "loop": true
+          },
+          "March": {
+            "tested": 97,
+            "minHeight": 0.00889,
+            "maxSupportGap": 0.02028,
+            "loop": true
+          }
+        }
+      },
+      "map": {
+        "triangles": 111582,
+        "joints": 18,
+        "meshes": 18,
+        "clips": {
+          "Watch": {
+            "tested": 13,
+            "minHeight": 0.02128,
+            "maxSupportGap": 0.02128,
+            "loop": true
+          },
+          "March": {
+            "tested": 13,
+            "minHeight": 0.00889,
+            "maxSupportGap": 0.02128,
+            "loop": true
+          }
+        }
+      }
+    },
+    "oracle": {
+      "inspection": {
+        "triangles": 544596,
+        "joints": 22,
+        "meshes": 23,
+        "clips": {
+          "Watch": {
+            "tested": 81,
+            "minHeight": 0.0202,
+            "maxSupportGap": 0.0202,
+            "loop": true
+          },
+          "March": {
+            "tested": 97,
+            "minHeight": 0.00889,
+            "maxSupportGap": 0.0202,
+            "loop": true
+          }
+        }
+      },
+      "map": {
+        "triangles": 137506,
+        "joints": 22,
+        "meshes": 23,
+        "clips": {
+          "Watch": {
+            "tested": 13,
+            "minHeight": 0.02117,
+            "maxSupportGap": 0.02117,
+            "loop": true
+          },
+          "March": {
+            "tested": 13,
+            "minHeight": 0.00891,
+            "maxSupportGap": 0.02117,
+            "loop": true
+          }
+        }
+      }
+    }
+  }
+}

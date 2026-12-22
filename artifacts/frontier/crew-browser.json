@@ -1,0 +1,151 @@
+{
+  "fileOnly": true,
+  "records": [
+    {
+      "name": "art",
+      "width": 1366,
+      "height": 768,
+      "colors": 2098,
+      "id": "rose",
+      "triangles": 278536,
+      "joints": 22,
+      "draws": 42,
+      "overflow": []
+    },
+    {
+      "name": "metal",
+      "width": 1366,
+      "height": 768,
+      "colors": 6298,
+      "id": "rose",
+      "triangles": 278536,
+      "joints": 22,
+      "draws": 23,
+      "overflow": []
+    },
+    {
+      "name": "march",
+      "width": 1366,
+      "height": 768,
+      "colors": 4789,
+      "id": "rose",
+      "triangles": 278536,
+      "joints": 22,
+      "draws": 23,
+      "overflow": []
+    },
+    {
+      "name": "scout",
+      "width": 1366,
+      "height": 768,
+      "colors": 6256,
+      "id": "scout",
+      "triangles": 324862,
+      "joints": 16,
+      "draws": 35,
+      "overflow": []
+    },
+    {
+      "name": "mohawk",
+      "width": 1366,
+      "height": 768,
+      "colors": 5307,
+      "id": "mohawk",
+      "triangles": 282254,
+      "joints": 15,
+      "draws": 39,
+      "overflow": []
+    },
+    {
+      "name": "halo",
+      "width": 1366,
+      "height": 768,
+      "colors": 7156,
+      "id": "halo",
+      "triangles": 333558,
+      "joints": 18,
+      "draws": 37,
+      "overflow": []
+    },
+    {
+      "name": "oracle",
+      "width": 1366,
+      "height": 768,
+      "colors": 7184,
+      "id": "oracle",
+      "triangles": 544596,
+      "joints": 22,
+      "draws": 47,
+      "overflow": []
+    },
+    {
+      "name": "rose",
+      "width": 1366,
+      "height": 768,
+      "colors": 2098,
+      "id": "rose",
+      "triangles": 278536,
+      "joints": 22,
+      "draws": 42,
+      "overflow": []
+    },
+    {
+      "name": "portrait",
+      "width": 390,
+      "height": 844,
+      "colors": 1400,
+      "id": "rose",
+      "triangles": 278536,
+      "joints": 22,
+      "draws": 44,
+      "overflow": []
+    },
+    {
+      "name": "compact",
+      "width": 320,
+      "height": 568,
+      "colors": 913,
+      "id": "rose",
+      "triangles": 278536,
+      "joints": 22,
+      "draws": 42,
+      "overflow": []
+    },
+    {
+      "name": "landscape",
+      "width": 844,
+      "height": 390,
+      "colors": 1023,
+      "id": "rose",
+      "triangles": 278536,
+      "joints": 22,
+      "draws": 42,
+      "overflow": []
+    },
+    {
+      "name": "landscape-commander",
+      "width": 844,
+      "height": 390,
+      "colors": 2367,
+      "id": "halo",
+      "triangles": 333558,
+      "joints": 18,
+      "draws": 37,
+      "overflow": []
+    },
+    {
+      "name": "portrait-mystic",
+      "width": 390,
+      "height": 844,
+      "colors": 3804,
+      "id": "oracle",
+      "triangles": 544596,
+      "joints": 22,
+      "draws": 47,
+      "overflow": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": []
+}
