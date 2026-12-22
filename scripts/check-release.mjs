@@ -100,3 +100,35 @@ for(const run of sweep.runs){
 }
 assert.ok(sweep.roster.every(id=>sweep.runs.filter(r=>r.winner===id).length<=25));
 console.log('Replayed',days,'days and all first-verdict and year-end hashes.');
+
+// Each selectable opening must reach the corresponding first council and
+// preserve its chosen policy. Eden also has an independent restoration route.
+async function supplement(name){
+  const data=JSON.parse(await readFile('artifacts/phases/p7/'+name+'.json','utf8'));
+  assert.equal(data.sha256,report.sha256,'Release changed since '+name+' verification');
+  return data;
+}
+const origins=await supplement('origins'),eden=await supplement('eden'),portable=await supplement('portable');
+assert.equal(origins.selections.length,39);assert.equal(new Set(origins.titles).size,39);
+for(const pick of origins.selections){
+  const x=newGame(2077,pick.id);
+  while(x.day<=6&&!x.crisis)assert.ok(tick(x));
+  assert.equal(x.crisis.id,pick.decision);
+  assert.ok(issue(x,{type:'CrisisChoice',choice:pick.index}).ok);
+  assert.equal(stateHash(x),pick.hash);
+}
+const vault=newGame(eden.seed,'eden');
+for(const {day,...cmd} of eden.commands){
+  while(vault.day<day)assert.ok(tick(vault));
+  assert.ok(issue(vault,cmd).ok);
+}
+while(vault.day<eden.stages.at(-1).day)assert.ok(tick(vault));
+assert.equal(vault.factions.eden.eden,4);assert.equal(stateHash(vault),eden.stages.at(-1).hash);
+assert.ok(portable.pass&&portable.restores>portable.days&&portable.crises&&portable.travel);
+assert.deepEqual(portable.verdicts.map(r=>r.id),origins.titles);
+for(const record of portable.verdicts){
+  const x=newGame(record.seed,record.id);
+  while(!x.result&&x.day<=365){playBot(x);assert.ok(tick(x))}
+  assert.equal(stateHash(x),record.hash);
+}
+console.log('Confirmed all 39 opening decisions, Eden restoration and the 39 portable-save verdicts.');

@@ -88,3 +88,5 @@ The owner supplied `https://github.com/LuminousInk/Lone-Star---Afterworld` and e
 ### P7 · roster and restoration replay
 
 Repeated all 39 starts on the final HTML, including the opening decision and persistent policy for every additional government. The 326 browser screens had no overflow, errors, warnings or external requests. All post-decision hashes matched P5. A separate campaign using the Eden register entry, journey controls, construction and research reached Paradise on day 39, with all five stage hashes unchanged. The two reports under `artifacts/phases/p7/` contain the tested HTML digest.
+
+A second pass across the 39 starts used seeds at the high and low ends of the 32-bit range. For each start, a continuous campaign matched a second one restored every morning. The 9,338 successful portable restores included 395 pending councils and 7,203 states with a band traveling. See [the save stress test](artifacts/phases/p7/portable.json).

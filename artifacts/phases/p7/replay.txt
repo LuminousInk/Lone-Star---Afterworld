@@ -1,3 +1,4 @@
 Bundle and 24 PNG checksums match.
 Replayed 30 orders, 49 Dallas checkpoints and 6 late-game imports.
 Replayed 18250 days and all first-verdict and year-end hashes.
+Confirmed all 39 opening decisions, Eden restoration and the 39 portable-save verdicts.
