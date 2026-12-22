@@ -25,3 +25,7 @@ Anton, Barlow Condensed, Barlow Semi Condensed and IBM Plex Mono are distributed
 ## Texas background
 
 See SOURCES.md for author credits, article revisions, and the terms for the Old World Blues Wiki field reports.
+
+## Survivor miniatures
+
+The adult head meshes are derived from the MakeHuman Community hm08 base and macrodetail shape targets, dedicated to the public domain under CC0 1.0. See [the pinned source](https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482/makehuman/data) and `scripts/prepare-heads.py` for reconstruction. Only the head geometry is included. The gear, clothing, silhouettes, weapons and surface shaders are original procedural models. They represent members of survivor bands.
