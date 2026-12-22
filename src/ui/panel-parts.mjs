@@ -7,7 +7,7 @@ import {townsOf} from '../sim/world.mjs';
 export function shell(name,eyebrow,glyph,body,cls='',right='',noClose=false){
   return `<section class="panel ${cls}" role="dialog" aria-modal="true" aria-label="${esc(name)}">
     <header class="panel-head">
-      ${icon(glyph,'panel-icon')}<div><span class="kicker">${eyebrow}</span><h2>${name}</h2></div>
+      ${icon(glyph,'panel-icon')}<div><h2>${name}</h2>${eyebrow?'<span class="kicker">'+eyebrow+'</span>':''}</div>
       <div class="panel-tools">${right}${!noClose?iconBtn('close','close','Close · Esc'):''}</div>
     </header>
     <div class="panel-body">${body}</div></section>`;

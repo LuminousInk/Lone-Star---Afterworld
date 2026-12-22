@@ -31,8 +31,6 @@
 .sworn .meter{width:100%;margin-top:10px;height:8px}
 .council-rest{justify-content:center;align-items:flex-start;padding:26px;gap:18px}
 .council-rest>.ico{width:36px;height:36px;color:var(--accent)}
-.btn.requests-link{min-width:115px}
-.custom-wrap .sub>div{display:flex;gap:20px}
 .plate>header .square{width:24px;min-height:22px;border:none;background:none}
 .plate>header .square:hover{color:var(--lit)}
 .plate>header .square .ico{width:18px;height:18px}
@@ -54,7 +52,6 @@
  .request,.sworn{padding:12px}
  .request .terms,.request-title,.council-panel .bottom-row{flex-wrap:wrap}
  .request-title small{margin-left:0}
- .custom-wrap .sub,.custom-wrap .sub>div{flex-wrap:wrap;gap:9px}
 }
 /* The numbers on each row open a live breakdown for that band. */
 button.need{width:100%;gap:9px;cursor:pointer;text-align:left;padding-inline:0 4px}

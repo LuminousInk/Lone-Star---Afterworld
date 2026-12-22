@@ -83,7 +83,7 @@ export function condition(s,u){
   const key=NEEDS.includes(u.tab)?u.tab:'trust';
   const note=explainNeed(s,b,key);
   const risk=revoltChance(b.resentment);
-  return shell('Band motivation',esc(bname(b))+' &nbsp; / &nbsp; Day '+s.day,'heart-beats',`
+  return shell('Band motivation',esc(bname(b))+' · Day '+s.day,'heart-beats',`
     <div class="needs-balance">
       <section class="needs-breakdown">
         <div class="mood-label"><span>${b.isDominated?'Dominated':'Standard'} · ${mood(b)}</span><strong>${fmt(b.motivation)} / 100</strong></div>

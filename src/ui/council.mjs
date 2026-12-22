@@ -57,7 +57,7 @@ export function council(s,u){
     restedUntil(b)>s.day?'The next meeting is on day '+restedUntil(b)+'.':'';
   const offers=b.pledge||hold?[]:proposals(s,b);
   const lastLine=last?`<span class="${last.kept?'good':'bad'}">Day ${last.day} · ${pledgeTerms(last.key).name} · ${last.kept?'Kept':'Broken'}</span>`:'';
-  return shell('Band council',esc(bname(b))+' &nbsp; / &nbsp; Day '+s.day,'three-friends',`
+  return shell('Band council',esc(bname(b))+' · Day '+s.day,'three-friends',`
     <div class="council-meet">
       <div class="figure-card">
         <div class="figure-stage"></div>

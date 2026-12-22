@@ -16,6 +16,7 @@ import {capital,bandsOf,bandById,explored,frontier,free} from '../sim/world.mjs'
 import {createScene} from '../render/scene.mjs';
 import {titleScreen,PAGE} from './title.mjs';
 import {photoBar,photoAction} from './photography.mjs';
+import {navigation} from './focus.mjs';
 import {hideTip,showTip} from './tooltips.mjs';
 import {compactDisplay} from './command-dock.mjs';
 import {hud} from './hud.mjs';
@@ -27,6 +28,7 @@ import {read,store,decodeCampaign,saveLocal,loadLocal,exportCampaign,importCampa
 
 const $=id=>document.getElementById(id);
 const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers');
+const focusPath=navigation(main,modal);
 document.body.insertAdjacentHTML('afterbegin',sprite());
 const u={origin:'tex_bos',seed:2077,theme:'amber',detail:'auto',muted:false,crt:false,pauseOrder:true,political:false,
   modal:'',tray:'',tools:false,intel:'',speed:0,pace:1,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
@@ -87,6 +89,7 @@ function open(name,remember=false,tab=''){
   render();
 }
 function render(){
+  const previous=focusPath.snapshot();
   hideTip();
   main.inert=markers.inert=!!u.modal;
   document.body.classList.toggle('playing',!!s);
@@ -119,6 +122,7 @@ function render(){
   const site=modal.querySelector('.site-stage');
   if(site){shed??=inspection();shed.attach(site,u.region,site.dataset.mode)}
   else shed?.hide();
+  focusPath.restore(previous,u.modal,modalHistory.length);
 }
 function select(hit){
   if(!s||u.modal)return;
@@ -302,7 +306,7 @@ function act(id,initial=''){
     const next=id.slice(5);u.tray=u.tray===next?'':next;setSpeed(0);render();return;
   }
   if(['focusBand','locate','home','overview','day','photo'].includes(id)||id.startsWith('loc:'))u.tray='';
-  if(id.startsWith('need:')){open('condition',true,id.slice(5));return}
+  if(id.startsWith('need:')||id.startsWith('improve:')){open('condition',true,id.split(':')[1]);return}
   if(id.startsWith('advice:')){u.region=chosen(s,u).regionId;open(id.slice(7),true);return}
   if(id==='model'||id==='council'){open(id,true);return}
   if(id==='fieldHere'){u.region=chosen(s,u).regionId;open('field',true);return}
@@ -370,6 +374,8 @@ $('upload').addEventListener('change',async e=>{
   catch(err){toast('Import failed. '+err.message,5500)}
 });
 document.addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]'))return;
+  if(e.key==='Tab'){focusPath.cycle(e);return}
   if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.intel)act('intel');else if(u.tray)act('fold');else if(u.tools)act('tools');else if(u.review)act('verdict');else open('settings');return}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&s){e.preventDefault();act('saveLocal');return}

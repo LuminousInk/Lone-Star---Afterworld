@@ -35,7 +35,7 @@ export function stormVault(s,u){
     act?explain(s,act)||'This decision is permanent.':'Select a plan to see how the site will change.';
   const preview=plan||state;
   const shelter=state==='refuge';
-  return shell('Storm vault',esc(sites(id))+' &nbsp; / &nbsp; Collapsed depot','barracks-tent',`
+  return shell('Storm vault',esc(sites(id))+' · Collapsed depot','barracks-tent',`
     <div class="site-visit">
       <div>
         ${turntable('vault-'+preview,(plan?'Preview · ':'')+names[preview])}

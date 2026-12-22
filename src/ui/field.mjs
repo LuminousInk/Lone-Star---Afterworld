@@ -98,7 +98,7 @@ export function field(s,u){
   const primary=plan&&here?command(s,plan,tab==='Restore'?'Begin repairs':'Dismantle',tab==='Restore'?'factory':'gear-hammer',tab==='Restore'?'primary':'danger'):
     !here?command(s,{type:'Move',bandId:b.id,targetRegionId:id},'Send band','footsteps','primary'):'';
   const scavenge=here?command(s,{type:'Scavenge',bandId:b.id},'Scavenge · 3d','gear-hammer',!selected&&!a.field?'primary':''):'';
-  return shell(siteName(id),esc(sites(id))+' &nbsp; / &nbsp; Field work','gear-hammer',`
+  return shell(siteName(id),esc(sites(id)),'gear-hammer',`
     <div class="site-visit">
       <div>
         ${turntable(next,view)}

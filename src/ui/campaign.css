@@ -43,9 +43,12 @@
 .portrait.bird{background:var(--flock) center/cover,radial-gradient(ellipse at 55% 42%,#ba7537,#34251a)}
 /* Inspector and rotating 3D miniature viewer */
 .panel.inspect-panel{width:min(1204px,96vw)}
-.inspector.split{grid-template-columns:225px 1.1fr 1fr;gap:24px}
+.inspector.split{grid-template-columns:minmax(200px,24%) 1.02fr 1fr;gap:26px}
+.inspect-panel .figure-card{border-color:transparent;background:radial-gradient(ellipse at 49% 47%,#756a4b62,#43493e45 50%,transparent 78%)}
+.inspect-panel .figure-card:before,.inspect-panel .figure-card:after{display:none}
+.inspect-panel .figure-actions{border:0;gap:4px}
+.inspect-panel .figure-actions .btn{background:none;border:0}
 .inspector.split:before{display:none}
-.inspect-panel .identity-row .portrait{width:92px}
 .inspector .needs{padding-left:24px;border-left:1px solid var(--rule)}
 .figure-card{display:flex;flex-direction:column;position:relative;border:1px solid var(--rule);
  background:repeating-linear-gradient(to right,transparent 0 31px,#d7d2b30a 31px 32px),repeating-linear-gradient(transparent 0 31px,#d7d2b30a 31px 32px),
@@ -88,7 +91,6 @@
 @media(max-width:1160px){
  .inspector.split{gap:17px;grid-template-columns:20% 1fr 1fr}
  .inspector .needs{padding-left:15px}
- .inspect-panel .identity-row .portrait{width:77px}
  .catalog-filters .tabs button{padding:7px}
  .nation-columns{grid-template-columns:minmax(0,1fr) 308px;gap:14px}
  .nation-option{padding:8px;gap:8px}
@@ -96,7 +98,10 @@
  .nation-option strong{font-size:17px}
 }
 @media(max-width:985px){
- .inspector.split,.model-columns,.nation-columns{grid-template-columns:1fr}
+ .model-columns,.nation-columns{grid-template-columns:1fr}
+ .inspector.split{grid-template-columns:minmax(165px,34%) 1fr}
+ .inspector .needs{grid-column:1/-1}
+ .inspect-panel .custom-wrap:not(.offered){display:grid;gap:6px}
  .inspector .needs{padding-left:0;border:0}
  .catalog-filters{flex-wrap:wrap;gap:12px}
  .catalog-filters .tabs{flex-basis:100%;flex-wrap:wrap}
@@ -136,7 +141,41 @@
 .figure-card .figure-actions{display:flex;border-top:1px solid var(--rule)}
 .figure-actions .btn{flex:1;border:0;background:#0008;color:var(--lit);min-height:39px;padding:4px 5px;font-size:14px}
 .figure-actions .btn+.btn{border-left:1px solid var(--rule);color:var(--accent)}
-.figure-actions .btn:hover{background:var(--rule);color:var(--strong)}
+.figure-actions .btn:hover{background:var(--rule);color:var(--lit)}
+@media(max-width:590px){
+ .inspect-panel .panel-head{display:flex;gap:6px}
+ .inspect-panel .panel-head>.ico{display:none}
+ .inspect-panel .panel-head>div:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .inspect-panel .panel-tools{gap:3px;width:100%}
+ .inspect-panel .panel-tools select{width:0;min-width:0;max-width:none;flex:1;font:600 17px var(--heading)}
+ .inspect-panel .panel-body{display:flex;flex-direction:column;gap:15px}
+ .inspector.split{gap:14px;grid-template-columns:36% minmax(0,1fr)}
+ .inspect-panel .identity-row .resources-mini{gap:4px 9px}
+ .inspect-panel .identity-row h3{font-size:21px}
+ .inspect-panel .identity-row p,.inspect-panel .identity-row .mini{font-size:14px}
+ .inspect-panel .key-meters{margin:10px 0;gap:9px}
+ .inspect-panel .number-bar,.inspect-panel .number-bar>b,.inspect-panel .mood-label{font-size:14px}
+ .inspect-panel .mood-label{flex-wrap:wrap;gap:3px}
+ .inspect-panel .profile-note{margin-top:10px;font-size:14px}
+ .inspect-panel .profile-note b{font-size:16px}
+ .inspect-panel .figure-stage{min-height:144px}
+ .inspect-panel .figure-actions{flex-direction:column;gap:0}
+ .inspect-panel .figure-actions .btn{min-height:39px;color:var(--lit)}
+ .inspect-panel .band-links{padding-top:7px;gap:0 10px}
+ .inspect-panel .band-links .btn{font-size:15px;gap:5px}
+ .inspect-panel .needs{border-top:1px solid var(--rule);padding-top:10px}
+ .inspect-panel .need{height:40px}
+ .inspect-panel .custom-wrap{margin:0}
+ .inspect-panel .custom-wrap.offered{order:-1;padding:0 0 12px;border:0;border-bottom:1px solid var(--rule)}
+ .inspect-panel .custom-wrap.offered h4{font-size:18px}
+ .inspect-panel .custom-choices .btn{padding:8px 12px}
+ .inspect-panel .custom-choices strong{margin-bottom:2px}
+ .inspect-panel .button-row.dense .btn{padding:7px 2px;gap:4px}
+}
+@media(max-width:362px){
+ .inspect-panel .button-row.dense .ico{display:none}
+ .inspect-panel .band-links .ico{display:none}
+}
 /* Trade nodes link to the next known road and the actual charter ledger. */
 .hub-list{display:grid;gap:2px}
 .hub-list button{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 0;

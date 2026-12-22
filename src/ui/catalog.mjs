@@ -16,7 +16,7 @@ export function catalog(s,u){
       ${crest(key)}<span><strong>${esc(item.name)}</strong><small>${esc(item.leader)}</small></span>
       </button>`;
   }).join('');
-  return shell('Choose a nation','Texas campaigns &nbsp; / &nbsp; '+FACTIONS.length+' origins','flag',`
+  return shell('Choose a nation',FACTIONS.length+' campaigns','flag',`
     <div class="catalog-filters">
       ${tabs(Object.entries(GROUPS),group,'group')}
       <input type="search" id="nation-search" placeholder="Search nations or leaders" aria-label="Search nations or leaders" maxlength="60" value="${esc(u.query)}">
@@ -69,7 +69,7 @@ export function archive(s,u){
   const list=reports(s);
   const page=list.find(x=>x.title===u.file)||list.find(x=>x.site===u.region)||list[0];
   const i=list.indexOf(page);
-  return shell('Texas field archive','Old World Blues &nbsp; / &nbsp; '+list.length+' reports','book-cover',`
+  return shell('Texas field archive',list.length+' reports','book-cover',`
     <div class="archive-flex">
     <div class="archive-nav">${choice('file',list.map(x=>[x.title,x.title]),page.title,'Field report')}
       <p>${s?'Survey Texas to uncover more reports. The map marks the place of contact, which can be far from a group’s home.':'Read the background of each society and the sites your bands can discover.'}</p>

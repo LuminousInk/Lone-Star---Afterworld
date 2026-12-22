@@ -31,7 +31,7 @@ function briefing(s,u){
   const o=ORIGINS[s.player],b=chosen(s,u);
   const location=sites(o.home);
   const target=firstSurvey(s,b);
-  return shell('A foothold in '+location,'Day 001 &nbsp; / &nbsp; '+o.leader,'flag',`
+  return shell('A foothold in '+location,'Day 1 · '+o.leader,'flag',`
     ${art(introImg[s.player]??storyArt(o),'panorama')}
     <div class="story-copy">
       <p>${esc(o.briefing)}</p>
@@ -42,7 +42,7 @@ function briefing(s,u){
 function equipment(s,u){
   const b=chosen(s,u),stock=assetsAt(s,b.regionId,s.player),t=townAt(s,b.regionId);
   const swap=(k,amount)=>command(s,{type:'Equip',bandId:b.id,item:k,amount},(amount>0?'+':'−')+Math.abs(amount),'','tiny','Transfer '+Math.abs(amount)+' '+GEAR[k].name+(amount>0?' to band':' to stores'));
-  return shell('Equipment ledger','Physical inventory &nbsp; / &nbsp; '+sites(b.regionId),'rifle',`
+  return shell('Equipment',sites(b.regionId),'rifle',`
   <div class="info-strip"><span>${icon('rifle')} Strength <b>${power(s,b)}</b></span><span>${icon('flag')} ${esc(bname(b))}</span><span>${icon('pin')}${t?.owner===s.player?'Settlement stores':'Field cache'}</span></div>
   <div class="gear-table">
    <div class="gear-row head"><span>Equipment</span><span>Stock</span><span>Band</span><span>Transfer to band</span><span>Use</span></div>
@@ -58,7 +58,7 @@ function equipment(s,u){
 function workshop(s,u){
   const t=townAt(s,u.town)?.owner===s.player?townAt(s,u.town):capital(s);
   const crafting=u.tab!=='build',plans=crafting?GEAR:BUILDINGS,{gain,use}=forecast(s,t);
-  return shell('Settlement workshop','Production &nbsp; / &nbsp; '+sites(t.regionId),'factory',`
+  return shell('Workshop',sites(t.regionId),'factory',`
     <div class="stock-line">${RES.map(k=>`<div ${hint('Produces '+fmt(gain[k])+' · uses '+fmt(use[k])+' daily before field packs.')}>${icon(resIcon[k])}${title(k)} <b>${fmt(t.stock[k])}</b><small class="${gain[k]<use[k]?'bad':'good'}">${signed(fmt(gain[k]-use[k]))}</small></div>`).join('')}</div>
     <div class="bottom-row">${tabs([['craft','Manufacture'],['build','Structures']],crafting?'craft':'build')}
     <span class="muted">${t.queue?(GEAR[t.queue.item]||BUILDINGS[t.queue.item]).name+' · '+t.queue.daysLeft+'d remaining':'Workshop available'}</span></div>
@@ -82,7 +82,7 @@ function ideas(s,u){
       ${icon(i.researched?'check':active?'time':'light-bulb')}<span>${i.name}<small>${i.researched?'Researched':active?f.research.daysLeft+'d left':i.category}</small></span>
     </button>`;
   }
-  return shell('Dynamic ideas','Field research &nbsp; / &nbsp; '+available.length+' discoveries','light-bulb',`
+  return shell('Ideas',available.length+(available.length===1?' discovery':' discoveries'),'light-bulb',`
     <div class="idea-grid">
       <div class="tree">
       ${Object.entries(branches).map(([type,label],index)=>{
@@ -110,7 +110,7 @@ function ideas(s,u){
 }
 function laws(s,u){
   const f=s.factions[s.player],bands=bandsOf(s);
-  return shell('Society laws','Council &nbsp; / &nbsp; 4 law slots','scales',`
+  return shell('Society laws','','scales',`
     <p class="panel-intro">Your bands judge each law by both Core Norms. Hover over a proposal to preview its effect on trust.</p>
     <div class="laws">${LAW_DEFS.map(([id,name,options],slot)=>`
       <div class="law-row">
@@ -156,7 +156,7 @@ function journey(s,u,explore=false){
   const reason=dest?explain(s,cmd):'Explore a second region before sending a convoy.';
   const {plan,supply}=legSummary(s,b,dest?.path,cmd);
   const stock=t?.owner===s.player?t.stock:s.regions[origin].cache;
-  return shell(name,'Operations &nbsp; / &nbsp; '+sites(origin),explore?'map':'truck',`
+  return shell(name,'From '+sites(origin),explore?'map':'truck',`
     ${!explore?tabs([['ship','Supply convoy'],['collect','Collect cache'],['migrate','Band migration']],migrate?'migrate':collect?'collect':'ship'):''}
     <div class="journey-grid">
     <div>${sub('Departure')}${line('Band',esc(b.name))}${line('From',sites(origin))}
@@ -208,7 +208,7 @@ function crisis(s){
   const e=s.crisis;
   const image=({union:2,board:0,boycott:2,signal:3,depot:3,broadcast:0,battlewagon:2,gas:2,orthodoxy:1,inspection:1,petition:1,crusher:5,assembly:0,ambush:2,toll:2,vault:3,quarantine:3,
     calix:3,dissent:1,drought:4,storm:4,dominion:5,coalition:1})[e.id]??(e.id.startsWith('opening_')?storyArt(ORIGINS[s.player]):0);
-  return shell(e.title,'Council crisis &nbsp; / &nbsp; Day '+pad(s.day-1,3),'warn',`
+  return shell(e.title,'Crisis · Day '+(s.day-1),'warn',`
     ${art(image,'panorama')}
     <div class="story-copy">
       <p>${esc(e.canonContext)}</p>
@@ -222,7 +222,7 @@ function goals(s,u){
   const f=s.factions[s.player],a=unity(s),d=s.dominion;
   const coalition=s.player==='shale',rival=ORIGINS[d.id];
   const legacy=LEGACIES[f.legacy];
-  return shell('The fate of Texas','Campaign objectives','star',`
+  return shell('The fate of Texas','','star',`
     ${legacy?'<div class="policy-summary"><strong>'+legacy[0]+'</strong><span>'+legacy[1]+'</span></div>':''}
     ${f.id==='eden'?'<button class="eden-link" data-do="eden">'+icon('wheat')+' Vault of Eden · '+EDEN_STAGES[f.eden]+' '+icon('next')+'</button>':''}
     <div class="split goals"><div>
@@ -243,7 +243,7 @@ function goals(s,u){
 }
 function eden(s){
   const f=s.factions.eden;
-  return shell('Vault of Eden','G.E.C.K. restoration &nbsp; / &nbsp; '+(f.eden+1)+' of 5','wheat',`
+  return shell('Vault of Eden','G.E.C.K. restoration · '+(f.eden+1)+' of 5','wheat',`
     <h3 class="accent">${EDEN_STAGES[f.eden]}</h3>
     <p>Send field parties to Austin, Odessa and Fort Stockton in any order. Each report pushes back the red jungle. To finish the repair, hold the vault at Junction, build its water tower and complete the clinic research.</p>
     ${sub('Restoration requirements')}
@@ -262,7 +262,7 @@ function ending(s){
     mutiny:'The government fell after an armed mutiny.',
     collapse:'Without both a settlement and a surviving band, the council could not hold.'
   }[r.cause];
-  return shell(title,(v?'Victory':'Defeat')+' &nbsp; / &nbsp; Day '+pad(r.day,3),'star',`
+  return shell(title,(v?'Victory':'Defeat')+' · Day '+r.day,'star',`
     ${art(v?0:4,'panorama')}
     <div class="story-copy"><p>${esc(why)}</p>
     <div class="end-stats">${[['Regions',f.seen.length],['Customs',f.stats.customs],['Ideas',f.stats.ideas],['Crises',f.stats.crises],['Battles won',f.stats.victories]].map(([n,k])=>'<div><b>'+k+'</b><small>'+n+'</small></div>').join('')}</div>
@@ -271,7 +271,7 @@ function ending(s){
     <div class="button-row">${btn('menu','New campaign','flag','primary')}${btn('export','Export record','download')}${btn('review','Review map','map')}</div></div>`,'story result','',true);
 }
 function savePanel(s,u){
-  return shell('Campaign files',s&&u.inMoment?'Moment &nbsp; / &nbsp; Separate autosave':'Private &nbsp; / &nbsp; Offline','save',`
+  return shell('Campaign files',s&&u.inMoment?'Separate autosave':'','save',`
     ${s?`<div class="save-current">${crest(s.player)}<span><h3>${ORIGINS[s.player].name}</h3><small>Day ${s.day} · Seed ${s.seed} · ${s.factions[s.player].seen.length} surveyed</small></span></div>
     <div class="button-row">${btn('saveLocal','Quick save','save')}${btn('export','Export save','download','primary')}</div>`:''}
     ${!s?'<div class="button-row">'+btn('moments','Play a campaign moment','book-cover','primary')+'</div>':''}
@@ -287,13 +287,13 @@ function savePanel(s,u){
     <div class="button-row">${btn('import','Import file','load')}${btn('code','Save codes','book-cover')}</div>`,'small-panel');
 }
 function codePanel(s){
-  return shell('Campaign code','Offline transfer &nbsp; / &nbsp; Base64','save',`
+  return shell('Campaign code','Offline transfer','save',`
     <p>Copy this text to a safe place. To restore a campaign, paste its entire code in the box and select Load code.</p>
     <textarea id="save-code" aria-label="Base64 campaign code" placeholder="Paste a saved code here" maxlength="3000000" spellcheck="false" autocorrect="off">${s?encodeCampaign(s):''}</textarea>
     <div class="button-row">${btn('copyCode','Copy code','save')}${btn('restoreCode','Load code','load','primary')}</div>`,'small-panel');
 }
 function settings(s,u){
-  return shell('Settings','Field terminal','settings',`
+  return shell('Settings','','settings',`
     ${sub('Display theme')}
     ${tabs([['amber','New Vegas Amber'],['green','Pip-Boy Green'],['contrast','High contrast']],u.theme,'theme')}
     ${sub('3D map resolution')}
@@ -316,7 +316,7 @@ const manual=[
 ];
 function help(s,u){
   const item=manual[Number(u.tab)]||manual[0];
-  return shell('Field manual','Operations guide','book-cover',`
+  return shell('Field manual','','book-cover',`
     ${tabs(manual.map((m,i)=>[String(i),m[0]]),String(manual.indexOf(item)))}
     ${[1,3,5].map(i=>'<div class="manual-section"><h3>'+item[i]+'</h3><p>'+item[i+1]+'</p></div>').join('')}
     <div class="bottom-row">${btn('archive','Texas field archive','book-cover','link')}${btn('close','Understood','check','primary')}</div>`,'manual');

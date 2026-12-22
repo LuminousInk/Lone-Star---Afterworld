@@ -36,7 +36,7 @@ export function journal(s,u){
   const pages=Math.max(1,Math.ceil(entries.length/count));
   const page=Math.min(u.page||0,pages-1);
   const locate=id=>id&&s.factions[s.player].seen.includes(id)?iconBtn('loc:'+id,'target','Find on map'):'';
-  return shell('Field log','Reports &nbsp; / &nbsp; Day '+pad(s.day),'book-cover',`
+  return shell('Field log','Day '+s.day,'book-cover',`
     ${tabs([['radio','Dispatches'],['council','Decisions · '+s.history.length],['battles','Battles · '+s.battles.length]],tab)}
     ${tab==='battles'&&entries.length?'<p class="battle-key">Attack / defense · Strength at contact, before the battle roll</p>':''}
     <div class="log-rows">${entries.slice(page*count,page*count+count).map(e=>row(e,locate)).join('')||'<p class="empty-report">'+empty+'</p>'}</div>

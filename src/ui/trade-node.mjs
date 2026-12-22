@@ -72,7 +72,7 @@ export function nodePanel(s,u){
   const p=prospects(s,f,b.regionId).find(r=>r.id===u.node);
   const note=report(s,f,b,p);
   const route=p.route?.length?[b.regionId,...p.route].map(sites).join(' → '):sites(b.regionId);
-  return shell(NODES[p.id],'Trade mission &nbsp; / &nbsp; '+stages[p.stage],'flag',`
+  return shell(NODES[p.id],stages[p.stage],'flag',`
     ${sub(p.stage==='survey'?'Survey route':'Route from '+esc(bname(b)))}
     <div class="route-track">${icon('map')}<span>${esc(route)}</span></div>
     ${p.owner?line('Local council',seat(p.owner)):''}
