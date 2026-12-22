@@ -1,4 +1,4 @@
-import {ORIGINS,FACTIONS,REGION_IDS,REGIONS,liveFactions,OUTPOSTS} from './canon_texas.mjs';
+import {ORIGINS,FACTIONS,REGION_IDS,REGIONS,liveFactions,OUTPOSTS,VISITORS} from './canon_texas.mjs';
 import {validate} from './validate.mjs';
 import {makeSlot,inventory} from './constants.mjs';
 import {makeRng,roll,choose} from './rng.mjs';
@@ -27,7 +27,7 @@ export function newGame(seed=2077,player='tex_bos'){
   for(const id of liveFactions(player)){
     const o=ORIGINS[id],rich=['lon_star','taa','bayou','coalition','pecos'].includes(id);
     const f=s.factions[id]={id,capital:o.home,alive:true,seen:[o.home],ideas:ideaTree(),research:null,unionDays:0,
-      legacy:null,eden:0,laws:(policies[id]||o.doctrine).map((choice,i)=>makeSlot(i,choice)),policyDay:0,council:id+'-1',renown:0,
+      legacy:null,eden:0,talks:[],laws:(policies[id]||o.doctrine).map((choice,i)=>makeSlot(i,choice)),policyDay:0,council:id+'-1',renown:0,
       charters:{},relations:{tex_bos:rich?35:0,lon_star:id==='tex_bos'?35:0},
       wars:[],stats:{customs:0,ideas:0,crises:0,trades:0,victories:0,defeats:0,scavenges:0,migrations:0,mutinies:0,intercepts:0}};
     addTown(s,id,o.home,inventory([104,122,48,rich?174:68],[12,2,1,3,26,20,9]));
@@ -41,6 +41,21 @@ export function newGame(seed=2077,player='tex_bos'){
       const t=addTown(s,id,loc,inventory([36,38,17,60],[10,1,0,2,22,15,4]));
       t.guard=id==='ironmongers'?84:105;
     }
+  }
+  // Place visiting traders and three collapsed supply depots on empty sites.
+  // No map marker, cache or occupant is known to a new society in advance.
+  const vacant=k=>!s.towns.some(t=>t.regionId===k)&&!s.regions[k].wanderer;
+  for(const [visitor,places] of Object.entries(VISITORS)){
+    const placesLeft=places.filter(k=>vacant(k)&&!REGIONS[k].minor);
+    if(visitor===player||!placesLeft.length)continue;
+    const k=choose(s,'world',placesLeft);
+    addTown(s,visitor,k,inventory([22,26,10,28],[4,0,0,1,9,5,2])).guard=53;
+  }
+  const sites=REGION_IDS.filter(k=>vacant(k)&&!REGIONS[k].ruin&&!REGIONS[k].node&&!REGIONS[k].minor);
+  for(let n=0;n<3&&sites.length;n++){
+    const k=sites.splice(roll(s,'world',sites.length),1)[0];
+    s.regions[k].cache=inventory([3,5,6+roll(s,'world',9),5],[3,0,0,0,3+roll(s,'world',7),2,1]);
+    s.regions[k].wreck=true;
   }
   const h=ORIGINS[player].home;
   s.regions[h].cleared=true;

@@ -7,7 +7,7 @@ import {dispatch} from './orders.mjs';
 import {legalOpinion,adopt,pride,openingNeeds,luxury} from './bands.mjs';
 import {crisisReason,resolveCrisis} from './crises.mjs';
 import {price,goodsMove} from './economy.mjs';
-import {researchReason} from './ideas.mjs';
+import {researchReason,trigger} from './ideas.mjs';
 const TRAVEL=['Move','Attack','Convoy','Migrate'];
 export const productionItem=k=>Object.hasOwn(GEAR,k)?GEAR[k]:Object.hasOwn(BUILDINGS,k)?BUILDINGS[k]:null;
 export function charterCost(f,owner){
@@ -76,6 +76,14 @@ export function explain(s,c,id=s.player){
     if(home.stock.caps<U(35))return 'Recruitment costs 35 caps.';
     return '';
   }
+  if(c.type==='Parley'){
+    if(!t||t.owner===id||!isMutant(t.owner))return 'Visit a foreign mutant settlement.';
+    if(law(f,'purge'))return 'Repeal the Purge first.';
+    if(f.wars.includes(t.owner))return 'The garrison is at war with you.';
+    if(f.talks?.includes(t.owner))return 'This council has already heard your offer.';
+    if(b.pack.water<U(3))return 'The delegation needs 3 water in its pack.';
+    return '';
+  }
   if(c.type==='Charter'){
     if(!NODES[r]||!t||t.owner===id)return 'Visit a trade node held by another faction.';
     if(f.charters[r])return 'Charter already signed.';
@@ -104,6 +112,8 @@ export function explain(s,c,id=s.player){
   if(c.type==='Migrate'){
     if(to&&to.owner!==id)return 'You do not control the destination.';
     if(!to&&HOSTILES.includes(dest)&&!s.regions[dest].cleared)return 'Clear the raiders first.';
+    if(c.abandon&&t.queue)return 'Finish the current workshop order before evacuating.';
+    if(c.abandon&&s.bands.some(x=>x.factionId===id&&x.order.origin===r&&x.order.abandon))return 'Evacuation is already under way.';
     if(!to&&t.stock.scrap<U(20))return 'Founding a town costs 20 scrap.';
     return '';
   }
@@ -171,6 +181,16 @@ export function issue(s,c,id=s.player){
       openingNeeds(s,createBand(s,id+'-new-'+s.counter++,id,b.regionId,[name,mutant?'Attis Remnants':'Frontier Mercantile',
         mutant?'Mutant Solidarity':'Convoy Runners',24,mutant?'Scout':'Caravaneer',[14,1,0,3,12,6,4]]));
       log(s,id,name+' joined the council.','custom',b.regionId);break;
+    }
+    case 'Parley':{
+      const other=townAt(s,b.regionId);
+      goodsMove(b.pack,other.stock,'water',U(3));
+      (f.talks??=[]).push(other.owner);
+      f.relations[other.owner]=Math.min(100,(f.relations[other.owner]||0)+15);
+      trigger(s,id,'parley',sites(b.regionId)+' parley');
+      pride(s,b,20,'trade');
+      log(s,id,'The council at '+sites(b.regionId)+' accepted water. Reputation +15.','trade',b.regionId);
+      break;
     }
     case 'Charter':{
       const owner=townAt(s,b.regionId).owner;

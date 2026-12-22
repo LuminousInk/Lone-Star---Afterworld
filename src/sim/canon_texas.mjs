@@ -63,7 +63,12 @@ Object.assign(ORIGINS,EXTRAS);
 export const FACTIONS=Object.keys(ORIGINS);
 export const liveFactions=player=>CORE.includes(player)?CORE:[...CORE,player];
 export const OUTPOSTS=['eden','ironmongers','taa','assassin','carbon','cypher','los','lubbock','pecos','carthage','lodge','pursuant','tubeheads'];
-export const isMarketSite=region=>!!NODES[region]||OUTPOSTS.some(id=>ORIGINS[id].home===region);
+// Staging areas for irregular regional visitors. The major trade nodes and
+// the eight named ruins never move. Camps and ruined supply caches do.
+export const VISITORS={bayou:['victoria','corpus','brownsville'],baggers:['dalhart','guadalupe','alpine'],
+  choctaw:['lufkin','texarkana','beaumont']};
+export const isMarketSite=(region,owner)=>!!NODES[region]||OUTPOSTS.some(id=>ORIGINS[id].home===region)||
+  !!(owner&&VISITORS[owner]?.includes(region));
 export const NODES={dallas:'Dallas–Fort Worth',abilene:'Lone Star (Abilene)',austin:'Austin',san_antonio:'San Antonio (The Alamo)',houston:'Houston'};
 export const RUINS={
   space:'Houston Space Center (JSC)',hood:'Fort Hood Military Reservation',
@@ -74,7 +79,7 @@ export const RUINS={
 export const MILITARY=['hood','sam','dyess'];
 export const MINORS={sweetwater:'Hand Gang',odessa:'Ironmongers',denton:'Tubeheads',carthage:'Carthage',texarkana:'Texarkana / Patrolmen',beaumont:'Gator Maws',houston:'Houston Rockets'};
 export const HOSTILES=['sweetwater','odessa','beaumont'];
-export const RIVER_IDEAS=['Colorado','Trinity','Brazos'];
+export const RIVER_IDEAS=['Colorado','Trinity','Brazos','Rio Grande'];
 // [id, map label, longitude, latitude, river, links not already defined]
 const points = [
   ['dalhart','Dalhart',-102.52,36.06,'','amarillo pampa'],

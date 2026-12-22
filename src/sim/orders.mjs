@@ -3,7 +3,7 @@ import {idle,inventory} from './constants.mjs';
 import {log,townAt,explored} from './world.mjs';
 import {pride} from './bands.mjs';
 import {discover} from './ideas.mjs';
-import {intercept,unload,settle,scavenge,goodsMove} from './economy.mjs';
+import {intercept,unload,settle,scavenge,goodsMove,deposit} from './economy.mjs';
 import {resolveBattle} from './combat.mjs';
 export function legTime(b,target,type){
   const fast=b.gear.scrapBikes>0&&b.gear.fuel>0;
@@ -26,10 +26,11 @@ export function dispatch(s,b,c,path){
   if(c.type==='Convoy'||c.type==='Migrate'){
     o.cargo=inventory();
     if(c.type==='Migrate'){
-      o.makeCapital=!!c.makeCapital;
+      o.abandon=!!c.abandon;o.makeCapital=!!c.makeCapital||o.abandon&&s.factions[b.factionId].capital===loc;
       if(t?.owner===b.factionId){
         if(!townAt(s,o.targetRegionId))t.stock.scrap-=200;
-        for(const k of ['rations','water','scrap','caps','ammo','fuel','medStims'])goodsMove(t.stock,o.cargo,k,Math.floor(t.stock[k]/3));
+        if(o.abandon)deposit(t.stock,o.cargo);
+        else for(const k of ['rations','water','scrap','caps','ammo','fuel','medStims'])goodsMove(t.stock,o.cargo,k,Math.floor(t.stock[k]/3));
       }
     }else{
       o.backhaul=inventory();o.purchase=c.purchase||null;o.returning=false;

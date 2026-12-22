@@ -1,6 +1,6 @@
 // Portable campaigns contain data only. A valid checksum catches accidents,
 // but it is not proof that the embedded data fits this version of the game.
-import {FACTIONS,REGION_IDS,REGIONS,NODES,liveFactions,isMarketSite} from './canon_texas.mjs';
+import {FACTIONS,REGION_IDS,REGIONS,NODES,liveFactions,isMarketSite,VISITORS} from './canon_texas.mjs';
 import {PREFERENCES,CUSTOMS,NEEDS,STOCK,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
 import {ideaTree} from './ideas.mjs';
 import {EVENTS,crisisFor} from './crises.mjs';
@@ -51,7 +51,7 @@ function validOrder(b){
   }
   if(here!==o.targetRegionId)return false;
   if(o.type==='Convoy')return stock(o.cargo)&&stock(o.backhaul)&&(!o.purchase||GEAR_KEYS.includes(o.purchase))&&typeof o.returning==='boolean';
-  if(o.type==='Migrate')return stock(o.cargo)&&typeof o.makeCapital==='boolean';
+  if(o.type==='Migrate')return stock(o.cargo)&&typeof o.makeCapital==='boolean'&&typeof (o.abandon??false)==='boolean';
   return true;
 }
 
@@ -64,7 +64,7 @@ export function validate(s){
       typeof a.cleared==='boolean'&&(a.wanderer===null||label(a.wanderer));
   }),'terrain');
   expect(list(s.towns,t=>region(t.regionId)&&owner(t.owner)&&stock(t.stock)&&
-    (!t.market?!NODES[t.regionId]:isMarketSite(t.regionId)&&stock(t.market))&&numbers(t,['guard','damage'])&&
+    (!t.market?!NODES[t.regionId]:(isMarketSite(t.regionId)||Object.values(VISITORS).some(l=>l.includes(t.regionId)))&&stock(t.market))&&numbers(t,['guard','damage'])&&
     list(t.buildings,k=>Object.hasOwn(BUILDINGS,k),4)&&unique(t.buildings)&&
     (t.queue===null||integer(t.queue.daysLeft,1,10)&&(GEAR_KEYS.includes(t.queue.item)||Object.hasOwn(BUILDINGS,t.queue.item))),
     REGION_IDS.length)&&unique(s.towns.map(t=>t.regionId)),'settlements');
@@ -83,7 +83,7 @@ export function validate(s){
     const f=s.factions[id];
     return f?.id===id&&typeof f.alive==='boolean'&&(!f.legacy||Object.hasOwn(LEGACIES,f.legacy))&&integer(f.eden??0,0,4)&&
       (!f.alive||s.towns.some(t=>t.regionId===f.capital&&t.owner===id)&&s.bands.some(b=>b.factionId===id&&f.council===b.id))&&
-      list(f.seen,region,REGION_IDS.length)&&unique(f.seen)&&list(f.wars,owner)&&f.laws.length===4&&list(f.laws,validSlot)&&
+      list(f.talks??[],faction)&&unique(f.talks??[])&&list(f.seen,region,REGION_IDS.length)&&unique(f.seen)&&list(f.wars,owner)&&f.laws.length===4&&list(f.laws,validSlot)&&
       Object.keys(f.charters).every(k=>NODES[k]&&owner(f.charters[k]))&&
       Object.values(f.relations).every(v=>integer(v,-1000,1000))&&
       numbers(f,['renown','unionDays','policyDay'])&&

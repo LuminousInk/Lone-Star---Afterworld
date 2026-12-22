@@ -1,0 +1,20 @@
+✔ every equipment line consumes scrap once, arrives on time and transfers in whole units (12.467454ms)
+✔ coercion at a staffed workshop increases daily output and lowers immediate trust (8.908162ms)
+✔ each convoy commodity is debited on departure. A reload midway preserves both legs and all cargo (188.799115ms)
+✔ an I-20 ambush expends fuel and ammo, destroys cargo and leaves a band memory (0.650976ms)
+✔ evacuating a capital transports all stores, retains the old seat until arrival and leaves it independent (34.612688ms)
+✔ a new garrison blocks migration. The real stores are recoverable and the old seat stays intact (2.315465ms)
+✔ canonical landmarks stay fixed while seeds change hidden ruins, caravans and visiting traders (152.231ms)
+✔ Brazos, Colorado, Trinity and Rio Grande reports arrive after travel. Proposals alone reveal nothing (8.907858ms)
+✔ a friendly wandering band reveals the two contact ideas and can be recruited into the council (1.38114ms)
+✔ Fort Hood, Fort Sam and Dyess require successful salvage for the two-step production branch (9.786869ms)
+✔ drought and rad-storm reports require surviving to the final day (5.082646ms)
+✔ an Austin parley exchanges real water, unlocks integration without assault and cannot be farmed (110.813032ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 584.41794

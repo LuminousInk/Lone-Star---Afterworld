@@ -40,3 +40,9 @@ The owner supplied a revised handoff after Gate 2. The unchanged attachment is i
 ### Delivery destination updated after P1
 
 The owner supplied `https://github.com/LuminousInk/Lone-Star---Afterworld` and explicitly approved a public **repository push**. This replaces the original repository privacy requirement. The local origin now points to that URL. Anonymous GitHub metadata reports a public repository and read access succeeded. A dry run of the HTTPS feature-branch push failed authentication, including through the GitHub CLI helper. No site deployment, paid resources or saves are authorized. Continue all phases locally and check write access again for delivery.
+
+## P2 · exploration and logistics verified
+
+- Added the Rio Grande discovery trigger, friendly wanderer contact and a peaceful mutant parley paid with carried water. Visiting trade camps, salvage depots, hazards and wanderers vary by seed while canon landmarks stay in place. Coercion now changes ration and scrap output at a staffed settlement.
+- All seven equipment lines, market purchases, four convoy cargo types and combat interception use physical stock. Migration can split the old settlement or evacuate all stores and relinquish the seat when the new site is secure.
+- `node --test tests/sim.economy.test.mjs tests/sim.ideas.test.mjs` passed 12 of 12. See `artifacts/phases/p2.txt`. Existing 34 cases also passed. Tag `p2-logistics`. P3 will cover politics, war and the endgame.

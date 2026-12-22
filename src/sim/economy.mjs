@@ -1,6 +1,6 @@
 import {REGIONS,MILITARY,HOSTILES,MINORS,sites} from './canon_texas.mjs';
 import {U,RES,STOCK,GEAR,div,percentage,knows,law,level,inventory,clamp} from './constants.mjs';
-import {townAt,assetsAt,capital,log,bandsOf,remember,addTown} from './world.mjs';
+import {townAt,assetsAt,capital,log,bandsOf,remember,addTown,severCharters} from './world.mjs';
 import {pride,demand} from './bands.mjs';
 import {trigger} from './ideas.mjs';
 import {roll} from './rng.mjs';
@@ -17,14 +17,16 @@ export function deposit(from,to){
 export function production(s,t){
   const f=s.factions[t.owner],r=s.regions[t.regionId],river=REGIONS[t.regionId].river;
   if(!f)return {rations:0,water:0,scrap:0,caps:0};
-  const count=bandsOf(s,t.owner).filter(b=>b.regionId===t.regionId&&!b.order.route).length;
+  const stationed=bandsOf(s,t.owner).filter(b=>b.regionId===t.regionId&&!b.order.route);
+  const count=stationed.length;
+  const forced=stationed.filter(b=>b.isDominated).length;
   const irrigation=river&&knows(f,'irrigation'),home=f.capital===t.regionId;
   const built=k=>t.buildings.includes(k);
   const baseWater=percentage(27,r.water);
   const result={
-    rations:percentage(20,r.richness)+count*3+(built('farm')?30:0)+(irrigation?20:0),
+    rations:percentage(20,r.richness)+count*3+forced*6+(built('farm')?30:0)+(irrigation?20:0),
     water:(s.weather.type==='Drought'?div(baseWater,4):baseWater)+(built('cistern')?40:0)+(irrigation?30:0),
-    scrap:7+(count?4:0)+(built('workshop')?18:0)+(knows(f,'tooling')?10:0)+(home&&law(f,'segregate')?10:0),
+    scrap:7+(count?4:0)+forced*8+(built('workshop')?18:0)+(knows(f,'tooling')?10:0)+(home&&law(f,'segregate')?10:0),
     caps:(REGIONS[t.regionId].node?12:5)+(home&&law(f,'mayors')?10:0)
   };
   if(f.legacy==='foundry')result.scrap+=12;
@@ -100,7 +102,15 @@ export function settle(s,b,o){
     log(s,id,'Migration halted by a new garrison. Supplies cached.','danger',loc);return;
   }
   deposit(o.cargo,t.stock);
-  if(o.makeCapital)f.capital=loc;
+  // The dispatch carries all stores for an evacuation. Keep the old seat
+  // until arrival so losing a route does not destroy the society mid-journey.
+  const old=townAt(s,o.origin);
+  if(o.abandon&&old?.owner===id){
+    severCharters(s,o.origin);
+    old.owner='independent';old.guard=28;old.queue=null;
+    log(s,id,sites(o.origin)+' left under local control.','survey',o.origin);
+  }
+  if(o.makeCapital||o.abandon&&f.capital===o.origin)f.capital=loc;
   f.stats.migrations++;pride(s,b,45,'explore');
   log(s,id,b.name+' resettled in '+sites(loc)+(o.makeCapital?', now the capital.':'.'),'survey',loc);
 }
@@ -117,6 +127,7 @@ export function intercept(s,b,o){
   b.gear.ammo=Math.max(0,b.gear.ammo-3);b.health=clamp(b.health-(defended?55:180));
   b.inCombat=5;area.raid=6;f.stats.intercepts++;remember(b,'Ambushed');
   for(const k of STOCK)o.cargo[k]-=Math.ceil(o.cargo[k]*loss/100);
+  if(b.gear.scrapBikes||b.gear.powerArmor)b.gear.fuel=Math.max(0,b.gear.fuel-1);
   const foe=MINORS[loc]||'Highway raiders';
   log(s,f.id,foe+' intercepted '+b.name+' · '+loss+'% of cargo lost.','danger',loc);
   if(loc==='sweetwater'&&f.id===s.player)s.effects.push({type:'ambush',due:s.day});
