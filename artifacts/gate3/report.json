@@ -1,0 +1,1859 @@
+{
+  "pass": true,
+  "required": [
+    "01-shrouded-texas-3d.png",
+    "02-band-inspector-norms-needs.png",
+    "03-dynamic-ideas-tree.png",
+    "04-owb-crisis-modal.png",
+    "05-3d-convoys-combat-endscreen.png",
+    "06-calix-dominion-demand.png"
+  ],
+  "viewport": [
+    1366,
+    768
+  ],
+  "offline": true,
+  "files": [
+    "owb-texas-3d.html"
+  ],
+  "bytes": 4071259,
+  "sha256": "19f3c6880c3d81c4a800f5fa428f5102b827e3c779b23baf3f5eacbea6aa696d",
+  "browser": "141.0.7390.54",
+  "transport": "file:",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "commands": [
+    {
+      "day": 1,
+      "type": "Equip",
+      "bandId": "tex_bos-1",
+      "item": "powerArmor",
+      "amount": 1
+    },
+    {
+      "day": 1,
+      "type": "Build",
+      "regionId": "dallas",
+      "item": "farm"
+    },
+    {
+      "day": 1,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "waco"
+    },
+    {
+      "day": 3,
+      "type": "Research",
+      "idea": "irrigation"
+    },
+    {
+      "day": 3,
+      "type": "Scavenge",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "waco"
+    },
+    {
+      "day": 6,
+      "type": "Convoy",
+      "bandId": "tex_bos-2",
+      "targetRegionId": "waco",
+      "item": "water",
+      "amount": 10,
+      "purchase": null
+    },
+    {
+      "day": 7,
+      "type": "CrisisChoice",
+      "choice": 1
+    },
+    {
+      "day": 7,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "hood"
+    },
+    {
+      "day": 9,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "scout"
+    },
+    {
+      "day": 9,
+      "type": "Scavenge",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "hood"
+    },
+    {
+      "day": 12,
+      "type": "CrisisChoice",
+      "choice": 1
+    },
+    {
+      "day": 12,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 14,
+      "type": "CrisisChoice",
+      "choice": 1
+    },
+    {
+      "day": 14,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "scav"
+    },
+    {
+      "day": 14,
+      "type": "Parley",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 14,
+      "type": "Research",
+      "idea": "convoys"
+    },
+    {
+      "day": 14,
+      "type": "Law",
+      "slot": 1,
+      "choice": 1
+    },
+    {
+      "day": 14,
+      "type": "Convoy",
+      "bandId": "tex_bos-2",
+      "targetRegionId": "austin",
+      "item": "water",
+      "amount": 10,
+      "purchase": null
+    },
+    {
+      "day": 14,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "houston"
+    },
+    {
+      "day": 16,
+      "type": "Attack",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "houston"
+    },
+    {
+      "day": 17,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "drill"
+    },
+    {
+      "day": 17,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 20,
+      "type": "Custom",
+      "bandId": "tex_bos-2",
+      "custom": "guard"
+    },
+    {
+      "day": 21,
+      "type": "CrisisChoice",
+      "choice": 0
+    },
+    {
+      "day": 21,
+      "type": "Charter",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 22,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "dallas"
+    },
+    {
+      "day": 25,
+      "type": "CrisisChoice",
+      "choice": 0
+    },
+    {
+      "day": 27,
+      "type": "Migrate",
+      "bandId": "tex_bos-2",
+      "targetRegionId": "waco",
+      "makeCapital": false,
+      "abandon": false
+    },
+    {
+      "day": 32,
+      "type": "Custom",
+      "bandId": "tex_bos-2",
+      "custom": "medic"
+    },
+    {
+      "day": 33,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "sentinel"
+    }
+  ],
+  "checks": [
+    {
+      "label": "begin",
+      "day": 1,
+      "hash": "6a5dbdd515c354f5"
+    },
+    {
+      "label": "Equip",
+      "day": 1,
+      "hash": "d15dfe1fb9c6e1a5"
+    },
+    {
+      "label": "Build",
+      "day": 1,
+      "hash": "199cfe09e4922ee2"
+    },
+    {
+      "label": "Move",
+      "day": 1,
+      "hash": "a0139fea50f02547"
+    },
+    {
+      "label": "clock",
+      "day": 3,
+      "hash": "a79d4e372a675056"
+    },
+    {
+      "label": "Research",
+      "day": 3,
+      "hash": "5f637951164fad2e"
+    },
+    {
+      "label": "Scavenge",
+      "day": 3,
+      "hash": "26d070737ee9415a"
+    },
+    {
+      "label": "clock",
+      "day": 6,
+      "hash": "c3d4e643b11e9c7b"
+    },
+    {
+      "label": "Convoy",
+      "day": 6,
+      "hash": "1d77c1edcfb3cd09"
+    },
+    {
+      "label": "clock",
+      "day": 7,
+      "hash": "bfb9f6d8422bb029"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 7,
+      "hash": "5c74d546be4353db"
+    },
+    {
+      "label": "Move",
+      "day": 7,
+      "hash": "5477490d6fa14217"
+    },
+    {
+      "label": "clock",
+      "day": 9,
+      "hash": "ca0d9ed475b601d2"
+    },
+    {
+      "label": "restored",
+      "day": 9,
+      "hash": "ca0d9ed475b601d2"
+    },
+    {
+      "label": "Custom",
+      "day": 9,
+      "hash": "3f62fa67aa446b2a"
+    },
+    {
+      "label": "Scavenge",
+      "day": 9,
+      "hash": "e700d06808cfc4ba"
+    },
+    {
+      "label": "clock",
+      "day": 12,
+      "hash": "79a07e86b65a3cce"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 12,
+      "hash": "a1d01dc6605b9c7b"
+    },
+    {
+      "label": "Move",
+      "day": 12,
+      "hash": "1d361472c1129679"
+    },
+    {
+      "label": "clock",
+      "day": 14,
+      "hash": "2b36afa50d23163d"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 14,
+      "hash": "296d045074af2971"
+    },
+    {
+      "label": "Custom",
+      "day": 14,
+      "hash": "a6d8d0acab8fabac"
+    },
+    {
+      "label": "Parley",
+      "day": 14,
+      "hash": "0774037732d08e33"
+    },
+    {
+      "label": "Research",
+      "day": 14,
+      "hash": "105234744088e424"
+    },
+    {
+      "label": "Law",
+      "day": 14,
+      "hash": "1835ddc01da4b8c8"
+    },
+    {
+      "label": "Convoy",
+      "day": 14,
+      "hash": "098462253f4e2457"
+    },
+    {
+      "label": "Move",
+      "day": 14,
+      "hash": "d2d64aa152911f47"
+    },
+    {
+      "label": "clock",
+      "day": 16,
+      "hash": "d7c3a4ad0ef405c9"
+    },
+    {
+      "label": "Attack",
+      "day": 16,
+      "hash": "813432342db37bfa"
+    },
+    {
+      "label": "clock",
+      "day": 17,
+      "hash": "b6663ecd5cd9b915"
+    },
+    {
+      "label": "Custom",
+      "day": 17,
+      "hash": "8fcb11a1cb6e4216"
+    },
+    {
+      "label": "Move",
+      "day": 17,
+      "hash": "410a6558a2afc049"
+    },
+    {
+      "label": "clock",
+      "day": 20,
+      "hash": "88ff555fbdac5dc1"
+    },
+    {
+      "label": "Custom",
+      "day": 20,
+      "hash": "c19fe8aedd9bcdec"
+    },
+    {
+      "label": "clock",
+      "day": 21,
+      "hash": "accbb0cfd841ce1b"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 21,
+      "hash": "e1da14665abfff5f"
+    },
+    {
+      "label": "Charter",
+      "day": 21,
+      "hash": "260b044303d59acb"
+    },
+    {
+      "label": "clock",
+      "day": 22,
+      "hash": "2771fd86a49cac7e"
+    },
+    {
+      "label": "Move",
+      "day": 22,
+      "hash": "2d9c413ae99c4f3d"
+    },
+    {
+      "label": "clock",
+      "day": 25,
+      "hash": "00f8bcc117336c3a"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 25,
+      "hash": "e6e475349e1914e7"
+    },
+    {
+      "label": "clock",
+      "day": 27,
+      "hash": "3731dafac4f2dd54"
+    },
+    {
+      "label": "Migrate",
+      "day": 27,
+      "hash": "4c0179432a479bae"
+    },
+    {
+      "label": "clock",
+      "day": 32,
+      "hash": "4d9427a56656800f"
+    },
+    {
+      "label": "Custom",
+      "day": 32,
+      "hash": "862378fbf26a69d8"
+    },
+    {
+      "label": "clock",
+      "day": 33,
+      "hash": "a81723d30b18c307"
+    },
+    {
+      "label": "Custom",
+      "day": 33,
+      "hash": "930109030a5cebfe"
+    },
+    {
+      "label": "clock",
+      "day": 50,
+      "hash": "6c8ad45205925841"
+    },
+    {
+      "label": "clock",
+      "day": 50,
+      "hash": "785fca6ccbec0a68"
+    }
+  ],
+  "gl": [
+    {
+      "name": "dallas",
+      "frames": 5,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 36,
+      "triangles": 159640,
+      "geometries": 15,
+      "textures": 9,
+      "camera": {
+        "distance": 5.35,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 14,
+      "programsOK": true,
+      "pieces": 3,
+      "models": {
+        "vehicles": [],
+        "objects": 3,
+        "arcs": 0,
+        "alarms": 0,
+        "closeups": 0,
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "overview",
+      "frames": 25,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 36,
+      "triangles": 159640,
+      "geometries": 15,
+      "textures": 9,
+      "camera": {
+        "distance": 19.7999929144679,
+        "pitch": 63.999993625472854,
+        "yaw": 0
+      },
+      "shaders": 14,
+      "programsOK": true,
+      "pieces": 3,
+      "models": {
+        "vehicles": [],
+        "objects": 3,
+        "arcs": 0,
+        "alarms": 0,
+        "closeups": 0,
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "ground",
+      "frames": 45,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 36,
+      "triangles": 303328,
+      "geometries": 21,
+      "textures": 10,
+      "camera": {
+        "distance": 0.6100004842828095,
+        "pitch": 21.000003639249837,
+        "yaw": 0.6299999235810748
+      },
+      "shaders": 17,
+      "programsOK": true,
+      "pieces": 3,
+      "models": {
+        "vehicles": [],
+        "objects": 3,
+        "arcs": 0,
+        "alarms": 0,
+        "closeups": 2,
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "convoy",
+      "frames": 66,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 32,
+      "triangles": 164888,
+      "geometries": 20,
+      "textures": 10,
+      "camera": {
+        "distance": 0.610603222911206,
+        "pitch": 21.004535713455123,
+        "yaw": 0.6299047500174424
+      },
+      "shaders": 18,
+      "programsOK": true,
+      "pieces": 4,
+      "models": {
+        "vehicles": [
+          {
+            "load": "water",
+            "axles": 3,
+            "rotation": 17.94072483908173
+          }
+        ],
+        "objects": 4,
+        "arcs": 1,
+        "alarms": 0,
+        "closeups": 0,
+        "moving": 1,
+        "trucks": 1
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "migration",
+      "frames": 22,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 50,
+      "triangles": 172212,
+      "geometries": 17,
+      "textures": 11,
+      "camera": {
+        "distance": 5.35,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 15,
+      "programsOK": true,
+      "pieces": 8,
+      "models": {
+        "vehicles": [
+          {
+            "load": "belongings",
+            "axles": 3,
+            "rotation": -29.88865793596245
+          }
+        ],
+        "objects": 8,
+        "arcs": 1,
+        "alarms": 0,
+        "closeups": 0,
+        "moving": 1,
+        "trucks": 1
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "fort-stockton-victory",
+      "frames": 41,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 96,
+      "triangles": 221368,
+      "geometries": 16,
+      "textures": 23,
+      "camera": {
+        "distance": 5.35,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 16,
+      "programsOK": true,
+      "pieces": 29,
+      "models": {
+        "vehicles": [],
+        "objects": 29,
+        "arcs": 0,
+        "alarms": 2,
+        "closeups": 0,
+        "moving": 2,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 0
+    },
+    {
+      "name": "dallas-falls",
+      "frames": 46,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 134,
+      "triangles": 237220,
+      "geometries": 16,
+      "textures": 23,
+      "camera": {
+        "distance": 5.35,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 16,
+      "programsOK": true,
+      "pieces": 36,
+      "models": {
+        "vehicles": [],
+        "objects": 36,
+        "arcs": 1,
+        "alarms": 3,
+        "closeups": 0,
+        "moving": 3,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 0
+    },
+    {
+      "name": "austin-defeat",
+      "frames": 50,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 135,
+      "triangles": 243820,
+      "geometries": 16,
+      "textures": 25,
+      "camera": {
+        "distance": 5.35,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 16,
+      "programsOK": true,
+      "pieces": 24,
+      "models": {
+        "vehicles": [
+          {
+            "load": "supplies",
+            "axles": 3,
+            "rotation": 20.10916083179813
+          }
+        ],
+        "objects": 24,
+        "arcs": 0,
+        "alarms": 1,
+        "closeups": 0,
+        "moving": 3,
+        "trucks": 1
+      },
+      "shroud": 1,
+      "eden": 0
+    },
+    {
+      "name": "eden-year-365",
+      "frames": 53,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 244,
+      "triangles": 275352,
+      "geometries": 18,
+      "textures": 26,
+      "camera": {
+        "distance": 5.35,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 17,
+      "programsOK": true,
+      "pieces": 40,
+      "models": {
+        "vehicles": [],
+        "objects": 40,
+        "arcs": 1,
+        "alarms": 2,
+        "closeups": 0,
+        "moving": 6,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 3
+    }
+  ],
+  "screens": [
+    {
+      "name": "00-campaign-setup",
+      "modal": "",
+      "theme": "amber",
+      "controls": 13,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "green",
+      "modal": "settings",
+      "theme": "green",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 8.96
+    },
+    {
+      "name": "high contrast",
+      "modal": "settings",
+      "theme": "contrast",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 9.71
+    },
+    {
+      "name": "amber",
+      "modal": "settings",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "briefing",
+      "modal": "briefing",
+      "theme": "amber",
+      "controls": 40,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dallas",
+      "modal": "",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "01-shrouded-texas-3d",
+      "modal": "",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "iron-spur-on-location",
+      "modal": "",
+      "theme": "amber",
+      "controls": 1,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "equipment-ledger",
+      "modal": "equipment",
+      "theme": "amber",
+      "controls": 72,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "water convoy to waco",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 47,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "04-owb-crisis-modal",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 36,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "orthodoxy",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 36,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "convoy-on-the-road",
+      "modal": "",
+      "theme": "amber",
+      "controls": 1,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "portable and quick saves",
+      "modal": "save",
+      "theme": "amber",
+      "controls": 44,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "02-band-inspector-norms-needs",
+      "modal": "band",
+      "theme": "amber",
+      "controls": 48,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "depot",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 39,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "crusher",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 42,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "03-dynamic-ideas-tree",
+      "modal": "ideas",
+      "theme": "amber",
+      "controls": 47,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "laws-green",
+      "modal": "laws",
+      "theme": "green",
+      "controls": 53,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 8.96
+    },
+    {
+      "name": "water convoy to austin",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 47,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "war-council",
+      "modal": "attack",
+      "theme": "amber",
+      "controls": 41,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "battle reports",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 45,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "storm",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 37,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "petition",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "evacuation warning",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 46,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "band-migration",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 47,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "union-mandate",
+      "modal": "goals",
+      "theme": "amber",
+      "controls": 39,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "05-3d-convoys-combat-endscreen",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 41,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "council-record",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 10,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "older decisions",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 10,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "battle history in review",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 11,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported tex_bos day 143",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "06-calix-dominion-demand",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "tribute payer",
+      "modal": "goals",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dominated-mood",
+      "modal": "band",
+      "theme": "amber",
+      "controls": 44,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "armor-turntable",
+      "modal": "model",
+      "theme": "amber",
+      "controls": 47,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported shale day 96",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 40,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "shale-coalition",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 40,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported tex_bos day 280",
+      "modal": "",
+      "theme": "amber",
+      "controls": 36,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "fort-stockton-victory",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 41,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "fort-stockton-victory review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported shale day 120",
+      "modal": "",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dallas-falls",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 43,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dallas-falls review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported austin day 140",
+      "modal": "",
+      "theme": "amber",
+      "controls": 36,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "austin-defeat",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 3,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "austin-defeat review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported eden day 365",
+      "modal": "",
+      "theme": "amber",
+      "controls": 37,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "eden-year-365",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 40,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "eden-year-365 review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "eden-year-overview",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "pictures": {
+    "00-campaign-setup": {
+      "width": 1366,
+      "height": 768,
+      "colors": 34884,
+      "sha256": "aeb28dcb9477944a24256da596b3f60e0cc3ec51a20132bf2ff2b8f2ca7d0a56"
+    },
+    "dallas": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11768,
+      "sha256": "3e838aa186838e9f0270b4deceb90bbd588aac3b5076f8d2720c4a5b3db24d57"
+    },
+    "01-shrouded-texas-3d": {
+      "width": 1366,
+      "height": 768,
+      "colors": 10499,
+      "sha256": "77f5f0069326ca3f18acc550c62e00cdebbeb8e0a47148d6dfe9172c6ff254aa"
+    },
+    "iron-spur-on-location": {
+      "width": 1366,
+      "height": 768,
+      "colors": 20836,
+      "sha256": "3c0b2f10126822ce0857d13d6573d4866aac2700823416c40dc76efe6ad0ad00"
+    },
+    "equipment-ledger": {
+      "width": 1366,
+      "height": 768,
+      "colors": 3205,
+      "sha256": "4979571e071010f52ce5f2c8c591a952d00ed1f308ff64dbbf84a07217e2bf19"
+    },
+    "04-owb-crisis-modal": {
+      "width": 1366,
+      "height": 768,
+      "colors": 10169,
+      "sha256": "7523fe35c14776b37c757f2219a6ae9be479887882cc2cdc75a94a5b847ef613"
+    },
+    "convoy-on-the-road": {
+      "width": 1366,
+      "height": 768,
+      "colors": 24697,
+      "sha256": "88cc59ab7cce63b02141109e847df9b81c9758518f6f920cbf23f9c2d98f4368"
+    },
+    "02-band-inspector-norms-needs": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4582,
+      "sha256": "b5972e5db507f7b6bb72847386eababbcb2c5d9a438e87103dfae8144b18cc4c"
+    },
+    "03-dynamic-ideas-tree": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5095,
+      "sha256": "8de7218b63a3b5b057f23a54b1c7ef79f243a0487592c7a826c1188d09c93458"
+    },
+    "laws-green": {
+      "width": 1366,
+      "height": 768,
+      "colors": 3480,
+      "sha256": "40a011f76753c12a87c92d1481ac8640378c7d303e50756a16f920681c11efb2"
+    },
+    "war-council": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11414,
+      "sha256": "240748cd73d59317514b3f2aa7795079160d85f30a2da0f55686da1d33a16f23"
+    },
+    "band-migration": {
+      "width": 1366,
+      "height": 768,
+      "colors": 6108,
+      "sha256": "292a1762257d2f9718142af2cfabc43116ba76976de5060f8aae82b687196e72"
+    },
+    "union-mandate": {
+      "width": 1366,
+      "height": 768,
+      "colors": 3360,
+      "sha256": "42b585bf6f9712ad897b8f0be40a71e5a7dc68c5fb9003cce68ddb22aa094889"
+    },
+    "05-3d-convoys-combat-endscreen": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11455,
+      "sha256": "5d84e28f3a83828e38799597271a45d9f94cd862a18acf58a9713243bcf9db01"
+    },
+    "council-record": {
+      "width": 1366,
+      "height": 768,
+      "colors": 3401,
+      "sha256": "47075ddb1741cc078641a177cd51e1594b7da63700dd8bd3100aecc805c48842"
+    },
+    "06-calix-dominion-demand": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11654,
+      "sha256": "64031339d80abf0970239ddab6b6e40575d87928f3ce51d49f2037368b727ff7"
+    },
+    "dominated-mood": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4807,
+      "sha256": "cd82a92314199f6212b9cc40f8c51ebad804f598fe355490eb5b851427d9d81c"
+    },
+    "armor-turntable": {
+      "width": 1366,
+      "height": 768,
+      "colors": 8454,
+      "sha256": "17679dc17d6f74fb1d53fff1e69f2da8c7dafe5fe7f8386ada7f7ec4714537de"
+    },
+    "shale-coalition": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11838,
+      "sha256": "0057b960476533c1218c46e9b152b517beb90bfd6404c860293e83fec2d10453"
+    },
+    "fort-stockton-victory": {
+      "width": 1366,
+      "height": 768,
+      "colors": 12775,
+      "sha256": "f90651c47dc2e9224b7868b0b27026c82a2aff76cb9180ae0ae8b619812081ff"
+    },
+    "dallas-falls": {
+      "width": 1366,
+      "height": 768,
+      "colors": 12718,
+      "sha256": "2218d1d7878fc32aaf5af60bd3d055062de5088727fc60f097dcd674eb040b5b"
+    },
+    "austin-defeat": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15607,
+      "sha256": "4f98c4671cff1451414e0cafde4daf63f4637f2246fbe7b2ab35e59ea64e18a8"
+    },
+    "eden-year-365": {
+      "width": 1366,
+      "height": 768,
+      "colors": 13303,
+      "sha256": "aa0ae4e61a43f5cff68073c4537238f6fc1d004acba6a4d5d8b5dc947e7410a2"
+    },
+    "eden-year-overview": {
+      "width": 1366,
+      "height": 768,
+      "colors": 10990,
+      "sha256": "74412650c6564eb6f2b06c23320f1189216a9020dfe5d3c2ba53368be3b1144c"
+    }
+  },
+  "audio": {
+    "initial": 4,
+    "muted": 4,
+    "resumed": 6,
+    "rate": 44100
+  },
+  "reload": {
+    "before": "ca0d9ed475b601d2",
+    "restored": "ca0d9ed475b601d2",
+    "manual": "ca0d9ed475b601d2",
+    "file": "ca0d9ed475b601d2",
+    "local": true,
+    "day": 9,
+    "offers": 3,
+    "convoy": "Convoy"
+  },
+  "figure": {
+    "frames": 2,
+    "visible": true,
+    "rotation": -0.42,
+    "tilt": 0.065,
+    "zoom": 0,
+    "model": "tex_bos/0/1/1/1/1/1/0/1",
+    "webgl2": true,
+    "triangles": 67868,
+    "draws": 6,
+    "shaders": 3,
+    "programsOK": true,
+    "width": 223,
+    "height": 328,
+    "glError": 0
+  },
+  "engagement": {
+    "day": 16,
+    "regionId": "houston",
+    "won": true,
+    "attack": 520,
+    "defense": 115,
+    "attacker": "tex_bos",
+    "defender": "houston",
+    "ammoUsed": 4,
+    "fuelUsed": 2
+  },
+  "dallas": {
+    "winner": "tex_bos",
+    "cause": "republic",
+    "day": 50,
+    "victory": true,
+    "ranking": [
+      {
+        "id": "tex_bos",
+        "score": 589
+      },
+      {
+        "id": "lon_star",
+        "score": 423
+      },
+      {
+        "id": "austin",
+        "score": 375
+      },
+      {
+        "id": "alamo",
+        "score": 364
+      },
+      {
+        "id": "shale",
+        "score": 335
+      }
+    ],
+    "customs": 6,
+    "ideas": 8,
+    "crises": 5,
+    "trades": 1,
+    "victories": 1,
+    "defeats": 0,
+    "scavenges": 2,
+    "migrations": 1,
+    "mutinies": 0,
+    "intercepts": 0,
+    "hash": "785fca6ccbec0a68",
+    "nodes": [
+      "dallas",
+      "austin",
+      "houston"
+    ]
+  },
+  "checkpoints": [
+    {
+      "seed": 2082,
+      "origin": "tex_bos",
+      "day": 143,
+      "hash": "282df9c680d5d934",
+      "crisis": "dominion",
+      "commands": [
+        {
+          "cmd": {
+            "type": "CrisisChoice",
+            "choice": 1
+          },
+          "hash": "1adf8179b6e97ad3"
+        },
+        {
+          "cmd": {
+            "type": "Resist"
+          },
+          "hash": "972b428014f389af"
+        },
+        {
+          "cmd": {
+            "type": "Coerce",
+            "bandId": "tex_bos-1"
+          },
+          "hash": "b8449793d34a54d2"
+        },
+        {
+          "cmd": {
+            "type": "Coerce",
+            "bandId": "tex_bos-1"
+          },
+          "hash": "6f882afa95e3ad3d"
+        }
+      ]
+    },
+    {
+      "seed": 2106,
+      "origin": "shale",
+      "day": 96,
+      "hash": "2bc9b550b41ae014",
+      "crisis": "coalition",
+      "commands": [
+        {
+          "cmd": {
+            "type": "CrisisChoice",
+            "choice": 0
+          },
+          "hash": "4107e511e0205194"
+        }
+      ]
+    },
+    {
+      "seed": 2082,
+      "origin": "tex_bos",
+      "day": 280,
+      "hash": "c995b482e1a1738d",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "tex_bos",
+        "cause": "dominion",
+        "day": 280,
+        "victory": true,
+        "ranking": [
+          {
+            "id": "alamo",
+            "score": 718
+          },
+          {
+            "id": "tex_bos",
+            "score": 643
+          },
+          {
+            "id": "lon_star",
+            "score": 642
+          },
+          {
+            "id": "austin",
+            "score": 535
+          },
+          {
+            "id": "shale",
+            "score": 463
+          }
+        ],
+        "hash": "8167c0d13545ad15"
+      }
+    },
+    {
+      "seed": 2106,
+      "origin": "shale",
+      "day": 120,
+      "hash": "e566b984db2d2c92",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "shale",
+        "cause": "dominion",
+        "day": 120,
+        "victory": true,
+        "ranking": [
+          {
+            "id": "shale",
+            "score": 608
+          },
+          {
+            "id": "alamo",
+            "score": 584
+          },
+          {
+            "id": "lon_star",
+            "score": 475
+          },
+          {
+            "id": "austin",
+            "score": 468
+          },
+          {
+            "id": "tex_bos",
+            "score": 278
+          }
+        ],
+        "hash": "da406429d00b8f01"
+      }
+    },
+    {
+      "seed": 2080,
+      "origin": "austin",
+      "day": 140,
+      "hash": "0dc3fba412ff8159",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "shale",
+        "cause": "collapse",
+        "day": 140,
+        "victory": false,
+        "ranking": [
+          {
+            "id": "shale",
+            "score": 521
+          },
+          {
+            "id": "alamo",
+            "score": 475
+          },
+          {
+            "id": "tex_bos",
+            "score": 471
+          },
+          {
+            "id": "lon_star",
+            "score": 440
+          }
+        ],
+        "hash": "51b690e1d4fab70f"
+      }
+    },
+    {
+      "seed": 6144,
+      "origin": "eden",
+      "day": 365,
+      "hash": "77490413a8b2a9fa",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "eden",
+        "cause": "year",
+        "day": 365,
+        "victory": true,
+        "ranking": [
+          {
+            "id": "eden",
+            "score": 877
+          },
+          {
+            "id": "shale",
+            "score": 745
+          },
+          {
+            "id": "austin",
+            "score": 712
+          },
+          {
+            "id": "lon_star",
+            "score": 676
+          },
+          {
+            "id": "alamo",
+            "score": 544
+          },
+          {
+            "id": "tex_bos",
+            "score": 486
+          }
+        ],
+        "hash": "a4f080227fc80970"
+      }
+    }
+  ],
+  "turntable": {
+    "initialAngle": -0.42,
+    "frames": 23,
+    "visible": true,
+    "rotation": 0.4060000000000001,
+    "tilt": 0.017,
+    "zoom": 1,
+    "model": "tex_bos/0/1/1/1/1/1/1/1",
+    "webgl2": true,
+    "triangles": 67004,
+    "draws": 3,
+    "shaders": 3,
+    "programsOK": true,
+    "width": 470,
+    "height": 447,
+    "glError": 0
+  },
+  "storage": {
+    "browser": "141.0.7390.54",
+    "blocked": true,
+    "errors": [],
+    "warnings": [],
+    "requests": [],
+    "screens": [
+      {
+        "name": "storage denied",
+        "modal": "save",
+        "theme": "amber",
+        "controls": 45,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      },
+      {
+        "name": "save code",
+        "modal": "code",
+        "theme": "amber",
+        "controls": 42,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      },
+      {
+        "name": "empty slots on reload",
+        "modal": "load",
+        "theme": "amber",
+        "controls": 18,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      },
+      {
+        "name": "restored from JSON",
+        "modal": "",
+        "theme": "amber",
+        "controls": 38,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      }
+    ],
+    "hashes": {
+      "original": "1a1e716c0c1ba5bd",
+      "exported": "1a1e716c0c1ba5bd",
+      "memory": "1a1e716c0c1ba5bd",
+      "text": "1a1e716c0c1ba5bd",
+      "json": "1a1e716c0c1ba5bd"
+    },
+    "sessionAutosave": "e56ad63f4c25bb46",
+    "rejectedDamagedSave": true
+  },
+  "summary": {
+    "controls": 1805,
+    "screens": 56,
+    "pictures": 24,
+    "hashChecks": 49,
+    "overflow": 0,
+    "errors": 0,
+    "warnings": 0,
+    "externalRequests": 0,
+    "minimumContrast": 7.07,
+    "glErrors": 0,
+    "engines": [
+      "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ]
+  }
+}

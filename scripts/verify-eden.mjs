@@ -1,4 +1,5 @@
-import {mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {openBrowser} from './browser.mjs';
 import {controls} from './pilot.mjs';
 import {assertRenderer} from './measure.mjs';
@@ -12,7 +13,7 @@ import assert from 'node:assert/strict';
 const target=process.argv[2]||'dist/owb-texas-3d.html',dir=process.argv[3]||'artifacts/phases/p5/';
 await mkdir(dir,{recursive:true});
 const {browser,page,errors,warnings,requests}=await openBrowser(target);
-const report={browser:browser.version(),origin:'eden',seed:2077,stages:[],commands:[],errors,warnings,requests};
+const report={browser:browser.version(),sha256:createHash('sha256').update(await readFile(target)).digest('hex'),origin:'eden',seed:2077,stages:[],commands:[],errors,warnings,requests};
 const {wait,stats,hash,click,act,select,order,check,picture,route,next}=controls(page,dir,report);
 const s=newGame(2077,'eden'),f=s.factions.eden;
 const checkHash=async()=>{

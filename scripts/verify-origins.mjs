@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {openBrowser,nonblank} from './browser.mjs';
 import {inspectViewport,assertViewport,assertRenderer} from './measure.mjs';
 import {FACTIONS,ORIGINS} from '../src/sim/canon_texas.mjs';
@@ -5,12 +6,12 @@ import {newGame} from '../src/sim/state.mjs';
 import {tick} from '../src/sim/tick.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 import {issue} from '../src/sim/commands.mjs';
-import {mkdir,writeFile} from 'node:fs/promises';
+import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const dir='artifacts/phases/p5/',file='dist/owb-texas-3d.html';
+const dir=process.argv[2]||'artifacts/phases/p5/',file='dist/owb-texas-3d.html';
 await mkdir(dir,{recursive:true});
 const {page,browser,errors,warnings,requests}=await openBrowser(file);
-const report={browser:browser.version(),titles:[],selections:[],pictures:{},screens:0,minContrast:Infinity,errors,warnings,requests};
+const report={browser:browser.version(),sha256:createHash('sha256').update(await readFile(file)).digest('hex'),titles:[],selections:[],pictures:{},screens:0,minContrast:Infinity,errors,warnings,requests};
 const button=(selector)=>page.evaluate(sel=>{
   const b=document.querySelector(sel);if(!b||b.disabled)throw Error('Unavailable '+sel);b.click();
 },selector);
