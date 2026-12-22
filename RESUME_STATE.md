@@ -46,3 +46,9 @@ The owner supplied `https://github.com/LuminousInk/Lone-Star---Afterworld` and e
 - Added the Rio Grande discovery trigger, friendly wanderer contact and a peaceful mutant parley paid with carried water. Visiting trade camps, salvage depots, hazards and wanderers vary by seed while canon landmarks stay in place. Coercion now changes ration and scrap output at a staffed settlement.
 - All seven equipment lines, market purchases, four convoy cargo types and combat interception use physical stock. Migration can split the old settlement or evacuate all stores and relinquish the seat when the new site is secure.
 - `node --test tests/sim.economy.test.mjs tests/sim.ideas.test.mjs` passed 12 of 12. See `artifacts/phases/p2.txt`. Existing 34 cases also passed. Tag `p2-logistics`. P3 will cover politics, war and the endgame.
+
+## P3 · politics, war and Dominion verified
+
+- Added an independent Texas Economic Union charter decision with two different follow-ups. The six prescribed crisis families now include the schism, Austin, the Hand Gang, CALIX and tribute, the charter and the sealed FEV cache. Austin's first day no longer counts as discovering its own capital.
+- All four law slots modify the two social needs. An exhausted supply a band depends upon imposes a 45% combat penalty. The revised Republic rule requires three nodes and 60 average motivation for 30 consecutive days without tribute. Trust affects motivation. The counter-Dominion campaign as Shale confronts Dallas. Rival choices score surveyed targets, roads and Customs and use the same command validator.
+- `node --test tests/sim.crises.test.mjs tests/sim.combat.test.mjs` passed 13 of 13, then `node --test tests/sim*.test.mjs` passed 59 of 59. See `artifacts/phases/p3.txt`. Tag `p3-politics`. Next up is P4 rendering.

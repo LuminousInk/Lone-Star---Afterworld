@@ -4,18 +4,27 @@ import {townAt,bandsOf,log,remember,declareWar,resettle,severCharters,capital} f
 import {roll} from './rng.mjs';
 import {trigger} from './ideas.mjs';
 import {pride} from './bands.mjs';
+export function shortages(b){
+  const g=b.gear;
+  const missing=[];
+  if(g.scrapRifles+g.laserRifles>0&&!g.ammo)missing.push('ammo');
+  if(g.powerArmor+g.scrapBikes>0&&!g.fuel)missing.push('fuel');
+  return missing;
+}
 export function power(s,b,defense=false,enemy=null){
   const g=b.gear,f=s.factions[b.factionId];
   const lasers=Math.min(b.pop,g.laserRifles),scrap=Math.min(b.pop-lasers,g.scrapRifles);
   const weapons=lasers*GEAR.laserRifles.power+scrap*GEAR.scrapRifles.power;
   const suits=Math.min(g.powerArmor,b.pop);
   const armor=div(suits*GEAR.powerArmor.power*(100+(f.legacy==='drill'?25:0)+20*level(b,'drill')+(b.prominentLeader.trait==='Paladin'?12:0)),100);
-  const base=b.pop*(isMutant(f.id)?4:2)+(b.factionId==='feast'?b.pop*6:0)+div(weapons*Math.min(g.ammo,4),4)+
-    (g.fuel?armor+Math.min(g.scrapBikes,b.pop)*2:div(armor,10));
+  const base=b.pop*(isMutant(f.id)?4:2)+(b.factionId==='feast'?b.pop*6:0)+weapons+armor+Math.min(g.scrapBikes,b.pop)*2;
   const will=b.isDominated?Math.max(620,b.motivation):b.motivation;
   const bonus=defense?(knows(f,'doctrine')?15:0):((f.legacy==='raiding'?15:0)+level(b,'raider')*10+(law(f,'warlord')?12:0)+(b.prominentLeader.trait==='Warlord'?12:0));
-  return div(base*(500+div(b.health,2))*(400+div(will*6,10))*(100+bonus-(f.id==='eden'&&!f.eden?18:0)+(isMutant(enemy)&&g.ammo&&knows(f,'heavy')?35:0)),100000000)
+  let strength=div(base*(500+div(b.health,2))*(400+div(will*6,10))*(100+bonus-(f.id==='eden'&&!f.eden?18:0)+(isMutant(enemy)&&g.ammo&&knows(f,'heavy')?35:0)),100000000)
     +(defense?level(b,'sentinel')*35:0);
+  // Each exhausted supply needed by this loadout applies its own 45% penalty.
+  for(const item of shortages(b))strength=div(strength*55,100);
+  return strength;
 }
 function spend(s,b){
   if(b.gear.scrapRifles+b.gear.laserRifles)b.gear.ammo=Math.max(0,b.gear.ammo-4);
@@ -48,15 +57,16 @@ export function resolveBattle(s,b,origin){
   if(t)declareWar(s,f.id,enemy);
   const {value,defenders}=defenses(s,loc,f.id);
   const attack=power(s,b,false,enemy);
-  const won=attack*(81+roll(s,'battle',40))>=value*(81+roll(s,'battle',40));
+  let won=attack*(81+roll(s,'battle',40))>=value*(81+roll(s,'battle',40));
   if(isMutant(enemy))trigger(s,f.id,'mutants',sites(loc));
   if(other&&isMutant(f.id))trigger(s,enemy,'mutants',sites(loc));
   r.raid=7;casualty(s,b,!won);
+  if(!b.pop)won=false;
   for(const d of defenders){
     casualty(s,d,won);
     if(!won){pride(s,d,52,'battle');remember(d,'Held the Line')}
   }
-  if(won&&b.pop>0){
+  if(won){
     f.stats.victories++;f.renown+=18;
     if(other)other.stats.defeats++;
     r.cleared=true;r.threat=3;pride(s,b,75,'battle');remember(b,'Broke the Siege');

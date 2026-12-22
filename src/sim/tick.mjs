@@ -26,12 +26,16 @@ function collapse(s){
     }else if(!bands.some(b=>b.id===f.council))f.council=bands[0].id;
   }
 }
+export const MANDATE={nodes:3,motivation:600,days:30};
+export function qualifies(u,tribute=false){
+  return u.nodes.length>=MANDATE.nodes&&u.motivation>=MANDATE.motivation&&!tribute;
+}
 function checkUnion(s){
   for(const f of Object.values(s.factions))if(f.alive){
     const u=unity(s,f.id);
-    const eligible=u.nodes.length>=3&&u.trust>=650&&u.motivation>=700&&!(f.id===s.player&&s.dominion.tribute);
+    const eligible=qualifies(u,f.id===s.player&&s.dominion.tribute);
     if(eligible&&!f.unionDays)log(s,f.id,'Three nodes united. Hold for 30 consecutive days.','custom');
-    if(!eligible&&f.unionDays)log(s,f.id,'Charter broken. Restore three nodes, 65 trust and 70 motivation.','danger');
+    if(!eligible&&f.unionDays)log(s,f.id,'Charter broken. Restore three nodes, 60 motivation and independence.','danger');
     f.unionDays=eligible?f.unionDays+1:0;
   }
 }
@@ -40,7 +44,7 @@ function verdict(s){
   const outcome=(winner,cause)=>({winner,cause,day:s.day,victory:winner===s.player,ranking:rank});
   if(!player.alive)return outcome(rank[0]?.id||null,player.stats.mutinies?'mutiny':'collapse');
   if(d.active&&townAt(s,ORIGINS[d.id].home)?.owner===s.player)return outcome(s.player,'dominion');
-  const united=rank.find(r=>s.factions[r.id].unionDays>=30);
+  const united=rank.find(r=>s.factions[r.id].unionDays>=MANDATE.days);
   if(united)return outcome(united.id,'republic');
   if(s.day===365)return outcome(rank[0]?.id||null,'year');
   return null;
@@ -50,7 +54,7 @@ export function tick(s){
   // 1. Weather and transient map markers
   climate(s);
   for(const r of Object.values(s.regions))if(r.raid)r.raid--;
-  // 2. The four rivals use the same command API as the player.
+  // 2. The other societies use the same command API as the player.
   for(const id of Object.keys(s.factions))if(id!==s.player)aiTurn(s,id);
   // 3. Production, repairs and finite workshop queues
   for(const t of s.towns)produce(s,t);

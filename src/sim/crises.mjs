@@ -69,6 +69,23 @@ export const EVENTS={
     'The convoy paid for passage',
     option('Break the barricade','Spend 10 ammo. Clear Sweetwater. Gain 15 Pride.',{ammo:-10,clear:'sweetwater',pride:15}),
     option('Turn back','Lose 12 standing. Save the supplies.',{standing:-12})),
+  union:event('union','The Texas Economic Union Charter',
+    'Edward J. Rusk and Cho Bang want a common charter for the Dallas and Lone Star markets. The caravans need an escort. Both delegations are asking the bands to pay for it.',
+    'Make contact between Dallas and Lone Star',
+    option('Underwrite the charter','Spend 18 caps. Gain 25 reputation with Dallas and Lone Star. Merchants will ask to supervise the roads.',
+      {caps:-18,tex_bos:25,lon_star:25,follow:'board'},{'Frontier Mercantile':15,'Brotherhood Orthodoxy':-8}),
+    option('Keep the tolls local','Collect 16 caps. Lose 15 reputation with both markets. Traders may call a boycott.',
+      {caps:16,tex_bos:-15,lon_star:-15,follow:'boycott'},{'Lawkeepers':10,'Frontier Mercantile':-12})),
+  board:event('board','Who guards the Union?',
+    'The first freight is rolling on I-20. Cho Bang wants the caravan crews to elect their own watch. The Brotherhood has already drawn up patrol orders.',
+    'The council underwrote the charter',
+    option('Let the crews elect a watch','Gain 14 trust and 12 Lone Star reputation. Spend 4 ammo.',{loyalty:14,lon_star:12,ammo:-4}),
+    option('Call in the patrols','Gain 5 laser rifles and 12 Dallas reputation. Riders lose 10 trust.',{laserRifles:5,tex_bos:12},{'Convoy Runners':-10})),
+  boycott:event('boycott','The empty stalls',
+    'The trade guilds have stopped unloading. The council can refund the tolls or ask its own bands to move the freight.',
+    'The council retained the tolls',
+    option('Refund the guilds','Spend 16 caps. Restore 15 reputation with both markets.',{caps:-16,tex_bos:15,lon_star:15}),
+    option('Use local crews','Spend 6 fuel. Earn 16 Pride and lose 5 trust.',{fuel:-6,pride:16,loyalty:-5})),
   vault:event('vault','A sealed FEV cache',
     'Behind the blast door at DFW Vault-Tec Regional HQ, the band has found a sealed cache marked FEV. The council has one chance to decide its fate.',
     'Vault scavenged',
@@ -203,6 +220,8 @@ export function events(s){
   }
   if(bandsOf(s).some(b=>b.needs.trust<300||b.motivation<420)&&launch(s,'dissent'))return;
   if(s.weather.type!=='Clear'&&launch(s,s.weather.type==='Drought'?'drought':'storm'))return;
-  if(f.seen.includes('austin')&&!['shale','crusher'].includes(player)&&launch(s,'crusher'))return;
+  if(f.seen.includes('austin')&&!['shale','crusher','austin'].includes(player)&&launch(s,'crusher'))return;
+  if(f.seen.includes('dallas')&&f.seen.includes('abilene')&&
+    s.factions.tex_bos.alive&&s.factions.lon_star.alive&&launch(s,'union'))return;
   if(player!=='hand'&&(f.seen.includes('sweetwater')||s.day>=47&&f.seen.includes('abilene')))launch(s,'ambush');
 }

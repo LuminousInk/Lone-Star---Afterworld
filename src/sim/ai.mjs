@@ -6,10 +6,11 @@ import {roll,choose} from './rng.mjs';
 import {free,explored,townAt,townsOf,bandsOf,capital,log,pathTo} from './world.mjs';
 import {issue,explain} from './commands.mjs';
 import {defenses,power} from './combat.mjs';
+import {bestOf,surveyUtility,attackUtility,traditionUtility} from './utility.mjs';
 
 function govern(s,f,bands,home,act){
   for(const b of bands){
-    if(b.offers.length)act('Custom',{bandId:b.id,custom:b.offers[0]});
+    if(b.offers.length)act('Custom',{bandId:b.id,custom:bestOf(b.offers,id=>traditionUtility(b,id))});
     if(b.isDominated&&b.resentment>410)act('Coerce',{bandId:b.id});
     if(b.motivation<550&&home.stock.caps>U(40)&&s.day%7===0)act('Gift',{bandId:b.id});
   }
@@ -56,7 +57,10 @@ function expedition(s,b,f,act,home,auto){
     const target=s.factions[s.player].capital;
     if(target&&go('Attack',target))return true;
   }
-  if(willing&&t&&t.owner!==f.id&&loc.node&&go('Charter',r))return;
+  if(t&&t.owner!==f.id){
+    if(!f.wars.includes(t.owner)&&b.pack.water>65)act('Parley',{bandId:b.id});
+    if(willing&&loc.node&&go('Charter',r))return;
+  }
   if(field&&(b.health<530||scarce)&&go('Move',h))return;
   if(field&&loc.ruin&&here.salvage&&b.since>0&&here.salvage>=2&&go('Scavenge',r))return;
   if(field&&HOSTILES.includes(r)&&!here.cleared&&power(s,b)>160&&go('Attack',r))return;
@@ -79,7 +83,7 @@ function expedition(s,b,f,act,home,auto){
       if(!auto&&rival===s.dominion.id&&!s.dominion.active)return false;
       return power(s,b,false,rival)>div(defenses(s,k,f.id).value*108,100);
     });
-    if(weak.length&&go('Attack',choose(s,'ai',weak)))return;
+    if(weak.length&&go('Attack',bestOf(weak,k=>attackUtility(s,b,k))))return;
   }
   if(field&&t&&t.owner!==f.id&&go('Move',h))return;
   if(field&&loc.river&&!t&&s.day>58&&s.day%4===0&&townsOf(s,f.id).length===1&&go('Move',h))return;
@@ -90,11 +94,11 @@ function expedition(s,b,f,act,home,auto){
   if(field&&here.salvage&&scarce===false&&roll(s,'ai',100)<25&&go('Scavenge',r))return;
   const adjacent=loc.links.filter(k=>!explored(f,k));
   if(adjacent.length&&(!field||pathTo(h,r,f).length<=2)){
-    const target=choose(s,'ai',adjacent);if(go('Move',target))return;
+    const target=bestOf(adjacent,k=>surveyUtility(s,b,k)+roll(s,'ai',46));if(go('Move',target))return;
   }
   if(field){go('Move',h);return}
   const fringe=[...new Set(f.seen.flatMap(k=>REGIONS[k].links).filter(k=>!explored(f,k)))];
-  if(fringe.length&&go('Move',choose(s,'ai',fringe)))return;
+  if(fringe.length&&go('Move',bestOf(fringe,k=>surveyUtility(s,b,k)+roll(s,'ai',46))))return;
   if(here.salvage)go('Scavenge',r);
 }
 export function aiTurn(s,id,auto=false){

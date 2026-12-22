@@ -38,11 +38,11 @@ export const CUSTOMS={
 };
 export const level=(b,id)=>b.customs.find(c=>c.id===id)?.level||0;
 export const LAW_DEFS=[
-  ['ration','Rationing Policy',[
+  ['ration','Rationing',[
     ['equal','Equal Shares','All mouths draw equal portions.'],
     ['merit','Merit-First','Workers receive better standing. Guards eat last.'],
     ['seize','Martial Seizure','Rations stretch 20% further. Dissent spreads.']]],
-  ['council','Leadership & Council',[
+  ['council','Governance',[
     ['elders','Elder Council','Elders protect traditional authority.'],
     ['mayors','Elected Mayors','Civic bands gain standing. +1 cap daily in the capital.'],
     ['warlord','Warlord Command','+12% attack. Increases mutiny risk.']]],

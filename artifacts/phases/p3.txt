@@ -1,0 +1,21 @@
+✔ a supply line at zero costs exactly 45% per relevant supply. Unequipped units avoid a spurious penalty (13.704349ms)
+✔ fighting expends every participating band’s ammunition and fuel while doctrine reduces consumption (11.396725ms)
+✔ motivation, rank and physical suits change the same band’s strength independently (3.903622ms)
+✔ a scout evaluates an unexplored road without reading secrets under the fog (11.646873ms)
+✔ the ultimatum grants the adversary a legal route to the capital without revealing Texas to the player (22.986768ms)
+✔ capturing the opposing seat after mobilization ends the war in either direction (16.468371ms)
+✔ all 12 legal options apply signed, norm-sensitive trust and standing changes with a cooldown (76.190058ms)
+✔ canonical schism, mutiny, I-20 and CALIX openings interrupt time with real alternatives (278.850336ms)
+✔ Dallas–Abilene contact opens the Economic Union. Each path has a different delayed political cost (23.666423ms)
+✔ Vault salvage leads to a second medical decision and can leave a lasting trauma (0.761594ms)
+✔ an empty treasury cannot deadlock any crisis (25.081279ms)
+✔ tribute blocks a Republic. A missed payment restores war with a six-day warning (0.525569ms)
+✔ independent three-node Republic qualification begins at exactly 60 motivation (0.202746ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 642.496519
