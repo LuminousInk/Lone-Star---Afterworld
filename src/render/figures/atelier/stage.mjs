@@ -99,9 +99,33 @@ export function stage(canvas,onChange){
     renderer.shadowMap.enabled=!(id==='rose'&&state.material===0);
     renderer.render(scene,camera);state.frame++;canvas.dataset.frame=String(state.frame);
   }
+  // Render the same 3D frame without controls. Copy before the WebGL
+  // drawing buffer is released, then restore the original device scale.
+  let printing=false;
+  function picture(){
+    const art=state.crop===3,ink=art&&state.material===0;
+    const ratio=renderer.getPixelRatio(),sw=canvas.clientWidth,sh=canvas.clientHeight;
+    const scale=1600/Math.max(sw,sh);
+    const w=art?958:Math.round(sw*scale),h=art?1280:Math.round(sh*scale);
+    const image=document.createElement('canvas');
+    image.width=w;image.height=h;
+    const g=image.getContext('2d');
+    printing=true;
+    try{
+      renderer.setDrawingBufferSize(w,h,1);frame(w,h,state.clock);
+      g.drawImage(canvas,0,0);
+    }finally{
+      renderer.setDrawingBufferSize(sw,sh,ratio);
+      frame(sw,sh,state.clock);
+    }
+    return {image,ink,id:state.id};
+  }
+  function release(){
+    printing=false;last=performance.now();update();
+  }
   function draw(now){
     raf=0;
-    if(!figure||closed||!canvas.isConnected)return;
+    if(!figure||closed||printing||!canvas.isConnected)return;
     const play=state.spin||!state.paused;
     if(!document.hidden&&(dirty||now-last>=1000/(software?6:48))){
       const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -171,7 +195,7 @@ export function stage(canvas,onChange){
   const resize=new ResizeObserver(update);resize.observe(canvas);
   const stats=()=>({...state,webgl:gl instanceof WebGL2RenderingContext,glError:gl.getError(),
     programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),draws:renderer.info.render.calls});
-  return {select,act,stats,dispose(){
+  return {select,act,stats,picture,release,dispose(){
     closed=true;cancelAnimationFrame(raf);events.abort();resize.disconnect();
     clear();floor.geometry.dispose();floor.material.dispose();paints.forEach(m=>m.dispose());
     key.shadow.dispose();renderer.dispose();renderer.forceContextLoss();

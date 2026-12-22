@@ -8,7 +8,7 @@ The five optional appearances use the same 3D meshes in the catalogue and the ga
 
 ## In the game
 
-Open **3D models** on the title screen to browse. In a campaign, press **B**, select the desired band, choose **Models** and press **Assign model**. The **Follow** button in the inspection panel takes the camera to that band. **Use standard kit** returns to the generated equipment appearance. The choice persists in campaign saves. It leaves the band leader, norms, health, gear, consumables and campaign rolls untouched.
+Open **3D models** on the title screen to browse. Add `#rose` to the game link to go straight to [the illustrated model](artifacts/frontier/model-link.png). The close button returns to the title screen without starting a campaign or changing an existing save. In a campaign, press **B**, select the desired band, choose **Models** and press **Assign model**. The **Follow** button in the inspection panel takes the camera to that band. **Use standard kit** returns to the generated equipment appearance. The choice persists in campaign saves. It leaves the band leader, norms, health, gear, consumables and campaign rolls untouched.
 
 ![Model selection during a campaign](artifacts/frontier/crew-select.jpg)
 
@@ -20,6 +20,7 @@ The [campaign test](artifacts/frontier/crew-campaign.json) used the packed game,
 
 - Drag to turn. Pinch or scroll to zoom. Shift-drag moves the framing vertically.
 - Select the figure by name, or use the previous and next arrows on a small screen.
+- Use the camera button or P for a clean portrait of any of the five figures. Save a JPG with the backdrop or a transparent PNG. The drawing view always produces 958 × 1280. The [touch test](artifacts/frontier/model-print.json) saved and decoded both files from the game.
 - Press 0 for Rose's Art view, 1 for the whole figure, 2 for the kit or 3 for the head. Press Space for motion, R for a turntable and M to switch finish.
 - The walking cycle lasts 1.2 seconds. Watch lasts four seconds. The step button lets you inspect one pose at a time.
 
@@ -33,11 +34,30 @@ With the repository's development dependencies installed, these commands build a
 node scripts/crew/viewer.mjs
 node scripts/crew/check.mjs .work/crew/poses.json
 node scripts/crew/proof.mjs
+node scripts/crew/portrait.mjs
 ```
 
 Open `.work/crew/texas-models.html` in a WebGL2 browser. The viewer accepts `#rose`, `#scout`, `#mohawk`, `#halo` and `#oracle`. It contains no saves. The pose test checks both detail levels, finite attributes, joint names, planted feet and loop continuity. The browser test checks rendering, resizing, rotation and control bounds in a clean temporary directory. See the [pose data](artifacts/frontier/crew-poses.json) and [browser run](artifacts/frontier/crew-browser.json).
 
-## Editable exports
+## Illustrated Assaultron
+
+![Rose drawn by Blender at frame 0](artifacts/frontier/rose-drawing.jpg)
+
+The extra `rose-ink.glb` contains the 22-joint rig, an orthographic camera, a painted surface and a second shell for the outline. Both layers follow the same joints. Its flat materials use `KHR_materials_unlit`. The game uses its own shaders to add scuffs and adjust line weight while rotating. The two finishes can look slightly different. The outlines and colors are part of the 3D asset.
+
+In `rose-ink.blend`, press F12 to render **Watch** at frame 0. Hide the Backdrop collection in renders to export on transparency. The camera is independent of the rig. For a new angle, select the armature and turn it around the Z axis. The **March** action is available in Blender's Action Editor.
+
+```sh
+node scripts/crew/ink.mjs
+D=.work/crew/drawing
+blender -b --factory-startup --python-exit-code 1 -P scripts/crew/plate.py -- "$D/rose-ink.glb" "$D" 24
+node scripts/crew/check-ink.mjs "$D" .work/crew/tools
+blender -b "$D/rose-ink.blend" --python-exit-code 1 -P scripts/crew/turn.py -- "$D/frames"
+```
+
+The [validation report](artifacts/frontier/rose-ink.json) compares frame 0 from the GLB import with the saved Blender scene reopened from a clean folder. It checks for missing images and libraries, measures movement and tests the return to rest. The comparison covers the two renders. It does not measure similarity to the reference illustration. Use the validator installation command below before running the check.
+
+## Editable metal exports
 
 ```sh
 node scripts/crew-export.mjs .work/crew/glb

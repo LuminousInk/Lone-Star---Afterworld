@@ -1,0 +1,51 @@
+{
+  "browser": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "photos": [
+    {
+      "id": "opened",
+      "width": 390,
+      "height": 844,
+      "colors": 1395,
+      "issues": []
+    },
+    {
+      "id": "print",
+      "width": 390,
+      "height": 844,
+      "colors": 2773,
+      "issues": []
+    },
+    {
+      "id": "compact-print",
+      "width": 320,
+      "height": 568,
+      "colors": 1984,
+      "issues": []
+    },
+    {
+      "id": "compact-model",
+      "width": 320,
+      "height": 568,
+      "colors": 908,
+      "issues": []
+    }
+  ],
+  "downloads": [
+    {
+      "type": "jpg",
+      "bytes": 273263
+    },
+    {
+      "type": "png",
+      "bytes": 845906
+    }
+  ],
+  "jpg": [
+    958,
+    1280
+  ],
+  "opaquePixels": 479639
+}

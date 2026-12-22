@@ -93,7 +93,7 @@
     },
     "rose": {
       "inspection": {
-        "triangles": 278536,
+        "triangles": 296640,
         "joints": 22,
         "meshes": 22,
         "clips": {
@@ -112,7 +112,7 @@
         }
       },
       "map": {
-        "triangles": 72044,
+        "triangles": 76272,
         "joints": 22,
         "meshes": 22,
         "clips": {

@@ -1,0 +1,47 @@
+{
+  "figure": {
+    "file": "rose-ink.glb",
+    "vertices": 211414,
+    "triangles": 296634,
+    "outlineTriangles": 296634,
+    "joints": 22,
+    "actions": [
+      "Watch",
+      "March"
+    ],
+    "ortho": {
+      "xmag": 0.5729665071770336,
+      "ymag": 0.7655502392344498,
+      "znear": 0.05,
+      "zfar": 12
+    },
+    "bytes": 15700516,
+    "sha256": "dd20fed985fba52aa310ff2018001cb3e662dca40ceacdb4777f08c01eee9694"
+  },
+  "validator": "Khronos 2.0.0-dev.3.10",
+  "counts": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 0,
+    "hints": 0
+  },
+  "scene": {
+    "blender": "4.3.2",
+    "bones": 22,
+    "camera": "Art • 958 × 1280",
+    "dimensions": [
+      958,
+      1280
+    ],
+    "polygons": 593268,
+    "switchMetres": 0.5178535632720472,
+    "returnMetres": 0
+  },
+  "reload": {
+    "cameraIndependent": true,
+    "width": 958,
+    "height": 1280,
+    "differentPixels": 0,
+    "rgbaSha256": "2cf0a9732af51583c50da4f26bf0411fb5d450db4c5ee9c85d055097dbe40b81"
+  }
+}

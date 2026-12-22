@@ -1,4 +1,5 @@
 import {looks} from '../render/figures/atelier/index.mjs';
+import {printModel} from './model-print.mjs';
 import {stage} from '../render/figures/atelier/stage.mjs';
 const notes={
   scout:['Feather scout','A split dust coat, stitched riding leathers and a hand-wrapped fan. Brass fittings anchor two breathing hoses to the back.'],
@@ -14,6 +15,7 @@ const glyphs={
   play:'M7 4l13 8-13 8Z',pause:'M8 5v14M16 5v14',
   step:'M5 5l10 7L5 19ZM19 5v14',left:'M18 5l-8 7 8 7M4 5v14',
   closer:'M4 12h16M12 4v16',farther:'M4 12h16',
+  camera:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
   paint:'M12 2a10 10 0 0 1 0 20A10 10 0 0 1 12 2ZM12 2v20M12 7h8M12 12h10M12 17h8'
 };
 function icon(glyph){
@@ -31,7 +33,7 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
       ${leave?button('close','','close','Close model viewer'):''}</div>
     <div class="ward-view">
       <canvas tabindex="0" aria-label="3D model. Drag to turn, pinch or scroll to zoom, hold Shift and drag to pan."></canvas>
-      <div class="ward-aim">${button('closer','','closer','Zoom in')}${button('farther','','farther','Zoom out')}${button('home','','home','Reset camera')}</div>
+      <div class="ward-aim">${button('closer','','closer','Zoom in')}${button('farther','','farther','Zoom out')}${button('home','','home','Reset camera')}${button('camera','','camera','Capture model · P')}</div>
       <div class="ward-motion">${button('play','','play','Play animation')}${button('step','','step','Step one pose')}${button('turn','','turn','Rotate automatically')}</div>
       <div class="ward-framing">${button('reference','Art','','Restore illustration view')}${button('all','Full')}${button('upper','Kit')}${button('face','Head')}</div>
       <div class="ward-hint">Drag to rotate &nbsp; · &nbsp; Pinch or scroll to zoom</div>
@@ -76,6 +78,7 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
   function command(name,id){
     if(name==='close')return finish();
     if(!view)return;
+    if(name==='camera')return printModel(root,view,notes[key][0]);
     if(name==='wear'||name==='standard')return finish(name==='wear'?list[index]:'');
     if(name==='before'||name==='after'||name==='item'){
       index=name==='item'?list.indexOf(id):(index+(name==='before'?-1:1)+list.length)%list.length;
@@ -104,7 +107,7 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
     if(e.key==='Escape'&&leave){e.preventDefault();finish();return}
     if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
     const name=({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'closer',ArrowDown:'farther',' ':'play',
-      Home:'home','0':'reference','1':'all','2':'upper','3':'face',',':'before','.':'after',r:'turn',m:'paint'})[e.key];
+      Home:'home','0':'reference','1':'all','2':'upper','3':'face',',':'before','.':'after',r:'turn',m:'paint',p:'camera'})[e.key];
     if(name){e.preventDefault();command(name)}
   });
   root.addEventListener('cancel',e=>{e.preventDefault();if(leave)finish()});

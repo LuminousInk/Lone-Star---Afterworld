@@ -1,4 +1,5 @@
 import {newGame,serialize} from '../sim/state.mjs';
+import {validLook} from '../sim/appearances.mjs';
 import {stateHash} from '../sim/hash.mjs';
 import {tick} from '../sim/tick.mjs';
 import {issue,explain} from '../sim/commands.mjs';
@@ -211,18 +212,20 @@ function change(field,v){
   if(field==='cargo'||field==='dest')u.purchase='';
   render();
 }
-function act(id){
+function act(id,initial=''){
   if(!id)return;
   if(id==='outfits'){
     const b=s&&chosen(s,u);
     setSpeed(0);studio?.hide();hideTip();
     let changed=false;
-    wardrobe({start:b?.look||'rose',band:b?.name||'',
+    wardrobe({start:b?.look||initial||'rose',band:b?.name||'',
       apply:b&&!s.result?look=>{
         const result=execute({type:'SetLook',bandId:b.id,look});
         if(result.ok){changed=true;toast(b.name+(look?' · Model assigned.':' · Standard kit restored.'))}
       }:undefined,
       leave(){
+        // Keep a direct model link from reopening on every campaign reload.
+        if(initial)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
         if(!changed&&b)render();
         document.querySelector((b?'#overlay':'#main')+' [data-do="outfits"]')?.focus({preventScroll:true});
       }
@@ -377,3 +380,9 @@ window.__OWB_3D__=Object.freeze({
   explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&oneDay()
 });
 applyPrefs();saved();render();
+function openModelLink(){
+  const look=location.hash.slice(1);
+  if(!s&&!u.modal&&validLook(look))act('outfits',look);
+}
+window.addEventListener('hashchange',openModelLink);
+openModelLink();

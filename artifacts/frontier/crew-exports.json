@@ -92,12 +92,12 @@
     {
       "file": "rose.glb",
       "name": "Rose Assaultron",
-      "vertices": 274342,
-      "triangles": 278530,
+      "vertices": 293046,
+      "triangles": 296634,
       "joints": 22,
       "materials": 9,
-      "bytes": 20093808,
-      "sha256": "b6fa00412c15eddf39812c0784cd98014b9dfa1e7ede0afe064093a482774a11",
+      "bytes": 21424200,
+      "sha256": "47be5d3f9bc526bfdbd5c37b9b182e85b06ed917905d0ec33ef568a0eda39ca8",
       "counts": {
         "errors": 0,
         "warnings": 0,
@@ -108,7 +108,7 @@
         {
           "app": "Blender 4.3",
           "bones": 22,
-          "triangles": 278530,
+          "triangles": 296634,
           "images": 4,
           "materials": 9,
           "clips": [
@@ -121,7 +121,7 @@
         {
           "app": "Blender 5.3",
           "bones": 22,
-          "triangles": 278530,
+          "triangles": 296634,
           "images": 4,
           "materials": 9,
           "clips": [

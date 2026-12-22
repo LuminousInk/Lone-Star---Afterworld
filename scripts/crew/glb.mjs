@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 const types=new Map([[Float32Array,5126],[Uint32Array,5125],[Uint16Array,5123],[Uint8Array,5121]]);
 const width={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16};
 const le=(...ns)=>{const b=Buffer.alloc(ns.length*4);ns.forEach((n,i)=>b.writeUInt32LE(n,i*4));return b};
-function packer(name){
+export function packer(name){
   const json={asset:{version:'2.0',generator:'Texas • Field crew'},scenes:[{name,nodes:[]}],scene:0,
     nodes:[],meshes:[],materials:[],skins:[],animations:[],textures:[],images:[],accessors:[],bufferViews:[],buffers:[]};
   const parts=[];let pos=0;
@@ -114,7 +114,7 @@ function geometry(q,pack,material){
   return {attributes,indices:pack.access(idx,'SCALAR',{target:34963}),material};
 }
 const meters=p=>p.toArray().map(x=>x*.01);
-function animation(pack,model,bones,name,duration,walking){
+export function animation(pack,model,bones,name,duration,walking){
   const n=Math.ceil(duration*30),channels=[],samplers=[];
   const times=Float32Array.from({length:n+1},(_,i)=>duration*i/n);
   const input=pack.access(times,'SCALAR',{bounds:true});
@@ -138,9 +138,8 @@ function animation(pack,model,bones,name,duration,walking){
   }
   pack.json.animations.push({channels,samplers,name});
 }
-export async function exportFigure(model,file){
-  const pack=packer(model.name),{json}=pack;
-  model.userData.pose(0,0);ambient(model);
+export function bind(model,pack){
+  const {json}=pack;
   const bones=[];
   model.traverse(o=>{if(o.userData.pivot)bones.push(o)});
   assert.ok(bones.length>10&&bones.length<255);
@@ -154,6 +153,12 @@ export async function exportFigure(model,file){
   }
   json.skins.push({name:model.name+' • rig',skeleton:0,joints:bones.map((b,i)=>i),
     inverseBindMatrices:pack.access(Float32Array.from(inverse),'MAT4')});
+  return bones;
+}
+export async function exportFigure(model,file){
+  const pack=packer(model.name),{json}=pack;
+  model.userData.pose(0,0);ambient(model);
+  const bones=bind(model,pack);
   const tiles={};
   for(const name of ['iron','cloth']){
     const {normal,paint}=surfaceTile(name);

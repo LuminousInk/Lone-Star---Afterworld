@@ -97,3 +97,17 @@ dialog.wardrobe [hidden]{display:none}
 @media(max-width:359px) and (orientation:portrait){
   .wardrobe .ward-view button{min-width:32px;padding-inline:5px;font-size:13px}
 }
+.ward-print{position:fixed;inset:0;margin:auto;border:1px solid var(--line);background:var(--ink);color:var(--type);padding:0;
+  max-width:100%;max-height:100%;overflow:hidden;text-align:center}
+.ward-print[open]{display:flex;flex-direction:column;align-items:center}
+.ward-print::backdrop{background:#050806f2}
+.ward-print span{padding:40px 18px}
+.ward-print img{display:block;max-width:100%;max-height:calc(100dvh - 78px);object-fit:contain;user-select:auto;-webkit-touch-callout:default}
+.ward-print footer{display:flex;gap:8px;align-items:center;justify-content:center;padding:9px 10px max(9px,env(safe-area-inset-bottom))}
+.ward-print small{color:var(--light);font:500 12px ibm-plex-mono,monospace;margin-right:12px}
+.ward-print a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:5px 10px;border:1px solid var(--g);
+  color:var(--g);font:600 16px/1 barlow-condensed,sans-serif;text-decoration:none;text-transform:uppercase}
+.ward-print a:first-of-type{color:#211a10;background:var(--g)}
+.ward-print a:focus-visible{outline:2px solid var(--type);outline-offset:1px}
+@media(max-width:544px){.ward-print small{display:none}.ward-print footer{padding-inline:5px;gap:6px}
+  .ward-print a{padding:4px 9px;font-size:15px}.ward-print img{max-height:calc(100dvh - 65px - env(safe-area-inset-bottom))}}
