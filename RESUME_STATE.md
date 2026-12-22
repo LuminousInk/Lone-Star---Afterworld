@@ -77,9 +77,9 @@ The owner supplied `https://github.com/LuminousInk/Lone-Star---Afterworld` and e
 - Calibrated defenses at mobilization, trade timing, routes to the opposing seat and attribution for last-town losses. All 63 simulation tests passed. The 25-seed original gate, 78 starts covering all playable governments twice and an independent 250-seed check also passed. Four extended starts reached the leadership decision at day 365.
 - See `artifacts/sim-sweep-50.json`, `artifacts/sim-sweep-25.json`, `artifacts/sim-sweep-78-all.json` and `artifacts/phases/p6/` for the method, per-campaign data, holdout and tests. Tag `p6-balanced`. P7 will rebuild the final HTML from the tuned source before its clean-directory playthrough.
 
-## P7 · isolated game verified
+## P7 · initial verified build
 
-- Built `dist/owb-texas-3d.html` from the tuned simulation. The 4,071,259-byte release has SHA-256 `19f3c6880c3d81c4a800f5fa428f5102b827e3c779b23baf3f5eacbea6aa696d`. Fixed the rotated compass bounds, modeled a wheeled water truck and covered freight bed, and added the field log's battle and council records.
+- Built `dist/owb-texas-3d.html` from the tuned simulation. The 4,071,259-byte baseline has SHA-256 `19f3c6880c3d81c4a800f5fa428f5102b827e3c779b23baf3f5eacbea6aa696d`. Fixed the rotated compass bounds, modeled a wheeled water truck and covered freight bed, and added the field log's battle and council records.
 - Chrome for Testing opened a clean temporary folder over file:// with no network. The checks covered 56 screen states, 1,805 visible control instances, 24 screenshots including the six required images, a minimum 7.07 to 1 palette ratio and no overflow, console errors, shader errors, warnings or external requests. The separate layout suite passed 284 fixtures. All 67 tests passed.
 - The Dallas UI run matched the simulator at 49 checkpoints. The day 9 save restored as `ca0d9ed475b601d2` with an active convoy and a pending three-way Custom. The day 50 Republic ended at `785fca6ccbec0a68`. Six imported checkpoints covered both sides of the ultimatum, both military victories, Austin's defeat and Eden's day 365 victory. In a second, storage-denied profile all recoveries matched `1a1e716c0c1ba5bd`.
 - The standalone release checker independently replayed all browser orders and 18,250 annual simulation days and confirmed the verdict and year-end hashes. See [P7 methods](artifacts/phases/p7/README.md), [browser report](artifacts/gate3/report.json), [test output](artifacts/phases/p7/tests.txt) and [balance report](artifacts/sim-sweep-50.json).
@@ -87,7 +87,7 @@ The owner supplied `https://github.com/LuminousInk/Lone-Star---Afterworld` and e
 
 ### P7 · roster and restoration replay
 
-Repeated all 39 starts on the final HTML, including the opening decision and persistent policy for every additional government. The 326 browser screens had no overflow, errors, warnings or external requests. All post-decision hashes matched P5. A separate campaign using the Eden register entry, journey controls, construction and research reached Paradise on day 39, with all five stage hashes unchanged. The two reports under `artifacts/phases/p7/` contain the tested HTML digest.
+Repeated all 39 starts on the baseline HTML, including the opening decision and persistent policy for every additional government. The 326 browser screens had no overflow, errors, warnings or external requests. All post-decision hashes matched P5. A separate campaign using the Eden register entry, journey controls, construction and research reached Paradise on day 39, with all five stage hashes unchanged. The two reports under `artifacts/phases/p7/` contain the tested HTML digest.
 
 A second pass across the 39 starts used seeds at the high and low ends of the 32-bit range. For each start, a continuous campaign matched a second one restored every morning. The 9,338 successful portable restores included 395 pending councils and 7,203 states with a band traveling. See [the save stress test](artifacts/phases/p7/portable.json).
 
@@ -95,4 +95,11 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The [tabletop recording](artifacts/phases/p7/flight.json) used the release HTML with a stepped animation clock and no interface overlay. Its 419 captured frames cover the state, Dallas, the Iron Spur miniature, Waco, convoy delivery and restored Eden. All 419 frames decoded, with no blank frames.
 - The implementation branch and its phase tags are preserved in a portable Git bundle. A separate release checkout omits the two supplied briefs and replaces the local machine author address. A restore rehearsal compared tracked objects and the source ZIP, installed build dependencies from the local npm cache, replayed the recorded campaigns and rebuilt a byte-identical HTML.
-- Local verification tags are `p7-release-verified` and `m2-3d-playable-verified`. GitHub receipt is separate and requires access to the named repository through the connector.
+- The initial release remains available as `p7-baseline-verified`. GitHub receipt is separate and requires access to the named repository through the connector.
+
+## P7 · revised tabletop and clean-directory replay
+
+- The current `dist/owb-texas-3d.html` is 4,101,508 bytes, SHA-256 `9dd69628a65703bbbe419348a96cd88a42702ea00dddd7b1e288d8d4df16f3eb`. It includes live truck suspension, highway alignment, landmark and vegetation changes, faction-colored uniforms and shoulder patches, level-marked Custom ribbons and 11 extended headgear designs. The simulation is unchanged from P6.
+- The [roster check](artifacts/phases/p7/models/report.json) rendered all 78 starting bands and two day 143 uniforms. Each initial render had a distinct image hash. All 73 tests and 284 layout fixtures passed. The [portable tests](artifacts/phases/p7/portable.json) repeated all 9,338 restores with identical final results.
+- The [clean-directory report](artifacts/gate3/report.json) covers the revised file. Chrome for Testing opened only the HTML, offline at 1366 × 768. It checked 56 screens, 1,805 visible control instances, 13 palette pairs, 49 Dallas state checkpoints and six imported endgame positions. It saved 24 PNGs, including all six required pictures. No overflow, errors, warnings, shader failures or external requests. Lowest palette contrast was 7.07 to 1.
+- The day 9 convoy and Custom choice restored with the same `ca0d9ed475b601d2` hash through all three paths. The Republic victory was `785fca6ccbec0a68` on day 50. The separate storage-denied browser restored `1a1e716c0c1ba5bd` and rejected a damaged save without changing the active campaign.
