@@ -1,0 +1,227 @@
+{
+  "engine": "141.0.7390.54",
+  "transport": "file:",
+  "frames": [
+    {
+      "name": "shrouded",
+      "frames": 4,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 36,
+      "triangles": 159640,
+      "geometries": 15,
+      "textures": 9,
+      "camera": {
+        "distance": 4.6,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 14,
+      "programsOK": true,
+      "pieces": 3,
+      "models": {
+        "objects": 3,
+        "arcs": 0,
+        "alarms": 0,
+        "closeups": 0,
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "iron-spur",
+      "frames": 11,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 36,
+      "triangles": 303328,
+      "geometries": 21,
+      "textures": 10,
+      "camera": {
+        "distance": 0.6106411745885489,
+        "pitch": 21.00482086156804,
+        "yaw": 0.6298987619070713
+      },
+      "shaders": 17,
+      "programsOK": true,
+      "pieces": 3,
+      "models": {
+        "objects": 3,
+        "arcs": 0,
+        "alarms": 0,
+        "closeups": 2,
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1,
+      "pixels": {
+        "width": 1366,
+        "height": 768,
+        "colors": 18358
+      }
+    },
+    {
+      "name": "march",
+      "frames": 16,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 38,
+      "triangles": 160408,
+      "geometries": 23,
+      "textures": 10,
+      "camera": {
+        "distance": 4.6,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 18,
+      "programsOK": true,
+      "pieces": 3,
+      "models": {
+        "objects": 3,
+        "arcs": 1,
+        "alarms": 0,
+        "closeups": 0,
+        "moving": 1,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "convoy",
+      "frames": 26,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 39,
+      "triangles": 161300,
+      "geometries": 20,
+      "textures": 10,
+      "camera": {
+        "distance": 4.6,
+        "pitch": 51,
+        "yaw": 0
+      },
+      "shaders": 18,
+      "programsOK": true,
+      "pieces": 4,
+      "models": {
+        "objects": 4,
+        "arcs": 1,
+        "alarms": 0,
+        "closeups": 0,
+        "moving": 1,
+        "trucks": 1
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "vault-of-eden",
+      "frames": 29,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 38,
+      "triangles": 335052,
+      "geometries": 22,
+      "textures": 12,
+      "camera": {
+        "distance": 2.35,
+        "pitch": 43,
+        "yaw": 0
+      },
+      "shaders": 19,
+      "programsOK": true,
+      "pieces": 4,
+      "models": {
+        "objects": 4,
+        "arcs": 0,
+        "alarms": 0,
+        "closeups": 2,
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 0,
+      "pixels": {
+        "width": 1366,
+        "height": 768,
+        "colors": 32097
+      }
+    },
+    {
+      "name": "restored-eden-fixture",
+      "frames": 37,
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 40,
+      "triangles": 338028,
+      "geometries": 22,
+      "textures": 12,
+      "camera": {
+        "distance": 2.35,
+        "pitch": 43,
+        "yaw": 0
+      },
+      "shaders": 19,
+      "programsOK": true,
+      "pieces": 11,
+      "models": {
+        "objects": 11,
+        "arcs": 0,
+        "alarms": 0,
+        "closeups": 2,
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 4,
+      "pixels": {
+        "width": 1366,
+        "height": 768,
+        "colors": 36677
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "raycasts": [
+    {
+      "region": "waco",
+      "band": null
+    },
+    {
+      "region": "dallas",
+      "band": "tex_bos-1"
+    },
+    {
+      "region": "dallas",
+      "band": "tex_bos-1"
+    },
+    {
+      "region": "dallas",
+      "band": "tex_bos-1"
+    }
+  ],
+  "anchors": 42,
+  "vision": [
+    0,
+    1
+  ]
+}
