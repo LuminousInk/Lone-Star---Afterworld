@@ -117,6 +117,20 @@ export function intercept(s,b,o){
 export function price(f,k){
   return U(Math.ceil(GEAR[k].price*(law(f,'market')?.8:1)));
 }
+export function marketQuote(f,t,goods,purchase){
+  const market=t.market;
+  if(purchase){
+    const unit=price(f,purchase),quantity=Math.min(market[purchase],div(goods.caps,unit));
+    return {quantity,cost:quantity*unit,revenue:0};
+  }
+  if(goods.caps)return {quantity:0,cost:goods.caps,revenue:0};
+  const value=goods.rations+goods.water+goods.ammo*20;
+  // Only a full load earns the full contract fee. A nearly lost shipment
+  // cannot earn the same revenue as a caravan that arrived intact.
+  const premium=U(14+(knows(f,'convoys')?12:0)+(law(f,'market')?8:0));
+  const revenue=Math.min(market.caps,div(value,2)+div(premium*Math.min(value,100),100));
+  return {quantity:0,cost:0,revenue};
+}
 export function unload(s,b,o){
   const loc=b.regionId,f=s.factions[b.factionId],t=townAt(s,loc);
   if(o.returning){
@@ -126,18 +140,22 @@ export function unload(s,b,o){
     pride(s,b,27,'trade');return;
   }
   if(t&&t.owner!==f.id&&REGIONS[loc].node&&!f.wars.includes(t.owner)){
-    const amount=o.purchase?div(o.cargo.caps,price(f,o.purchase)):0;
-    if(amount){
-      const cost=amount*price(f,o.purchase);o.cargo.caps-=cost;t.stock.caps+=cost;
-      o.cargo[o.purchase]+=amount;
+    const {quantity:amount,cost,revenue}=marketQuote(f,t,o.cargo,o.purchase);
+    if(amount)goodsMove(t.market,o.cargo,o.purchase,amount);
+    goodsMove(o.cargo,t.market,'caps',cost);
+    if(revenue){
+      for(const k of ['rations','water','ammo'])goodsMove(o.cargo,t.stock,k,o.cargo[k]);
+      goodsMove(t.market,o.cargo,'caps',revenue);
     }
-    const value=o.cargo.rations+o.cargo.water+o.cargo.ammo*20;
-    for(const k of ['rations','water','ammo'])goodsMove(o.cargo,t.stock,k,o.cargo[k]);
-    const revenue=U(14+(knows(f,'convoys')?12:0)+(law(f,'market')?8:0))+div(value,2);
-    o.cargo.caps+=revenue;
-    f.relations[t.owner]=Math.min(100,(f.relations[t.owner]||0)+25);
-    f.stats.trades++;f.renown+=4;
-    log(s,f.id,sites(loc)+' traded '+div(revenue,10)+' caps'+(amount?' and '+amount+' '+GEAR[o.purchase].name:'')+'. Returning home.','trade',loc);
+    if(cost||revenue){
+      f.relations[t.owner]=Math.min(100,(f.relations[t.owner]||0)+25);
+      f.stats.trades++;f.renown+=4;
+      const summary=amount?'bought '+amount+' '+GEAR[o.purchase].name+' for '+div(cost,10)+' caps':
+        cost?'delivered a gift of '+div(cost,10)+' caps':'earned '+div(revenue,10)+' caps';
+      log(s,f.id,sites(loc)+' · '+summary+'. Reputation +25. Returning home.','trade',loc);
+    }else log(s,f.id,sites(loc)+' · No exchange possible. Remaining cargo is returning.','trade',loc);
+  }else if(t&&t.owner!==f.id){
+    log(s,f.id,'The road to '+sites(loc)+' closed. The caravan is bringing its cargo home.','danger',loc);
   }else{
     const store=assetsAt(s,loc,f.id);
     // Collect cached equipment and scrap before dropping outbound supplies.

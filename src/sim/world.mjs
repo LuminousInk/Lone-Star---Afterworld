@@ -23,7 +23,11 @@ export function createBand(s,id,origin,loc,[name,norm1,norm2,pop,trait,kit,leade
   s.bands.push(b); return b;
 }
 export function addTown(s,owner,regionId,stock=inventory([18,18,4,4])){
-  const town={regionId,owner,stock,buildings:[],queue:null,guard:65,damage:0,growth:0};
+  // Civilian traders hold a separate, finite inventory. A charter or a
+  // military occupation cannot make the same equipment appear twice.
+  const market=NODES[regionId]?inventory([0,0,0,regionId==='abilene'?320:205],
+    [32,regionId==='dallas'?16:9,regionId==='san_antonio'?6:3,regionId==='abilene'?17:7,60,45,25]):null;
+  const town={regionId,owner,stock,market,buildings:[],queue:null,guard:65,damage:0,growth:0};
   s.towns.push(town);return town;
 }
 export const moodAvg=(a,key)=>a.length?div(a.reduce((v,b)=>v+(key==='motivation'?b.motivation:b.needs[key]),0),a.length):0;

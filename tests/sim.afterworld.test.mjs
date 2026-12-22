@@ -197,3 +197,18 @@ test('starting needs reflect the seed, equipment and seat. Luxury effects follow
   assert.ok(unity.b.loyalty>b.loyalty&&unity.b.privilege<b.privilege);
   b.privilege=-95;sustain(s,b);assert.equal(b.privilege,-92);
 });
+
+test('trade payments and purchases debit a physical market. An exhausted vendor cannot sell again',()=>{
+  const {s,t,travel,b}=setup('lon_star');
+  travel('Move','worth');travel('Move','dallas');travel('Move','abilene');
+  for(const a of Object.values(s.regions))a.threat=0;
+  const shop=townAt(s,'dallas').market;
+  shop.powerArmor=1;
+  const caps=shop.caps+t.stock.caps,armor=shop.powerArmor+t.stock.powerArmor;
+  travel('Convoy','dallas',{item:'caps',amount:52,purchase:'powerArmor'});
+  assert.equal(shop.powerArmor,0);assert.equal(t.stock.powerArmor,armor);
+  assert.equal(shop.caps+t.stock.caps,caps);
+  assert.match(explain(s,{type:'Convoy',bandId:b.id,targetRegionId:'dallas',item:'caps',amount:52,purchase:'powerArmor'}),/sold out/);
+  travel('Convoy','dallas',{item:'water',amount:10});
+  assert.equal(shop.caps+t.stock.caps,caps);
+});

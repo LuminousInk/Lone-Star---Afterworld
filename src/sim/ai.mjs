@@ -64,7 +64,11 @@ function expedition(s,b,f,act,home,auto){
   if(!field&&b.health<800)return;
   if(!field&&s.day>=14&&known.length){
     const peace=known.find(k=>!f.wars.includes(townAt(s,k).owner)&&(f.relations[townAt(s,k).owner]||0)<25);
-    if(peace&&home.stock.caps>U(40)&&go('Convoy',peace,{item:'caps',amount:24,purchase:'laserRifles'}))return;
+    if(peace&&home.stock.caps>U(40)){
+      const market=townAt(s,peace).market;
+      const purchase=['laserRifles','powerArmor','medStims','fuel'].find(k=>market[k]);
+      if(go('Convoy',peace,{item:'caps',amount:24,purchase}))return;
+    }
     const ready=known.find(k=>(f.relations[townAt(s,k).owner]||0)>=25&&!f.wars.includes(townAt(s,k).owner));
     if(willing&&ready&&knows(f,'convoys')&&home.stock.caps>U(60)&&go('Move',ready))return;
   }

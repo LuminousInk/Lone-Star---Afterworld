@@ -110,8 +110,10 @@ export function explain(s,c,id=s.player){
   if(!['caps','rations','water','ammo'].includes(c.item)||!Number.isSafeInteger(c.amount)||c.amount<1||c.amount>500)return 'Load 1–500 units.';
   if(t.stock[c.item]<c.amount*(c.item==='ammo'?1:10))return 'Insufficient cargo in this settlement.';
   if(to&&to.owner!==id&&(isEnemy(f,to.owner)||!NODES[dest]))return 'No open market at this settlement.';
+  if(to&&to.owner!==id&&c.item!=='caps'&&!to.market.caps)return 'This market has run out of caps.';
   if(c.purchase){
     if(!GEAR_KEYS.includes(c.purchase)||c.item!=='caps'||!to||to.owner===id||!NODES[dest])return 'Buy equipment with caps at another trade node.';
+    if(!to.market[c.purchase])return 'This market has sold out. Choose another item.';
     if(U(c.amount)<price(f,c.purchase))return 'Increase caps to cover at least one item.';
   }
   return '';
