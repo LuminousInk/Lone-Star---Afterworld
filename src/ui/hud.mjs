@@ -117,9 +117,9 @@ export function hud(s,u){
   <aside class="hud-right">${sector(s,u,b)}</aside>
   <div class="map-tools">
     <button class="square north" data-do="north" aria-label="Reset north" ${hint('Reset north · Shift-drag to orbit · V for diorama view')}>
-      <svg viewBox="0 0 32 32" id="north-needle" aria-hidden="true">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-opacity=".55"/>
-        <path d="M16 2 22 21 16 17 10 21Z" fill="currentColor"/><path d="M16 19 21 22 16 30 11 22Z" fill="currentColor" opacity=".45"/>
+        <g id="north-needle" style="transform-origin:16px 16px"><path d="M16 2 22 21 16 17 10 21Z" fill="currentColor"/><path d="M16 19 21 22 16 30 11 22Z" fill="currentColor" opacity=".45"/></g>
       </svg>
     </button>
     ${iconBtn('home','target','Center capital · Home')}${iconBtn('photo','camera','Diorama view · V')}${iconBtn('overview','expand','Texas overview · M')}${iconBtn('political','layers','Toggle political overlay','aria-pressed="'+u.political+'"')}${iconBtn('zoomIn','plus','Zoom in')}${iconBtn('zoomOut','minus','Zoom out')}
