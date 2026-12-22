@@ -121,3 +121,20 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
   }
   return {close:finish,stats:()=>view?.stats()};
 }
+
+// A direct model link opens the same viewer as the band inspector. The
+// assignment only changes when the player explicitly accepts an outfit.
+export function chooseModel(b,initial,{execute,render,toast,locked}){
+  let changed=false;
+  wardrobe({start:b?.look||initial||'rose',band:b?.name||'',
+    apply:b&&!locked?look=>{
+      const result=execute({type:'SetLook',bandId:b.id,look});
+      if(result.ok){changed=true;toast(b.name+(look?' · Model assigned.':' · Standard kit restored.'))}
+    }:undefined,
+    leave(){
+      if(initial)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+      if(!changed&&b)render();
+      document.querySelector((b?'#overlay':'#main')+' [data-do="outfits"]')?.focus({preventScroll:true});
+    }
+  });
+}

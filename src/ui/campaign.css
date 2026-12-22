@@ -139,3 +139,29 @@
 @media(max-width:760px){
  .utility .browse-models{padding-inline:9px;font-size:14px}
 }
+/* Trade nodes link to the next known road and the actual charter ledger. */
+.hub-list{display:grid;gap:2px}
+.hub-list button{display:flex;align-items:center;gap:7px;min-height:34px;padding:4px 0;
+ border-block:1px solid transparent;border-bottom-color:var(--rule);font-size:16px}
+.hub-list b{margin-left:auto;font:500 12px var(--mono);color:var(--lit)}
+.hub-list .ico{width:15px;color:var(--accent)}
+.hub-list button:hover{border-block-color:var(--accent);color:var(--accent)}
+.panel.trade-plan{width:min(785px,96vw)}
+.trade-plan .panel-head h2{font-size:26px}
+.trade-plan .route-track{display:flex;gap:10px;align-items:center;padding:8px 10px;margin:5px 0 12px;
+ font-size:17px;border-left:2px solid var(--accent);background:rgba(var(--accent-rgb),.06)}
+.trade-plan .info-line{gap:13px}
+.trade-plan .info-line b{text-align:right}
+.trade-plan .button-row{flex-wrap:wrap}
+.trade-plan .panel-body p{font-size:18px;margin:18px 0 20px}
+@media(max-width:1024px),(max-height:666px){
+ .hub-list button{min-height:42px}
+ .trade-plan .panel-head{flex-wrap:wrap}
+ .trade-plan .panel-head h2{font-size:21px}
+ .trade-plan .panel-head .kicker{letter-spacing:0}
+ .trade-plan .panel-body p{font-size:16px}
+}
+@media(max-width:560px){
+ .hub-list b{font-size:11px;text-align:right}
+ .trade-plan .panel-tools select{width:158px}
+}

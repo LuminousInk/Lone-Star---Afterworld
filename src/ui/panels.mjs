@@ -1,3 +1,4 @@
+import {tradeList,nodePanel} from './trade-node.mjs';
 import {council} from './council.mjs';
 import {field} from './field.mjs';
 import {fieldAt} from '../sim/field.mjs';
@@ -9,7 +10,7 @@ import {catalog,archive} from './catalog.mjs';
 import {shell,tabs,line,cargoList,focusBand,townSwitch} from './panel-parts.mjs';
 import {inspect,model} from './inspector.mjs';
 import {icon,crest} from './icons.mjs';
-import {ORIGINS,REGIONS,REGION_IDS,NODES,sites,factionName} from '../sim/canon_texas.mjs';
+import {ORIGINS,REGIONS,REGION_IDS,sites,factionName} from '../sim/canon_texas.mjs';
 import {inventory,STOCK,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,RES,level,law,fmt,div,makeSlot} from '../sim/constants.mjs';
 import {capital,explored,townAt,bandsOf,assetsAt,routesFrom,unity,leaders} from '../sim/world.mjs';
 import {legalOpinion,demand} from '../sim/bands.mjs';
@@ -175,7 +176,7 @@ function journey(s,u,explore=false){
         <label class="check"><input type="checkbox" data-field="abandon" ${u.abandon?'checked':''}>Evacuate and give up ${sites(origin)}</label>
         ${u.abandon&&f.capital===origin?'<p class="accent">The capital moves with this band.</p>':'<label class="check"><input type="checkbox" data-field="relocate" '+(u.relocate?'checked':'')+'>Move the capital here</label>'}`:
         `<div class="form-pair"><label>Cargo${choice('cargo',['water','rations','ammo','caps','scrap'].map(k=>[k,resLabel(k)]),cargo,'Cargo')}</label>
-        <label>Amount${choice('amount',[1,3,5,10,15,20,25,30,40,50,75,100].map(n=>[String(n),String(n)]),String(amount),'Amount')}</label></div>
+        <label>Amount${choice('amount',[...new Set([1,3,5,10,15,20,25,30,40,50,75,100,amount])].sort((a,b)=>a-b).map(n=>[String(n),String(n)]),String(amount),'Amount')}</label></div>
         ${market&&cargo==='caps'?'<label>Buy at market'+choice('purchase',[['','Send as a gift'],...GEAR_KEYS.map(k=>[k,GEAR[k].name+' · '+fmt(price(f,k))+' caps · '+to.market[k]+' left'])],u.purchase||'','Buy at market')+'</label>':''}
         <p>${market?(trade||'Scrap can go to one of your settlements or a field cache.'):to?'Deliver cargo to the settlement, then return home.':'Drop the supplies into this cache, then return to '+sites(origin)+'.'}</p>
         ${dest&&!to?'<label class="check"><input type="checkbox" data-field="leaveCache" '+(u.leaveCache!==false?'checked':'')+'>Leave existing supplies here for other crews</label>':''}`}
@@ -231,11 +232,8 @@ function goals(s,u){
       <small>Leadership rewards trade nodes, towns, survivors, morale, exploration, research and renown. Losing all settlements or all bands ends your campaign.</small>
     </div><div>
       ${sub('Major trade nodes')}
-      ${Object.entries(NODES).map(([id,name])=>{
-        const known=f.seen.includes(id),t=townAt(s,id);
-        return line(name,a.nodes.includes(id)?'<span class="good">'+(t.owner===f.id?'Held':'Charter')+'</span>':known?esc(ORIGINS[t.owner]?.short||'Local'):'Unknown');
-      }).join('')}
-      <p>Send a convoy to a foreign market for 25 reputation. Research Chartered Brahmin Convoys, visit the node and sign a charter there.</p>
+      ${tradeList(s,u)}
+      <p>Choose a market to plan a survey or a trade convoy. A charter needs 25 reputation, research and a delegation in town.</p>
       ${sub('Dominion')}
       <p>${!d.active?'Expect an ultimatum from '+rival.name+' between days 90 and 150.':d.tribute?'Paying tribute. The next 20 caps are due on day '+d.next+'. Renounce tribute before uniting the nodes.':'War with '+rival.name+'. Hold '+sites(rival.home)+' to prevail.'}</p>
       ${d.tribute?command(s,{type:'Resist'},'Renounce tribute','flag','danger'):line('Your leadership',leaders(s).find(x=>x.id===s.player)?.score||0)}
@@ -325,7 +323,7 @@ function credits(){
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){
-  const pages={eden,council,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
+  const pages={eden,node:nodePanel,council,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
     attack:battle,goals,log:journal,crisis,ending,settings,save:savePanel,load:savePanel,help,credits};
   return pages[u.modal]?.(s,u)||'';
 }

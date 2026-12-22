@@ -6,7 +6,8 @@ import {issue,explain} from '../sim/commands.mjs';
 import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
 import {reports} from './reports.mjs';
 import {revealNation,filterNations} from './catalog.mjs';
-import {wardrobe} from './wardrobe.mjs';
+import {chooseModel} from './wardrobe.mjs';
+import {planNode} from './trade-node.mjs';
 import {inspection} from '../render/inspection.mjs';
 import {workOrder} from '../sim/field.mjs';
 import {portraitStudio} from '../render/figures/studio.mjs';
@@ -65,11 +66,11 @@ function close(force=false){
   else{u.modal='';modalHistory=[]}
   render();
 }
-function open(name,remember=false){
+function open(name,remember=false,tab=''){
   if(s?.crisis&&name!=='crisis')return;
   if(remember&&u.modal)modalHistory.push({modal:u.modal,tab:u.tab,page:u.page});
   else modalHistory=[];
-  setSpeed(0);u.modal=name;u.tab='';u.page=0;
+  setSpeed(0);u.modal=name;u.tab=tab;u.page=0;
   if(name==='workshop')u.town=currentTown(s,u)?.regionId;
   if(name==='archive')u.file='';
   if(name==='nations'){
@@ -196,7 +197,7 @@ function execute(cmd){
   if(workOrder(cmd)||['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
     const b=bandById(s,cmd.bandId);
     u.modal='';u.tray='';modalHistory=[];audio('march');
-    if(b){u.region=b.order.targetRegionId;toast(cmd.type+' ordered. Press Space to run time or choose Next day.')}
+    if(b){u.region=b.order.targetRegionId;toast(cmd.type+(compactDisplay()?' ordered. Tap ▶ or Next day.':' ordered. Press Space to run time or choose Next day.'))}
   }else if(cmd.type==='CrisisChoice'){
     u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
   }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('chime')}
@@ -221,20 +222,7 @@ function act(id,initial=''){
   if(id==='outfits'){
     const b=s&&chosen(s,u);
     setSpeed(0);studio?.hide();hideTip();
-    let changed=false;
-    wardrobe({start:b?.look||initial||'rose',band:b?.name||'',
-      apply:b&&!s.result?look=>{
-        const result=execute({type:'SetLook',bandId:b.id,look});
-        if(result.ok){changed=true;toast(b.name+(look?' · Model assigned.':' · Standard kit restored.'))}
-      }:undefined,
-      leave(){
-        // Keep a direct model link from reopening on every campaign reload.
-        if(initial)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
-        if(!changed&&b)render();
-        document.querySelector((b?'#overlay':'#main')+' [data-do="outfits"]')?.focus({preventScroll:true});
-      }
-    });
-    return;
+    chooseModel(b,initial,{execute,render,toast,locked:!!s?.result});return;
   }
   if(id==='begin'){
     if(started)return;
@@ -277,6 +265,8 @@ function act(id,initial=''){
   }
   if(id==='older'||id==='newer'){u.page+=id==='older'?1:-1;render();return}
   if(!s)return;
+  if(id.startsWith('node:')){u.node=id.slice(5);open('node',true);return}
+  if(id.startsWith('plan:')){planNode(id.slice(5),s,u,open);return}
   if(id==='fold'||id.startsWith('tray:')){
     const next=id.slice(5);u.tray=u.tray===next?'':next;setSpeed(0);render();return;
   }

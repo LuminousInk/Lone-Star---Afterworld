@@ -5,7 +5,7 @@ import {GEAR_KEYS,CUSTOMS,inventory} from '../src/sim/constants.mjs';
 import {proposals} from '../src/sim/pledges.mjs';
 import {FIELD} from '../src/sim/field.mjs';
 import {fieldDesign} from '../src/sim/ideas.mjs';
-import {REGIONS,REGION_IDS,FACTIONS} from '../src/sim/canon_texas.mjs';
+import {REGIONS,REGION_IDS,FACTIONS,NODES} from '../src/sim/canon_texas.mjs';
 import {EVENTS,crisisFor} from '../src/sim/crises.mjs';
 import {bandsOf,capital,createBand,leaders} from '../src/sim/world.mjs';
 import {hud} from '../src/ui/hud.mjs';
@@ -115,5 +115,28 @@ for(const theme of ['amber','green','contrast']){
       document.body.dataset.theme=theme;draw(s,'log',{tab});
     });
   }
+}
+for(const origin of FACTIONS)add('Objectives '+origin,()=>{
+  const s=newGame(2077,origin);
+  s.day=365;s.dominion.active=true;s.dominion.tribute=true;s.dominion.next=392;
+  s.factions[origin].legacy='council';
+  draw(s,'goals');
+});
+for(const node of Object.keys(NODES))for(const phase of ['survey','trade','study','visit','short','signed','local','rival','busy','hostile']){
+  add('Trade '+node+' '+phase,()=>{
+    const s=newGame(2077,'rose'),f=s.factions.rose,b=bandsOf(s)[0],t=s.towns.find(t=>t.regionId===node);
+    if(phase!=='survey')f.seen=[...REGION_IDS];
+    if(phase==='rival')s.factions.lon_star.charters[node]=t.owner;
+    if(phase==='hostile')f.wars.push(t.owner);
+    if(phase==='busy')b.order={type:'Move',targetRegionId:node,daysLeft:2,legDays:3,route:[node]};
+    if(['visit','short','signed','study','local'].includes(phase)){
+      f.relations[t.owner]=31;
+      const tech=f.ideas.find(i=>i.id==='convoys');tech.unlocked=true;tech.researched=phase!=='study';
+      if(phase==='short')capital(s).stock.caps=2;
+      if(phase==='local')b.regionId=node;
+      if(phase==='signed')f.charters[node]=t.owner;
+    }
+    draw(s,'node',{node});
+  });
 }
 window.layout={names:fixtures.map(([n])=>n),load:i=>fixtures[i][1]()};
