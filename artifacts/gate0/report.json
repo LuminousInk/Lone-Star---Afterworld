@@ -1,0 +1,33 @@
+{
+  "node": "v24.22.3",
+  "chromium": "141.0.7390.54",
+  "protocol": "file:",
+  "before": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "clicks": 0,
+    "highlight": [
+      2.5,
+      -1.5
+    ],
+    "glError": 0
+  },
+  "after": {
+    "webgl2": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "clicks": 1,
+    "highlight": [
+      -0.1520345125125739,
+      -0.06631579941753962
+    ],
+    "glError": 0
+  },
+  "pixels": {
+    "width": 1366,
+    "height": 768,
+    "colors": 4640
+  },
+  "errors": [],
+  "requests": [],
+  "warnings": []
+}
