@@ -10,6 +10,14 @@ A single-player strategy game about keeping two survivor bands alive long enough
 
 The desktop layout targets 1366 × 768 at 100% browser zoom. If a work or school browser blocks local files, open the download with a personal browser that permits them. For a WebGL2 warning, check that the browser has hardware acceleration enabled.
 
+![Texas around Dallas on the first morning](artifacts/gate3/dallas.png)
+
+## Look around in 3D
+
+Select a band and press **F** to follow it. Press **V** to hide the interface. Shift-drag to turn and tilt the camera around the miniature. Try this on a water convoy to watch the tanker's wheels move along the road. Press **V** again and **Home** to return to your capital. For a closer look at a band’s field kit, press **B** and select **Inspect miniature**. Drag to rotate or choose **Full**, **Kit** or **Head**.
+
+[See the full state](artifacts/gate3/01-shrouded-texas-3d.png) · [Inspect a miniature](artifacts/gate3/armor-turntable.png) · [Follow a convoy](artifacts/gate3/convoy-on-the-road.png) · [Compare Eden before](artifacts/phases/p5/eden-base.png) and [after restoration](artifacts/phases/p5/paradise.png)
+
 ## Choosing a campaign
 
 Select **All 39 nations** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The campaign has 42 connected regions.
@@ -60,6 +68,8 @@ Nutrition, hydration, shelter, trust, standing, security and medicine affect mot
 - **Defeat the Dominion.** When the ultimatum arrives between days 90 and 150, resist or pay 20 caps every 30 days. The objective panel lets you renounce tribute. Take Fort Stockton after mobilization to stop Shale and CALIX. As Shale, face the coalition in Dallas.
 - **Lead at year end.** If no one has united Texas, the highest leadership score on day 365 wins. Nodes, towns, survivors, morale, discovery, research and renown count. Losing all bands or settlements ends your campaign.
 
+Press **J** to read the field log. **Dispatches** shows the latest reports. **Decisions** records how you answered each council and the effects of your choice. **Battles** shows your last twelve engagements, with the attacker on the left and defender on the right. A target symbol jumps to the site. After a victory or loss, **Review map** keeps the log available.
+
 ## Saves and privacy
 
 Open the disk icon and choose **Export save**. The resulting `.owb-save.json` can be loaded through **Import file** on another computer. Keep a copy before starting a new campaign, moving the HTML or clearing site data. There is one local autosave slot and one manual slot. If a browser denies local storage, both slots work in memory until you close or reload the tab. Use **Save codes** to copy or paste a portable Base64 text version. Export a file before closing. Portable save files are local JSON with a version and a checksum. Keep them private. This version requires the 42-region campaign format.
@@ -75,5 +85,8 @@ Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium e
 - `node scripts/verify-eden.mjs` earns all five restoration stages with regular game controls.
 - `npm run sweep` runs 50 seeded campaigns for a 365-day horizon.
 - `npm run verify` tests a standalone copy of the finished HTML, saving reports and screenshots.
+- `node scripts/verify-portability.mjs` compares a continuous campaign with one exported and restored daily for each of the 39 starts.
+- `node scripts/check-release.mjs` uses Node alone to check the released HTML and PNG checksums. It replays the recorded browser orders, late-game saves and all 50 simulated years without rewriting the reports.
+- `node scripts/capture-tabletop.mjs` is an optional way to record a silent 3D tour. It needs a desktop Chromium executable and FFmpeg with libx264. The script steps the animation clock, captures the game's WebGL canvas and encodes the frames at 24 fps in `.work/tabletop/`. It does not measure real-time performance.
 
 See [RESUME_STATE.md](RESUME_STATE.md) for actual gate results, [SOURCES.md](SOURCES.md) for the Texas field archive, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for asset and software credits.

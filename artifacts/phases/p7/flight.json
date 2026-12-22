@@ -1,0 +1,350 @@
+{
+  "sha256": "19f3c6880c3d81c4a800f5fa428f5102b827e3c779b23baf3f5eacbea6aa696d",
+  "width": 1280,
+  "height": 720,
+  "rate": 24,
+  "scenes": [
+    {
+      "name": "Texas",
+      "frame": 0,
+      "stats": {
+        "frames": 7,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 36,
+        "triangles": 159640,
+        "geometries": 15,
+        "textures": 9,
+        "camera": {
+          "distance": 19.790907501857948,
+          "pitch": 63.991819897865284,
+          "yaw": 0
+        },
+        "shaders": 14,
+        "programsOK": true,
+        "pieces": 3,
+        "models": {
+          "vehicles": [],
+          "objects": 3,
+          "arcs": 0,
+          "alarms": 0,
+          "closeups": 0,
+          "moving": 0,
+          "trucks": 0
+        },
+        "shroud": 1,
+        "eden": -1
+      },
+      "hash": "6a5dbdd515c354f5",
+      "day": 1
+    },
+    {
+      "name": "Dallas",
+      "frame": 46,
+      "stats": {
+        "frames": 53,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 36,
+        "triangles": 159640,
+        "geometries": 15,
+        "textures": 9,
+        "camera": {
+          "distance": 4.93263584766007,
+          "pitch": 51.28449115056554,
+          "yaw": 0
+        },
+        "shaders": 14,
+        "programsOK": true,
+        "pieces": 3,
+        "models": {
+          "vehicles": [],
+          "objects": 3,
+          "arcs": 0,
+          "alarms": 0,
+          "closeups": 0,
+          "moving": 0,
+          "trucks": 0
+        },
+        "shroud": 1,
+        "eden": -1
+      },
+      "hash": "6a5dbdd515c354f5",
+      "day": 1
+    },
+    {
+      "name": "Iron Spur",
+      "frame": 89,
+      "stats": {
+        "frames": 96,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 36,
+        "triangles": 303328,
+        "geometries": 21,
+        "textures": 10,
+        "camera": {
+          "distance": 0.6222083561192877,
+          "pitch": 21.085532037832348,
+          "yaw": 0.6282207003721317
+        },
+        "shaders": 17,
+        "programsOK": true,
+        "pieces": 3,
+        "models": {
+          "vehicles": [],
+          "objects": 3,
+          "arcs": 0,
+          "alarms": 0,
+          "closeups": 2,
+          "moving": 0,
+          "trucks": 0
+        },
+        "shroud": 1,
+        "eden": -1
+      },
+      "hash": "6a5dbdd515c354f5",
+      "day": 1
+    },
+    {
+      "name": "The road south",
+      "frame": 137,
+      "stats": {
+        "frames": 150,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 36,
+        "triangles": 159640,
+        "geometries": 21,
+        "textures": 10,
+        "camera": {
+          "distance": 4.597489338507102,
+          "pitch": 50.98112284559818,
+          "yaw": -0.00033809460956502285
+        },
+        "shaders": 17,
+        "programsOK": true,
+        "pieces": 3,
+        "models": {
+          "vehicles": [],
+          "objects": 3,
+          "arcs": 1,
+          "alarms": 0,
+          "closeups": 0,
+          "moving": 1,
+          "trucks": 0
+        },
+        "shroud": 1,
+        "eden": -1
+      },
+      "hash": "a33c15d463d7f04e",
+      "day": 1
+    },
+    {
+      "name": "Waco Railhead",
+      "frame": 167,
+      "stats": {
+        "frames": 180,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 38,
+        "triangles": 160408,
+        "geometries": 21,
+        "textures": 10,
+        "camera": {
+          "distance": 4.599999759827643,
+          "pitch": 50.99999819419278,
+          "yaw": -3.234246411418687e-08
+        },
+        "shaders": 17,
+        "programsOK": true,
+        "pieces": 4,
+        "models": {
+          "vehicles": [],
+          "objects": 4,
+          "arcs": 0,
+          "alarms": 0,
+          "closeups": 0,
+          "moving": 0,
+          "trucks": 0
+        },
+        "shroud": 0,
+        "eden": -1
+      },
+      "hash": "428e0ae0f83591e8",
+      "day": 3
+    },
+    {
+      "name": "Water convoy",
+      "frame": 245,
+      "stats": {
+        "frames": 258,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 32,
+        "triangles": 164316,
+        "geometries": 20,
+        "textures": 10,
+        "camera": {
+          "distance": 0.6188140448040603,
+          "pitch": 21.066271017553454,
+          "yaw": 0.6286083086313775
+        },
+        "shaders": 18,
+        "programsOK": true,
+        "pieces": 4,
+        "models": {
+          "vehicles": [
+            {
+              "load": "water",
+              "axles": 3,
+              "rotation": 4.6929198186359455
+            }
+          ],
+          "objects": 4,
+          "arcs": 1,
+          "alarms": 0,
+          "closeups": 0,
+          "moving": 1,
+          "trucks": 1
+        },
+        "shroud": 1,
+        "eden": -1
+      },
+      "hash": "41881aec16a2a8fb",
+      "day": 3
+    },
+    {
+      "name": "Delivery",
+      "frame": 296,
+      "stats": {
+        "frames": 309,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 36,
+        "triangles": 166372,
+        "geometries": 18,
+        "textures": 10,
+        "camera": {
+          "distance": 0.6100000136652622,
+          "pitch": 21.000000102746338,
+          "yaw": 0.19801046578456058
+        },
+        "shaders": 17,
+        "programsOK": true,
+        "pieces": 4,
+        "models": {
+          "vehicles": [
+            {
+              "load": "supplies",
+              "axles": 3,
+              "rotation": 0
+            }
+          ],
+          "objects": 4,
+          "arcs": 1,
+          "alarms": 0,
+          "closeups": 1,
+          "moving": 1,
+          "trucks": 1
+        },
+        "shroud": 1,
+        "eden": -1
+      },
+      "hash": "bdcd5e516f8b69f9",
+      "day": 6
+    },
+    {
+      "name": "Junction restored",
+      "frame": 322,
+      "stats": {
+        "frames": 343,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 79,
+        "triangles": 211716,
+        "geometries": 16,
+        "textures": 14,
+        "camera": {
+          "distance": 5.35,
+          "pitch": 51,
+          "yaw": 0
+        },
+        "shaders": 19,
+        "programsOK": true,
+        "pieces": 9,
+        "models": {
+          "vehicles": [],
+          "objects": 9,
+          "arcs": 0,
+          "alarms": 0,
+          "closeups": 0,
+          "moving": 0,
+          "trucks": 0
+        },
+        "shroud": 1,
+        "eden": 4
+      },
+      "hash": "ffcf803353ba7c74",
+      "day": 39
+    },
+    {
+      "name": "Vault Watch",
+      "frame": 374,
+      "stats": {
+        "frames": 395,
+        "webgl2": true,
+        "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "revision": "170",
+        "glError": 0,
+        "calls": 45,
+        "triangles": 340720,
+        "geometries": 22,
+        "textures": 14,
+        "camera": {
+          "distance": 0.6221119481364548,
+          "pitch": 21.07665789959782,
+          "yaw": 0.6283901841084459
+        },
+        "shaders": 19,
+        "programsOK": true,
+        "pieces": 9,
+        "models": {
+          "vehicles": [],
+          "objects": 9,
+          "arcs": 0,
+          "alarms": 0,
+          "closeups": 2,
+          "moving": 0,
+          "trucks": 0
+        },
+        "shroud": 1,
+        "eden": 4
+      },
+      "hash": "ffcf803353ba7c74",
+      "day": 39
+    }
+  ],
+  "browser": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "frames": 419,
+  "movieSha256": "740e09ff99bba1e9af2ee22758c0c4220bd898983e63136a7a6884acedfbd7bb"
+}

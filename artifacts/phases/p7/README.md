@@ -31,3 +31,7 @@ The second browser profile denies storage and exposes no clipboard API. It teste
 - [Layout checks](layout.json) cover synthetic combinations of long text, rosters, depleted stores and late-game controls. [Test output](tests.txt) and [independent replay](replay.txt) cover the other release checks.
 
 Run `node scripts/check-release.mjs` in the extracted source to compare checksums and replay the recorded campaigns without browser dependencies. Run `npm ci`, `npm run build`, `npm test` and `npm run verify` for a fresh browser run. Set `CHROMIUM` to a local Chromium executable with WebGL2 and file access. The renderer results are functional checks on software graphics. They do not measure hardware frame rates.
+
+## Tabletop recording
+
+The separate silent MP4 is a sequence of 419 actual WebGL frames captured at 1280 × 720. The recording uses a controlled animation clock to turn the camera, advance a scouting order, reveal Waco and track a convoy. The final shot switches campaigns to the day 39 Eden restoration. The [recording log](flight.json) identifies the HTML, shot boundaries, camera and rendering statistics, state hashes and movie checksum. The HD export is H.264, BT.709 and 24 frames per second. Decoding it produced 419 distinct thumbnail frames. The game runs independently of the recording.

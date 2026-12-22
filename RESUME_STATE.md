@@ -90,3 +90,9 @@ The owner supplied `https://github.com/LuminousInk/Lone-Star---Afterworld` and e
 Repeated all 39 starts on the final HTML, including the opening decision and persistent policy for every additional government. The 326 browser screens had no overflow, errors, warnings or external requests. All post-decision hashes matched P5. A separate campaign using the Eden register entry, journey controls, construction and research reached Paradise on day 39, with all five stage hashes unchanged. The two reports under `artifacts/phases/p7/` contain the tested HTML digest.
 
 A second pass across the 39 starts used seeds at the high and low ends of the 32-bit range. For each start, a continuous campaign matched a second one restored every morning. The 9,338 successful portable restores included 395 pending councils and 7,203 states with a band traveling. See [the save stress test](artifacts/phases/p7/portable.json).
+
+### Release packaging
+
+- The [tabletop recording](artifacts/phases/p7/flight.json) used the release HTML with a stepped animation clock and no interface overlay. Its 419 captured frames cover the state, Dallas, the Iron Spur miniature, Waco, convoy delivery and restored Eden. All 419 frames decoded, with no blank frames.
+- The implementation branch and its phase tags are preserved in a portable Git bundle. A separate release checkout omits the two supplied briefs and replaces the local machine author address. A restore rehearsal compared tracked objects and the source ZIP, installed build dependencies from the local npm cache, replayed the recorded campaigns and rebuilt a byte-identical HTML.
+- Local verification tags are `p7-release-verified` and `m2-3d-playable-verified`. GitHub receipt is separate and requires access to the named repository through the connector.
