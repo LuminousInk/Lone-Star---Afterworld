@@ -1,0 +1,100 @@
+// Campaign chrome, keyboard paths, one-click map settings, and the inventory
+// popover, exercised from the isolated shipping file.
+import {copyFile,mkdir,mkdtemp,writeFile,rm,readFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {tmpdir} from 'node:os';
+import {sep,join} from 'node:path';
+import {createHash} from 'node:crypto';
+import {openBrowser} from './browser.mjs';
+import {controls} from './pilot.mjs';
+import {assertRenderer} from './measure.mjs';
+import {newGame} from '../src/sim/state.mjs';
+import {stateHash} from '../src/sim/hash.mjs';
+
+const [out='.work/quiet',html='dist/owb-texas-3d.html']=process.argv.slice(2);
+const temp=await mkdtemp(join(tmpdir(),'owb-map-')),file=join(temp,'game.html');
+await mkdir(out,{recursive:true});await copyFile(html,file);
+const {page,browser,errors,warnings,requests}=await openBrowser(file);
+const report={browser:browser.version(),sha256:createHash('sha256').update(await readFile(file)).digest('hex'),errors,warnings,requests};
+const {act,hash,check,picture,stats,wait}=controls(page,out+sep,report);
+const key=k=>page.keyboard.press(k);
+const active=async selector=>{
+  const control=await page.evaluate(selector=>[document.activeElement.matches(selector),document.activeElement.dataset.do],selector);
+  assert.ok(control[0],'Expected keyboard focus on '+selector+', got '+control[1]);
+};
+const activate=async selector=>{
+  await page.locator(selector+':visible').first().focus();
+  await key('Enter');
+};
+const count=sel=>page.locator(sel+':visible').count();
+const point=async()=>page.locator('#markers .map-pin.point').count();
+page.setDefaultTimeout(125000);
+try{
+  await page.evaluate(()=>document.fonts.ready);
+  report.cover=await count('#main button');
+  assert.equal(report.cover,6);
+  await picture('cover');
+  await act('settings');
+  const seed=page.locator('#seed');
+  await seed.fill('2077x');assert.equal(await seed.inputValue(),'2077');
+  await seed.fill('4294967296');assert.equal(await seed.inputValue(),'4294967295');
+  await seed.fill('2077');
+  await act('close');await act('begin');await wait(()=>__OWB_3D__.ui().modal==='briefing');
+  await act('dismiss');await wait(()=>__OWB_3D__.stats().frames>3);
+  const start=stateHash(newGame(2077,'tex_bos'));
+  assert.equal(await hash(),start);
+  report.map={controls:await count('#main button'),points:await point(),notes:await page.locator('.map-note.interstate,.map-note.river').count()};
+  assert.equal(report.map.notes,0);assert.ok(report.map.points>0);
+  assert.ok(report.map.controls<=13);
+  assert.equal(await count('.drawn'),0);assert.equal(await count('.flyout'),0);
+  assert.equal(await count('.resource'),4);
+  await picture('map');
+  console.log('Map',report.map);
+  await activate('.nav-toggle');await active('#campaign-menu [data-do=band]');
+  await check('Manage with keyboard');
+  await key('Tab');await active('#campaign-menu [data-do=equipment]');
+  await key('Enter');await wait(()=>__OWB_3D__.ui().modal==='equipment');
+  await key('Escape');await active('.nav-toggle');
+  await activate('[data-do="tray:bands"]');await active('[data-band="tex_bos-1"]');
+  await check('Roster with keyboard');
+  await key('Escape');await active('[data-do="tray:bands"]');
+  await activate('[data-do="tray:orders"]');await active('#orders-drawer [data-do="locate"]');
+  await key('Escape');await active('[data-do="tray:orders"]');
+  report.keyboard=true;
+  console.log('Keyboard returned to each launcher');
+  await act('tray:stores');
+  const totals=page.locator('.stock-sheet tbody');
+  report.forecast=await totals.locator('td:last-child').allTextContents();
+  assert.deepEqual(report.forecast,['-0.7','+0.4','+2.1','+1.2']);
+  await picture('stores');
+  await act('capitalWorkshop');
+  assert.equal(await page.evaluate(()=>__OWB_3D__.ui().town),'dallas');
+  await check('Workshop from stores');await act('close');
+  await act('tools');await act('labels');await check('Full map labeling');
+  assert.equal(await point(),0);
+  report.shields=await page.locator('.map-note.interstate').count();
+  assert.ok(report.shields>0);
+  await act('tools');
+  await wait(()=>document.querySelectorAll('.map-note.interstate').length>0);
+  await picture('all-labels');
+  await act('tools');await act('labels');await act('tools');
+  assert.equal(await point(),report.map.points);
+  const dot=page.locator('.map-pin.point:visible').first();
+  report.destination=await dot.getAttribute('data-region');
+  await dot.click();
+  assert.equal(await page.evaluate(()=>__OWB_3D__.ui().region),report.destination);
+  assert.equal(await count('#orders-drawer .orders .primary'),1);
+  await act('fold');
+  report.initial=start;report.final=await hash();
+  assert.equal(report.final,start);
+  report.renderer=assertRenderer(await stats());
+  assert.deepEqual([...errors,...warnings,...requests],[]);
+  report.pass=true;
+  console.log('Projection, small pin and supply drawer passed',report.destination,report.final);
+}catch(error){
+  await page.screenshot({path:join(out,'failure.png'),timeout:125000}).catch(()=>{});
+  throw error;
+}finally{
+  await writeFile(join(out,'results.json'),JSON.stringify(report,null,2)+'\n');
+  await browser.close();await rm(temp,{recursive:true,force:true});
+}

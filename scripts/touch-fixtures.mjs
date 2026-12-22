@@ -30,10 +30,10 @@ for(const [i,origin] of FACTIONS.entries()){
     modal.dataset.modal='nations';modal.innerHTML=panel(null,u);modal.classList.add('visible');
   });
 }
-for(const origin of ['tex_bos','eden'])for(const page of ['map','bands','orders','nav','tools','intel','settings','help','credits','load','save','equipment','model','ideas','laws','briefing','workshop','goals','band','route','convoy','council','log','eden']){
+for(const origin of ['tex_bos','eden'])for(const page of ['map','bands','orders','nav','tools','intel','stores','settings','help','credits','load','save','equipment','model','ideas','laws','briefing','workshop','goals','band','route','convoy','council','log','eden']){
   if(page==='eden'&&origin!=='eden')continue;
   list.set(page+'-'+origin,()=>{
-    const s=newGame(2077,origin),b=bandsOf(s)[0],panelName=['map','bands','orders','nav','tools','intel'].includes(page)?'':page;
+    const s=newGame(2077,origin),b=bandsOf(s)[0],panelName=['map','bands','orders','nav','tools','intel','stores'].includes(page)?'':page;
     const u={origin,band:b.id,modal:panelName,region:s.factions[origin].capital,seed:s.seed,
       tray:page==='intel'?'orders':page,tools:page==='tools',intel:page==='intel'?s.factions[origin].capital:'',tab:'',speed:0,theme:'amber',page:0,dest:'',cargo:'water',amount:10};
     if(page==='orders')u.region=origin==='tex_bos'?'greenville':'austin';
@@ -47,9 +47,7 @@ const clean=()=>{
 };
 const load=name=>{
   clean();list.get(name)();
-  if(name.startsWith('Field orders'))main.querySelector('.hud-right')?.classList.add('drawn');
-  if(name.startsWith('Full roster'))main.querySelector('.hud-left')?.classList.add('drawn');
-  const scope=document.querySelector('.panel')||document.querySelector('.drawn')||main;
+  const scope=document.querySelector('.panel')||document.querySelector('.drawn,.flyout:not([hidden]):not(nav),nav.menu-open')||main;
   return scope;
 };
 const describe=el=>el.className||el.dataset.do||el.tagName;
@@ -57,7 +55,7 @@ function check(name){
   const root=load(name),issues=[],w=innerWidth,h=innerHeight;
   const title=root.querySelector('.title-screen');
   const scroll=title||root;
-  const scrollable=title||root.classList.contains('drawn')||root.classList.contains('panel');
+  const scrollable=title||root.classList.contains('drawn')||root.classList.contains('panel')||root.classList.contains('flyout');
   const nodes=[...root.querySelectorAll('button,select,input,textarea,a')].filter(e=>e.offsetWidth);
   const report=(e,why,n=0)=>issues.push([describe(e),why,Math.ceil(n),e.textContent.trim().slice(0,45)]);
   if(scroll.scrollWidth>scroll.clientWidth+1)report(scroll,'page-wide',scroll.scrollWidth-scroll.clientWidth);

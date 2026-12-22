@@ -6,14 +6,17 @@ and Take command. These ten positions are inside the game, so they work
 offline. They use their own autosave. Choose Resume moment to pick up
 the latest one. Continue returns to your main campaign.
 
-For a new campaign, choose one of six featured nations or browse All 39
-nations. In the Dallas briefing, choose Find Waco, then Explore and Play.
+For a new campaign, select 39 nations or begin with Dallas. Settings lets
+you change the world seed. Eden is on the first page of nations.
+In the Dallas briefing, choose Find Waco, then Explore and Play.
 Your band stops at Waco on day three with the default seed and settings.
 
-On a phone, tap the band name for your roster or the place name for orders.
-Open Manage for equipment, research, laws, convoys and the log. Tap a
-disabled order to see what is missing. Open the camera and tap the band
-name to follow the crew.
+Tap the portrait to switch bands. Tap Orders or a town to plan a trip.
+Dots are selectable. Map > All labels shows more names, rivers and highways.
+Tap the supply totals for production, demand and weather. Open Manage
+for equipment, ideas, laws, convoys, goals and the log. On a phone, tap
+a disabled order to see what is missing. Open Map > Photo mode and tap
+the band name to follow the crew.
 
 The first eight moments also come as portable files in saves/.
 
@@ -21,8 +24,8 @@ These are optional saves for owb-texas-3d.html. Each one starts a live,
 paused campaign. You can take it in any direction. The game works without
 these files.
 
-If you have a campaign in progress, use the disk icon and Export save
-first. Importing a campaign replaces the browser's autosave. The eight
+If you have a campaign in progress, choose Settings > Campaign files and
+Export save first. Importing a campaign replaces the browser's autosave. The eight
 original files in this pack stay unchanged.
 
 Unzip this folder, open the game, choose Load, then Import file. Select

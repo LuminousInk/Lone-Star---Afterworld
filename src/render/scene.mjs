@@ -1,4 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
+import {nearbyNames} from './map-names.mjs';
+import {firstSurvey} from '../ui/first-orders.mjs';
 import {clearBoard} from './order-frame.mjs';
 import {resolution} from './resolution.mjs';
 import {photograph} from './print.mjs';
@@ -21,7 +23,7 @@ function labels(container,cam,hooks){
   let stamps=[],key='',location,band,player=null,exclusion=[],compass;
   function measure(){
     compass=document.getElementById('north-needle');
-    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.map-tools,#camera-options,.hud-bottom nav,.journal-ticker,.review-bar,.command-dock,.hud-bottom,.hud-top')].filter(el=>el.offsetWidth).map(el=>{
+    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.flyout,.review-bar,.hud-bottom,.hud-top')].filter(el=>el.offsetWidth).map(el=>{
       const {x,y,width,height}=el.getBoundingClientRect();
       return {x:x+width/2,y:y+height/2,w:width/2+3,h:height/2+3};
     });
@@ -31,30 +33,34 @@ function labels(container,cam,hooks){
     const f=s.factions[s.player];
     location=ui.region;band=bandById(s,ui.band);player=f;
     const ids=REGION_IDS.filter(id=>explored(f,id)||frontier(f,id));
-    const k=[f.id,location,band?.regionId,ui.political,...ids.map(id=>id+explored(f,id)+townAt(s,id)?.owner+s.regions[id].cleared)].join('/');
+    const k=[f.id,location,band?.regionId,band?.id,ui.political,ui.labels,f.capital,...ids.map(id=>id+explored(f,id)+townAt(s,id)?.owner+s.regions[id].cleared)].join('/');
     if(key===k)return;key=k;container.replaceChildren();stamps=[];
     const add=(el,p,prio,config={})=>{
       container.append(el);stamps.push({el,p,prio,...config});
     };
+    const all=ui.labels||ui.political;
+    const local=nearbyNames(band?.regionId,new Set(ids.filter(id=>!explored(f,id))),s.day===1&&band?firstSurvey(s,band):undefined);
     for(const id of ids){
       const r=REGIONS[id],known=explored(f,id),t=known&&townAt(s,id),capital=f.capital===id,selected=location===id;
       const enemy=known&&(HOSTILES.includes(id)&&!s.regions[id].cleared||t&&f.wars.includes(t.owner));
       const own=known&&t&&t.owner===f.id;
+      const point=!all&&!known&&!selected&&!local.has(id);
       const el=document.createElement('button');
       el.type='button';el.dataset.region=id;
-      el.className='map-pin'+(known?' known':' unknown')+(selected?' selected':'')+(t?' city':'')+(enemy?' hostile':'')+(own?' friendly':'');
+      el.className='map-pin'+(known?' known':' unknown')+(selected?' selected':'')+(t?' city':'')+(enemy?' hostile':'')+(own?' friendly':'')+(point?' point':'');
       el.style.setProperty('--owner',ORIGINS[t?.owner]?.color||'#f7d293');
       const ruin=known&&(r.ruin||s.regions[id].wreck);
       const mark=!known?'':icon(capital?'star':enemy?'warn':t?'home':ruin?'gear-hammer':'pin');
       const title=(!known?'Unsurveyed · ':t?factionName(t.owner)+' · ':'')+r.name;
       el.setAttribute('aria-label',title);
+      if(point)el.dataset.tip=title;
       el.innerHTML='<i aria-hidden="true">'+mark+'</i><span>'+r.name+'</span>';
       el.addEventListener('click',()=>hooks.select({region:id}));
       el.addEventListener('dblclick',()=>cam.center(id,2.7));
       el.addEventListener('mouseenter',e=>hooks.hover({region:id},e));
       el.addEventListener('mouseleave',()=>hooks.hover(null));
       const p=worldPoint(id,t?.34:ruin?.233:.113);
-      add(el,p,selected?115:capital?110:own?94:known&&t?79:ruin?54:known?49:band&&REGIONS[band.regionId].links.includes(id)?38:15,
+      add(el,p,selected?115:capital?110:own?94:known&&t?79:ruin?54:known?49:local.has(id)?39:band&&REGIONS[band.regionId].links.includes(id)?38:15,
         {id,known,city:!!t,force:capital||selected,base:worldPoint(id,.04)});
       if(t&&ui.political){
         const [x,z]=anchors[id],banner=document.createElement('span');banner.className='faction-banner';
@@ -73,6 +79,7 @@ function labels(container,cam,hooks){
       ['I-35',2.39,-1.13,'interstate'],['I-20',1.82,-1.52,'interstate']
     ];
     for(const [name,x,z,cls] of stampsGeo){
+      if(!all&&['river','interstate'].includes(cls))continue;
       const el=document.createElement('span');el.className='map-note '+cls;el.textContent=name;
       add(el,new T.Vector3(x,cls==='gulf'?0:ground(x,z)+.12,z),cls==='interstate'?9:4,{note:cls,road:cls==='interstate'?name:''});
     }
@@ -150,7 +157,7 @@ export function createScene(canvas,container,hooks) {
     const b=drawer&&bandById(current,ui.band);
     if(!b||b.regionId===ui.region){lastPlan='';return}
     const rect=drawer.getBoundingClientRect(),top=document.querySelector('.hud-top').getBoundingClientRect().bottom;
-    const bottom=document.querySelector('.command-dock').getBoundingClientRect().top;
+    const bottom=document.querySelector('.hud-bottom').getBoundingClientRect().top;
     const box=clearBoard(innerWidth,innerHeight,rect,top+12,bottom-6);
     const next=[ui.region,b.regionId,innerWidth,innerHeight,...Object.values(box)].join('/');
     if(next===lastPlan)return;

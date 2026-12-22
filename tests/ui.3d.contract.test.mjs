@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {controls} from '../scripts/pilot.mjs';
 import {openBrowser,nonblank} from '../scripts/browser.mjs';
 import {inspectViewport,assertViewport,assertRenderer} from '../scripts/measure.mjs';
 import {ORIGINS,CORE} from '../src/sim/canon_texas.mjs';
@@ -27,12 +28,14 @@ test('file-based WebGL2 boot, six featured origins including Eden, themes, panel
     report.themes[v.theme]=v.contrast;
     report.screens.push({name,modal:v.modal,controls:v.controlCount,scroll:[v.scrollWidth,v.scrollHeight]});
   }
-  const button=async sel=>page.locator(sel).first().evaluate(el=>el.click());
-  const action=a=>button('[data-do="'+a+'"]');
+  const {click:button,act:action}=controls(page,dir,report);
   try{
     await page.evaluate(()=>document.fonts.ready);await measure('Title');
     const featured=[...CORE,'eden'];
-    assert.deepEqual(await page.locator('[data-origin]').evaluateAll(items=>items.map(el=>el.dataset.origin)),featured);
+    assert.equal(await page.locator('.nation-switch:visible').count(),1);
+    await action('nations');
+    assert.deepEqual(await page.locator('[data-preview]:visible').evaluateAll(items=>items.slice(0,6).map(el=>el.dataset.preview)),featured);
+    await action('close');
     if(capture){
       await mkdir(dir,{recursive:true});const path=dir+'/00-campaign-setup.png';
       await page.screenshot({path,animations:'disabled'});await nonblank(path);
@@ -44,7 +47,7 @@ test('file-based WebGL2 boot, six featured origins including Eden, themes, panel
     }
     await action('close');
     for(const id of [...featured.slice(1),'tex_bos']){
-      await button('[data-origin="'+id+'"]');await action('begin');
+      await action('nations');await button('[data-preview="'+id+'"]');await action('select:'+id);await action('begin');
       await page.waitForFunction(id=>window.__OWB_3D__.ui().modal==='briefing'&&window.__OWB_3D__.state().player===id,id);
       const start=await page.evaluate(()=>({hash:__OWB_3D__.hash(),ui:__OWB_3D__.ui()}));
       assert.equal(start.hash,stateHash(newGame(2077,id)));assert.equal(start.ui.region,ORIGINS[id].home);
@@ -56,7 +59,12 @@ test('file-based WebGL2 boot, six featured origins including Eden, themes, panel
     await page.waitForFunction(()=>__OWB_3D__.stats().frames>=2);
     assert.equal(await page.locator('.roster-row').count(),2);
     assert.equal(await page.locator('.map-pin.known').count(),1);
-    assert.equal(await page.locator('.resource[data-tip*="Daily production"]').count(),4);
+    assert.equal(await page.locator('.resource:visible').count(),4);
+    assert.equal(await page.locator('.flyout:visible,.drawn:visible').count(),0);
+    await action('tray:stores');
+    await measure('Capital forecast');
+    assert.equal(await page.locator('.stock-sheet tbody tr:visible').count(),4);
+    await action('fold');
     if(capture){
       const path=dir+'/01-dallas.png';
       await page.screenshot({path,animations:'disabled'});await nonblank(path);

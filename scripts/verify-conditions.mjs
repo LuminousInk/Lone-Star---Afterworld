@@ -26,6 +26,7 @@ export async function checkNeeds(page,s,picture){
   assert.equal(w.security,2);assert.equal(w.hydration,drought?4:2);assert.equal(w.shelter,drought?1:5);
   const h=stateHash(s);
   const q=sel=>page.locator('#overlay '+sel);
+  if(!await page.locator('#bands-drawer').isVisible())await page.locator('[data-do="tray:bands"]').click();
   await page.locator('#main [data-inspect="'+b.id+'"]').click();
   await q('[data-do="need:security"]').click();
   assert.equal(await q('.need-pick').count(),NEEDS.length);

@@ -49,14 +49,14 @@ try{
   await click('begin');await page.waitForFunction(()=>window.__OWB_3D__.ui().modal==='briefing');await click('dismiss');
   const ok=await page.evaluate(()=>window.__OWB_3D__.command({type:'Move',targetRegionId:'greenville',bandId:'tex_bos-1'}));
   assert.ok(ok.ok);console.log(await advance());
-  await click('field');const before=await hash();
+  await click('tray:orders');await click('field');const before=await hash();
   const a=await capture('arrival','intact');
   await click('rotateSite:left');await tab('Restore');
   const b=await capture('rebuild','restored');assert.notEqual(a.yaw,b.yaw);
   await tab('Strip');const c=await capture('salvage','stripped');
   assert.ok(c.triangles<b.triangles);assert.equal(before,await hash());
   await tab('');await cmd('Scavenge');console.log(await advance());
-  await click('field');await tab('Restore');await cmd('Restore');console.log(await advance());
+  await click('tray:orders');await click('field');await tab('Restore');await cmd('Restore');console.log(await advance());
   assert.equal((await state()).crisis.id,'orthodoxy');await cmd('CrisisChoice');
   console.log(await advance());
   const s=await state();
@@ -64,8 +64,8 @@ try{
   assert.equal(s.factions.tex_bos.ideas.at(-1).id,'depots');
   assert.equal(s.bands[0].offers.length,3);
   report.hash=await hash();
-  await click('field');await capture('operating','restored');await click('close');
-  await click('ideas');await page.locator('[data-idea="depots"]').click();
+  await click('tray:orders');await click('field');await capture('operating','restored');await click('close');
+  await click('tray:nav');await click('ideas');await page.locator('[data-idea="depots"]').click();
   await capture('ideas');await click('close');
   await page.reload();await click('continue');
   assert.equal(report.hash,await hash());
@@ -74,8 +74,8 @@ try{
   assert.equal(stats.models.sites.find(t=>t.id==='greenville').condition,'restored');
   report.reloaded=await hash();
   const second=s.bands[1].id;
-  await page.locator('[data-band="'+second+'"]').click();
-  await click('convoy');await tab('collect');
+  await click('tray:bands');await page.locator('[data-band="'+second+'"]').click();
+  await click('tray:nav');await click('convoy');await tab('collect');
   await page.locator('[data-field="dest"]').selectOption('greenville');
   await capture('collection');
   await cmd('Convoy');assert.ok((await state()).bands[1].order.collect);

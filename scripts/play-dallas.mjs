@@ -147,7 +147,13 @@ export async function dallas(page,dir,report){
   await gl('dallas');
   assert.equal(await page.locator('.map-pin.known').count(),1);
   assert.equal(await page.locator('.roster-row').count(),2);
-  assert.equal(await page.locator('.resource[data-tip*="Daily production"][data-tip*="Demand"]').count(),4);
+  await act('fold');
+  await act('tray:stores');await check('Capital forecast');
+  assert.equal(await page.locator('.stock-sheet tbody tr:visible').count(),4);
+  assert.deepEqual(await page.locator('.stock-sheet tbody tr td:last-child').allTextContents(),['-0.7','+0.4','+2.1','+1.2']);
+  await act('fold');
+  assert.equal(await page.locator('.drawn:visible,.flyout:visible').count(),0);
+  assert.equal(await hash(),previewHash);
   await picture('dallas');
   await act('tools');await check('Map controls');
   await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});

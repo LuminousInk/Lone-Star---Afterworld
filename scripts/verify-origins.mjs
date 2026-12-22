@@ -13,7 +13,9 @@ await mkdir(dir,{recursive:true});
 const {page,browser,errors,warnings,requests}=await openBrowser(file);
 const report={browser:browser.version(),sha256:createHash('sha256').update(await readFile(file)).digest('hex'),titles:[],selections:[],pictures:{},screens:0,minContrast:Infinity,errors,warnings,requests};
 const button=(selector)=>page.evaluate(sel=>{
-  const b=document.querySelector(sel);if(!b||b.disabled)throw Error('Unavailable '+sel);b.click();
+  const root=document.querySelector('#overlay.visible')||document;
+  const b=[...root.querySelectorAll(sel)].find(el=>el.getClientRects().length);
+  if(!b||b.disabled||b.closest('[inert]'))throw Error('Unavailable '+sel);b.click();
 },selector);
 const act=a=>button('[data-do="'+a+'"]');
 const hash=()=>page.evaluate(()=>__OWB_3D__.hash());
@@ -47,7 +49,7 @@ try{
   }
   await button('[data-group="all"]');await page.fill('#nation-search','zzz unmapped');await inspect('empty search');
   assert.equal(await page.locator('[data-preview]').count(),0);
-  await act('close');await act('audio');
+  await act('close');await act('settings');await act('audio');await act('close');
   for(const id of ['eden',...FACTIONS.filter(id=>id!=='eden')]){
     const o=ORIGINS[id],ref=newGame(2077,id);
     await act('nations');
@@ -62,15 +64,15 @@ try{
     await act('dismiss');await inspect(id+' base');
     assert.equal(await page.locator('.roster-row').count(),2);
     assert.equal(await page.locator('.map-pin.known').count(),1);
-    await act('archive');await inspect(id+' archive');
+    await act('settings');await act('archive');await inspect(id+' archive');
     if(o.opening)assert.ok((await page.locator('.archive-report').innerText()).includes(o.briefing));
-    await act('close');
+    await act('close');await act('close');
     if(id==='eden'){
       await page.waitForFunction(()=>__OWB_3D__.stats().frames>=2);
       report.renderer=assertRenderer(await page.evaluate(()=>__OWB_3D__.stats()));
       await capture('eden-base');
-      await act('eden');await inspect('G.E.C.K.');await act('close');
-      await act('band');
+      await act('tray:bands');await act('eden');await inspect('G.E.C.K.');await act('close');
+      await act('tray:nav');await act('band');
       await page.waitForFunction(()=>__OWB_3D__.figure()?.frames>0);
       await inspect('Eden inspector');await capture('eden-band');
       const fig=await page.evaluate(()=>__OWB_3D__.figure());
@@ -91,7 +93,7 @@ try{
       await act('close');await act('close');
     }
     if(id==='feast'){
-      await act('band');await act('model');
+      await act('tray:nav');await act('band');await act('model');
       await page.waitForFunction(()=>__OWB_3D__.figure()?.model?.startsWith('feast/')&&__OWB_3D__.figure().width>350);
       report.bird=await page.evaluate(()=>__OWB_3D__.figure());
       assert.ok(report.bird.programsOK&&report.bird.glError===0&&report.bird.triangles>50000);
@@ -107,7 +109,7 @@ try{
     await page.evaluate(i=>document.querySelectorAll('.crisis-choice')[i].click(),index);
     await inspect(id+' legacy');assert.equal(await hash(),stateHash(ref));
     assert.ok(ref.factions[id].legacy||o.group==='core');
-    await act('goals');await inspect(id+' objectives');await act('close');
+    await act('tray:nav');await act('goals');await inspect(id+' objectives');await act('close');
     await act('settings');await act('menu');
     report.selections.push({id,home:o.home,decision:ref.history[0].id,index,hash:stateHash(ref),legacy:ref.factions[id].legacy});
     console.log(report.selections.length, id,ref.day,ref.factions[id].legacy,report.screens);

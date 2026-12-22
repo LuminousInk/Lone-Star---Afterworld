@@ -8,17 +8,37 @@ export function controls(page,dir,report){
   const hash=()=>run(()=>window.__OWB_3D__.hash());
   const stats=()=>run(()=>window.__OWB_3D__.stats());
   const wait=(fn,v)=>page.waitForFunction(fn,v,{timeout:125000});
-  const click=async sel=>page.evaluate(selector=>{
-    const overlay=document.querySelector('#overlay');
-    const scope=overlay.classList.contains('visible')?overlay:document;
-    const b=[...scope.querySelectorAll(selector)].find(e=>e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden');
-    if(!b||b.disabled)throw Error('Unavailable '+selector+' in '+(overlay.dataset.modal||'HUD')+' '+(b?.dataset.disabledReason||''));
-    b.click();
-  },sel);
+  async function click(sel){
+    const via=await page.evaluate(selector=>{
+      const overlay=document.querySelector('#overlay');
+      const scope=overlay.classList.contains('visible')?overlay:document;
+      const visible=e=>e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'&&!e.closest('[inert]');
+      const find=()=>[...scope.querySelectorAll(selector)].find(visible);
+      let b=find(),via='';
+      if(!b&&scope===document){
+        // Reach folded commands using the same visible controls as a player.
+        // An open modal never accepts a command underneath it.
+        for(const id of ['campaign-menu','bands-drawer','orders-drawer','camera-options','store-list']){
+          const sheet=document.getElementById(id);
+          if(!sheet||!sheet.querySelector(selector))continue;
+          const opener=document.querySelector('[aria-controls="'+id+'"][aria-expanded="false"]');
+          if(!opener||opener.disabled||!visible(opener))continue;
+          via=opener.dataset.do;opener.click();b=find();break;
+        }
+      }
+      if(!b||b.disabled)throw Error('Unavailable '+selector+' in '+(overlay.dataset.modal||'HUD')+' '+(b?.dataset.disabledReason||''));
+      b.click();return via;
+    },sel);
+    if(via)(report.opened??=[]).push([via,sel]);
+  }
   const act=id=>click('[data-do="'+id+'"]');
   const select=(field,value)=>page.locator('#overlay select[data-field="'+field+'"]').selectOption(String(value));
   const order=(type,fields={})=>page.evaluate(({type,fields})=>{
     const root=document.querySelector('#overlay.visible')||document.querySelector('#main');
+    if(root.id==='main'&&!root.querySelector('#orders-drawer.drawn')){
+      const menu=root.querySelector('[data-do="tray:orders"]');
+      if(menu?.getClientRects().length&&!menu.disabled&&!menu.closest('[inert]'))menu.click();
+    }
     const targets=[...root.querySelectorAll('button[data-cmd]')];
     const b=targets.find(el=>{
       if(!el.getClientRects().length)return false;

@@ -52,6 +52,7 @@ try{
     }
     choice();
   });
+  await page.locator('[data-do="tray:bands"]').click();
   await page.locator('[data-band="tex_bos-2"]').click();
   report.before=await hash();await page.keyboard.press('c');
   await page.locator('[data-field="dest"]').selectOption('stockton');

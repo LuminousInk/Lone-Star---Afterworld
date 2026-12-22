@@ -1,6 +1,6 @@
 // The HUD and dialogs are rendered from state. Remember the control by
 // its action, never by its old position in a changing inventory or roster.
-const actions=['do','field','tab','cmd','inspect','band','preview','group','idea','origin','detail','theme','speed','region'];
+const actions=['do','field','tab','cmd','inspect','band','preview','group','idea','detail','theme','speed','region'];
 const controls='button:enabled,select:enabled,input:enabled,textarea:enabled,a[href],[tabindex="0"]';
 function reference(element){
   if(!element)return '';
@@ -21,7 +21,10 @@ export function navigation(main,overlay){
     const item=document.activeElement;
     const target=root.contains(item)?reference(item):'';
     const panel=overlay.querySelector('.panel');
-    return {name,target,y:panel?.scrollTop||0};
+    const sheet=name?null:item.closest?.('.flyout,.drawn');
+    const toggle=sheet?.id?'[aria-controls="'+CSS.escape(sheet.id)+'"]':'';
+    const opening=!name&&target&&item.matches('[aria-expanded="false"][aria-controls]:focus-visible')?item.getAttribute('aria-controls'):'';
+    return {name,target,toggle,opening,y:panel?.scrollTop||sheet?.scrollTop||0};
   }
   function restore(previous,next,levels){
     const level=next?1+levels:0;
@@ -44,8 +47,21 @@ export function navigation(main,overlay){
     }
     if(saved?.name===name){
       if(host&&saved.y>0)host.scrollTop=saved.y;
-      const control=saved.target&&[...root.querySelectorAll(saved.target)].find(shown);
-      if(control){
+      if(!host&&saved.opening){
+        // The order and roster sheets precede their toggles in DOM order.
+        // Enter goes straight to their first action, Escape returns to the toggle.
+        const region=document.getElementById(saved.opening);
+        if(region?.matches('.flyout,.drawn')&&shown(region)){
+          const first=[...region.querySelectorAll(controls)].find(el=>shown(el)&&!el.matches('[data-do="fold"],.map-fold'));
+          if(first){first.focus();return}
+        }
+      }
+      for(const selector of [saved.target,saved.toggle]){
+        if(!selector)continue;
+        const control=[...root.querySelectorAll(selector)].find(shown);
+        if(!control)continue;
+        const sheet=control.closest('.drawn,.flyout');
+        if(sheet&&saved.y>0)sheet.scrollTop=saved.y;
         control.focus({preventScroll:true});
         return;
       }

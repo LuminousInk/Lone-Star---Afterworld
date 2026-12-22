@@ -48,7 +48,7 @@ try{
     const roster=look=>{
       const result=game.command({type:'SetLook',look,bandId:game.ui().band});
       if(!result.ok)throw new Error(result.reason);
-      const thumb=document.querySelector('.roster-row.selected .portrait');
+      const thumb=document.querySelector('.command-dock .portrait');
       return {look,offset:thumb.style.backgroundPosition,atlas:getComputedStyle(thumb).backgroundImage.includes('data:image/webp')};
     };
     const ids=looks.map(roster);roster('rose');return ids;

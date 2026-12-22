@@ -37,7 +37,8 @@ async function journey(player,width,height,touch){
   page.setDefaultTimeout(120000);
   try{
     await page.evaluate(()=>document.fonts.ready);
-    await choose('[data-origin="'+player+'"]');await act('begin');
+    await act('nations');await choose('[data-preview="'+player+'"]');
+    await act('select:'+player);await act('begin');
     await wait(()=>__OWB_3D__.ui().modal==='briefing');
     record.initial=await hash();assert.equal(record.initial,stateHash(s));
     await act('scout:'+targetRegionId);

@@ -64,6 +64,7 @@ async function phoneShot(width,height){
 try{
   await page.locator('#upload').setInputFiles({name:'day-nine.owb-save.json',mimeType:'application/json',buffer:Buffer.from(serialize(s))});
   await wait(v=>__OWB_3D__.hash()===v,report.initial);
+  await page.locator('[data-do="tray:nav"]').click({timeout:120000});
   await page.locator('#main [data-do="band"]:visible').first().click({timeout:120000});
   await ready();
   await picture('bands');

@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {readFile,writeFile,rm,mkdtemp,mkdir} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -21,7 +22,7 @@ try{
     });
     const cases=scope==='all'?names:names.filter(key=>new RegExp(scope).test(key));
     assert.ok(cases.length>0);
-    const report={browser:browser.version(),errors,warnings,requests,fixtures:cases.length,controls:0,checked:0,viewports:{}};
+    const report={browser:browser.version(),sha256:createHash('sha256').update(base).digest('hex'),errors,warnings,requests,fixtures:cases.length,controls:0,checked:0,viewports:{}};
     for(const tag of sizes.split(',')){
       const [width,height]=tag.split('x').map(Number);
       await page.setViewportSize({width,height});

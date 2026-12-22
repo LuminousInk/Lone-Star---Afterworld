@@ -33,11 +33,11 @@ async function shot(name){
 try{
   await click('begin');await page.waitForFunction(()=>window.__OWB_3D__.ui().modal==='briefing');await click('dismiss');
   await page.evaluate(()=>window.__OWB_3D__.command({type:'SetLook',bandId:'tex_bos-1',look:'rose'}));
-  await click('band');await click('council');
+  await click('tray:nav');await click('band');await click('council');
   await page.waitForFunction(()=>window.__OWB_3D__.figure().frames>=1);
   await shot('requests');
   await cmd('arm');await shot('oath');
-  await click('equipment');
+  await click('tray:nav');await click('equipment');
   const rifles=page.locator('.gear-row').filter({hasText:'Scrap Rifles'});
   await click('lot:5');
   await rifles.getByRole('button',{name:'Give band 5 Scrap Rifles',exact:true}).click();
@@ -46,14 +46,14 @@ try{
   report.before=await hash();
   await page.reload();await click('continue');
   report.reloaded=await hash();assert.equal(report.before,report.reloaded);
-  await page.locator('.promise-line').click();await shot('halfway');
+  await click('tray:orders');await page.locator('.promise-line').click();await shot('halfway');
   await click('close');await page.evaluate(()=>{window.__OWB_3D__.step();window.__OWB_3D__.step()});
   const first=(await state()).bands[0];
   assert.ok(first.lastPledge.kept);assert.equal(first.lastPledge.day,4);assert.equal(first.pledge,undefined);
   report.kept=first.lastPledge;
-  await page.locator('[data-band="tex_bos-2"]').click();
+  await click('tray:bands');await page.locator('[data-band="tex_bos-2"]').click();
   await page.keyboard.press('r');await cmd('Pledge');await click('close');
-  await click('band');await cmd('Coerce');
+  await click('tray:nav');await click('band');await cmd('Coerce');
   assert.ok((await state()).bands[1].isDominated);
   const other=(await state()).bands[1];
   report.broken=other.lastPledge;

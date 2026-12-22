@@ -1,4 +1,5 @@
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
+import {supplyStrip} from './supply-strip.mjs';
 import {commandDock,drawerTitle} from './command-dock.mjs';
 import {progress} from './council.mjs';
 import {vaultAt} from '../sim/vault.mjs';
@@ -6,26 +7,16 @@ import {fieldDetails} from './field.mjs';
 import {reports} from './reports.mjs';
 import {icon,crest} from './icons.mjs';
 import {ORIGINS,REGIONS,HOSTILES,isMutant,factionName,sites} from '../sim/canon_texas.mjs';
-import {div,fmt,RES,STOCK} from '../sim/constants.mjs';
+import {fmt,RES,STOCK} from '../sim/constants.mjs';
 import {bandsOf,capital,explored,free,townAt,unity,pathTo} from '../sim/world.mjs';
-import {forecast,ambushRisk} from '../sim/economy.mjs';
+import {ambushRisk} from '../sim/economy.mjs';
 import {mood} from '../sim/bands.mjs';
 import {power,defenses} from '../sim/combat.mjs';
 import {explain} from '../sim/commands.mjs';
 import {planJourney} from '../sim/journey.mjs';
 import {warning} from './journey.mjs';
-import {iconBtn,btn,esc,hint,chosen,command,pct,portrait,signed,title,bname,resIcon,resLabel,status,meter} from './common.mjs';
+import {iconBtn,btn,esc,hint,chosen,command,pct,portrait,bname,resLabel,status,meter} from './common.mjs';
 
-function resources(s,t){
-  const {gain,use}=forecast(s,t);
-  return RES.map(k=>{
-    const delta=gain[k]-use[k];
-    const tip=sites(t.regionId)+' · '+title(k)+' '+fmt(t.stock[k])+'\nDaily production +'+fmt(gain[k])+'  /  Demand −'+fmt(use[k])+'\nNet '+signed(fmt(delta))+' per day before shipments, packs and orders.';
-    return `<button class="resource" data-do="workshop" ${hint(tip)}>
-      ${icon(resIcon[k])}<span><small>${title(k)}</small><b>${div(t.stock[k],10)} <em class="${delta<0?'bad':'good'}">${signed(fmt(delta))}</em></b></span>
-    </button>`;
-  }).join('');
-}
 function bandRail(s,u){
   const bands=bandsOf(s);
   return `<section aria-label="Survivor bands" class="plate roster ${bands.length>3?'compact':''}">
@@ -134,39 +125,46 @@ export function hud(s,u){
   const playing=u.speed>0,ready=playing||bandsOf(s).some(b=>!free(b));
   const ideas=f.ideas.filter(i=>i.unlocked&&!i.researched).length,customs=bandsOf(s).filter(x=>x.offers.length).length;
   const actions=[['band','Bands','three-friends',customs,'B'],['equipment','Equipment','rifle',0,'G'],
-    ['convoy','Convoys','truck',0,'C'],['ideas','Ideas','light-bulb',ideas,'I'],['laws','Laws','scales',0,'L'],['log','Log','book-cover',0,'J']];
+    ['convoy','Convoys','truck',0,'C'],['workshop','Workshop','factory'],['ideas','Ideas','light-bulb',ideas,'I'],
+    ['laws','Laws','scales',0,'L'],['goals','Goals','star'],['log','Log','book-cover',0,'J']];
   return `<header class="hud-top">
     <button class="identity" aria-label="Center ${esc(o.name)}" data-do="home" ${hint(o.name+' · '+o.leader+'\nCenter capital · Home')}>${crest(s.player)}<span><b>${esc(o.name.length>22?o.short:o.name)}</b></span></button>
-    <div class="resources">${resources(s,t)}</div>
-    <button class="weather" data-do="log" ${hint('Conditions across Texas. '+(s.weather.type==='Clear'?'Normal production.':s.weather.type==='Drought'?'Aquifers at one quarter yield.':'Shelter the bands or risk radiation damage.'))}>
-      ${icon(s.weather.type==='Clear'?'sun':s.weather.type==='Drought'?'water-drop':'radioactive')}<span>${s.weather.type}<small>${s.weather.left?s.weather.left+' days left':'Texas'}</small></span>
+    ${supplyStrip(s,u,t)}
+    <div class="top-tools">
+    <div class="map-tools">
+    <button class="view-options" data-do="tools" aria-label="Map controls" aria-expanded="${!!u.tools}" aria-controls="camera-options" ${hint('Map, labels and camera')}>
+      ${icon(u.tools?'close':'map')}<span>Map</span>
     </button>
-    <div class="top-tools">${iconBtn('audio',u.muted?'mute':'sound',u.muted?'Enable sound':'Mute sound')}${iconBtn('save','save','Save and load')}${iconBtn('settings','settings','Game menu')}</div>
-  </header>
-  <aside id="bands-drawer" class="hud-left ${u.tray==='bands'?'drawn':''}">${drawerTitle('Campaign')}${bandRail(s,u)}${mandate(s)}</aside>
-  <aside id="orders-drawer" class="hud-right ${u.tray==='orders'?'drawn':''}">${drawerTitle('Orders')}${sector(s,u,b)}</aside>
-  ${commandDock(s,u,b)}
-  <div class="map-tools">
-    <div id="camera-options" ${u.tools?'':'hidden'}>
+    ${iconBtn('photo','camera','Diorama view · V')}
+    <div id="camera-options" class="flyout" ${u.tools?'':'hidden'}>
+    <button class="map-mode map-fold" data-do="tools" aria-label="Close map controls">${icon('close')}Close</button>
+    <button class="map-mode" data-do="overview">${icon('expand')}Texas overview</button>
+    <button class="map-mode" data-do="home">${icon('home')}Center capital</button>
+    <button class="map-mode" data-do="photo">${icon('camera')}Photo mode</button>
+    <button class="map-mode" data-do="labels" aria-pressed="${!!u.labels}">${icon('pin')}All labels ${icon('check')}</button>
+    <button class="map-mode" data-do="political" aria-pressed="${!!u.political}">${icon('layers')}Political borders ${icon('check')}</button>
+    <div class="map-zoom">
     <button class="square north" data-do="north" aria-label="Reset north" ${hint('Reset north · Shift-drag to orbit · V for diorama view')}>
       <svg viewBox="0 0 32 32" aria-hidden="true">
         <circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-opacity=".55"/>
         <g id="north-needle" style="transform-origin:16px 16px"><path d="M16 2 22 21 16 17 10 21Z" fill="currentColor"/><path d="M16 19 21 22 16 30 11 22Z" fill="currentColor" opacity=".45"/></g>
       </svg>
     </button>
-    ${iconBtn('home','home','Center capital · Home')}${iconBtn('overview','expand','Texas overview · M')}${iconBtn('political','layers','Toggle political overlay','aria-pressed="'+u.political+'"')}${iconBtn('zoomIn','plus','Zoom in')}${iconBtn('zoomOut','minus','Zoom out')}
+    ${iconBtn('zoomOut','minus','Zoom out')}${iconBtn('zoomIn','plus','Zoom in')}
+    </div></div></div>
+    ${iconBtn('save','save','Save and load')}${iconBtn('settings','settings','Game menu')}
     </div>
-    <button class="view-options" data-do="tools" aria-expanded="${!!u.tools}" aria-controls="camera-options" ${hint('Map views, orientation and zoom')}>
-      ${icon(u.tools?'close':'map')}<span>Map</span>
-    </button>
-    ${iconBtn('photo','camera','Diorama view · V')}
-  </div>
-  ${s.day>1&&s.log[0]?.day>=s.day-1?`<button class="journal-ticker" data-do="log" ${hint(s.log[0].text+'\nOpen log · J')}>${icon('radio-tower')}<b>${esc(s.log[0].text)}</b></button>`:''}
+  </header>
+  <aside id="bands-drawer" class="hud-left ${u.tray==='bands'?'drawn':''}">${drawerTitle('Bands')}${bandRail(s,u)}${mandate(s)}</aside>
+  <aside id="orders-drawer" class="hud-right ${u.tray==='orders'?'drawn':''}">${drawerTitle('Orders')}${sector(s,u,b)}</aside>
   <footer class="hud-bottom">
-    <button class="nav-toggle" aria-controls="campaign-menu" aria-expanded="${u.tray==='nav'}" data-do="tray:nav">
+    ${commandDock(s,u,b)}
+    <button class="nav-toggle" aria-label="Manage campaign" aria-controls="campaign-menu" aria-expanded="${u.tray==='nav'}" data-do="tray:nav">
       ${icon(u.tray==='nav'?'close':'more')}Manage${ideas+customs?'<i>'+(ideas+customs)+'</i>':''}
     </button>
-    <nav id="campaign-menu" aria-label="Campaign" class="${u.tray==='nav'?'menu-open':''}">${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+' · '+key)}>${icon(glyph)}${name}${n?'<i>'+n+'</i>':''}</button>`).join('')}</nav>
+    <nav id="campaign-menu" aria-label="Campaign" class="flyout ${u.tray==='nav'?'menu-open':''}">${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+(key?' · '+key:''))}>${icon(glyph)}${name}${key?'<kbd>'+key+'</kbd>':''}${n?'<i>'+n+'</i>':''}</button>`).join('')}
+      ${s.day>1&&s.log[0]?`<button class="latest-note" data-do="log">${icon('radio-tower')}<span>${esc(s.log[0].text)}</span></button>`:''}
+    </nav>
     <div class="time-row">
       <div class="today"><b>Day ${s.day}</b><small>${u.speed?'Running':'Paused'}</small></div>
       <button class="transport${ready?' active':''}" aria-label="${playing?'Pause':'Play'}" aria-keyshortcuts="Space" data-speed="${u.speed?0:pace}" ${hint((u.speed?'Pause':'Play')+' · Space')}>${icon(playing?'pause':'play')}<span>${playing?'Pause':'Play'}</span></button>

@@ -2,7 +2,8 @@
 // Use touch events for all controls, including both contacts on the map.
 import {openBrowser,nonblank} from './browser.mjs';
 import {strict as assert} from 'node:assert';
-import {mkdtemp,rm,mkdir,copyFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdtemp,rm,mkdir,copyFile,writeFile,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 const [out='.work/phones/live',html='dist/owb-texas-3d.html']=process.argv.slice(2);
@@ -11,7 +12,7 @@ await mkdir(out,{recursive:true});await copyFile(html,file);
 const {page,browser,errors,warnings,requests}=await openBrowser(file,{view:{width:390,height:844},touch:true});
 page.setDefaultTimeout(90000);
 const events=await page.context().newCDPSession(page);
-const report={browser:browser.version(),errors,warnings,requests,photos:[]};
+const report={browser:browser.version(),sha256:createHash('sha256').update(await readFile(file)).digest('hex'),errors,warnings,requests,photos:[]};
 const query=(q)=>page.locator(q).first();
 const tap=async(id,scope='')=>query(scope+' [data-do="'+id+'"]:visible').tap();
 const ui=()=>page.evaluate(()=>__OWB_3D__.ui());

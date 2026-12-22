@@ -24,7 +24,8 @@ const pick=async k=>{
   assert.equal(await el.count(),1,'Missing action '+k);await el.click();
 };
 async function node(){
-  await page.locator('#main .mandate').click();
+  await page.locator('#main [data-do="tray:nav"]').click();
+  await page.locator('#campaign-menu [data-do="goals"]').click();
   await pick('node:austin');
 }
 async function shot(name){

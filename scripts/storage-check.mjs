@@ -19,7 +19,7 @@ export async function checkStorage(file,out){
       Object.defineProperty(navigator,'clipboard',{get:()=>undefined});
     });
     await page.reload();await page.evaluate(()=>document.fonts.ready);
-    await click('[data-origin="alamo"]');await act('begin');
+    await act('nations');await click('[data-preview="alamo"]');await act('select:alamo');await act('begin');
     await wait(()=>__OWB_3D__.ui().modal==='briefing');await act('dismiss');
     await next(2);
     await act('save');await check('storage denied');

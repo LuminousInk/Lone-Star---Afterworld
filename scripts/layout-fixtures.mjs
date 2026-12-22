@@ -75,7 +75,7 @@ for(const region of REGION_IDS)add('Field orders '+region,()=>{
   const s=newGame(2077,'eden'),b=bandsOf(s)[0];
   s.factions.eden.seen=REGION_IDS;
   b.regionId=region;
-  draw(s,'',{region});
+  draw(s,'',{region,tray:'orders'});
 });
 for(const type of Object.keys(FIELD))for(const tab of ['Restore','Strip','restored','stripped','town','collect','ship']){
   add(type+' · '+tab,()=>{
@@ -125,7 +125,7 @@ add('Eden dispatch at year end',()=>{
   createBand(s,'eden-new',s.player,f.capital,['Frontier Couriers','Frontier Mercantile','Convoy Runners',24,'Caravaneer',[14,1,0,3,12,6,4]]);
   f.eden=4;s.day=365;s.dominion.active=true;
   s.log.unshift({day:365,text:'A new trade caravan from Dallas reached Junction with fuel and medicine.',kind:'trade'});
-  draw(s,'',{tools:true,intel:f.capital});
+  draw(s,'',{tray:'nav'});
 });
 for(const id of FACTIONS)add('Full roster '+id,()=>{
   const s=newGame(2077,id),f=s.factions[id];
@@ -136,7 +136,7 @@ for(const id of FACTIONS)add('Full roster '+id,()=>{
   s.day=300;s.dominion.active=true;s.dominion.tribute=true;s.dominion.next=326;
   for(const key of ['water','rations','scrap','caps'])capital(s).stock[key]=12345;
   s.log[0].day=s.day;
-  draw(s,'',{intel:f.capital,tools:true});
+  draw(s,'',{tray:'bands'});
 });
 for(const slot of [0,1,2,3])for(const choice of [0,1,2]){
   add('Ballot '+slot+' '+choice,()=>{

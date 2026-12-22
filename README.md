@@ -8,17 +8,27 @@ A single-player strategy game about keeping two survivor bands alive long enough
 
 1. Save **[owb-texas-3d.html](dist/owb-texas-3d.html)** anywhere on your computer. On GitHub, choose **Download raw file** in the file viewer. If you downloaded a ZIP, extract the HTML first.
 2. Double-click the file. Use a current desktop browser with JavaScript and WebGL2 enabled. The game needs no server, sign-in, network or installation.
-3. Choose an origin and select **Begin campaign**. **Texan Brotherhood** and seed **2077** are the defaults. Your council starts paused with one settlement and two named bands.
+3. Select **39 nations** to change your start, then **Begin campaign**. The default is the **Texan Brotherhood** in Dallas. You can change the world seed in **Settings** before starting. The default seed is **2077**.
 
 For a quick start, choose **Try a moment** and **03 Crusher’s ultimatum**, then **Take command**. To finish Eden’s restoration in one turn, choose **06 The last repair**. Moments have their own autosave.
 
-The desktop layout targets 1366 × 768 at 100% browser zoom. On a phone, tap the band name for your roster, the town name for orders, or **Manage** for equipment, convoys, ideas, laws and the log. Tap a disabled command to see what it needs. Drag the map to pan, pinch to zoom, twist to rotate and slide two fingers to tilt. Touch support has been tested in Chrome emulation. Performance on a physical phone depends on the device. If a work or school browser blocks local files, open the download with a personal browser that permits them. For a WebGL2 warning, check that the browser has hardware acceleration enabled.
+The game opens paused. You have one settlement and two bands. Select the portrait to switch bands or **Orders** to send the active band somewhere. Tap a town or a dot to preview the trip. Previewing a trip uses no time, fuel or food.
+
+| To see | Open |
+| --- | --- |
+| Daily production and weather | The supply totals at the top |
+| Bands, equipment, convoys and production | **Manage** |
+| Ideas, laws, objectives and reports | **Manage** |
+| More place names, highway shields and rivers | **Map → All labels** |
+| Your saves and export options | **Settings → Campaign files** |
+
+The desktop layout targets 1366 × 768 at 100% browser zoom. On a phone, tap a disabled command to see what it needs. Drag the map to pan, pinch to zoom, twist to rotate and slide two fingers to tilt. Touch support has been tested in Chrome emulation. Performance on a physical phone depends on the device. If a work or school browser blocks local files, open the download with a personal browser that permits them. For a WebGL2 warning, check that the browser has hardware acceleration enabled.
 
 ![Texas around Dallas on the first morning](artifacts/gate3/dallas.png)
 
 ## Look around in 3D
 
-Select a band and press **F** to follow it on the ground. On a phone, use the camera button and tap your band’s name. Press **V** for the camera, choose a lighting preset and press **H** to hide the controls. Use **P** to take a photograph. Shift-drag to turn and tilt the camera around the miniature. Try this on a water convoy to watch the tanker's wheels move along the road. Press **V** again and **Home** to return to your capital. For a closer look at a band’s field kit, press **B** and select **Inspect miniature**. Drag to rotate or choose **Full**, **Kit** or **Head**.
+Select a band and press **F** to follow it on the ground. On a phone, open **Map → Photo mode** and tap your band’s name. Press **V** for the camera, choose a lighting preset and press **H** to hide the controls. Use **P** to take a photograph. Shift-drag to turn and tilt the camera around the miniature. Try this on a water convoy to watch the tanker's wheels move along the road. Press **V** again and **Home** to return to your capital. For a closer look at a band’s field kit, press **B** and select **Inspect miniature**. Drag to rotate or choose **Full**, **Kit** or **Head**.
 
 [See the full state](artifacts/gate3/01-shrouded-texas-3d.png) · [Inspect a miniature](artifacts/gate3/armor-turntable.png) · [Follow a convoy](artifacts/gate3/convoy-on-the-road.png) · [Compare Eden before](artifacts/phases/p7/origins/eden-base.png) and [after restoration](artifacts/phases/p7/origins/paradise.png)
 
@@ -32,7 +42,7 @@ The [first roster sheet](artifacts/phases/p7/models/roster-1.jpg) includes the f
 
 ## Choosing a campaign
 
-Select **All 39 nations** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The map links 126 locations by 332 routes. Your first settlement is the only place surveyed at the start. The nearest possible destinations appear as question marks.
+Select **39 nations** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The map links 126 locations by 332 routes. Your first settlement is the only place surveyed at the start. Named stops indicate up to four directions from your active band. Dots are other possible destinations.
 
 - **Original five** gives you Edward J. Rusk in Dallas, Cho Bang in Abilene, Kathrine Törni in San Antonio, Mayor Keats in Austin or Shale in Fort Stockton.
 - **Texas** adds 14 in-state starts including Eden, the Houston Rockets and the Ironmongers. Each additional start has its own opening decision with a lasting effect.
@@ -43,11 +53,11 @@ See [Texas sources](SOURCES.md) for the roster, revision numbers and differences
 
 ## Restoring Eden
 
-Choose **Eden** from the six featured starts to lead Scarlet at Junction. Your vault starts under a red canopy. Send the Vault Watch to Austin and the Field Medics to Fort Stockton, then Odessa. Visit all three in any order. The vault needs its own water tower, and a surviving band must see the end of a drought or rad-storm to open the research path from Cistern Rationing to Rad-Scrubber Clinics. Keep Junction until the repair finishes. The stage button below your objective shows the outstanding work.
+Choose **Eden** on the first page of the nation list to lead Scarlet at Junction. Your vault starts under a red canopy. Send the Vault Watch to Austin and the Field Medics to Fort Stockton, then Odessa. Visit all three in any order. The vault needs its own water tower, and a surviving band must see the end of a drought or rad-storm to open the research path from Cistern Rationing to Rad-Scrubber Clinics. Keep Junction until the repair finishes. Tap the active band’s portrait to find the restoration stage below your objective.
 
 ## A first patrol from Dallas
 
-- Choose **Find Waco** in the briefing. The dashed line previews the trip. Check the fuel cost and select **Explore** to send Iron Spur. Choose **Play** to let time run or press **Next day** twice. The Brazos opens a new research branch. Open **Ideas** to fund a project with capital scrap and caps.
+- Choose **Find Waco** in the briefing. The dashed line previews the trip. Check the fuel cost and select **Explore** to send Iron Spur. Choose **Play** to let time run or press **Next day** twice. The Brazos opens a new research branch. Open **Manage → Ideas** to fund a project with capital scrap and caps.
 - Scavenge Waco Railhead for three days. Gear travels with the band. Spare supplies stay in a field cache. The Dallas Tech-Scribes can bring water and collect salvage in a convoy.
 - Watch the field log and choose a response when the council meets. Explore Killeen, then salvage Fort Hood for workshop plans. At 100 Pride, open **Bands** and choose a Custom. A tradition improves up to level III.
 - Build up your food and water before sending everyone out. Hover over each capital resource for production and demand. The equipment ledger shows **local** stocks. A remote band uses its pack, foraging and caches.
@@ -67,13 +77,13 @@ Select a trade node from **Campaign objective** for a route from the current fro
 
 | Input | Action |
 | --- | --- |
-| Click a band, map pin or terrain | Select a band or region. Use the right panel to issue orders. |
+| Click a band, map pin or terrain | Pause the clock and open the roster or local orders. |
 | Double-click a location or band | Move in for a close view. |
 | F | Track the selected band on the ground. |
 | B, then Inspect | Play Watch or March. Pause and advance one frame. Drag to turn and use the wheel or Full, Kit and Head to zoom. |
 | Drag either mouse button or use WASD | Pan across Texas. |
 | Wheel or plus and minus | Zoom between the state and the settlement. |
-| Shift-drag, Z / X, Q / E | Orbit, rotate or tilt. The compass resets north. |
+| Shift-drag, Z / X, Q / E | Orbit, rotate or tilt. The compass inside **Map** resets north. |
 | M / Home / V | Texas overview, capital or photo mode. |
 | F / H / P in photo mode | Find the band, hide the controls or capture a JPG. |
 | R | Hear a band proposal or check an active pledge. |
@@ -114,6 +124,7 @@ Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium e
 
 - `npm run gate0` builds and tests the small prototype.
 - `npm test` runs deterministic simulation tests and the file-based browser contract suite.
+- `node scripts/verify-quiet.mjs` checks menu access with the keyboard, daily production, full map labels and a trip preview without issuing any orders.
 - `node scripts/verify-first-move.mjs` checks the first survey by keyboard in Dallas and by touch in Eden, including the planned road, travel time, arrival and blocked equipment transfers.
 - `node scripts/verify-vote.mjs` checks cancellation, both bands’ predicted reactions, the vote cooldown and a five-rifle transfer in each direction.
 - `node scripts/verify-bands.mjs` checks small-screen decisions and returning from a Need with keyboard focus and scrolling intact.

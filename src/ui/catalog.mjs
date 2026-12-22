@@ -19,11 +19,12 @@ export function catalog(s,u){
   return shell('Choose a nation',FACTIONS.length+' campaigns','flag',`
     <div class="catalog-filters">
       ${tabs(Object.entries(GROUPS),group,'group')}
+      ${choice('group',Object.entries(GROUPS),group,'Nation group')}
       <input type="search" id="nation-search" placeholder="Search nations or leaders" aria-label="Search nations or leaders" maxlength="60" value="${esc(u.query)}">
     </div>
     <div class="nation-columns"><div class="nation-index">
       <div class="nation-grid">${list||'<p>No matches. Try a shorter name or choose All nations.</p>'}</div>
-      <div class="catalog-pages">${btn('newer','Previous','prev','tiny','',page===0?'First page':'')}
+      <div class="catalog-pages" ${matches.length>PAGE?'':'hidden'}>${btn('newer','Previous','prev','tiny','',page===0?'First page':'')}
       <span>${matches.length?(page*PAGE+1)+'–'+(page*PAGE+rows.length)+' of '+matches.length:'0 results'}</span>
       ${btn('older','Next','next','tiny','',matches.length<=(page+1)*PAGE?'Last page':'')}</div>
     </div>

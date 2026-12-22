@@ -6,7 +6,7 @@ export function inspectViewport(){
   const {innerWidth:w,innerHeight:h}=window,doc=document.documentElement;
   const problems=[];
   const descendants=q=>[...document.querySelectorAll(q)];
-  const major=['.panel','.panel-body','.title-screen','.title-dossier','.origin-pane','.hud-left','.hud-right','.plate','.map-tools','.hud-top','.hud-bottom','.today','.review-bar','.resources','.orders','.route-track','.custom-wrap','.tree','.law-row','.nation-preview','.nation-grid','.nation-columns','.nation-index','.catalog-filters','.model-columns','.figure-stage','.model-manifest','.origin-perk','.hud-bottom nav'];
+  const major=['.panel','.panel-body','.title-screen','.title-dossier','.origin-pane','.hud-left','.hud-right','.plate','.map-tools','.hud-top','.hud-bottom','.today','.review-bar','.resources','.orders','.route-track','.custom-wrap','.tree','.law-row','.nation-preview','.nation-grid','.nation-columns','.nation-index','.catalog-filters','.model-columns','.figure-stage','.model-manifest','.origin-perk','.hud-bottom nav','.stock-sheet','#camera-options','.command-dock','.time-row','.nav-toggle'];
   const controls=['#overlay button','#main button','select','input:not([hidden])','textarea'];
   const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
   const examine=(e,checkScroll)=>{
@@ -21,8 +21,11 @@ export function inspectViewport(){
   };
   for(const e of descendants(major.join(',')))examine(e,true);
   for(const e of descendants(controls.join(',')))examine(e,e.tagName==='BUTTON');
-  const hud=descendants('.hud-left,.hud-right,.journal-ticker,.map-tools,.hud-top,.hud-bottom').filter(visible);
+  const hud=descendants('.hud-left,.hud-right,.flyout,.hud-top,.hud-bottom,.identity,.top-tools,.resources,.time-row,.nav-toggle,.command-dock').filter(visible);
   for(let i=0;i<hud.length;i++)for(const second of hud.slice(i+1)){
+    // Parent bars now contain their own tools. Check siblings, and
+    // check every independent surface against the other groups.
+    if(hud[i].contains(second)||second.contains(hud[i]))continue;
     const a=hud[i].getBoundingClientRect(),b=second.getBoundingClientRect();
     const x=Math.min(a.right,b.right)-Math.max(a.left,b.left),y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
     if(x>1&&y>1)problems.push({element:hud[i].className,overlaps:second.className,pixels:[x,y].map(Math.round)});
