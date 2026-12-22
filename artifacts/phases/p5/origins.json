@@ -1,0 +1,521 @@
+{
+  "browser": "141.0.7390.54",
+  "titles": [
+    "tex_bos",
+    "lon_star",
+    "alamo",
+    "austin",
+    "shale",
+    "eden",
+    "houston",
+    "ironmongers",
+    "taa",
+    "assassin",
+    "carbon",
+    "cypher",
+    "los",
+    "lubbock",
+    "pecos",
+    "carthage",
+    "lodge",
+    "pursuant",
+    "tubeheads",
+    "choir",
+    "coalition",
+    "executives",
+    "lastpatrol",
+    "patrolmen",
+    "maws",
+    "bayou",
+    "cherokee",
+    "choctaw",
+    "desperados",
+    "rose",
+    "lanius",
+    "baggers",
+    "hand",
+    "crusher",
+    "painted",
+    "soviet",
+    "territories",
+    "enclave",
+    "feast"
+  ],
+  "selections": [
+    {
+      "id": "eden",
+      "home": "junction",
+      "decision": "opening_eden",
+      "index": 1,
+      "hash": "48fba07adf97a654",
+      "legacy": "fields"
+    },
+    {
+      "id": "tex_bos",
+      "home": "dallas",
+      "decision": "orthodoxy",
+      "index": 0,
+      "hash": "8e57558db10c0cf1",
+      "legacy": null
+    },
+    {
+      "id": "lon_star",
+      "home": "abilene",
+      "decision": "ambush",
+      "index": 1,
+      "hash": "a1dcdd727be5895b",
+      "legacy": null
+    },
+    {
+      "id": "alamo",
+      "home": "san_antonio",
+      "decision": "orthodoxy",
+      "index": 0,
+      "hash": "0fb23c516bc5c4c7",
+      "legacy": null
+    },
+    {
+      "id": "austin",
+      "home": "austin",
+      "decision": "crusher",
+      "index": 1,
+      "hash": "37f58e8856da659f",
+      "legacy": null
+    },
+    {
+      "id": "shale",
+      "home": "stockton",
+      "decision": "calix",
+      "index": 0,
+      "hash": "b52618b3c30bbb74",
+      "legacy": null
+    },
+    {
+      "id": "houston",
+      "home": "houston",
+      "decision": "opening_houston",
+      "index": 0,
+      "hash": "e4154cef4151ad48",
+      "legacy": "salvage"
+    },
+    {
+      "id": "ironmongers",
+      "home": "odessa",
+      "decision": "opening_ironmongers",
+      "index": 1,
+      "hash": "3e4c93235dec8a6b",
+      "legacy": "foundry"
+    },
+    {
+      "id": "taa",
+      "home": "laredo",
+      "decision": "opening_taa",
+      "index": 0,
+      "hash": "cdeafa5bf6d3696f",
+      "legacy": "traders"
+    },
+    {
+      "id": "assassin",
+      "home": "paris",
+      "decision": "opening_assassin",
+      "index": 1,
+      "hash": "58e3008f7eba8fcc",
+      "legacy": "raiding"
+    },
+    {
+      "id": "carbon",
+      "home": "eastland",
+      "decision": "opening_carbon",
+      "index": 0,
+      "hash": "94f774795b7ea816",
+      "legacy": "fields"
+    },
+    {
+      "id": "cypher",
+      "home": "pampa",
+      "decision": "opening_cypher",
+      "index": 1,
+      "hash": "eae3b661ffa40251",
+      "legacy": "forage"
+    },
+    {
+      "id": "los",
+      "home": "amarillo",
+      "decision": "opening_los",
+      "index": 0,
+      "hash": "589b45f1ec54c707",
+      "legacy": "clinic"
+    },
+    {
+      "id": "lubbock",
+      "home": "lubbock",
+      "decision": "opening_lubbock",
+      "index": 1,
+      "hash": "98e286e7fe789237",
+      "legacy": "council"
+    },
+    {
+      "id": "pecos",
+      "home": "pecos",
+      "decision": "opening_pecos",
+      "index": 0,
+      "hash": "aa69bcfa8f749284",
+      "legacy": "traders"
+    },
+    {
+      "id": "carthage",
+      "home": "carthage",
+      "decision": "opening_carthage",
+      "index": 1,
+      "hash": "4cfe3be93a494ea7",
+      "legacy": "raiding"
+    },
+    {
+      "id": "lodge",
+      "home": "wichita",
+      "decision": "opening_lodge",
+      "index": 0,
+      "hash": "4dc5b749a82150fd",
+      "legacy": "watch"
+    },
+    {
+      "id": "pursuant",
+      "home": "mcallen",
+      "decision": "opening_pursuant",
+      "index": 1,
+      "hash": "f5cc951478fb2d89",
+      "legacy": "raiding"
+    },
+    {
+      "id": "tubeheads",
+      "home": "denton",
+      "decision": "opening_tubeheads",
+      "index": 0,
+      "hash": "8c21f3e64adb9eb4",
+      "legacy": "traders"
+    },
+    {
+      "id": "choir",
+      "home": "childress",
+      "decision": "opening_choir",
+      "index": 1,
+      "hash": "f1c73118d72d9d9e",
+      "legacy": "council"
+    },
+    {
+      "id": "coalition",
+      "home": "denton",
+      "decision": "opening_coalition",
+      "index": 0,
+      "hash": "3bac9a20b2be7dad",
+      "legacy": "traders"
+    },
+    {
+      "id": "executives",
+      "home": "midland",
+      "decision": "opening_executives",
+      "index": 1,
+      "hash": "01f52d8c96d08677",
+      "legacy": "science"
+    },
+    {
+      "id": "lastpatrol",
+      "home": "wichita",
+      "decision": "opening_lastpatrol",
+      "index": 0,
+      "hash": "2ea556b02098fd07",
+      "legacy": "watch"
+    },
+    {
+      "id": "patrolmen",
+      "home": "beaumont",
+      "decision": "opening_patrolmen",
+      "index": 1,
+      "hash": "7c62729e45d1dfec",
+      "legacy": "watch"
+    },
+    {
+      "id": "maws",
+      "home": "beaumont",
+      "decision": "opening_maws",
+      "index": 0,
+      "hash": "a6288924be2d9f01",
+      "legacy": "raiding"
+    },
+    {
+      "id": "bayou",
+      "home": "galveston",
+      "decision": "opening_bayou",
+      "index": 1,
+      "hash": "e3a85ad039455e3d",
+      "legacy": "salvage"
+    },
+    {
+      "id": "cherokee",
+      "home": "paris",
+      "decision": "opening_cherokee",
+      "index": 0,
+      "hash": "c7a7dac2f022debd",
+      "legacy": "science"
+    },
+    {
+      "id": "choctaw",
+      "home": "texarkana",
+      "decision": "opening_choctaw",
+      "index": 1,
+      "hash": "e0c698a527674ad1",
+      "legacy": "council"
+    },
+    {
+      "id": "desperados",
+      "home": "texarkana",
+      "decision": "opening_desperados",
+      "index": 0,
+      "hash": "60b954186e504cab",
+      "legacy": "escort"
+    },
+    {
+      "id": "rose",
+      "home": "dalhart",
+      "decision": "opening_rose",
+      "index": 1,
+      "hash": "5a6ab7337071a89a",
+      "legacy": "drill"
+    },
+    {
+      "id": "lanius",
+      "home": "el_paso",
+      "decision": "opening_lanius",
+      "index": 0,
+      "hash": "92c22dfb7df099b7",
+      "legacy": "raiding"
+    },
+    {
+      "id": "baggers",
+      "home": "dalhart",
+      "decision": "opening_baggers",
+      "index": 1,
+      "hash": "51db91bab892edd4",
+      "legacy": "salvage"
+    },
+    {
+      "id": "hand",
+      "home": "sweetwater",
+      "decision": "opening_hand",
+      "index": 0,
+      "hash": "a8fdc3eccf823f72",
+      "legacy": "escort"
+    },
+    {
+      "id": "crusher",
+      "home": "brownwood",
+      "decision": "opening_crusher",
+      "index": 1,
+      "hash": "8706f75850c4136c",
+      "legacy": "watch"
+    },
+    {
+      "id": "painted",
+      "home": "childress",
+      "decision": "opening_painted",
+      "index": 0,
+      "hash": "065ee8e097e4612d",
+      "legacy": "raiding"
+    },
+    {
+      "id": "soviet",
+      "home": "texarkana",
+      "decision": "opening_soviet",
+      "index": 1,
+      "hash": "38f696efb560a5d9",
+      "legacy": "lines"
+    },
+    {
+      "id": "territories",
+      "home": "beaumont",
+      "decision": "opening_territories",
+      "index": 0,
+      "hash": "4f8007df6e5774c4",
+      "legacy": "watch"
+    },
+    {
+      "id": "enclave",
+      "home": "pecos",
+      "decision": "opening_enclave",
+      "index": 1,
+      "hash": "fecc6f8bdcc8080f",
+      "legacy": "lines"
+    },
+    {
+      "id": "feast",
+      "home": "childress",
+      "decision": "opening_feast",
+      "index": 0,
+      "hash": "168af81ab7c5526f",
+      "legacy": "fields"
+    }
+  ],
+  "pictures": {
+    "cover": {
+      "width": 1366,
+      "height": 768,
+      "colors": 34884
+    },
+    "nations": {
+      "width": 1366,
+      "height": 768,
+      "colors": 7786
+    },
+    "eden-preview": {
+      "width": 1366,
+      "height": 768,
+      "colors": 7927
+    },
+    "eden-base": {
+      "width": 1366,
+      "height": 768,
+      "colors": 18889
+    },
+    "eden-band": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4512
+    },
+    "eden-miniature": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5106
+    },
+    "eden-medic": {
+      "width": 1366,
+      "height": 768,
+      "colors": 6717
+    },
+    "eden-crisis": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11333
+    },
+    "flock": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5573
+    }
+  },
+  "screens": 326,
+  "minContrast": 7.07,
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "renderer": {
+    "frames": 4,
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 38,
+    "triangles": 195596,
+    "geometries": 16,
+    "textures": 10,
+    "camera": {
+      "distance": 5.35,
+      "pitch": 51,
+      "yaw": 0
+    },
+    "shaders": 16,
+    "programsOK": true,
+    "pieces": 4,
+    "models": {
+      "objects": 4,
+      "arcs": 0,
+      "alarms": 0,
+      "closeups": 0,
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": 0
+  },
+  "figures": [
+    {
+      "frames": 2,
+      "visible": true,
+      "rotation": -0.42,
+      "tilt": 0.065,
+      "zoom": 0,
+      "model": "eden/3/0/1/0/1/1/0/0",
+      "webgl2": true,
+      "triangles": 76368,
+      "draws": 6,
+      "shaders": 3,
+      "programsOK": true,
+      "width": 223,
+      "height": 328,
+      "glError": 0
+    },
+    {
+      "frames": 4,
+      "visible": true,
+      "rotation": -0.42,
+      "tilt": 0.065,
+      "zoom": 0,
+      "model": "eden/3/0/1/0/1/1/0/0",
+      "webgl2": true,
+      "triangles": 76368,
+      "draws": 6,
+      "shaders": 3,
+      "programsOK": true,
+      "width": 470,
+      "height": 447,
+      "glError": 0
+    },
+    {
+      "frames": 5,
+      "visible": true,
+      "rotation": -1.13,
+      "tilt": 0.065,
+      "zoom": 1,
+      "model": "eden/3/0/1/0/1/1/0/0",
+      "webgl2": true,
+      "triangles": 75504,
+      "draws": 3,
+      "shaders": 3,
+      "programsOK": true,
+      "width": 470,
+      "height": 447,
+      "glError": 0
+    },
+    {
+      "frames": 7,
+      "visible": true,
+      "rotation": -1.13,
+      "tilt": 0.065,
+      "zoom": 1,
+      "model": "eden/5/0/1/0/1/1/1/0",
+      "webgl2": true,
+      "triangles": 65968,
+      "draws": 3,
+      "shaders": 3,
+      "programsOK": true,
+      "width": 470,
+      "height": 447,
+      "glError": 0
+    }
+  ],
+  "bird": {
+    "frames": 10,
+    "visible": true,
+    "rotation": -0.42,
+    "tilt": 0.065,
+    "zoom": 0,
+    "model": "feast/2/0/0/0/0/0/0/0",
+    "webgl2": true,
+    "triangles": 86654,
+    "draws": 6,
+    "shaders": 3,
+    "programsOK": true,
+    "width": 470,
+    "height": 447,
+    "glError": 0
+  }
+}

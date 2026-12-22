@@ -1,0 +1,10 @@
+✔ standalone HTML embeds all runtime resources under an offline content policy (129.779517ms)
+✔ file-based WebGL2 boot, five origins, themes, panel geometry and HUD contracts (56122.250754ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 57643.668081
