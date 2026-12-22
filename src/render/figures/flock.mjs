@@ -57,7 +57,7 @@ function leg(m,side,shank=m,foot=m){
   }
   return {ankle,hock,knee};
 }
-function body(m,style){
+function body(m,style,wings){
   m.oval(0x2d342f,vane,[0,87,0],[34,34,43],[-.14,0,0]);
   m.oval(0x464038,vane,[0,91,19],[29,31,28],[-.11,0,0]);
   const fine=m.fine;
@@ -75,7 +75,7 @@ function body(m,style){
     }
   }
   m.fine=fine;
-  for(const sign of [-1,1]){
+  function wing(m,sign){
     m.oval(0x493227,vane,[sign*26,88,-2],[12,20,31],[-.31,0,.13*sign]);
     m.oval(0x593423,vane,[sign*24,84,16],[12,21,18],[-.22,0,.18*sign]);
     for(let i=0;i<9;i++){
@@ -91,6 +91,7 @@ function body(m,style){
       m.oval(0xb98642,copper,[sign*38,96,15],[2,7,7]);
     }
   }
+  for(const part of wings)wing(part.sculpt,part.sign);
   // Silky breast beard, bare caruncles and mantle.
   for(let i=-3;i<=3;i++){
     m.curve(i%2?0x1d1d1d:0x31201b,hair,[[i*1.04,98,46],[i,82,50],[i*.79,60+Math.abs(i)*2,46]],.86,10,5);
@@ -127,27 +128,36 @@ function head(m){
   m.oval(0xb83129,skin,[6,-16,14],[3.14,5.3,2.9]);
   m.oval(0xac3128,skin,[0,-15,11],[4.9,12.4,4.15]);
 }
-export function flock(style,mat,fine,onRoad){
+export function flock(style,mat,fine){
   const root=new T.Group(),frame=new Sculpt(fine),fan=new Sculpt(fine),neck=new Sculpt(fine);
-  const moving=[];
-  if(onRoad)for(const side of [-1,1])moving.push(drumstick(root,fine,mat,side,leg));
-  else{leg(frame,-1);leg(frame,1)}
-  body(frame,style);tail(fan);head(neck);
-  const plumage=fan.bake(mat,'Tail fan'),crown=neck.bake(mat,'Gobbler');
-  crown.position.set(0,151,28);
-  const trunk=new T.Group();
-  trunk.add(frame.bake(mat,'Field bird'),plumage,crown);root.add(trunk);
+  const moving=[-1,1].map(side=>drumstick(root,fine,mat,side,leg));
+  const wings=[-1,1].map(sign=>({sign,sculpt:new Sculpt(fine)}));
+  body(frame,style,wings);tail(fan);head(neck);
+  const trunk=new T.Bone();trunk.name='Breastbone';
+  trunk.add(frame.bake(mat,'Field bird'));root.add(trunk);
+  function pin(name,mesh,x,y,z,local=false){
+    const socket=new T.Bone();socket.name=name;socket.position.set(x,y,z);
+    if(!local)mesh.geometry.translate(-x,-y,-z);
+    socket.add(mesh);trunk.add(socket);return socket;
+  }
+  const plumage=pin('Tail',fan.bake(mat,'Tail fan'),0,70,-20);
+  const crown=pin('Neck',neck.bake(mat,'Gobbler'),0,151,28,true);
+  const joints=wings.map(({sign,sculpt})=>pin('Wing.'+(sign>0?'L':'R'),sculpt.bake(mat,'Wing'),sign*25,103,17));
   root.name=style.name;root.userData.style=style;
-  root.userData.pose=(t,w=0)=>{
-    crown.rotation.set(.066+.035*sin(t*1.4),-.19+.16*cos(t*.87),-.08*sin(t*.94));
-    plumage.rotation.set(.015*sin(t),.019*cos(t*.7),0);
-    if(onRoad){
-      const phase=t*2*PI/1.025;
-      trunk.position.set(w*1.83*cos(phase),w*(-1.24+.87*cos(phase*2)),0);
-      crown.position.z=28+w*4.1*sin(phase*2);
-      crown.rotation.x+=w*.064*sin(phase*2+.62);
-      plumage.rotation.y+=w*.11*cos(phase);
-      for(const move of moving)move(phase,trunk.position,w);
+  root.userData.cycle={watch:4,march:1.025};
+  root.userData.pose=(t=0,w=0)=>{
+    const phase=t*2*PI/1.025,idle=t*PI*.5,still=1-w;
+    const rustle=still*Math.max(0,sin(idle))**6;
+    trunk.position.set(w*1.83*cos(phase),w*(-1.24+.87*cos(phase*2)),0);
+    crown.position.z=28+w*4.1*sin(phase*2)+rustle*1.9;
+    crown.rotation.set(.066+.035*still*sin(idle)+w*.064*sin(phase*2+.62)+rustle*.11,
+      -.19+.16*still*cos(idle),-.08*still*sin(idle));
+    plumage.rotation.set(.015*still*sin(idle)-.055*rustle,.019*still*cos(idle)+w*.11*cos(phase),0);
+    for(let i=0;i<2;i++){
+      const sign=i?1:-1;
+      joints[i].rotation.set(w*.046*cos(phase*2),sign*.04*w*sin(phase),
+        sign*(.02*still*sin(idle)+.15*rustle+w*.048*(1+sin(phase*2))));
+      moving[i](phase,trunk.position,w);
     }
   };
   root.userData.pose(0);return root;

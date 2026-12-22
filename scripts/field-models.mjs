@@ -30,7 +30,7 @@ window.portrait=({id,position=0,angle=-.5,save=null})=>{
   const result={image,role:spec.name,cover:spec.cover,variant:spec.key,band:band.name,ribbons:spec.ribbons.length,
     emblem:!!seal?.material?.map,bird:spec.bird,triangles:renderer.info.render.triangles,
     programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),glError:gl.getError()};
-  scene.remove(figure);figure.traverse(m=>m.geometry?.dispose());
+  scene.remove(figure);figure.traverse(m=>{m.geometry?.dispose();m.skeleton?.dispose()});
   return result;
 };
 

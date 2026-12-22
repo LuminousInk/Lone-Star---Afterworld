@@ -27,16 +27,16 @@ try{
         const kit=root.userData.style;
         result.selections++;
         if(kit.bird){
-          const talons=root.children.filter(o=>o.name==='Talons');
+          const talons=[];root.traverse(o=>{if(o.name==='Talons')talons.push(o)});
           assert.equal(talons.length,2);
           const n=96,frames=[];
           for(let i=0;i<=n;i++){
             root.userData.pose(i*1.025/n,1);
             root.updateMatrixWorld(true);
             root.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
-            const levels=talons.map(o=>o.position.y+o.geometry.boundingBox.min.y);
+            const levels=talons.map(o=>o.getWorldPosition(point).y+o.geometry.boundingBox.min.y);
             const contact=Math.min(...levels);assert.ok(Math.abs(contact-.009)<.0001);
-            frames.push([...levels,...talons.map(o=>o.position.z)]);
+            frames.push([...levels,...talons.map(o=>o.getWorldPosition(point).z)]);
           }
           const drift=at=>Math.max(...frames[0].map((v,i)=>Math.abs(v-frames[at][i])));
           assert.ok(drift(n/2)>1&&drift(n)<.0001);
@@ -45,7 +45,7 @@ try{
         }
         if(fine)result.doubles++;
         let lower;
-        root.traverse(o=>{if(o.isSkinnedMesh)lower=o});
+        root.traverse(o=>{if(o.isSkinnedMesh&&o.name==='Field kit')lower=o});
         assert.ok(lower);result.skin++;
         const {position:p,skinIndex:idx,skinWeight:w}=lower.geometry.attributes;
         assert.equal(idx.count,w.count);assert.equal(w.count,p.count);

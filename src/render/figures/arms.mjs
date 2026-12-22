@@ -3,7 +3,11 @@ import {coal,iron,steel,edge,brass,boot,wax,ivory,oxide,ruby,amber} from './kit.
 
 function arm(k,s,j,wrist){
   const heavy=s.heavy;
-  const shoulder=[j*(heavy?24.91:21.71),142.45,1.63],elbow=[j*(heavy?32.66:28.87),114+(j>0?3:-1),10.85];
+  const shoulder=[j*(heavy?24.91:21.71),142.45,1.63];
+  // The off hand rests under the long gun. Let its elbow sit behind the
+  // receiver so that the forward forearm has room to reach the grip.
+  const elbow=s.armed?[j*(heavy?33.52:30.91),113+(j>0?2:0),heavy?6.65:3.91]:
+    [j*(heavy?33.3:28.3),112.5,-3.1];
   const elbowCap=heavy?8.74:7.21;
   const sleeve=s.mutant&&!heavy?s.skinTone:s.linen;
   const clothFinish=s.mutant&&!heavy?skin:cloth;
@@ -33,16 +37,20 @@ function arm(k,s,j,wrist){
       }
     });
   }
-  section(shoulder,elbow,true);section(elbow,wrist,false);
+  const first=k.p.length/3;
+  section(shoulder,elbow,true);
+  const middle=k.p.length/3;
+  section(elbow,wrist,false);
+  const cuff=k.p.length/3;
   k.oval(heavy?iron:boot,heavy?metal:leather,elbow,[elbowCap,elbowCap*.96,elbowCap]);
   if(heavy){
     for(const [radius,depth,color] of [[5,6.55,brass],[3.62,8.4,steel],[2.4,9.4,iron]]){
       const pt=x=>[elbow[0]+j*x,elbow[1],elbow[2]];
       k.tube(color,metal,pt(depth),pt(depth+1.8),radius,radius,16);
     }
-    k.box(steel,metal,[elbow[0]*.95,elbow[1]+3.9,21.61],[12.6,6.45,4.71],[-.42,-j*.37,j*.12],1.25);
+    k.box(steel,metal,[elbow[0]*.95,elbow[1]+3.9,elbow[2]+10.76],[12.6,6.45,4.71],[-.42,-j*.37,j*.12],1.25);
     for(let x=-1;x<=1;x++)k.box(s.powered&&x===-1?amber:iron,s.powered&&x===-1?lamp:rubber,
-      [elbow[0]*.95+x*1.77,elbow[1]+5.21,23.77+j*x*.74],[.73,2.72,.21],[-.42,-j*.37,j*.12]);
+      [elbow[0]*.95+x*1.77,elbow[1]+5.21,elbow[2]+12.92+j*x*.74],[.73,2.72,.21],[-.42,-j*.37,j*.12]);
   }
   k.at(shoulder,[.16,.07*j,-.34*j],()=>{
     if(!heavy){
@@ -62,6 +70,9 @@ function arm(k,s,j,wrist){
     }
     k.box(s.color,paint,[j*15.71,1.75,0],[1.2,4.3,11.31],[0,0,.31*j],.52);
   });
+  // Capture disjoint ranges directly from the sculpt. Even the smallest
+  // rivet or buckle follows its own part when two meshes overlap.
+  return {j,shoulder,elbow,wrist,upper:[[first,middle],[cuff,k.p.length/3]],fore:[middle,cuff]};
 }
 
 function firearm(k,s){
@@ -121,19 +132,27 @@ function hand(k,s,front){
 }
 export function arms(k,s){
   const z=s.heavy?31:26,raising=s.id%2===0?.345:.24;
-  const origin=[-13.2,116.73,z];
+  const origin=[-13.2,116.73,z],sides=[];
+  let gun=null;
+  const grip=(side,at,angles)=>{
+    const first=k.p.length/3;
+    k.at(at,angles,()=>hand(k,s,side.j===1));
+    side.glove=[first,k.p.length/3];
+  };
   if(s.armed){
     const toWorld=(x,y,d)=>[origin[0]+x*cos(raising)-y*sin(raising),origin[1]+x*sin(raising)+y*cos(raising),origin[2]+d];
-    arm(k,s,-1,toWorld(-4.11,-6.04,-3.41));arm(k,s,1,toWorld(31.62,-5.84,-4.29));
+    sides.push(arm(k,s,-1,toWorld(-4.11,-6.04,-3.41)),arm(k,s,1,toWorld(31.62,-5.84,-4.29)));
     k.at(origin,[0,0,raising],()=>{
-      firearm(k,s);
-      k.at([-.82,-6.31,.92],[.12,.11,.11],()=>hand(k,s,false));
-      k.at([26.08,-4.02,1.41],[.09,-.11,1.47],()=>hand(k,s,true));
+      const first=k.p.length/3;
+      firearm(k,s);gun=[first,k.p.length/3];
+      grip(sides[0],[-.82,-6.31,.92],[.12,.11,.11]);
+      grip(sides[1],[26.08,-4.02,1.41],[.09,-.11,1.47]);
     });
   }else{
     for(const j of [-1,1]){
-      const handPos=[j*22.5,94,20];arm(k,s,j,handPos);
-      k.at(handPos,[.18,j*.39,1.13*j],()=>hand(k,s,j===1));
+      const wrist=[j*(s.heavy?29:24.5),88.6,8.3],side=arm(k,s,j,wrist);
+      grip(side,wrist,[.18,j*.39,1.13*j]);sides.push(side);
     }
   }
+  return {origin,sides,gun};
 }

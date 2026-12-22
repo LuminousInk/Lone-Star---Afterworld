@@ -26,7 +26,8 @@ function embroidered(faction){
 }
 const ribbonColor={drill:0xce3423,guard:0x308d99,scav:0xecaa31,medic:0xe7ddc9,
   sentinel:0x3d67aa,scout:0x638338,raider:0xa55031};
-export function decorations(chest,style){
+export function decorations(chest,style,arm){
+  const first=chest.p.length/3;
   const heavy=style.heavy,mutant=style.mutant&&!heavy;
   // Position the seal in the same shoulder space as the pauldron. The
   // stamped rim is part of the baked body and the stitched face follows it.
@@ -44,14 +45,16 @@ export function decorations(chest,style){
   }else{
     // Project a normal into the tilted sleeve's cross-section. The larger
     // mutant sleeve needs its own radius to stay clear of the upper arm.
-    const axis=new T.Vector3(28.87-21.71,117-142.45,10.85-1.63).normalize();
+    const axis=new T.Vector3(...arm.elbow).sub(new T.Vector3(...arm.shoulder)).normalize();
     const out=new T.Vector3(.77,0,.68);
     out.addScaledVector(axis,-out.dot(axis)).normalize();
-    const center=new T.Vector3(21.71,142.45,1.63).addScaledVector(axis,7.24)
+    const center=new T.Vector3(...arm.shoulder).addScaledVector(axis,7.24)
       .addScaledVector(out,mutant?11.74:9.42);
     const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),out);
     chest.at(center.toArray(),q,seal);
   }
+  arm.upper.push([first,chest.p.length/3]);
+  matrix.premultiply(new T.Matrix4().makeTranslation(...arm.shoulder.map(x=>-x)));
   // One woven bar per earned Custom. The number of brass marks is its
   // current level, so both upgrades and new choices change the uniform.
   if(style.ribbons.length){

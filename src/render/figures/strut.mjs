@@ -13,25 +13,35 @@ export function drumstick(root,fine,material,side,build){
   const floor=C.y-foot.geometry.boundingBox.min.y+.009;
   const ab=B.clone().sub(A),bc=C.clone().sub(B);
   const a=ab.length(),b=bc.length();
-  for(const [piece,at] of [[thigh,A],[shank,B],[foot,C]]){
-    piece.geometry.translate(-at.x,-at.y,-at.z);root.add(piece);
-  }
-  const front=new T.Vector3(),pole=new T.Vector3(),dir=new T.Vector3(),relative=new T.Vector3();
+  const suffix=side>0?'.L':'.R';
+  const joint=(name,parent,mesh,pivot,offset)=>{
+    const node=new T.Bone();
+    node.name=name+suffix;node.position.copy(offset);
+    mesh.geometry.translate(-pivot.x,-pivot.y,-pivot.z);
+    node.add(mesh);parent.add(node);return node;
+  };
+  const knee=joint('Knee',root,thigh,A,A);
+  const hock=joint('Hock',knee,shank,B,ab);
+  const ankle=joint('Ankle',hock,foot,C,bc);
+  const target=new T.Vector3(),pole=new T.Vector3(),dir=new T.Vector3(),mid=new T.Vector3();
+  const shankQ=new T.Quaternion();
+  ab.normalize();bc.normalize();
   return (phase,sway,w)=>{
+    knee.position.copy(A).add(sway);
     if(!w){
-      thigh.position.copy(A);shank.position.copy(B);foot.position.copy(C);
-      thigh.quaternion.identity();shank.quaternion.identity();return;
+      knee.quaternion.identity();hock.quaternion.identity();ankle.quaternion.identity();return;
     }
     const {z,lift}=step(phase/TAU+.2+(side>0?.5:0),.372);
-    thigh.position.copy(A).add(sway);
-    foot.position.copy(C).lerp(front.set(C.x,floor+lift,z+2),w);
-    dir.subVectors(foot.position,thigh.position);
+    target.set(C.x,floor+lift,z+2).lerp(C,1-w);
+    dir.subVectors(target,knee.position);
     const distance=dir.length();dir.normalize();
     const along=(distance*distance+a*a-b*b)/(2*distance);
     const bend=Math.sqrt(Math.max(0,a*a-along*along));
     pole.set(side*.102,0,-1);pole.addScaledVector(dir,-dir.dot(pole)).normalize();
-    shank.position.copy(thigh.position).addScaledVector(dir,along).addScaledVector(pole,bend);
-    thigh.quaternion.setFromUnitVectors(ab.clone().normalize(),relative.subVectors(shank.position,thigh.position).normalize());
-    shank.quaternion.setFromUnitVectors(bc.clone().normalize(),relative.subVectors(foot.position,shank.position).normalize());
+    mid.copy(dir).multiplyScalar(along).addScaledVector(pole,bend);
+    shankQ.setFromUnitVectors(bc,dir.multiplyScalar(distance).sub(mid).normalize());
+    knee.quaternion.setFromUnitVectors(ab,mid.normalize());
+    hock.quaternion.copy(knee.quaternion).invert().multiply(shankQ);
+    ankle.quaternion.copy(shankQ).invert();
   };
 }

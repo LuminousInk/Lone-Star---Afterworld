@@ -52,10 +52,16 @@ export function model(s,u){
   const b=chosen(s,u),style=equipmentStyle(b),missing=shortages(b);
   const gear=GEAR_KEYS.map(key=>`<div class="kit-line ${missing.includes(key)?'bad':''}">
     ${icon(resIcon[key])}<span>${resLabel(key)}</span><b>${b.gear[key]}</b></div>`).join('');
-  return shell(esc(b.name),'Field miniature &nbsp; / &nbsp; '+sites(b.regionId),'camera',`
+  return shell(esc(b.name),'Band model &nbsp; / &nbsp; '+sites(b.regionId),'camera',`
     <div class="model-columns">
       <div class="figure-card">
         <div class="figure-stage"></div>
+        <div class="preview-bar" role="group" aria-label="Preview movement">
+          <button data-do="turn:watch" aria-pressed="true">Watch</button>
+          <button data-do="turn:march" aria-pressed="false">March</button>
+          <button data-do="turn:motion">Play</button>
+          ${iconBtn('turn:step','skip','Advance animation by one frame')}
+        </div>
         <div class="angle-bar">
           ${iconBtn('turn:left','prev','Turn left')}
           ${btn('turn:whole','Full','', 'tiny')}${btn('turn:kit','Kit','','tiny')}${btn('turn:head','Head','','tiny')}
@@ -68,7 +74,7 @@ export function model(s,u){
         <p>${b.pop} survivors · ${esc(status(b))}</p>
         ${sub('Band equipment','<small>Strength '+power(s,b)+'</small>')}
         ${gear}
-        <p class="figure-guide">${missing.length?'<span class="bad">Out of '+missing.join(' and ')+'. Each shortage cuts strength by 45%.</span>':style.look?(style.ink?'Ink':'Metal')+' finish. The band uses the gear listed here.':style.ribbons.length?'Drag to turn. Each ribbon is a Custom. Brass marks show the level earned.':'Drag to turn the miniature and scroll for a closer look. Field kit reflects what the band carries.'}</p>
+        <p class="figure-guide">${missing.length?'<span class="bad">Out of '+missing.join(' and ')+'. Each shortage cuts strength by 45%.</span>':style.look?(style.ink?'Ink':'Metal')+' finish. The band uses the gear listed here.':style.ribbons.length?'Drag to turn. Each ribbon is a Custom. Brass marks show the level earned.':'Drag to turn. Scroll for a closer look. Previewing movement leaves the campaign paused.'}</p>
         <div class="button-row">${btn('outfits','Models','three-friends')}${btn('focusBand','Follow','target')}${btn('equipment','Equipment','rifle','primary')}</div>
       </div>
     </div>`,'model-panel',focusBand(s,u));

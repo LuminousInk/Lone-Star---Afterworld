@@ -1,3 +1,4 @@
+import {carry} from './carry.mjs';
 import {walker} from './trudge.mjs';
 import {illustratedFinish,strokes} from './atelier/ink.mjs';
 import {illustration} from './atelier/rose/illustration.mjs';
@@ -22,16 +23,19 @@ export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
     if(fine)strokes(figure,(rose?.609:.88)*(onRoad?.82:1));
     return figure;
   }
-  if(kit.bird)return flock(kit,mat,fine,onRoad);
+  if(kit.bird)return flock(kit,mat,fine);
   const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine||kit.escort);
-  lowerBody(legs,kit);torso(chest,kit);arms(chest,kit);
+  lowerBody(legs,kit);torso(chest,kit);
+  const grip=arms(chest,kit);
   buildHead(head,kit);
-  const mount=decorations(chest,kit);
+  const mount=decorations(chest,kit,grip.sides[1]);
   body.name=kit.name;
-  const shell=legs.bake(mat,'Field kit'),upper=chest.bake(mat,'Armament'),portrait=head.bake(mat,'Head');
-  const lower=onRoad?walker(shell,legs.legGroups,kit):shell;
-  mount(upper);
-  const shoulders=new T.Group();shoulders.position.y=100;
+  const lower=walker(legs.bake(mat,'Field kit'),legs.legGroups,kit);
+  const upper=carry(chest.bake(mat,'Armament'),grip,kit,mount);
+  const portrait=head.bake(mat,'Head');
+  const shoulders=new T.Bone(),neck=new T.Bone();
+  shoulders.name='Chest';neck.name='Neck';
+  shoulders.position.y=100;
   upper.position.y=-100;
   // Adjust the relative breadth of chest and head for each field role.
   const frame=kit.heavy?1:kit.mutant?1.226:kit.female?.86:1;
@@ -39,20 +43,21 @@ export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
   lower.scale.set(kit.mutant?1.162:kit.female?.915:1,1,kit.mutant?1.14:1);
   if(kit.mutant)portrait.scale.set(1.186,1.1,1.13);
   if(kit.female&&!kit.heavy)portrait.scale.set(.95,.98,.96);
-  portrait.position.set(0,66.88,2.44);
-  shoulders.add(upper,portrait);body.add(lower,shoulders);
+  neck.position.set(0,66.88,2.44);neck.add(portrait);
+  shoulders.add(upper,neck);body.add(lower,shoulders);
   body.userData.style=kit;
+  body.userData.cycle={watch:4,march:1.2};
   body.userData.pose=(t=0,w=0)=>{
-    const phase=t*Math.PI*2/1.2;
-    if(onRoad){
-      const pos=lower.userData.move(t,w);
-      shoulders.position.set(pos.x,8+pos.y,pos.z);
-    }
+    const phase=t*Math.PI*2/1.2,idle=t*Math.PI/2;
+    const pos=lower.userData.move(t,w);
+    shoulders.position.set(pos.x,8+pos.y,pos.z);
+    upper.userData.move(t,w);
     const breath=1-w;
-    shoulders.rotation.set(.018+breath*.009*Math.sin(t*1.93)+w*.062,
-      -.073+breath*.014*Math.sin(t*.87)+w*.12*Math.sin(phase),-.014+w*.031*Math.sin(phase+.4));
-    portrait.rotation.set(-.027+breath*.021*Math.cos(t*1.54)+w*.021*Math.cos(phase*2),
-      .21+breath*.102*Math.sin(t*.79)-w*.097*Math.sin(phase),.038+breath*.008*Math.sin(t*1.64));
+    shoulders.rotation.set(.018+breath*.015*Math.sin(idle)+w*.062,
+      -.073+breath*.026*Math.sin(idle)+w*.12*Math.sin(phase),-.014+w*.031*Math.sin(phase+.4));
+    neck.rotation.set(-.027+breath*.025*Math.cos(idle)+w*.021*Math.cos(phase*2),
+      .21+breath*(.128*Math.sin(idle)+.034*Math.sin(idle*2))-w*.097*Math.sin(phase),
+      .038+breath*.012*Math.sin(idle)-w*.013*Math.sin(phase));
   };
   body.userData.pose();
   return body;

@@ -70,7 +70,17 @@
 .kit-line b{font:500 14px var(--mono);margin-left:auto}
 .kit-line .ico{color:var(--accent);width:22px}
 .figure-guide{margin-top:19px;font-size:15px}
-.angle-bar{justify-content:center;padding:10px;gap:6px;background:#0709085e;border-top:1px solid var(--rule)}
+.preview-bar,.angle-bar{display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 9px;background:#0709085e;border-top:1px solid var(--rule)}
+.preview-bar button{min-width:59px;min-height:36px;padding:5px 10px;text-align:center;font:600 16px var(--heading);color:var(--muted)}
+.preview-bar button[aria-pressed=true]{background:rgba(var(--accent-rgb),.13);color:var(--lit)}
+.preview-bar button:hover{color:var(--paper);background:var(--card)}
+.preview-bar .square{border:0;min-width:36px;width:36px;background:transparent}
+.preview-bar button[data-do="turn:motion"]{margin-left:10px}
+@media(max-width:420px){
+ .preview-bar{padding-inline:3px;gap:3px}
+ .preview-bar button{min-height:41px}
+ .preview-bar button[data-do="turn:motion"]{margin-left:0}
+}
 .angle-bar .square{min-height:32px;width:32px;background:none;border-color:transparent;color:var(--lit)}
 .angle-bar .btn{padding:6px 14px}
 #save-code{display:block;width:100%;height:min(240px,34vh);padding:14px;margin:15px 0;resize:none;user-select:text;

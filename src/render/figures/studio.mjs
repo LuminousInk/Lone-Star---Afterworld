@@ -46,13 +46,23 @@ export function portraitStudio(){
   }
   let figure=null,visible=false,drag=null,frames=0,dirty=0,rotation=-.42,tilt=.065,zoom=0,prev=0,frameId=0,stage;
   const minimal=matchMedia('(prefers-reduced-motion: reduce)');
+  let running=false,walking=false,elapsed=0,controls=null;
+  const tally={bones:0,skins:0};
+  function showMotion(){
+    if(!controls)return;
+    for(const name of ['march','watch']){
+      controls.querySelector('[data-do="turn:'+name+'"]').setAttribute('aria-pressed',String((name==='march')===walking));
+    }
+    controls.querySelector('[data-do="turn:motion"]').textContent=running?'Pause':'Play';
+  }
   function clean(){
     if(!figure)return;
     figure.removeFromParent();
     const owned=new Set();
     figure.traverse(m=>{
+      if(m.isSkinnedMesh)owned.add(m.skeleton);
       if(m.geometry)owned.add(m.geometry);
-      if(m.material&&m.material!==mat)owned.add(m.material);
+      if(m.material&&m.material!==mat&&!m.material.userData.keep)owned.add(m.material);
     });
     for(const asset of owned)asset.dispose();
     figure=null;
@@ -60,7 +70,7 @@ export function portraitStudio(){
   function draw(now){
     frameId=0;
     if(!visible||!figure||!stage?.isConnected)return;
-    if(!document.hidden&&(dirty||now-prev>33)){
+    if(!document.hidden&&(dirty||now-prev>(software?78:32))){
       const rect=stage.getBoundingClientRect();
       const w=Math.round(rect.width),h=Math.round(rect.height);
       if(w>0&&h>0){
@@ -70,18 +80,21 @@ export function portraitStudio(){
         const hero=zoom===0,{bird,look}=figure.userData.style;
         const dist=look?(hero?Math.max(look==='oracle'?516:474,(look==='rose'?306:327)/camera.aspect):
           zoom===1?Math.max(271,201/camera.aspect):Math.max(126,114/camera.aspect)):bird?(hero?Math.max(481,404/camera.aspect):zoom===1?Math.max(252,206/camera.aspect):Math.max(136,112/camera.aspect)):
-          hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,168/camera.aspect):Math.max(111,101/camera.aspect);
+          hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,263/camera.aspect):Math.max(111,101/camera.aspect);
         const target=look?(hero?(look==='oracle'?102:91):zoom===1?135:166):bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
-        const forward=bird?[-4,20,34][zoom]:0;
+        const forward=bird?[-4,20,34][zoom]:!look&&zoom===1?10:0;
         const x=look==='rose'&&hero?-10:forward*Math.sin(rotation),z=forward*Math.cos(rotation);
         camera.position.set(x,target+dist*Math.sin(tilt),z+dist*Math.cos(tilt));camera.lookAt(x,target,z);
         figure.rotation.y=rotation;
-        figure.userData.pose(minimal.matches||software?0:now/1000);
+        // Advance by animation time, never simulation time. Limit skips
+        // when a software renderer or restored tab misses several frames.
+        if(running&&prev)elapsed+=Math.min(.095,Math.max(0,(now-prev)/1000));
+        figure.userData.pose(elapsed,walking?1:0);
         renderer.render(scene,camera);frames++;prev=now;
       }
       dirty=0;
     }
-    if(!minimal.matches&&!software)frameId=requestAnimationFrame(draw);
+    if(running)frameId=requestAnimationFrame(draw);
   }
   function redraw(){
     dirty=1;
@@ -107,32 +120,50 @@ export function portraitStudio(){
     zoom=T.MathUtils.clamp(zoom-Math.sign(e.deltaY),0,2);redraw();
   },{passive:false});
   function control(action){
-    if(action==='reset')reset();
+    if(['motion','step','watch','march'].includes(action)){
+      if(action==='motion')running=!running;
+      if(action==='step'){running=false;elapsed+=1/24}
+      if(action==='watch'||action==='march'){
+        walking=action==='march';elapsed=walking?.24:0;
+        running=running||!minimal.matches;
+      }
+      prev=0;showMotion();
+    }else if(action==='reset')reset();
     else if(action==='left'||action==='right')rotation+=(action==='left'?-1:1)*.71;
     else if(['whole','kit','head'].includes(action))zoom=['whole','kit','head'].indexOf(action);
     redraw();
   }
   canvas.addEventListener('keydown',e=>{
-    const command=({ArrowLeft:'left',ArrowRight:'right',Home:'reset',ArrowUp:'head',ArrowDown:'whole'})[e.key];
+    const command=({ArrowLeft:'left',ArrowRight:'right',Home:'reset',ArrowUp:'head',ArrowDown:'whole',' ':'motion','.':'step',m:'march',w:'watch'})[e.key];
     if(command){e.preventDefault();e.stopPropagation();control(command)}
   });
   function attach(el,b){
-    const appearing=!visible;
-    visible=true;stage=el;
+    const appearing=!visible,preview=el.parentElement.querySelector('.preview-bar');
+    const transition=appearing||!!controls!==!!preview;
+    visible=true;stage=el;controls=preview;
     const style=equipmentStyle(b);
     if(figure?.userData.style.key!==style.key){
       const prev=figure?.userData.style.look;
       clean();figure=survivor(b,mat);scene.add(figure);
+      tally.bones=tally.skins=0;
+      figure.traverse(o=>{
+        if(o.isSkinnedMesh)tally.skins++;
+        if(o.isBone||o.userData.pivot)tally.bones++;
+      });
       if(style.look!==prev)reset();
     }
-    if(appearing)reset();
+    if(transition){
+      reset();elapsed=prev=0;walking=false;
+      running=!minimal.matches&&(!software||!!controls);
+    }
+    showMotion();
     el.append(canvas);observer.disconnect();observer.observe(el);redraw();
   }
   function hide(){
-    visible=false;drag=null;observer.disconnect();canvas.remove();
+    visible=false;running=false;drag=controls=null;observer.disconnect();canvas.remove();
     if(frameId)cancelAnimationFrame(frameId);frameId=0;
   }
-  const stats=()=>({frames,visible,rotation,tilt,zoom,model:figure?.userData.style.key,ink:!!figure?.userData.style.ink,webgl2:gl instanceof WebGL2RenderingContext,
+  const stats=()=>({frames,visible,rotation,tilt,zoom,motion:{...tally,running,walking,elapsed},model:figure?.userData.style.key,ink:!!figure?.userData.style.ink,webgl2:gl instanceof WebGL2RenderingContext,
     triangles:renderer.info.render.triangles,draws:renderer.info.render.calls,shaders:renderer.info.programs.length,
     programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),
     width:canvas.width,height:canvas.height,glError:gl.getError()});
