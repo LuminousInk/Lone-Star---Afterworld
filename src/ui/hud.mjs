@@ -1,14 +1,15 @@
-import {ARCHIVE} from '../sim/archive.mjs';
+import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
+import {reports} from './reports.mjs';
 import {icon,crest} from './icons.mjs';
-import {ORIGINS,REGIONS,REGION_IDS,NODES,HOSTILES,MINORS,factionName,sites} from '../sim/canon_texas.mjs';
-import {U,div,fmt,RES,GEAR,STOCK} from '../sim/constants.mjs';
-import {bandById,bandsOf,capital,explored,frontier,free,townAt,unity,assetsAt,townsOf,pathTo} from '../sim/world.mjs';
+import {ORIGINS,REGIONS,NODES,HOSTILES,isMutant,factionName,sites} from '../sim/canon_texas.mjs';
+import {div,fmt,RES,STOCK} from '../sim/constants.mjs';
+import {bandsOf,capital,explored,free,townAt,unity,pathTo} from '../sim/world.mjs';
 import {forecast,ambushRisk} from '../sim/economy.mjs';
 import {mood} from '../sim/bands.mjs';
 import {power,defenses} from '../sim/combat.mjs';
 import {explain} from '../sim/commands.mjs';
 import {legTime} from '../sim/orders.mjs';
-import {iconBtn,btn,esc,hint,chosen,command,pct,portrait,pad,signed,title,bname,mini,resIcon,resLabel,sub,status,meter} from './common.mjs';
+import {iconBtn,btn,esc,hint,chosen,command,pct,portrait,pad,signed,title,bname,resIcon,resLabel,status,meter} from './common.mjs';
 
 function resources(s,t){
   const {gain,use}=forecast(s,t);
@@ -46,7 +47,8 @@ function mandate(s,u){
     <strong>${goal}</strong>
     <span class="progress-line"><span class="nodes">${steps}</span> ${a.nodes.length}/3 trade nodes</span>
     ${d.active?'<span class="bad">'+(d.tribute?'Tribute due · Day '+d.next:'Dominion mobilized')+'</span>':'<span class="muted">Hold for 30 days · '+a.days+'/30</span>'}
-  </button>`;
+  </button>
+  ${f.id==='eden'?'<button class="plate origin-perk" data-do="eden">'+icon('wheat')+'<span><b>'+EDEN_STAGES[f.eden]+'</b><small>G.E.C.K. · Stage '+(f.eden+1)+' / 5</small></span>'+icon('next')+'</button>':f.legacy?'<button class="plate origin-perk" data-do="goals">'+icon('star')+'<span><b>'+LEGACIES[f.legacy][0]+'</b><small>'+LEGACIES[f.legacy][1]+'</small></span></button>':''}`;
 }
 function sector(s,u,b){
   const id=u.region,r=REGIONS[id],f=s.factions[s.player],known=explored(f,id),area=s.regions[id];
@@ -55,14 +57,16 @@ function sector(s,u,b){
   const cmd=(type,label,ic,cls='',extra={},tip='')=>command(s,{type,bandId:b.id,targetRegionId:id,...extra},label,ic,cls,tip);
   const path=pathTo(b.regionId,id,f);
   const eta=path?.reduce((n,k,i)=>n+legTime({...b,gear:{...b.gear,fuel:Math.max(0,b.gear.fuel-i)}},k,'Move'),0);
-  const category=!known?'Unsurveyed':own?id===f.capital?'Capital':'Settlement':t?'Trade settlement':r.ruin?'Pre-war ruin':hostile?'Hostile camp':'Surveyed';
+  const category=!known?'Unsurveyed':own?id===f.capital?'Capital':'Settlement':t?'Trade settlement':r.ruin||area.wreck?'Pre-war ruin':hostile?'Hostile camp':'Surveyed';
   const title2=known?[r.node?'Trade node':null,r.river?r.river+' River':null].filter(Boolean).join(' · '):'Dust shroud';
   let details='',actions='';
   if(!known)details='<p>Send a band to reveal the terrain, salvage and local groups.</p>';
   else{
     if(t)details+='<div class="owner-line">'+crest(t.owner)+esc(factionName(t.owner))+'</div>';
-    if(r.ruin||r.minor&&!t||area.wanderer)details+='<p class="find">'+esc(r.ruin||r.minor||area.wanderer)+'</p>';
-    if(ARCHIVE.some(x=>x.site===id))details+=btn('archive','Field report','book-cover','link');
+    if(own&&id===ORIGINS[s.player].home&&ORIGINS[s.player].group!=='core'&&!ORIGINS[s.player].route&&ORIGINS[s.player].capital!==r.name)details+='<p class="seat-label">'+esc(ORIGINS[s.player].capital)+'</p>';
+    const find=[r.ruin||(!t?r.minor:''),area.wreck?'Collapsed depot':'',area.wanderer].filter(Boolean);
+    if(find.length)details+='<p class="find">'+esc([...new Set(find)].join(' · '))+'</p>';
+    if(reports(s).some(x=>x.site===id))details+=btn('archive','Field report','book-cover','link');
     details+='<div class="info-line"><span>Salvage runs</span><b>'+area.salvage+'</b></div>';
     if(!own)details+='<div class="info-line"><span>Road ambush risk</span><b>'+ambushRisk(s,b,id)+'%</b></div>';
     if(t&&!own)details+='<div class="info-line"><span>Reputation</span><b>'+(f.relations[t.owner]||0)+'</b></div>';
@@ -76,6 +80,7 @@ function sector(s,u,b){
     if(known)actions+=cmd('Scavenge','Scavenge · 3d','gear-hammer','primary',{},'Recover gear and supplies. Loose goods stay in a field cache until collected.');
     actions+=btn('route','Choose destination','map');
     if(area.wanderer)actions+=cmd('Enlist','Recruit · 35 caps','three-friends');
+    if(t&&!own&&isMutant(t.owner)&&!f.talks?.includes(t.owner))actions+=cmd('Parley','Parley · 3 water','water-drop','',{},'Give 3 water from your pack. Gain 15 reputation and hear the council.');
     if(t&&!own&&r.node)actions+=cmd('Charter',f.charters[id]?'Charter signed':'Sign charter','book-cover','','','Earn 25 reputation by trading, then return to sign.');
   }
   if(known&&(hostile||t&&!own)&&free(b))actions+=btn('attack','Assault · '+defenses(s,id,s.player).value+' defense','rifle','danger','Review forces before attacking',explain(s,{type:'Attack',bandId:b.id,targetRegionId:id}));
@@ -101,7 +106,7 @@ export function hud(s,u){
   const actions=[['band','Bands','three-friends',customs,'B'],['equipment','Equipment','rifle',0,'G'],
     ['convoy','Convoys','truck',0,'C'],['ideas','Ideas','light-bulb',ideas,'I'],['laws','Laws','scales',0,'L'],['log','Log','book-cover',0,'J']];
   return `<header class="hud-top">
-    <button class="identity" data-do="home" ${hint('Center capital · Home')}>${crest(s.player)}<span><b>${o.name}</b><small>${o.leader}</small></span></button>
+    <button class="identity" data-do="home" ${hint('Center capital · Home')}>${crest(s.player)}<span><b>${esc(o.name.length>22?o.short:o.name)}</b><small>${esc(o.leader.replace('Adjutant General ','Gen. '))}</small></span></button>
     <div class="resources">${resources(s,t)}</div>
     <button class="weather" data-do="log" ${hint('Conditions across Texas. '+(s.weather.type==='Clear'?'Normal production.':s.weather.type==='Drought'?'Aquifers at one quarter yield.':'Shelter the bands or risk radiation damage.'))}>
       ${icon(s.weather.type==='Clear'?'sun':s.weather.type==='Drought'?'water-drop':'radioactive')}<span>${s.weather.type}<small>${s.weather.left?s.weather.left+' days left':'Texas'}</small></span>

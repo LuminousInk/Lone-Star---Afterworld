@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {PNG} from 'pngjs';
 import assert from 'node:assert/strict';
 export async function openBrowser(path) {
-  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || [resolve('.work/chrome-linux64/chrome'),chromium.executablePath(),'/usr/bin/chromium'].find(p=>existsSync(p)),
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM || [resolve('.work/chrome-linux64/chrome'),resolve('.chrome-for-testing/chrome-linux64/chrome'),chromium.executablePath(),'/usr/bin/chromium'].find(p=>existsSync(p)),
     headless:true,args:['--headless=new','--no-sandbox','--disable-gpu-rasterization','--disable-dev-shm-usage','--enable-webgl',
       '--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--window-size=1366,768']});
   const page=await browser.newPage({viewport:{width:1366,height:768},deviceScaleFactor:1,offline:true});

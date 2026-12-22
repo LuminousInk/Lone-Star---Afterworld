@@ -1,81 +1,36 @@
-import {ARCHIVE} from '../sim/archive.mjs';
+import {storyArt} from './title.mjs';
+import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
+import {edenProgress} from '../sim/legacy.mjs';
+import {catalog,archive} from './catalog.mjs';
+import {shell,tabs,line,cargoList,focusBand,townSwitch} from './panel-parts.mjs';
+import {inspect,model} from './inspector.mjs';
 import {icon,crest} from './icons.mjs';
-import {ORIGINS,FACTIONS,REGIONS,REGION_IDS,NODES,MINORS,HOSTILES,sites,factionName} from '../sim/canon_texas.mjs';
-import {inventory,CUSTOMS,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,STOCK,RES,NEEDS,U,level,law,knows,fmt,div,makeSlot} from '../sim/constants.mjs';
-import {capital,explored,free,frontier,townAt,townsOf,bandsOf,assetsAt,pathTo,unity,leaders} from '../sim/world.mjs';
-import {luxury,needWeights,mood,legalOpinion,demand} from '../sim/bands.mjs';
+import {ORIGINS,REGIONS,REGION_IDS,NODES,sites,factionName} from '../sim/canon_texas.mjs';
+import {inventory,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,RES,level,law,fmt,div,makeSlot} from '../sim/constants.mjs';
+import {capital,explored,frontier,townAt,bandsOf,assetsAt,pathTo,unity,leaders} from '../sim/world.mjs';
+import {legalOpinion,demand} from '../sim/bands.mjs';
 import {production,forecast,price,ambushRisk,marketQuote} from '../sim/economy.mjs';
-import {power,defenses} from '../sim/combat.mjs';
+import {power,defenses,shortages} from '../sim/combat.mjs';
 import {TRIGGERS} from '../sim/ideas.mjs';
-import {explain,charterCost} from '../sim/commands.mjs';
+import {explain} from '../sim/commands.mjs';
 import {legTime} from '../sim/orders.mjs';
-import {read} from './storage.mjs';
-import {esc,pad,title,pct,pips,sub,command,meter,status,mini,art,portrait,btn,iconBtn,hint,chosen,currentTown,resLabel,value,resIcon,signed,choice,switchBand,bname,countLabel} from './common.mjs';
+import {read,memoryOnly,encodeCampaign} from './storage.mjs';
+import {esc,pad,title,pct,sub,command,meter,mini,art,portrait,btn,iconBtn,hint,chosen,resLabel,value,resIcon,signed,choice,bname} from './common.mjs';
 
-function shell(name,eyebrow,glyph,body,cls='',right='',noClose=false){
-  return `<section class="panel ${cls}" role="dialog" aria-modal="true" aria-label="${esc(name)}">
-    <header class="panel-head">
-      ${icon(glyph,'panel-icon')}<div><span class="kicker">${eyebrow}</span><h2>${name}</h2></div>
-      <div class="panel-tools">${right}${!noClose?iconBtn('close','close','Close · Esc'):''}</div>
-    </header>
-    <div class="panel-body">${body}</div></section>`;
-}
-const tabs=(list,current,field='tab')=>'<div class="tabs">'+list.map(([id,name])=>'<button data-'+field+'="'+id+'" aria-pressed="'+(id===current)+'">'+esc(name)+'</button>').join('')+'</div>';
-const line=(key,val)=>'<div class="info-line"><span>'+key+'</span><b>'+val+'</b></div>';
-const numberBar=(name,v,cls='')=>'<div class="number-bar"><span>'+name+'</span><b>'+pct(v)+'</b>'+meter(v,cls)+'</div>';
-const cargoList=(data,keys=RES)=>'<div class="resources-mini">'+keys.map(k=>mini(k,value(data[k],k))).join('')+'</div>';
-const focusBand=(s,u)=>switchBand(s,u)+iconBtn('focusBand','target','Find this band on the map');
-const townSwitch=(s,u)=>choice('town',townsOf(s).map(t=>[t.regionId,sites(t.regionId)]),u.town,'Settlement');
 const introImg={tex_bos:0,lon_star:2,alamo:1,austin:0,shale:5};
 function briefing(s,u){
   const o=ORIGINS[s.player],b=chosen(s,u);
-  const location=sites(o.home),to={tex_bos:'Waco',alamo:'Fort Sam Houston',lon_star:'Dyess',austin:'Killeen',shale:'Junction'}[s.player];
+  const location=sites(o.home),to={tex_bos:'Waco',alamo:'Fort Sam Houston',lon_star:'Dyess',austin:'Killeen',shale:'Junction'}[s.player]||sites(REGIONS[o.home].links[0]);
   return shell('A foothold in '+location,'Day 001 &nbsp; / &nbsp; '+o.leader,'flag',`
-    ${art(introImg[s.player],'panorama')}
+    ${art(introImg[s.player]??storyArt(o),'panorama')}
     <div class="story-copy">
-      <p>${o.briefing}</p>
+      <p>${esc(o.briefing)}</p>
       ${sub('First orders')}
       <div class="lesson"><b>01</b><span>Select <strong>${esc(bname(b))}</strong>, then pick <strong>${to}</strong> on the map and choose Explore.</span></div>
       <div class="lesson"><b>02</b><span>Press <kbd>Space</kbd> to run time or use Next day. Your band will report when it arrives.</span></div>
       <div class="lesson"><b>03</b><span>Scavenge for gear. Each discovery can open an Idea, and at 100 Pride your band chooses a Custom.</span></div>
       <div class="button-row">${btn('dismiss','Take command','arrow','primary')}${btn('help','Field manual','book-cover')}</div>
     </div>`,'story briefing','',true);
-}
-function inspect(s,u){
-  const b=chosen(s,u),f=s.factions[s.player],w=needWeights(s,b),d=demand(f,b);
-  const name=b.name,gift=luxury(b),notes={
-    nutrition:'Needs '+fmt(d.rations)+' rations each day before foraging.',
-    hydration:'Needs '+fmt(d.water)+' water each day. Rivers supply water in the field.',
-    shelter:'Rest in a settlement or build fortified walls.',
-    trust:'Council representation, laws and memories shape trust.',
-    standing:'Raise standing with a council seat, luxuries and local control.',
-    security:'Ammunition and walls help. Raids and war make protection urgent.',
-    medicine:'Carry Med-Stims and research clinics.'
-  };
-  const identity=`<div class="identity-row">
-      ${portrait(b,'large')}<div><h3>${esc(name)}</h3><p>${esc(b.prominentLeader.name)} <span class="accent">· ${b.prominentLeader.trait}</span></p>
-      <div class="resources-mini">${mini('people',b.pop,'Survivors')}${mini('scrapRifles',power(s,b),'Combat strength')}<span class="mini">${icon('pin')}${sites(b.regionId)}</span></div>
-      <small>${esc(status(b))}</small></div>
-    </div>
-    ${sub('Core norms')}<div class="tags">${b.coreNorms.map(n=>'<span>'+esc(n)+'</span>').join('')}</div>
-    <div class="key-meters">${numberBar('Health',b.health,'green')}${numberBar('Pride',b.pride,'amber')}</div>
-    <div class="mood-label"><span>${b.isDominated?'Dominated':'Standard'} motivation</span><strong>${mood(b)} · ${pct(b.motivation)}</strong></div>
-    ${meter(b.motivation,b.isDominated?'red segmented':'segmented')}
-    ${sub('Memories & traumas')}<div class="tags memories">${b.traumas.map(t=>'<span>'+esc(t)+'</span>').join('')||'<small>No lasting memories yet.</small>'}</div>`;
-  const needs=`<div class="needs">${sub('Seven needs','<small>Weight</small>')}
-    ${NEEDS.map(k=>`<div class="need" ${hint(notes[k])}><span>${title(k)}</span>${meter(b.needs[k],b.needs[k]<450?'red':'green')}<b>${pct(b.needs[k])}</b><small class="${w[k]>=4?'bad':''}">×${w[k]}</small></div>`).join('')}
-    ${sub('Tribe policy',b.resentment?'<small class="bad">Mutiny · '+pct(b.resentment)+'%</small>':'<small>Stable</small>')}
-    <div class="button-row dense">
-      ${command(s,{type:'Seat',bandId:b.id},f.council===b.id?'Seated':'Seat','scales','','Grant the council seat to improve standing.')}
-      ${command(s,{type:'Gift',bandId:b.id},'Gift · 10','bottle-cap','','Spend 10 caps on '+gift.name+'. Standing target +'+pct(gift.standing)+' · Loyalty +'+pct(gift.loyalty)+'. Lowers resentment.')}
-      ${command(s,{type:'Coerce',bandId:b.id},b.isDominated?'Release':'Coerce','flag',b.isDominated?'primary':'danger','Force obedience at the cost of trust. Prolonged coercion risks armed mutiny.')}
-    </div></div>`;
-  const customs=b.offers.length?`<div class="custom-choices">${b.offers.map(id=>command(s,{type:'Custom',bandId:b.id,custom:id},CUSTOMS[id].name+' '+pips(level(b,id)+1),'star','','Per level · '+CUSTOMS[id].effect)).join('')}</div>`:
-    '<div class="tags customs">'+(b.customs.length?b.customs.map(c=>'<span '+hint(CUSTOMS[c.id].effect+' per level')+'>'+CUSTOMS[c.id].name+' '+pips(c.level)+'</span>').join(''):'<small>Earn 100 Pride by exploring, salvaging, trading or defending a crossing.</small>')+'</div>';
-  return shell('Band inspector','Survivor bands &nbsp; / &nbsp; '+sites(b.regionId),'three-friends',
-    `<div class="inspector split"><div>${identity}</div>${needs}</div>
-    <div class="custom-wrap">${sub(b.offers.length?'Choose a Custom · 100 Pride':'Customs',btn('equipment','Equipment','rifle','link'))}${customs}</div>`,
-    'big inspect-panel',focusBand(s,u));
 }
 function equipment(s,u){
   const b=chosen(s,u),stock=assetsAt(s,b.regionId,s.player),t=townAt(s,b.regionId);
@@ -102,7 +57,7 @@ function workshop(s,u){
     <span class="muted">${t.queue?(GEAR[t.queue.item]||BUILDINGS[t.queue.item]).name+' · '+t.queue.daysLeft+'d remaining':'Workshop available'}</span></div>
     <div class="plan-list">${Object.entries(plans).map(([k,p])=>{
       const cmd={type:crafting?'Manufacture':'Build',regionId:t.regionId,item:k},reason=explain(s,cmd);
-      const days=Math.max(1,p.days-(t.buildings.includes('workshop')?1:0));
+      const days=Math.max(1,p.days-(t.buildings.includes('workshop')?1:0)-(s.factions[s.player].legacy==='lines'?1:0));
       return `<div class="plan"><strong>${icon(p.icon||'military-fort')}${crafting?p.amount+' × ':''}${p.name}</strong><small>${reason.startsWith('Research')?reason:p.detail}</small>
       ${mini('scrap',p.scrap)}<span>${days}d</span>
       ${command(s,cmd,t.buildings.includes(k)?'Built':crafting?'Make':'Build','','tiny')}</div>`;
@@ -136,7 +91,7 @@ function ideas(s,u){
          <h3>${item.name}</h3><p>${item.effects}</p>
          <small>Found at ${esc(item.source)}</small>
          ${sub('Research cost')}
-         <div class="resources-mini">${mini('scrap',fmt(item.cost.scrap))}${mini('caps',fmt(item.cost.caps))}<span class="mini">${icon('time')}${item.cost.days}d</span></div>
+         <div class="resources-mini">${mini('scrap',fmt(item.cost.scrap))}${mini('caps',fmt(item.cost.caps))}<span class="mini">${icon('time')}${Math.max(1,item.cost.days-(f.legacy==='science'?2:0))}d</span></div>
          ${command(s,{type:'Research',idea:item.id},item.researched?'Researched':f.research?.id===item.id?'In progress':'Start research','light-bulb','primary full')}
          <small>${esc(explain(s,{type:'Research',idea:item.id})||'Paid from '+sites(f.capital)+' stores.')}</small>`:
           '<h3>Bring back a field report</h3><p>Ideas grow out of your journeys. Send a band to a major river or a trade partner to uncover your first project.</p>'+btn('route','Plan a journey','map','primary full')}
@@ -164,20 +119,20 @@ export function destinations(s,u,explore=false){
   const f=s.factions[s.player],b=chosen(s,u);
   return REGION_IDS.filter(k=>k!==b.regionId&&(explored(f,k)||explore&&frontier(f,k))).map(k=>{
     const path=pathTo(b.regionId,k,f);
-    return {id:k,path,label:(explored(f,k)?'':'? ')+sites(k)+(explored(f,k)&&REGIONS[k].node?' · Trade':'')};
+    return {id:k,path,label:(explored(f,k)?'':'? ')+sites(k)+(explored(f,k)&&townAt(s,k)?.market?' · Trade':'')};
   }).filter(x=>x.path).sort((a,b)=>a.path.length-b.path.length);
 }
 function journey(s,u,explore=false){
   const b=chosen(s,u),f=s.factions[s.player],origin=b.regionId,t=townAt(s,origin);
   const choices=destinations(s,u,explore),dest=choices.find(x=>x.id===u.dest)||choices[0];
-  const destination=dest?.id,to=townAt(s,destination),market=!!to&&to.owner!==s.player&&NODES[destination];
+  const destination=dest?.id,to=townAt(s,destination),market=!!to&&to.owner!==s.player&&to.market;
   const migrate=!explore&&u.tab==='migrate',cargo=u.cargo||'water';
   const type=explore?'Move':migrate?'Migrate':'Convoy';
   const options=choices.map(x=>[x.id,x.label]);
   const name=explore?'Choose destination':'Convoys & migration';
   const amount=u.amount||10;
   const buy=market&&cargo==='caps'?u.purchase:null;
-  const cmd={type,bandId:b.id,targetRegionId:destination,...(explore?{}:migrate?{makeCapital:u.relocate}:{item:cargo,amount,purchase:buy})};
+  const cmd={type,bandId:b.id,targetRegionId:destination,...(explore?{}:migrate?{makeCapital:u.relocate,abandon:!!u.abandon}:{item:cargo,amount,purchase:buy})};
   let trade='';
   if(market&&!migrate&&!explore){
     const load=inventory();load[cargo]=amount*(cargo==='ammo'?1:10);
@@ -205,8 +160,9 @@ function journey(s,u,explore=false){
         <h3>${dest&&explored(f,destination)?'Return to known ground':'Into the dust'}</h3>
         <p>Scout one unknown region at a time. Your band uses its field pack and forages along the route. A journey by bike uses one fuel per leg.</p>
         ${cargoList(b.pack,['rations','water'])}`:
-        migrate?`<h3>Move the band</h3><p>Found a settlement for 20 scrap or join one you own. The band carries one third of the remaining food, water, scrap, caps, ammo, fuel and Med-Stims.</p>
-        <label class="check"><input type="checkbox" data-field="relocate" ${u.relocate?'checked':''}>Move the capital here</label>`:
+        migrate?`<h3>Move the band</h3><p>Found a settlement for 20 scrap or join one you own. ${u.abandon?'Take every remaining supply and piece of gear. The old town becomes independent on arrival.':'Carry one third of supplies, ammo, fuel and Med-Stims. The old settlement stays under your control.'}</p>
+        <label class="check"><input type="checkbox" data-field="abandon" ${u.abandon?'checked':''}>Evacuate and give up ${sites(origin)}</label>
+        ${u.abandon&&f.capital===origin?'<p class="accent">The capital moves with this band.</p>':'<label class="check"><input type="checkbox" data-field="relocate" '+(u.relocate?'checked':'')+'>Move the capital here</label>'}`:
         `<div class="form-pair"><label>Cargo${choice('cargo',['water','rations','ammo','caps'].map(k=>[k,resLabel(k)]),cargo,'Cargo')}</label>
         <label>Amount${choice('amount',[1,3,5,10,15,20,25,30,40,50,75,100].map(n=>[String(n),String(n)]),String(amount),'Amount')}</label></div>
         ${market&&cargo==='caps'?'<label>Buy at market'+choice('purchase',[['','Send as a gift'],...GEAR_KEYS.map(k=>[k,GEAR[k].name+' · '+fmt(price(f,k))+' caps · '+to.market[k]+' left'])],u.purchase||'','Buy at market')+'</label>':''}
@@ -226,6 +182,7 @@ function battle(s,u){
     ${art(2,'panorama')}
     <div class="story-copy">
       <div class="versus"><div><small>${esc(b.name)}</small><b>${attack}</b></div>VS<div><small>${esc(factionName(t?.owner||loc))}</small><b>${def.value}</b></div></div>
+      ${shortages(b).length?'<p class="bad">Out of '+shortages(b).join(' and ')+'. Each shortage cuts strength by 45%.</p>':''}
       <p>Attacking breaks any charter here. The garrison may change before you arrive. Fighting consumes up to four ammo crates and two fuel. A defeated band retreats with losses.</p>
       <div class="bottom-row"><div class="resources-mini">${cost}</div>
       ${command(s,{type:'Attack',bandId:b.id,targetRegionId:loc},'Order assault','rifle','danger')}</div>
@@ -233,8 +190,8 @@ function battle(s,u){
 }
 function crisis(s){
   const e=s.crisis;
-  const image=({signal:3,depot:3,broadcast:0,battlewagon:2,gas:2,orthodoxy:1,inspection:1,petition:1,crusher:5,assembly:0,ambush:2,toll:2,vault:3,quarantine:3,
-    calix:3,dissent:1,drought:4,storm:4,dominion:5,coalition:1})[e.id];
+  const image=({union:2,board:0,boycott:2,signal:3,depot:3,broadcast:0,battlewagon:2,gas:2,orthodoxy:1,inspection:1,petition:1,crusher:5,assembly:0,ambush:2,toll:2,vault:3,quarantine:3,
+    calix:3,dissent:1,drought:4,storm:4,dominion:5,coalition:1})[e.id]??(e.id.startsWith('opening_')?storyArt(ORIGINS[s.player]):0);
   return shell(e.title,'Council crisis &nbsp; / &nbsp; Day '+pad(s.day-1,3),'warn',`
     ${art(image,'panorama')}
     <div class="story-copy">
@@ -248,11 +205,14 @@ function crisis(s){
 function goals(s,u){
   const f=s.factions[s.player],a=unity(s),d=s.dominion;
   const coalition=s.player==='shale',rival=ORIGINS[d.id];
+  const legacy=LEGACIES[f.legacy];
   return shell('The fate of Texas','Campaign objectives','star',`
+    ${legacy?'<div class="policy-summary"><strong>'+legacy[0]+'</strong><span>'+legacy[1]+'</span></div>':''}
+    ${f.id==='eden'?'<button class="eden-link" data-do="eden">'+icon('wheat')+' Vault of Eden · '+EDEN_STAGES[f.eden]+' '+icon('next')+'</button>':''}
     <div class="split goals"><div>
       ${sub(coalition?'Control the trade nodes':'Provisional Republic of Texas')}
-      <p>Unite at least three trade nodes through charters or conquest. Keep average motivation at 70 and trust at 65 for 30 consecutive days.</p>
-      ${line('Trade nodes',a.nodes.length+' / 3')}${line('Average motivation',pct(a.motivation)+' / 70')}${line('Average trust',pct(a.trust)+' / 65')}${line('Consecutive days',a.days+' / 30')}${meter(Math.floor(a.days*1000/30))}
+      <p>Unite at least three trade nodes through charters or conquest. Keep average motivation at 60 or higher for 30 consecutive days without paying tribute.</p>
+      ${line('Trade nodes',a.nodes.length+' / 3')}${line('Average motivation',pct(a.motivation)+' / 60')}${line('Consecutive days',a.days+' / 30')}${meter(Math.floor(a.days*1000/30))}
       ${sub('Alternative victories')}
       <p>Defeat the Dominion by holding ${sites(rival.home)} after mobilization, or lead Texas at the close of Day 365.</p>
       <small>Leadership rewards trade nodes, towns, survivors, morale, exploration, research and renown. Losing all settlements or all bands ends your campaign.</small>
@@ -267,6 +227,17 @@ function goals(s,u){
       <p>${!d.active?'Expect an ultimatum from '+rival.name+' between days 90 and 150.':d.tribute?'Paying tribute. The next 20 caps are due on day '+d.next+'. Renounce tribute before uniting the nodes.':'War with '+rival.name+'. Hold '+sites(rival.home)+' to prevail.'}</p>
       ${d.tribute?command(s,{type:'Resist'},'Renounce tribute','flag','danger'):line('Your leadership',leaders(s).find(x=>x.id===s.player)?.score||0)}
     </div></div>`,'big');
+}
+function eden(s){
+  const f=s.factions.eden;
+  return shell('Vault of Eden','G.E.C.K. restoration &nbsp; / &nbsp; '+(f.eden+1)+' of 5','wheat',`
+    <h3 class="accent">${EDEN_STAGES[f.eden]}</h3>
+    <p>Send field parties to Austin, Odessa and Fort Stockton in any order. Each report pushes back the red jungle. To finish the repair, hold the vault at Junction, build its water tower and complete the clinic research.</p>
+    ${sub('Restoration requirements')}
+    ${edenProgress(s).map(([name,ok])=>line(name,ok?'<span class="good">Complete</span>':'Pending')).join('')}
+    ${sub('Vault production')}
+    <p>${['−1 ration a day. Your unprepared bands lose 18% strength until the first report.','−0.5 rations a day. Your bands are now prepared.','Normal food production restored.','+1.2 rations per day. Only the interior is still overgrown.','Paradise produces an extra 4.2 rations and 2.4 water every day.'][f.eden]}</p>
+    <div class="bottom-row">${btn('route','Plan journey','map')}${btn('ideas','Open ideas','light-bulb','primary')}</div>`,'small-panel');
 }
 function journal(s,u){
   const page=Math.min(u.page||0,Math.max(0,Math.ceil(s.log.length/8)-1));
@@ -297,7 +268,8 @@ function savePanel(s,u){
   return shell('Campaign files','Private &nbsp; / &nbsp; Offline','save',`
     ${s?`<div class="save-current">${crest(s.player)}<span><h3>${ORIGINS[s.player].name}</h3><small>Day ${s.day} · Seed ${s.seed} · ${s.factions[s.player].seen.length} surveyed</small></span></div>
     <div class="button-row">${btn('saveLocal','Quick save','save')}${btn('export','Export save','download','primary')}</div>`:''}
-    ${sub('Local campaigns')}
+    ${sub(memoryOnly()?'Session only':'Local campaigns')}
+    ${memoryOnly()?'<small class="bad">Browser storage is blocked. Export or copy a save before closing this tab.</small>':''}
     ${['auto','manual'].map(k=>{
       let data;try{data=JSON.parse(read(k))?.state}catch{}
       const label=data&&ORIGINS[data.player]?ORIGINS[data.player].name+' · Day '+data.day:'Empty';
@@ -305,7 +277,13 @@ function savePanel(s,u){
     }).join('')}
     ${sub('Portable save')}
     <p>Export a <strong>.owb-save.json</strong> file to keep your campaign when moving the game. Some browsers restrict storage for local files.</p>
-    ${btn('import','Import campaign','load','full')}`,'small-panel');
+    <div class="button-row">${btn('import','Import file','load')}${btn('code','Save codes','book-cover')}</div>`,'small-panel');
+}
+function codePanel(s){
+  return shell('Campaign code','Offline transfer &nbsp; / &nbsp; Base64','save',`
+    <p>Copy this text to a safe place. To restore a campaign, paste its entire code in the box and select Load code.</p>
+    <textarea id="save-code" aria-label="Base64 campaign code" placeholder="Paste a saved code here" maxlength="3000000" spellcheck="false" autocorrect="off">${s?encodeCampaign(s):''}</textarea>
+    <div class="button-row">${btn('copyCode','Copy code','save')}${btn('restoreCode','Load code','load','primary')}</div>`,'small-panel');
 }
 function settings(s,u){
   return shell('Settings','Field terminal','settings',`
@@ -320,10 +298,10 @@ function settings(s,u){
     <div class="bottom-row"><small>Afterworld × OWB Texas · 1.0</small>${btn('credits','Credits','star','link')}</div>`,'small-panel');
 }
 const manual=[
-  ['Explore','Dispatch a band','Click a portrait to select its band. Click a question mark or use Choose destination, then Explore. Unknown regions can only be the last leg of a route. Each stop reveals its settlement, supplies and ruins.','Move the camera','Drag or use WASD to pan. Wheel zooms. Shift-drag to orbit, or use Z/X to rotate and Q/E to tilt. Double-click a town for a close view. V hides the controls, Home centers the capital and M shows Texas.','Control time','Space pauses or resumes. Enter advances a single day. Use 1, 2 or 4 to set speed. Orders move once daily. Band arrivals and urgent council decisions pause time.'],
-  ['Bands','Keep people fed','A band at home draws water and rations from local stores. In the field it forages, draws from the local cache and uses its pack. Refill before a long trip. A drought cuts pump output to a quarter. Build cisterns and brahmin pens early.','Shape a society','B opens the inspector. Each band has two norms. Choose laws with L, grant the council seat, or spend caps on luxuries. Coercion can force discipline but raises mutiny risk. Release coerced bands before resentment climbs.','Earn Customs','Working, exploring and guarding earn Pride. At 100, pick one of three weighted Customs. Repeat a specialty up to level III. Research new Ideas with I after encounters and disasters.'],
+  ['Explore','Dispatch a band','Click a portrait to select its band. Click a question mark or use Choose destination, then Explore. Unknown regions can only be the last leg of a route. Each stop reveals its settlement, supplies and ruins.','Move the camera','Drag or use WASD to pan. Wheel zooms. Shift-drag to orbit, or use Z/X to rotate and Q/E to tilt. Double-click a town to zoom in. F follows the selected band. V hides the controls, Home centers the capital and M shows Texas.','Control time','Space pauses or resumes. Enter advances a single day. Use 1, 2 or 4 to set speed. Orders move once daily. Band arrivals and urgent council decisions pause time.'],
+  ['Bands','Keep people fed','A band at home draws water and rations from local stores. In the field it forages, draws from the local cache and uses its pack. Refill before a long trip. A drought cuts pump output to a quarter. Build cisterns and brahmin pens early.','Shape a society','B opens the inspector. Drag the miniature to turn it or scroll to zoom. Each band has two norms. Choose laws with L, grant the council seat, or spend caps on luxuries. Coercion can force discipline but raises mutiny risk. Release coerced bands before resentment climbs.','Earn Customs','Working, exploring and guarding earn Pride. At 100, pick one of three weighted Customs. Repeat a specialty up to level III. Research new Ideas with I after encounters and disasters.'],
   ['Supply','Carry or cache','Scavenge ruins for equipment. Away from home the band carries its gear, while excess supplies wait in the field cache. Send a convoy from home to collect them. G opens equipment transfers.','Convoys and migration','C opens logistics. Dispatch caps to trade for gear. A convoy comes back, a migration stays. Settle empty surveyed land for 20 scrap. Mark it as your new capital to move your seat of government.','Fight with supplies','Rifles need ammunition. Armor needs fuel. Battles consume up to four ammo and two fuel, and bikes burn one fuel per leg. Manufacture gear at your workshop. Use J to read the field log.'],
-  ['Victory','Forge the Republic','Hold or charter three of five trade nodes. Maintain at least 70 average motivation and 65 trust for 30 straight days. A foreign charter requires research, 25 reputation, a visit and a fee.','Break the Dominion','Between days 90 and 150, Shale and CALIX demand tribute. Shale faces Rusk instead. Refuse and take the enemy seat, or pay until you can renounce tribute in Campaign objectives.','Lead on day 365','If the war and the council remain undecided, the highest leadership score wins. Trade, survivors, victories, towns, knowledge and morale matter. All bands or all towns lost means defeat.']
+  ['Victory','Forge the Republic','Hold or charter three of five trade nodes. Stay independent with average motivation of at least 60 for 30 straight days. A foreign charter requires research, 25 reputation, a visit and a fee.','Break the Dominion','Between days 90 and 150, Shale and CALIX demand tribute. Shale faces Rusk instead. Refuse and take the enemy seat, or pay until you can renounce tribute in Campaign objectives.','Lead on day 365','If the war and the council remain undecided, the highest leadership score wins. Trade, survivors, victories, towns, knowledge and morale matter. All bands or all towns lost means defeat.']
 ];
 function help(s,u){
   const item=manual[Number(u.tab)]||manual[0];
@@ -332,29 +310,16 @@ function help(s,u){
     ${[1,3,5].map(i=>'<div class="manual-section"><h3>'+item[i]+'</h3><p>'+item[i+1]+'</p></div>').join('')}
     <div class="bottom-row">${btn('archive','Texas field archive','book-cover','link')}${btn('close','Understood','check','primary')}</div>`,'manual');
 }
-function archive(s,u){
-  const list=ARCHIVE.filter(x=>!s||s.factions[s.player].seen.includes(x.site));
-  const page=list.find(x=>x.title===u.file)||list.find(x=>x.site===u.region)||list[0];
-  const i=list.indexOf(page);
-  return shell('Texas field archive','Old World Blues &nbsp; / &nbsp; '+list.length+' reports','book-cover',`
-    <div class="archive-flex">
-    <div class="archive-nav">${choice('file',list.map(x=>[x.title,x.title]),page.title,'Field report')}
-      <p>${s?'Survey Texas to uncover more reports. The map marks the place of contact, which can be far from a group’s home.':'Read the background of each society and the sites your bands can discover.'}</p>
-      ${sub('Wiki reference')}<p>${esc(page.article)}</p><small>Old World Blues Wiki<br>Revision ${page.revision}<br>CC BY-SA 4.0</small>
-    </div>
-    <div class="archive-report">${art(page.art,'report-art')}<h3>${esc(page.title)}</h3><p>${esc(page.first)}</p><p>${esc(page.second)}</p></div></div>
-    <div class="bottom-row">${btn('filePrev','Previous','prev','','',i===0?'First field report':'')}<span class="kicker">${pad(i+1)} / ${pad(list.length)}</span>${btn('fileNext','Next','next','','',i+1===list.length?'Last field report':'')}</div>`,'archive');
-}
 function credits(){
   return shell('Credits','Afterworld × OWB Texas','star',`
-    <p>Original strategy game based on the supplied Texas scenario. The faction and location names come from the private handoff. The paintings depict anonymous field personnel and imagined events.</p>
+    <p>Original strategy game based on the supplied Texas scenario. The scenario and OWB Wiki supply the faction histories. The paintings depict anonymous field personnel and imagined events.</p>
     ${sub('Technology')}<p>Three.js r170 · Polylabel · tinyqueue · TopoJSON · ZzFX by Frank Force.</p>
     ${sub('Cartography')}<p>US Census via US Atlas · Natural Earth · Mapzen Terrain Tiles, USGS and contributing sources.</p>
-    ${sub('Artwork & typography')}<p>Original illustrations generated with OpenAI. Game-icons.net glyphs by Lorc, Delapouite, sbed and Skoll under CC BY 3.0. Anton, Barlow and IBM Plex Mono under the SIL Open Font License.</p>
+    ${sub('Artwork & typography')}<p>Original illustrations generated with OpenAI. 3D heads derived from CC0 MakeHuman meshes. Game-icons.net glyphs by Lorc, Delapouite, sbed and Skoll under CC BY 3.0. Anton, Barlow and IBM Plex Mono under the SIL Open Font License.</p>
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){
-  const pages={archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
+  const pages={eden,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
     attack:battle,goals,log:journal,crisis,ending,settings,save:savePanel,load:savePanel,help,credits};
   return pages[u.modal]?.(s,u)||'';
 }

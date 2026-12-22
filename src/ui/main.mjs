@@ -1,25 +1,26 @@
-import {newGame,serialize,deserialize} from '../sim/state.mjs';
+import {newGame,serialize} from '../sim/state.mjs';
 import {stateHash} from '../sim/hash.mjs';
 import {tick} from '../sim/tick.mjs';
 import {issue,explain} from '../sim/commands.mjs';
-import {FACTIONS,ORIGINS,REGIONS,REGION_IDS,sites} from '../sim/canon_texas.mjs';
-import {ARCHIVE} from '../sim/archive.mjs';
-import {capital,bandsOf,bandById,townAt,explored,frontier,free} from '../sim/world.mjs';
+import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
+import {reports} from './reports.mjs';
+import {portraitStudio} from '../render/figures/studio.mjs';
+import {capital,bandsOf,bandById,explored,frontier,free} from '../sim/world.mjs';
 import {createScene} from '../render/scene.mjs';
-import {titleScreen} from './title.mjs';
+import {titleScreen,PAGE} from './title.mjs';
 import {hud} from './hud.mjs';
 import {panel,destinations} from './panels.mjs';
-import {icon,sprite} from './icons.mjs';
-import {btn,iconBtn,chosen,currentTown,esc,bname} from './common.mjs';
+import {sprite} from './icons.mjs';
+import {btn,chosen,currentTown,bname} from './common.mjs';
 import {sound} from './sfx.mjs';
-import {read,store,saveLocal,loadLocal,exportCampaign,importCampaign} from './storage.mjs';
+import {read,store,decodeCampaign,saveLocal,loadLocal,exportCampaign,importCampaign} from './storage.mjs';
 
 const $=id=>document.getElementById(id);
 const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers'),tip=$('tip');
 document.body.insertAdjacentHTML('afterbegin',sprite());
 const u={origin:'tex_bos',seed:2077,theme:'amber',muted:false,crt:true,pauseOrder:true,political:false,
   modal:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false};
-let s=null,scene=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
+let s=null,scene=null,studio=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
 const preferences=['theme','muted','crt','pauseOrder'];
 try{
   const opt=JSON.parse(read('settings')||'{}');
@@ -84,7 +85,12 @@ function open(name,remember=false){
   setSpeed(0);u.modal=name;u.tab='';u.page=0;
   if(name==='workshop')u.town=currentTown(s,u)?.regionId;
   if(name==='archive')u.file='';
+  if(name==='nations'){
+    u.preview=u.origin;u.group='all';u.query='';
+    u.page=Math.floor(FACTIONS.indexOf(u.origin)/PAGE);
+  }
   if(name==='route'||name==='convoy'){
+    u.abandon=false;
     const options=destinations(s,u,name==='route');
     u.dest=options.find(o=>o.id===u.region)?.id||options[0]?.id||'';
   }
@@ -113,6 +119,9 @@ function render(){
   modal.innerHTML=u.modal?panel(s,u):'';
   modal.classList.toggle('visible',!!u.modal);
   modal.dataset.modal=u.modal;
+  const stage=modal.querySelector('.figure-stage');
+  if(stage){studio??=portraitStudio();studio.attach(stage,chosen(s,u))}
+  else studio?.hide();
 }
 function select(hit){
   if(!s||u.modal)return;
@@ -191,7 +200,8 @@ function execute(cmd){
   }else if(cmd.type==='CrisisChoice'){
     u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
   }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('chime')}
-  else if(cmd.type==='Custom'){audio('chime');toast('Custom adopted.')}
+  else if(cmd.type==='Custom'){audio('chime');toast(s.log[0]?.text||'Custom adopted.')}
+  else if(cmd.type==='Parley'){audio('chime');toast('The council accepted your water. Reputation +15.')}
   else if(cmd.type==='Law'){audio('select');toast('Law enacted. Trust and standing have changed.')}
   else if(cmd.type==='Manufacture'||cmd.type==='Build')toast('Production started at '+sites(cmd.regionId)+'.');
   else if(cmd.type==='Equip'||cmd.type==='Gift')audio('caps');
@@ -220,19 +230,37 @@ function act(id){
   }
   if(id==='close'||id==='dismiss'){close();return}
   if(id==='menu'){goMenu();return}
-  if(id==='saveLocal'){toast(saveLocal(s)?'Quick save written.':'Storage unavailable. Export a portable file.');render();return}
+  if(id==='saveLocal'){toast(saveLocal(s)?'Quick save written.':'Saved in this tab. Export a file before closing.');render();return}
   if(id==='export'){exportCampaign(s);toast('Campaign exported.');return}
+  if(id==='copyCode'){
+    const box=$('save-code');box.focus();box.select();
+    const copy=()=>toast(document.execCommand('copy')?'Campaign code copied.':'Press Ctrl+C or ⌘C to copy the selection.');
+    if(navigator.clipboard?.writeText)navigator.clipboard.writeText(box.value).then(()=>toast('Campaign code copied.'),copy);
+    else copy();
+    return;
+  }
+  if(id==='restoreCode'){
+    try{start(decodeCampaign($('save-code').value),false);toast('Campaign restored from code.')}
+    catch(err){toast('Import failed. '+err.message,5500)}
+    return;
+  }
   if(id==='import'){$('upload').click();return}
   if(id.startsWith('load:')){
     try{const next=loadLocal(id.slice(5));start(next,false);toast('Campaign loaded.')}catch(e){toast(e.message)}return;
   }
-  if(['settings','save','load','help','credits','archive'].includes(id)){
+  if(['settings','save','load','help','credits','archive','code'].includes(id)){
     open(id,!!u.modal);return;
   }
+  if(id==='nations'){open(id);return}
+  if(id.startsWith('select:')&&!s){
+    u.origin=id.slice(7);close(true);return;
+  }
+  if(id==='older'||id==='newer'){u.page+=id==='older'?1:-1;render();return}
   if(!s)return;
+  if(id==='model'){open(id,true);return}
+  if(id.startsWith('turn:')){studio?.control(id.slice(5));return}
   if(id==='review'){u.review=true;close(true);return}
   if(id==='verdict'){u.review=false;open('ending');return}
-  if(id==='older'||id==='newer'){u.page+=id==='older'?1:-1;render();return}
   if(id==='fileNext'||id==='filePrev')return;
   if(id==='day'){setSpeed(0);oneDay();return}
   if(id==='north'){scene.cam.north();return}
@@ -246,7 +274,7 @@ function act(id){
   if(id==='political'){u.political=!u.political;render();return}
   if(id==='locate'||id.startsWith('loc:')||id==='focusBand'){
     if(id.startsWith('loc:'))u.region=id.slice(4);
-    if(id==='focusBand')u.region=chosen(s,u).regionId;
+    if(id==='focusBand'){u.region=chosen(s,u).regionId;scene.focusBand(u.band);close(true);return}
     scene.cam.center(u.region,2.4);close(true);return;
   }
   open(id);
@@ -256,7 +284,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('button');if(!el||el.disabled)return;
   const a=el.dataset;
   if(a.do==='fileNext'||a.do==='filePrev'){
-    const entries=ARCHIVE.filter(x=>!s||s.factions[s.player].seen.includes(x.site));
+    const entries=reports(s);
     const i=entries.findIndex(x=>x.title===modal.querySelector('[data-field="file"]').value);
     u.file=entries[i+(a.do==='fileNext'?1:-1)]?.title;render();return;
   }
@@ -265,6 +293,8 @@ document.addEventListener('click',e=>{
   else if(a.do)act(a.do);
   else if(a.band){selectBand(a.band);render()}
   else if(a.inspect){selectBand(a.inspect,false);open('band')}
+  else if(a.group){u.group=a.group;u.page=0;u.preview='';u.query='';render()}
+  else if(a.preview){u.preview=a.preview;render()}
   else if(a.origin){u.origin=a.origin;render()}
   else if(a.idea){u.idea=a.idea;render()}
   else if(a.tab!=null){u.tab=a.tab;render()}
@@ -272,6 +302,11 @@ document.addEventListener('click',e=>{
   else if(a.speed!=null){setSpeed(Number(a.speed));render()}
 });
 document.addEventListener('input',e=>{
+  if(e.target.id==='nation-search'){
+    u.query=e.target.value;u.page=0;u.preview='';
+    const caret=e.target.selectionStart;
+    modal.innerHTML=panel(s,u);$('nation-search').focus();$('nation-search').setSelectionRange(caret,caret);
+  }
   if(e.target.id==='seed'){
     e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);
     u.seed=Math.min(4294967295,Number(e.target.value));if(Number(e.target.value)>u.seed)e.target.value=u.seed;
@@ -293,7 +328,7 @@ document.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.altKey||e.metaKey||u.modal||e.repeat)return;
   if(!s){
     if(e.code==='ArrowUp'||e.code==='ArrowDown'){
-      const i=FACTIONS.indexOf(u.origin);u.origin=FACTIONS[(i+(e.code==='ArrowDown'?1:4))%5];render();
+      const i=FACTIONS.indexOf(u.origin);u.origin=FACTIONS[(i+(e.code==='ArrowDown'?1:FACTIONS.length-1))%FACTIONS.length];render();
     }
     if(e.code==='Enter'&&e.target.tagName!=='BUTTON')act('begin');return;
   }
@@ -305,7 +340,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();setSpeed(u.speed?0:lastSpeed);render();return}
   if(e.code==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();act('day');return}
   if(['1','2','4'].includes(e.key)){setSpeed(Number(e.key));render();return}
-  const action=({KeyB:'band',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
+  const action=({KeyB:'band',KeyF:'focusBand',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
   if(action){e.preventDefault();act(action)}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&s){setSpeed(0);autosave();render()}});
@@ -321,6 +356,7 @@ setInterval(()=>{
 window.__OWB_3D__=Object.freeze({
   state:()=>s?structuredClone(s):null,ui:()=>structuredClone(u),hash:()=>s?stateHash(s):null,
   snapshot:()=>s?serialize(s):null,stats:()=>scene?.stats(),screen:id=>scene?.screen(id),
+  figure:()=>studio?.stats(),unitScreen:id=>scene?.unitScreen(id),
   command:c=>s?execute(c):{ok:false,reason:'Start a campaign first.'},
   explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&oneDay()
 });

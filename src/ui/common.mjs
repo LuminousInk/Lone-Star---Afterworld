@@ -1,4 +1,5 @@
-import {ORIGINS,FACTIONS,REGIONS,sites} from '../sim/canon_texas.mjs';
+import {portraitIndex} from '../render/figures/kit.mjs';
+import {sites} from '../sim/canon_texas.mjs';
 import {GEAR,RES,fmt,div} from '../sim/constants.mjs';
 import {bandsOf,bandById,capital,townAt,free} from '../sim/world.mjs';
 import {explain} from '../sim/commands.mjs';
@@ -19,17 +20,17 @@ export const currentTown=(s,u)=>townAt(s,u.region)?.owner===s.player?townAt(s,u.
 export const bname=b=>b.name.replace('Paladin Patrol "Iron Spur"','Iron Spur').replace('Fort Sam Salvage Scribes','Fort Sam Scribes');
 export const hint=(text)=>text?' data-tip="'+esc(text)+'"':'';
 export const iconBtn=(id,glyph,tip,extra='')=>'<button type="button" class="square" data-do="'+id+'" aria-label="'+esc(tip)+'"'+hint(tip)+' '+extra+'>'+icon(glyph)+'</button>';
-export const btn=(id,label,glyph='',cls='',tip='',disabled='')=>'<button type="button" data-do="'+id+'" class="btn '+cls+'" '+hint(disabled||tip)+(disabled?' disabled aria-label="'+esc(label+' · '+disabled)+'"':'')+'>'+(glyph?icon(glyph):'')+label+'</button>';
+export const btn=(id,label,glyph='',cls='',tip='',disabled='')=>'<button type="button" data-do="'+id+'" class="btn '+cls+'" '+hint(disabled||tip)+(disabled?' disabled data-disabled-reason="'+esc(disabled)+'" aria-label="'+esc(label+' · '+disabled)+'"':'')+'>'+(glyph?icon(glyph):'')+label+'</button>';
 export function command(s,c,label,glyph='',cls='',tip=''){
   const reason=explain(s,c);
-  return '<button type="button" data-cmd="'+esc(JSON.stringify(c))+'" class="btn '+cls+'"'+hint(reason||tip)+(reason?' disabled aria-label="'+esc(label+' · '+reason)+'"':'')+'>'+(glyph?icon(glyph):'')+label+'</button>';
+  return '<button type="button" data-cmd="'+esc(JSON.stringify(c))+'" class="btn '+cls+'"'+hint(reason||tip)+(reason?' disabled data-disabled-reason="'+esc(reason)+'" aria-label="'+esc(label+' · '+reason)+'"':'')+'>'+(glyph?icon(glyph):'')+label+'</button>';
 }
 export function meter(n,cls=''){
   return '<span class="meter '+cls+'" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,pct(n))+'"><i style="width:'+Math.max(0,Math.min(100,n/10))+'%"></i></span>';
 }
 export function portrait(b,cls=''){
-  const n=FACTIONS.indexOf(b.factionId)*2+(b.id.endsWith('-2')?1:0);
-  const x=b.id.includes('-new-')?(b.name.includes('Attis')?8:2):n;
+  if(b.id==='feast-1')return '<span aria-hidden="true" class="portrait bird '+cls+'"></span>';
+  const x=portraitIndex(b);
   return '<span aria-hidden="true" class="portrait '+cls+'" style="background-position:'+(x%5*25)+'% '+(x>=5?100:0)+'%"></span>';
 }
 export function art(n,cls=''){

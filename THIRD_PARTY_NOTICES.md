@@ -1,6 +1,6 @@
 # Component notices
 
-This private scenario uses the supplied handoff as its source for faction, leader, band and location names. It includes original implementation and artwork. No commercial game code, textures, character portraits, or sound files are included.
+This standalone scenario uses the supplied brief and the credited OWB Wiki pages for faction, leader, band and location names. It includes original implementation and artwork. No commercial game code, textures, character portraits, or sound files are included.
 
 ## Software
 
@@ -20,7 +20,7 @@ White-on-transparent adaptations from [Game-icons.net](https://game-icons.net/),
 
 ## Typography and illustration
 
-Anton, Barlow Condensed, Barlow Semi Condensed and IBM Plex Mono are distributed under SIL Open Font License 1.1. The latin WOFF2 subsets come from Fontsource with license texts included. Anonymous survivor, sunset and dispatch artwork is original generated art from OpenAI, encoded as WebP. Campaign banners are original SVG constructions.
+Anton, Barlow Condensed, Barlow Semi Condensed and IBM Plex Mono are distributed under SIL Open Font License 1.1. The latin WOFF2 subsets come from Fontsource with license texts included. Anonymous survivor, sunset and dispatch artwork is original generated art from OpenAI, encoded as WebP. Campaign banners are original SVG constructions. The alternate harvest campaign uses an original procedural bird sculpture and a portrait rendered from it in Three.js.
 
 ## Texas background
 
