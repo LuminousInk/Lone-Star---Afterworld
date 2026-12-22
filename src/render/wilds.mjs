@@ -1,6 +1,7 @@
 // Small pieces of the Texas landscape. Vegetation is seeded once, independently
 // of campaign rolls. The road corridor stays clear even before it is explored.
 import * as T from '../../vendor/three.module.min.js';
+import {images} from './images.mjs';
 import chaparral from '../../vendor/terrain/chaparral.webp';
 import {REGIONS} from '../sim/canon_texas.mjs';
 import {ground,boundary,mapCanvas,trace,townScale,berths} from './geo.mjs';
@@ -56,7 +57,7 @@ export function openSpace(x,z,radius){
 // The four quadrants contain a surviving mesquite, dry bunch grass,
 // bare twigs and pine needles. Each joins a physical branch or tussock.
 function atlas(){
-  const tex=new T.TextureLoader().load(chaparral);
+  const tex=images.load(chaparral);
   tex.anisotropy=2;
   return tex;
 }

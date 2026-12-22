@@ -23,21 +23,31 @@ async function summary(name){
 // font even when a particular campaign never opens that part of the UI.
 export async function checkEmbedded(html){
   const types={webp:'image/webp',png:'image/png',woff2:'font/woff2'};
+  const expected={
+    'src/ui/art':'bands.webp dispatches.webp flock.webp outfits.webp texas.webp wear.png',
+    'vendor/fonts':'anton-400.woff2 barlow-condensed-600.woff2 barlow-condensed-700.woff2 barlow-semi-condensed-500.woff2 ibm-plex-mono-500.woff2',
+    'vendor/terrain':[
+      'chaparral drainage dust golden-ibl golden high-sun-ibl high-sun ironstone landforms meadow',
+      'moon-ibl moon pebbles-normal pebbles pitting playa roadbed rust swell texas'
+    ].join(' ').split(' ').map(key=>key+'.webp').join(' ')
+  };
   const files=[];
-  for(const dir of ['src/ui/art','vendor/fonts','vendor/terrain']){
-    for(const name of await readdir(dir)){
+  for(const [dir,list] of Object.entries(expected)){
+    const names=(await readdir(dir)).filter(name=>types[name.split('.').at(-1)]);
+    assert.deepEqual(names.sort(),list.split(' ').sort(),'Embedded asset manifest changed in '+dir);
+    for(const name of names){
       const mime=types[name.split('.').at(-1)];
-      if(mime)files.push([dir+'/'+name,'data:'+mime+';base64,']);
+      files.push([dir+'/'+name,'data:'+mime+';base64,']);
     }
   }
-  assert.equal(files.length,16);
+  const images=files.filter(([,type])=>type.startsWith('data:image/')).length;
   files.push(['vendor/survivor-heads.bin','']);
   const payload=html.toString('utf8');
   for(const [file,prefix] of files){
     const body=await readFile(file);
     assert.ok(body.length>0&&payload.includes(prefix+body.toString('base64')),'Missing or altered '+file);
   }
-  console.log('Matched all eleven art and terrain images, five fonts and 3D head geometry inside the HTML.');
+  console.log('Matched',images,'images,',files.length-1-images,'fonts and 3D head geometry inside the HTML.');
 }
 
 export async function checkArt(report,origins,eden){

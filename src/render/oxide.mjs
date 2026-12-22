@@ -2,6 +2,7 @@
 // over a convoy as it travels. All parts of a yard share the same scans.
 // Palette entries below identify the physical substrate of some pieces.
 import * as T from '../../vendor/three.module.min.js';
+import {images} from './images.mjs';
 import oxide from '../../vendor/terrain/rust.webp';
 import normal from '../../vendor/terrain/pitting.webp';
 import cement from '../../vendor/terrain/roadbed.webp';
@@ -18,16 +19,18 @@ const types=Object.values(substrates).map(colors=>colors.map(c=>{
 }).join('+'));
 let maps;
 function tile(url){
-  const t=new T.TextureLoader().load(url);
+  const t=images.load(url);
   t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=2;
   return {value:t};
 }
 const channels='varying vec3 pos;varying vec3 axis;varying vec2 seam;varying vec4 kind;varying float offset;\n';
+export function primeSurfaces(){
+  return maps??={oxide:tile(oxide),erosion:tile(normal),cement:tile(cement)};
+}
 export function weatheredMetal(){
   const mat=new T.MeshStandardMaterial({roughness:.74,metalness:.16});
   mat.onBeforeCompile=shader=>{
-    maps??={oxide:tile(oxide),erosion:tile(normal),cement:tile(cement)};
-    Object.assign(shader.uniforms,maps);
+    Object.assign(shader.uniforms,primeSurfaces());
     shader.vertexShader=channels+'float sameColor(vec3 a,vec3 b){return 1.-step(.00015,length(a-b));}\n'+shader.vertexShader.replace(
       '#include <begin_vertex>',`#include <begin_vertex>
       pos=(instanceMatrix*vec4(position,1.)).xyz;

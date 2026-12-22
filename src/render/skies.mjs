@@ -2,15 +2,15 @@
 // Three sets of lighting use the same solar meridian. The textures contain
 // the upper hemisphere only, with their northern edge at the zenith.
 import * as T from '../../vendor/three.module.min.js';
+import {images} from './images.mjs';
 import sunset from '../../vendor/terrain/golden.webp';
 import noon from '../../vendor/terrain/high-sun.webp';
 import moon from '../../vendor/terrain/moon.webp';
 
 export function openSkies(u){
-  const loader=new T.TextureLoader();
   const skies={};
   for(const [id,path] of Object.entries({sunset,noon,moon})){
-    const t=loader.load(path);
+    const t=images.load(path);
     t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;
     t.flipY=false;skies[id]=t;
   }

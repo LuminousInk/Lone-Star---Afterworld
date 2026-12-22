@@ -284,3 +284,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Added a seeded, tiled density map with self-shadowing. Two drifting levels and a fine turbulence field change with the sun angle and weather. Explored territory still clears with the same intelligence field. Tightened the opening view on larger screens. Waco and both starting bands remain visible at 1366 × 768.
 - The initial render caught an invalid four-channel texture assignment. Corrected the swizzles and rebuilt. Tested Dallas, the statewide view and a 390 × 844 touch layout on the corrected offline file in Chromium. Zero console, shader and GL errors, warnings or network requests in those views. The full release playthrough is still outstanding.
+
+## Wasteland · R8g · reliable first frame
+
+- Load terrain, metal, trees, skies and prefiltered lighting using a shared Three.js loading manager. Decode vehicle and yard textures before drawing the first shot. The previous frame is retained when switching daylight until the new environment is ready.
+- Replaced the obsolete image count in the independent release check with a source manifest and a byte-for-byte search of the offline file. Verified 26 images, five fonts and the packed 3D head geometry in the R8f file.
+- Tested seven isolated views from Fort Stockton, the Dallas squad, tanker, Rose, Scout, Oracle and a second formation across three light settings. No browser errors, shader or GL failures, warnings or network requests. An area of rippling light over the tanker's shadow is under review. No campaign data changed.

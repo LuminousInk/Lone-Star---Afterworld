@@ -1,6 +1,7 @@
 // The large-scale imagery follows the same georeferencing as the height
 // mesh. Small scans repeat in world space to keep the ground legible at boot level.
 import * as T from '../../vendor/three.module.min.js';
+import {images} from './images.mjs';
 import basin from '../../vendor/terrain/drainage.webp';
 import grass from '../../vendor/terrain/meadow.webp';
 import gravel from '../../vendor/terrain/pebbles.webp';
@@ -17,9 +18,8 @@ import sandstorm from '../../vendor/terrain/dust.webp';
 
 export function strata(){
   const maps={basin,grass,gravel,gravelN,scree,texas,relief,playa,roadbed,swell,sandstorm},out={};
-  const loader=new T.TextureLoader();
   for(const key in maps){
-    const t=loader.load(maps[key]);
+    const t=images.load(maps[key]);
     t.wrapS=t.wrapT=key==='texas'||key==='relief'?T.ClampToEdgeWrapping:T.RepeatWrapping;
     t.generateMipmaps=true;t.anisotropy=4;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;
     // Colors are blended in the same painted palette as the map before

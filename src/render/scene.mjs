@@ -4,6 +4,8 @@ import {photograph} from './print.mjs';
 import {lightRig} from './light.mjs';
 import {oldRoads} from './roadside.mjs';
 import {fieldLens} from './finish.mjs';
+import {primeSurfaces} from './oxide.mjs';
+import {imagesReady} from './images.mjs';
 import {makeMap,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
 import {scatter} from './wilds.mjs';
 import {wayside} from './wayside.mjs';
@@ -113,6 +115,7 @@ export function createScene(canvas,container,hooks) {
   renderer.setSize(innerWidth,innerHeight,false);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color(0x0f1919);
+  primeSurfaces();
   const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time,map.uniforms.scree);
   const roads=oldRoads(scene);
   const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms.rough,software);
@@ -139,7 +142,7 @@ export function createScene(canvas,container,hooks) {
   function frame(now){
     // Freeze the diorama behind dialogs. The browser compositor can repaint
     // text and animated controls without paying for a hidden WebGL frame.
-    if(!active||document.hidden||(slow&&!dirty)){measure=false;return}
+    if(!active||document.hidden||(slow&&!dirty)||!imagesReady()){measure=false;return}
     const elapsed=now-last;
     if(reduce.matches&&elapsed<115||mode==='battery'&&elapsed<32)return;
     if(dirty)dirty--;
