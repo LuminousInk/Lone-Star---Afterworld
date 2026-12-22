@@ -6,6 +6,15 @@ and Take command. These ten positions are inside the game, so they work
 offline. They use their own autosave. Choose Resume moment to pick up
 the latest one. Continue returns to your main campaign.
 
+For a new campaign, choose one of six featured nations or browse All 39
+nations. In the Dallas briefing, choose Find Waco, then Explore and Play.
+Your band stops at Waco on day three with the default seed and settings.
+
+On a phone, tap the band name for your roster or the place name for orders.
+Open Manage for equipment, research, laws, convoys and the log. Tap a
+disabled order to see what is missing. Open the camera and tap the band
+name to follow the crew.
+
 The first eight moments also come as portable files in saves/.
 
 These are optional saves for owb-texas-3d.html. Each one starts a live,
@@ -23,8 +32,7 @@ council decision, press Escape and select Return to title.
 01   WATER TO WACO                         Texan Brotherhood · Day 7
      Select Dallas Tech-Scribes. Press F to follow the water tanker
      and V for the camera. H hides the controls. Shift-drag to orbit.
-     Press V again to return to the map,
-     then Next day twice. Open Bands to choose Iron Spur’s first Custom.
+     Press V again to return to the map, then Next day twice. Open Bands to choose Iron Spur’s first Custom.
 
 02   BLOOD ON I-20                         Lone Star · Day 7
      Cho Bang can pay the Hand Gang or send an armed escort.

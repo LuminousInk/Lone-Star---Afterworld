@@ -6,6 +6,14 @@ The five optional appearances use the same 3D meshes in the catalogue and the ga
 
 **Feather scout**, **Ridge gunner**, **Halo commander** and **Signal mystic** have individual clothing, tools and moving parts. They represent band members. Equipping a model never gives its weapon or armor to the band.
 
+## Campaign figures
+
+Select a band, then **Inspect** to see its current equipment in 3D. Use **Watch** and **March** to change movement. Pause and step through the animation to check the grip, footing or recoil of the load. Campaign time stays paused.
+
+The 78 starting figures have animation rigs. The two-band roster includes the special bird models in The Final Feast. Their wing, neck and leg motion differs from the humanoid gait. Pedestrians in camp share a single skinned batch. Convoy axles and suspension follow road height. Buildings, stones and other static scenery have no character skeleton.
+
+The game assembles field gear as orders change. Cast shadows in the seams are fitted per outfit. The [artist tools](scripts/crew/README.md) export standalone GLBs and validate the rigs in Blender. The browser supplies its own lighting, insignia and material effects.
+
 ## In the game
 
 Open **3D models** on the title screen, or add `#rose` to a game link to open [the illustrated model](artifacts/frontier/model-link.png). Choose **Ink** or **Metal** and **Use at start**. Pick a nation and begin a new campaign. The first band wears the selected model. An existing campaign keeps its own band assignments when you choose **Continue**.
