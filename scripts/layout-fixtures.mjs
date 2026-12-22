@@ -1,0 +1,63 @@
+// Synthetic worst cases for typography and layout only. These states never
+// enter a live campaign or the shipped game.
+import {newGame} from '../src/sim/state.mjs';
+import {GEAR_KEYS,CUSTOMS,inventory} from '../src/sim/constants.mjs';
+import {REGION_IDS,FACTIONS} from '../src/sim/canon_texas.mjs';
+import {EVENTS,crisisFor} from '../src/sim/crises.mjs';
+import {bandsOf,capital,createBand,leaders} from '../src/sim/world.mjs';
+import {hud} from '../src/ui/hud.mjs';
+import {panel} from '../src/ui/panels.mjs';
+import {sprite} from '../src/ui/icons.mjs';
+import {reports} from '../src/ui/reports.mjs';
+
+const main=document.getElementById('main'),modal=document.getElementById('overlay');
+document.body.insertAdjacentHTML('afterbegin',sprite());
+document.body.classList.add('playing','crt');
+const fixtures=[];
+const add=(name,f)=>fixtures.push([name,f]);
+function draw(s,dialog='',params={}){
+  const u={region:s?.factions[s.player].capital,band:s?bandsOf(s)[0].id:'',modal:dialog,tab:'',page:0,theme:'amber',...params};
+  main.innerHTML=s?hud(s,u):'';
+  modal.classList.toggle('visible',!!dialog);
+  modal.dataset.modal=dialog;
+  modal.innerHTML=dialog?panel(s,u):'';
+}
+for(const id of Object.keys(EVENTS))for(const lean of [true,false]){
+  add('Crisis '+id+(lean?' · empty stores':''),()=>{
+    const s=newGame(2077,id.startsWith('opening_')?id.slice(8):'tex_bos');
+    if(lean)capital(s).stock=inventory();
+    s.day=292;s.crisis=crisisFor(s,id);draw(s,'crisis');
+  });
+}
+for(const f of reports(null))add('Archive '+f.title,()=>draw(null,'archive',{file:f.title}));
+for(const region of REGION_IDS)add('Field orders '+region,()=>{
+  const s=newGame(2077,'eden'),b=bandsOf(s)[0];
+  s.factions.eden.seen=REGION_IDS;
+  b.regionId=region;
+  draw(s,'',{region});
+});
+for(const id of FACTIONS)add('Full roster '+id,()=>{
+  const s=newGame(2077,id),f=s.factions[id];
+  for(const [i,r] of Object.values(s.regions).filter(x=>x.wanderer).entries()){
+    createBand(s,id+'-new-'+i,id,f.capital,[r.wanderer,'Frontier Mercantile','Convoy Runners',24,'Caravaneer',[14,1,0,3,12,6,4]]);
+  }
+  if(!['tex_bos','alamo','austin','shale','lon_star'].includes(id))f.legacy='pumps';
+  s.day=300;s.dominion.active=true;s.dominion.tribute=true;s.dominion.next=326;
+  for(const key of ['water','rations','scrap','caps'])capital(s).stock[key]=12345;
+  draw(s);
+});
+for(const theme of ['amber','green','contrast'])for(const dialog of ['band','ideas','laws','goals','convoy','ending','attack','equipment','workshop','log','route']){
+  add(theme+' '+dialog,()=>{
+    const s=newGame(2077,'eden'),f=s.factions.eden,b=bandsOf(s)[0];
+    s.day=365;f.seen=REGION_IDS;f.eden=4;f.legacy='science';
+    Object.assign(s.dominion,{active:true,tribute:true,next:391});
+    for(const idea of f.ideas)Object.assign(idea,{unlocked:true,source:'Fort Sam Houston Medical Depot',day:150});
+    b.customs=Object.keys(CUSTOMS).map(id=>({id,level:3}));b.traumas=['Survived Famine','Rad-Scarred','Broke the Siege','G.E.C.K. Restored'];
+    for(const k of GEAR_KEYS)b.gear[k]=0;
+    s.log=Array.from({length:8},(_,i)=>({day:365-i,regionId:'austin',text:'The council at Austin accepted water. Reputation +15.',kind:'trade'}));
+    if(dialog==='ending')s.result={cause:'year',day:365,winner:'eden',victory:true,ranking:leaders(s)};
+    document.body.dataset.theme=theme;
+    draw(s,dialog,{region:'austin',dest:'houston',tab:dialog==='convoy'?'migrate':'',abandon:true});
+  });
+}
+window.layout={names:fixtures.map(([n])=>n),load:i=>fixtures[i][1]()};

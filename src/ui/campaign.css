@@ -114,3 +114,19 @@
  .origin-perk small,.origin-perk .ico:last-child{display:none}
  .origin-perk b{font-size:14px}
 }
+/* Fully recruited councils have up to five bands. Reserve the bottom row
+   for the radio report, and leave the compass clear of long order lists. */
+@media(min-width:986px) and (max-height:915px){
+ .hud-left:has(.roster.compact){gap:9px}
+ .compact .roster-row>button:first-child{padding:6px 0;gap:9px}
+ .compact .portrait{width:40px}
+ .compact .roster-copy strong{font-size:16px}
+ .compact .roster-status{display:none}
+ .compact+.mandate{padding:10px 14px}
+ .compact+.mandate strong{font-size:20px;margin:6px 0 8px}
+ .compact~.origin-perk{padding:9px 14px}
+ .sector:has(.orders>.btn:nth-of-type(4)) .orders{gap:5px;padding:11px 14px 12px}
+ .sector:has(.orders>.btn:nth-of-type(4)) .orders .btn{min-height:34px;padding:6px 9px}
+ .sector:has(.orders>.btn:nth-of-type(4)) .region-info{padding-top:10px;padding-bottom:9px}
+ .sector:has(.orders>.btn:nth-of-type(4)) .details{margin-top:8px;padding-top:6px}
+}
