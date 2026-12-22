@@ -1,6 +1,6 @@
 # Texas sources
 
-The provided scenario defines the playable openings, faction names, band names, starting gear, map scale and divergence from the wider setting. These take precedence over differences between mod versions. For example, the Alamo Chapter is already playable at the start here. Minor band pins represent encounters along the road rather than the location of a capital. CALIX and the Dominion ultimatum follow the supplied handoff. All decisions, prices, game narration and alternate endings are original scenario design.
+The provided scenario defines the playable openings, faction names, band names, starting gear, map scale and divergence from the wider setting. These take precedence over differences between mod versions. For example, the Alamo Chapter is already playable at the start here. Minor band pins mark encounters along the road. CALIX and the Dominion ultimatum follow the supplied handoff. All decisions, prices, game narration and alternate endings are original scenario design.
 
 ## Wiki research
 

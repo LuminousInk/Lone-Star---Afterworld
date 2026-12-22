@@ -1,0 +1,33 @@
+import {inline} from './bundle.mjs';
+import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
+const target='dist/owb-texas-3d.html';
+const data=async (p,type)=>'data:'+type+';base64,'+(await readFile(p)).toString('base64');
+let fonts='';
+for(const file of (await readdir('vendor/fonts')).sort()){
+  const [_,family,weight]=file.match(/(.+)-(\d+)\.woff2/);
+  fonts+=`@font-face{font-family:${family};font-style:normal;font-weight:${weight};font-display:swap;src:url(${await data('vendor/fonts/'+file,'font/woff2')}) format('woff2')}`;
+}
+const art=await Promise.all(['texas','bands','dispatches'].map(async n=>'--'+n+':url('+await data('src/ui/art/'+n+'.webp','image/webp')+')'));
+const wear='--wear:url('+await data('src/ui/art/wear.png','image/png')+')';
+const css=await readFile('src/ui/hud.css','utf8');
+let notices=await readFile('THIRD_PARTY_NOTICES.md','utf8')+'\n'+await readFile('SOURCES.md','utf8');
+for(const file of (await readdir('vendor/licenses')).sort())notices+='\n\n'+file+'\n'+await readFile('vendor/licenses/'+file,'utf8');
+notices+='\n\nGame-icons.net glyphs, credited by artist\n'+(await readdir('vendor/icons')).sort().join('\n');
+const js=await inline('src/ui/main.mjs');
+const html=`<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Afterworld × OWB Texas</title>
+<style>${fonts}:root{${[...art,wear].join(';')}}${css}</style>
+</head><body data-theme="amber">
+<canvas id="tabletop" aria-label="3D Texas command map"></canvas><div id="markers"></div>
+<div class="vignette"></div><main id="main"></main><div id="overlay"></div><div class="raster"></div>
+<div id="toasts" role="status" aria-live="polite"></div><div id="tip" role="tooltip" hidden></div>
+<input type="file" id="upload" accept=".json,application/json" hidden>
+<noscript>Enable JavaScript and WebGL2 to play this local campaign.</noscript>
+<script type="text/plain" id="third-party-notices">${notices.replaceAll('<','&lt;')}</script>
+<script>${js}</script>
+</body></html>`;
+await mkdir('dist',{recursive:true});await writeFile(target,html);
+console.log(target+' · '+Buffer.byteLength(html).toLocaleString('en-US')+' bytes · offline');

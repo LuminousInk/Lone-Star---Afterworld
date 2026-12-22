@@ -1,0 +1,327 @@
+import {newGame,serialize,deserialize} from '../sim/state.mjs';
+import {stateHash} from '../sim/hash.mjs';
+import {tick} from '../sim/tick.mjs';
+import {issue,explain} from '../sim/commands.mjs';
+import {FACTIONS,ORIGINS,REGIONS,REGION_IDS,sites} from '../sim/canon_texas.mjs';
+import {ARCHIVE} from '../sim/archive.mjs';
+import {capital,bandsOf,bandById,townAt,explored,frontier,free} from '../sim/world.mjs';
+import {createScene} from '../render/scene.mjs';
+import {titleScreen} from './title.mjs';
+import {hud} from './hud.mjs';
+import {panel,destinations} from './panels.mjs';
+import {icon,sprite} from './icons.mjs';
+import {btn,iconBtn,chosen,currentTown,esc,bname} from './common.mjs';
+import {sound} from './sfx.mjs';
+import {read,store,saveLocal,loadLocal,exportCampaign,importCampaign} from './storage.mjs';
+
+const $=id=>document.getElementById(id);
+const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers'),tip=$('tip');
+document.body.insertAdjacentHTML('afterbegin',sprite());
+const u={origin:'tex_bos',seed:2077,theme:'amber',muted:false,crt:true,pauseOrder:true,political:false,
+  modal:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false};
+let s=null,scene=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
+const preferences=['theme','muted','crt','pauseOrder'];
+try{
+  const opt=JSON.parse(read('settings')||'{}');
+  for(const k of preferences)if(typeof opt[k]===typeof u[k])u[k]=opt[k];
+  if(!['green','amber','contrast'].includes(u.theme))u.theme='amber';
+}catch{}
+function applyPrefs(){
+  document.body.dataset.theme=u.theme;
+  document.body.classList.toggle('crt',u.crt);
+  store('settings',JSON.stringify(Object.fromEntries(preferences.map(k=>[k,u[k]]))));
+}
+function audio(id='click'){if(!u.muted)sound(id)}
+function toast(text,duration=3200){
+  const t=$('toasts');clearTimeout(toastTimer);t.textContent=text;t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),duration);
+}
+function hideTip(){tip.hidden=true}
+function showTip(text,e){
+  if(!text||!e){hideTip();return}
+  tip.textContent=text;tip.hidden=false;
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  tip.style.left=Math.min(innerWidth-w-12,Math.max(12,e.clientX+14))+'px';
+  tip.style.top=(e.clientY+h+25>innerHeight?Math.max(10,e.clientY-h-13):e.clientY+18)+'px';
+}
+document.addEventListener('pointerover',e=>{
+  const x=e.target.closest('[data-tip]');
+  if(x)showTip(x.dataset.tip,e);
+  else if(!e.target.closest('#markers')&&e.target!==canvas)hideTip();
+});
+document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))hideTip()});
+document.addEventListener('focusin',e=>{
+  const el=e.target.closest('[data-tip]');
+  if(el&&el.matches(':focus-visible')){
+    const r=el.getBoundingClientRect();showTip(el.dataset.tip,{clientX:r.left+10,clientY:r.bottom});
+  }
+});
+document.addEventListener('focusout',hideTip);
+function saved(){
+  try{recent=loadLocal('auto')}catch{recent=null}
+}
+function autosave(){
+  if(!s)return;
+  if(!saveLocal(s,'auto')&&!u.storageWarn){
+    u.storageWarn=true;toast('Browser storage blocked. Use Export save to keep this campaign.',6000);
+  }
+}
+function setSpeed(n){
+  if(n)lastSpeed=n;
+  u.speed=n;lastTick=performance.now();
+}
+function close(force=false){
+  if(!force&&['crisis','ending'].includes(u.modal))return;
+  if(u.modal==='briefing')u.briefed=true;
+  if(!force&&modalHistory.length)Object.assign(u,modalHistory.pop());
+  else{u.modal='';modalHistory=[]}
+  render();
+}
+function open(name,remember=false){
+  if(s?.crisis&&name!=='crisis')return;
+  if(remember&&u.modal)modalHistory.push({modal:u.modal,tab:u.tab,page:u.page});
+  else modalHistory=[];
+  setSpeed(0);u.modal=name;u.tab='';u.page=0;
+  if(name==='workshop')u.town=currentTown(s,u)?.regionId;
+  if(name==='archive')u.file='';
+  if(name==='route'||name==='convoy'){
+    const options=destinations(s,u,name==='route');
+    u.dest=options.find(o=>o.id===u.region)?.id||options[0]?.id||'';
+  }
+  render();
+}
+function render(){
+  hideTip();
+  main.inert=markers.inert=!!u.modal;
+  document.body.classList.toggle('playing',!!s);
+  document.body.classList.toggle('diorama',!!u.photo);
+  if(!s)main.innerHTML=titleScreen(u,recent);
+  else{
+    if(!bandById(s,u.band))u.band=bandsOf(s)[0]?.id||'';
+    if(!u.region)u.region=s.factions[s.player].capital||ORIGINS[s.player].home;
+    if(s.crisis)u.modal='crisis';
+    if(s.result&&!u.review)u.modal='ending';
+    if(u.modal)setSpeed(0);
+    if(u.photo){
+      main.innerHTML='<button data-do="photo" class="leave-photo">Return to command · V</button>';
+    }else if(u.review){
+      main.innerHTML='<div class="review-bar">'+btn('verdict','Campaign result','star','primary')+btn('overview','Overview','map')+btn('export','Export save','save')+'</div>';
+    }else main.innerHTML=hud(s,u);
+    scene.sync(s,u);
+    scene.dim(!!u.modal);
+  }
+  modal.innerHTML=u.modal?panel(s,u):'';
+  modal.classList.toggle('visible',!!u.modal);
+  modal.dataset.modal=u.modal;
+}
+function select(hit){
+  if(!s||u.modal)return;
+  if(hit.band&&bandById(s,hit.band)?.factionId===s.player)u.band=hit.band;
+  if(hit.region)u.region=hit.region;
+  if(u.review||u.photo){scene.cam.center(u.region,3.1);return}
+  audio('select');render();
+}
+function hover(hit,e){
+  if(u.modal||u.photo||!s||!hit){hideTip();return}
+  const f=s.factions[s.player],r=REGIONS[hit.region];
+  const surveyed=explored(f,r.id);
+  let txt=surveyed?r.name+(r.ruin?' · '+r.ruin:'')+(r.river?' · '+r.river+' River':''):
+    frontier(f,r.id)?r.name+' · Uncharted. Click to explore.':'Beyond the survey frontier';
+  if(e?.target===canvas)canvas.style.cursor='pointer';
+  showTip(txt,e);
+}
+function start(state,brief=true){
+  setSpeed(0);
+  Object.assign(u,{origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
+    region:state.factions[state.player].capital||ORIGINS[state.player].home,
+    modal:brief?'briefing':'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
+  modalHistory=[];
+  if(!scene){
+    try{
+      scene=createScene(canvas,markers,{select,hover,enabled:()=>!!s&&!u.modal});
+    }catch(err){
+      console.error(err);s=null;u.modal='';render();
+      modal.innerHTML='<section class="panel small-panel" role="alert"><div class="panel-body"><h2>WebGL2 unavailable</h2><p>Use a current desktop browser with hardware acceleration enabled, then reopen this file.</p>'+btn('menu','Return to title','back')+'</div></section>';
+      modal.classList.add('visible');return;
+    }
+  }
+  s=state;scene.active(true);scene.cam.center(u.region,5.35,true);
+  render();autosave();
+}
+function goMenu(){
+  autosave();setSpeed(0);scene?.active(false);s=null;u.modal='';u.review=false;u.photo=false;
+  saved();render();
+}
+function selectBand(id,focus=true){
+  const b=bandById(s,id);
+  if(!b||b.factionId!==s.player)return;
+  u.band=id;u.region=b.regionId;
+  if(focus)scene.cam.center(b.regionId,Math.min(scene.cam.distance,5.35));
+}
+function oneDay(){
+  if(!s||s.crisis||s.result)return false;
+  const units=bandsOf(s).map(b=>[b.id,b.order.type,b.offers.length,b.regionId]);
+  const battleCount=s.battles[0]?.day;
+  if(!tick(s))return false;
+  let stop=false;
+  for(const [id,order,offers,loc] of units){
+    const band=bandById(s,id);
+    if(!band){stop=true;continue}
+    if(!offers&&band.offers.length){audio('chime');toast(bname(band)+' earned a Custom. Open Bands to choose.');stop=true}
+    if(order!=='Idle'&&free(band)){
+      if(u.pauseOrder)stop=true;
+      if(u.band===id){
+        u.region=band.regionId;
+        if(loc!==band.regionId)scene.cam.center(u.region,Math.min(scene.cam.distance,6.3));
+      }
+    }
+  }
+  if(s.crisis||s.result||s.battles[0]?.day!==battleCount){audio(s.result?.victory?'chime':'alarm');stop=true}
+  if(stop)setSpeed(0);
+  if(s.day%7===0||stop||!u.speed)autosave();
+  render();return true;
+}
+function execute(cmd){
+  const result=issue(s,cmd);
+  if(!result.ok){toast(result.reason);return result}
+  if(['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
+    const b=bandById(s,cmd.bandId);
+    u.modal='';modalHistory=[];audio('march');
+    if(b){u.region=b.order.targetRegionId;toast(cmd.type+' ordered. Press Space to run time or choose Next day.')}
+  }else if(cmd.type==='CrisisChoice'){
+    u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
+  }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('chime')}
+  else if(cmd.type==='Custom'){audio('chime');toast('Custom adopted.')}
+  else if(cmd.type==='Law'){audio('select');toast('Law enacted. Trust and standing have changed.')}
+  else if(cmd.type==='Manufacture'||cmd.type==='Build')toast('Production started at '+sites(cmd.regionId)+'.');
+  else if(cmd.type==='Equip'||cmd.type==='Gift')audio('caps');
+  autosave();render();return result;
+}
+function change(field,v){
+  if(field==='band'){
+    selectBand(v,false);
+    if(['route','convoy'].includes(u.modal)){u.dest=destinations(s,u,u.modal==='route')[0]?.id||''}
+  }else u[field]=field==='amount'?Number(v):v;
+  if(field==='cargo'||field==='dest')u.purchase='';
+  render();
+}
+function act(id){
+  if(!id)return;
+  if(id==='begin'){
+    if(started)return;
+    started=true;
+    main.querySelector('.start').textContent='Preparing Texas…';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{started=false;start(newGame(u.seed,u.origin))}));return;
+  }
+  if(id==='continue'&&recent){start(recent,false);return}
+  if(id==='roll'){u.seed=crypto.getRandomValues(new Uint32Array(1))[0];render();return}
+  if(id==='audio'||id==='crt'||id==='pauseOrder'){
+    const k=id==='audio'?'muted':id;u[k]=!u[k];applyPrefs();render();if(id==='audio')audio();return;
+  }
+  if(id==='close'||id==='dismiss'){close();return}
+  if(id==='menu'){goMenu();return}
+  if(id==='saveLocal'){toast(saveLocal(s)?'Quick save written.':'Storage unavailable. Export a portable file.');render();return}
+  if(id==='export'){exportCampaign(s);toast('Campaign exported.');return}
+  if(id==='import'){$('upload').click();return}
+  if(id.startsWith('load:')){
+    try{const next=loadLocal(id.slice(5));start(next,false);toast('Campaign loaded.')}catch(e){toast(e.message)}return;
+  }
+  if(['settings','save','load','help','credits','archive'].includes(id)){
+    open(id,!!u.modal);return;
+  }
+  if(!s)return;
+  if(id==='review'){u.review=true;close(true);return}
+  if(id==='verdict'){u.review=false;open('ending');return}
+  if(id==='older'||id==='newer'){u.page+=id==='older'?1:-1;render();return}
+  if(id==='fileNext'||id==='filePrev')return;
+  if(id==='day'){setSpeed(0);oneDay();return}
+  if(id==='north'){scene.cam.north();return}
+  if(id==='photo'){setSpeed(0);u.photo=!u.photo;render();return}
+  if(id==='home'){
+    scene.cam.north();
+    u.region=s.factions[s.player].capital;scene.cam.center(u.region,4.6);render();return
+  }
+  if(id==='overview'){scene.cam.overview();return}
+  if(id==='zoomIn'||id==='zoomOut'){scene.cam.changeZoom(id==='zoomIn'?.72:1.38);return}
+  if(id==='political'){u.political=!u.political;render();return}
+  if(id==='locate'||id.startsWith('loc:')||id==='focusBand'){
+    if(id.startsWith('loc:'))u.region=id.slice(4);
+    if(id==='focusBand')u.region=chosen(s,u).regionId;
+    scene.cam.center(u.region,2.4);close(true);return;
+  }
+  open(id);
+}
+document.addEventListener('click',e=>{
+  if(e.target===modal){close();return}
+  const el=e.target.closest('button');if(!el||el.disabled)return;
+  const a=el.dataset;
+  if(a.do==='fileNext'||a.do==='filePrev'){
+    const entries=ARCHIVE.filter(x=>!s||s.factions[s.player].seen.includes(x.site));
+    const i=entries.findIndex(x=>x.title===modal.querySelector('[data-field="file"]').value);
+    u.file=entries[i+(a.do==='fileNext'?1:-1)]?.title;render();return;
+  }
+  if(a.do!=='audio'&&!a.region)audio('click');
+  if(a.cmd)execute(JSON.parse(a.cmd));
+  else if(a.do)act(a.do);
+  else if(a.band){selectBand(a.band);render()}
+  else if(a.inspect){selectBand(a.inspect,false);open('band')}
+  else if(a.origin){u.origin=a.origin;render()}
+  else if(a.idea){u.idea=a.idea;render()}
+  else if(a.tab!=null){u.tab=a.tab;render()}
+  else if(a.theme){u.theme=a.theme;applyPrefs();render()}
+  else if(a.speed!=null){setSpeed(Number(a.speed));render()}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='seed'){
+    e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);
+    u.seed=Math.min(4294967295,Number(e.target.value));if(Number(e.target.value)>u.seed)e.target.value=u.seed;
+  }
+});
+document.addEventListener('change',e=>{
+  const el=e.target;
+  if(el.dataset.field)change(el.dataset.field,el.type==='checkbox'?el.checked:el.value);
+});
+$('upload').addEventListener('change',async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  try{const next=await importCampaign(file);start(next,false);toast('Portable campaign loaded.')}
+  catch(err){toast('Import failed. '+err.message,5500)}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.review)act('verdict');else open('settings');return}
+  if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&s){e.preventDefault();act('saveLocal');return}
+  if(e.ctrlKey||e.altKey||e.metaKey||u.modal||e.repeat)return;
+  if(!s){
+    if(e.code==='ArrowUp'||e.code==='ArrowDown'){
+      const i=FACTIONS.indexOf(u.origin);u.origin=FACTIONS[(i+(e.code==='ArrowDown'?1:4))%5];render();
+    }
+    if(e.code==='Enter'&&e.target.tagName!=='BUTTON')act('begin');return;
+  }
+  if(e.code==='KeyV'){e.preventDefault();act('photo');return}
+  if(u.photo||u.review){
+    const a=({KeyM:'overview',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
+    if(a)act(a);return;
+  }
+  if(e.code==='Space'){e.preventDefault();setSpeed(u.speed?0:lastSpeed);render();return}
+  if(e.code==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();act('day');return}
+  if(['1','2','4'].includes(e.key)){setSpeed(Number(e.key));render();return}
+  const action=({KeyB:'band',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
+  if(action){e.preventDefault();act(action)}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&s){setSpeed(0);autosave();render()}});
+window.addEventListener('pagehide',autosave);
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();setSpeed(0);autosave();toast('WebGL context lost. The game is paused.',10000)});
+canvas.addEventListener('webglcontextrestored',()=>{render();toast('Tabletop restored.')});
+setInterval(()=>{
+  if(!s||u.modal||!u.speed||s.result||document.hidden)return;
+  const now=performance.now(),interval=1200/u.speed;
+  if(now-lastTick>=interval){lastTick=now;oneDay()}
+},50);
+// Read-only snapshots and normal validated commands for reproducible local tests.
+window.__OWB_3D__=Object.freeze({
+  state:()=>s?structuredClone(s):null,ui:()=>structuredClone(u),hash:()=>s?stateHash(s):null,
+  snapshot:()=>s?serialize(s):null,stats:()=>scene?.stats(),screen:id=>scene?.screen(id),
+  command:c=>s?execute(c):{ok:false,reason:'Start a campaign first.'},
+  explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&oneDay()
+});
+applyPrefs();saved();render();

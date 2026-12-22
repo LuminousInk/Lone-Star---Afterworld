@@ -17,3 +17,11 @@ Texas state outline from us-atlas. Six river courses simplified and clipped from
 ## Glyphs
 
 White-on-transparent adaptations from [Game-icons.net](https://game-icons.net/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The filenames in vendor/icons identify each artist and glyph. Adaptations use currentColor and SVG symbols for display. Artists are Lorc, Delapouite, sbed and Skoll.
+
+## Typography and illustration
+
+Anton, Barlow Condensed, Barlow Semi Condensed and IBM Plex Mono are distributed under SIL Open Font License 1.1. The latin WOFF2 subsets come from Fontsource with license texts included. Anonymous survivor, sunset and dispatch artwork is original generated art from OpenAI, encoded as WebP. Campaign banners are original SVG constructions.
+
+## Texas background
+
+See SOURCES.md for author credits, article revisions, and the terms for the Old World Blues Wiki field reports.
