@@ -8,6 +8,7 @@ import {newGame,serialize,deserialize} from '../src/sim/state.mjs';
 import {issue} from '../src/sim/commands.mjs';
 import {tick,observeDay} from '../src/sim/tick.mjs';
 import {playBot} from '../src/sim/ai.mjs';
+import {checkArt,checkExamples,checkEmbedded} from './check-art.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const evidence='artifacts/gate3/';
@@ -16,6 +17,7 @@ const payload=await readFile('dist/owb-texas-3d.html');
 assert.equal(report.pass,true);
 assert.equal(report.sha256,hash(payload));
 assert.equal(report.bytes,payload.length);
+await checkEmbedded(payload);
 assert.equal(report.transport,'file:');
 assert.equal(report.offline,true);
 assert.deepEqual(report.files,['owb-texas-3d.html']);
@@ -81,6 +83,17 @@ const sweep=JSON.parse(await readFile('artifacts/sim-sweep-50.json','utf8'));
 assert.ok(sweep.pass&&Object.values(sweep.checks).every(Boolean));
 assert.equal(sweep.runs.length,50);
 assert.equal(new Set(sweep.runs.map(r=>r.seed)).size,50);
+// A second, isolated annual benchmark of the release must reproduce P6
+// even when timing varies. Neither run shares a process with the browser.
+const annual=JSON.parse(await readFile('artifacts/phases/p7/annual.json','utf8'));
+assert.ok(annual.pass&&Object.values(annual.checks).every(Boolean));
+assert.equal(annual.runs.length,sweep.runs.length);
+for(const [index,row] of annual.runs.entries()){
+  const {ms,...simulated}=row;
+  const {ms:originalTime,...expected}=sweep.runs[index];
+  assert.ok(ms<300&&originalTime<300);
+  assert.deepEqual(simulated,expected,'Annual observation '+row.seed);
+}
 let days=0;
 for(const run of sweep.runs){
   assert.ok(run.ms<300&&run.stats.customs>=2&&run.stats.ideas&&run.stats.crises);
@@ -132,3 +145,6 @@ for(const record of portable.verdicts){
   assert.equal(stateHash(x),record.hash);
 }
 console.log('Confirmed all 39 opening decisions, Eden restoration and the 39 portable-save verdicts.');
+
+await checkArt(report,origins,eden);
+await checkExamples(report,eden);

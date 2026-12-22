@@ -1,4 +1,7 @@
+Matched the five image files, five fonts and 3D head geometry inside the HTML.
 Bundle and 24 PNG checksums match.
 Replayed 30 orders, 49 Dallas checkpoints and 6 late-game imports.
 Replayed 18250 days and all first-verdict and year-end hashes.
 Confirmed all 39 opening decisions, Eden restoration and the 39 portable-save verdicts.
+Confirmed 80 uniform records, 4 roster sheets, 17 supplemental PNGs and 9 recorded 3D scenes.
+Confirmed 8 examples, including both outcomes of 5 councils.
