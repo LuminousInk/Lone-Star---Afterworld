@@ -2,6 +2,7 @@ import * as T from '../../vendor/three.module.min.js';
 import {resolution} from './resolution.mjs';
 import {photograph} from './print.mjs';
 import {lightRig} from './light.mjs';
+import {oldRoads} from './roadside.mjs';
 import {fieldLens} from './finish.mjs';
 import {makeMap,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
 import {scatter} from './wilds.mjs';
@@ -113,6 +114,7 @@ export function createScene(canvas,container,hooks) {
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color(0x0f1919);
   const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time,map.uniforms.scree);
+  const roads=oldRoads(scene);
   const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms.rough,software);
   const entities=makeEntities(scene,map.uniforms),small=wayside(scene,map.uniforms.time);
   const events={...hooks,markers:container,pick:entities.pick,track:entities.track,hover(hit,e){
@@ -149,7 +151,7 @@ export function createScene(canvas,container,hooks) {
       measure:measure&&!reduce.matches});
     measure=!slow&&!moving&&!dirty&&frames>3;
     if(ratio!==renderer.getPixelRatio()){renderer.setPixelRatio(ratio);lens.resize();measure=false}
-    wilds.update(cam);small.update(cam);
+    wilds.update(cam);small.update(cam);roads.update(cam);
     map.uniforms.range.value=cam.distance;
     map.update(reduce.matches?dt*.18:dt,cam.camera);
     entities.update(dt,cam.distance,cam.camera);
@@ -162,7 +164,7 @@ export function createScene(canvas,container,hooks) {
   const stats=()=>({frames,detail:mode,pixelRatio:renderer.getPixelRatio(),lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
     calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
     textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
-    programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
+    programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,roads:roads.stats,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
   function picture(){
     lights.update(cam,entities.objects);
     return photograph(renderer,lens,draw);

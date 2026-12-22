@@ -27,7 +27,13 @@ function tower(k,x,z,w,d,h,c,kind,far){
   const y=k.h(x,z),ruined=kind===2,outline=kind===1;
   const notch=ruined?h*.23:kind===3?h*.14:0,base=h-notch;
   const frame=c===teal?0x5b8179:c===blueGrey?0x879892:cement;
-  k.box(c,x,y+base*.5-9,z,w,base+18,d);
+  if(far)k.box(c,x,y+base*.5-9,z,w,base+18,d);
+  else{
+    k.box(0x544b3d,x,y+base*.478-9,z,w*.53,base*.956+18,d*.53);
+    k.box(c,x,y+base*.379-9,z-d*.105,w*.84,base*.758+18,d*.62);
+    k.box(iron,x-w*.164,y+base*.49,z+d*.183,w*.19,base*.98,d*.29);
+    k.box(cement,x,y+4,z,w+5,19,d+4);
+  }
   if(kind===3){
     const rise=notch/3;
     for(let i=0;i<3;i++)k.box(c,x,y+base+(i+.5)*rise,z,w-i*9,rise,d-i*9);
@@ -38,35 +44,81 @@ function tower(k,x,z,w,d,h,c,kind,far){
     return;
   }
   const levels=Math.max(2,Math.floor(base/24)),dh=base/levels;
-  // Broken glass bands, exposed concrete floor plates and lit apartments.
-  const colors=[amber,0xf29944,ivory,0xe9a275,0x9fae86];
+  // Slabs have real voids. Rows of broken curtain wall expose the core,
+  // edge beams and hanging mullions rather than a black texture behind them.
+  const colors=[amber,0xe49849,ivory,0xd89258,0x8e9072];
+  const window=c===oldStone?0x483e33:c===teal?0x15383d:0x202e31;
+  const waist=ruined?.68:.56;
+  let seed=((x*7163+z*13497+h*21)>>>0);
+  const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   for(let j=0;j<levels;j++){
-    const level=y+(j+.46)*dh,cap=j===levels-1;
-    const window=c===oldStone?0x483e33:c===teal?0x15383d:0x202e31;
-    k.box(window,x,level,z,w+1,dh*.62,d+1);
-    k.box(cap?steel:frame,x,level+dh*.44,z,w+(cap?7:3),cap?6:2.8,d+(cap?7:3));
-    for(let b=-2;b<=2;b++){
-      const on=k.rand(),a=x+w*b*.19,light=on<.138;
-      if(light||on>.56)k.box(light?colors[j%5]:on>.78?tar:frame,a,level,z+d*.5+1.12,
-        w*.143,dh*.48,1.22,undefined,light);
-      if(k.rand()<.14)k.box(colors[(j+2)%5],x+w*.5+.95,level,z+d*b*.189,1.8,dh*.47,d*.136,undefined,true);
+    const level=y+(j+.49)*dh,cap=j===levels-1,q=(j+1)/levels;
+    const breakage=Math.max(0,1-Math.abs(q-waist)*4.17);
+    const scar=ruined?Math.max(breakage,q*.957):breakage*.86;
+    const cut=scar>.54&&j>0;
+    const width=cut?w*(1-.26*scar):w+2;
+    const shift=cut?(width-w)*.5:0;
+    k.box(cap?steel:cement,x+shift,level+dh*.432,z,width,cap?4.1:2.74,d+2.84);
+    if(cut){
+      k.box(cement,x+w*.374,level+dh*.312,z-d*.134,w*.237,2.3,d*.686,[-.027,0,-.25*scar]);
+      for(let n=0;n<4;n++){
+        const x0=x+shift+width*.49,z0=z+d*(.16+.09*n);
+        k.bar(n%2?rust:iron,[x0,level+dh*.429,z0],[x0+4+rand()*11,level+dh*.428-8.9*rand(),z0+2*rand()],.82);
+      }
     }
-    if(k.rand()>.63)k.box(iron,x-w*.28,level,z-d*.51,w*.34,dh*.43,3);
+    for(const side of [-1,1]){
+      const vz=z+side*(d*.5-1.51),vx=x+side*(w*.5-1.51);
+      // Doors, rooms and intact spandrels stay behind the outer jambs.
+      if(!cut||side<0){
+        k.box(frame,x,level-dh*.346,vz,w,dh*.223,3.9);
+        k.box(frame,vx,level-dh*.346,z,3.8,dh*.199,d);
+      }
+      for(let b=-2;b<=2;b++){
+        const u=x+.193*w*b,v=z+.193*d*b;
+        const torn=scar*(.56+.72*(b+2)/4);
+        const holes=rand();
+        if(holes>.131+torn*.68){
+          const lit=rand()<.079;
+          k.box(lit?colors[j%5]:rand()<.83?window:c,u,level+.51,vz,w*.176,dh*.672,2.4,undefined,lit);
+        }else if(holes<.137){
+          k.box(iron,u,level+dh*.172,vz+2.1*side,w*.15,1.37,2.14,[.26*side,0,.3+rand()*.76]);
+        }
+        if(rand()>.19+scar*.62){
+          const lit=rand()<.063;
+          k.box(lit?colors[(j+2)%5]:rand()>.23?window:c,vx,level+.42,v,2.35,dh*.691,d*.171,undefined,lit);
+        }
+        if(!cut||b<0||rand()>.7){
+          k.box(frame,u+w*.089,level,vz+side*2,1.62,dh,2.41);
+          k.box(frame,vx+side*2,level,v+d*.087,2.36,dh,1.49);
+        }
+      }
+      if(cut&&side>0){
+        k.bar(iron,[x-.19*w,level+dh*.49,vz],[x+.36*w,level-.46*dh,vz+5],1.94);
+        k.bar(rust,[vx,level+.4*dh,z-d*.39],[vx+3,level-.24*dh,z+d*.28],1.15);
+      }
+    }
   }
   for(const i of [-1,1]){
     for(const j of [-1,1]){
       const a=x+w*.49*i,b=z+d*.49*j;
-      k.box(steel,a,y+base*.5,b,4.3,base+5,4.3);
-      if(outline)k.box(0x40deb0,a+i*2,y+base*.5,b+2*j,2.65,base,2.65,undefined,true);
-    }
-    for(let j=-2;j<=2;j++){
-      k.box(frame,x+w*j*.19+w*.087,y+base*.49,z+d*.5*i+2*i,1.75,base,2);
-      k.box(frame,x+w*.5*i+2*i,y+base*.49,z+d*j*.19+d*.087,2,base,1.75);
+      k.box(steel,a,y+base*.5,b,3.38,base+5,3.38);
+      if(outline){
+        // The landmark's illuminated corner trim is missing on damaged floors.
+        k.box(0x399884,a+i*2,y+base*.214,b+2*j,1.67,base*.428,1.67,undefined,true);
+        k.box(0x4baf98,a+i*2,y+base*.832,b+2*j,1.63,base*.336,1.63,undefined,true);
+      }
     }
     if(outline){
-      k.box(0x50d9ac,x,y+base,z+i*d*.51,w+3,3,3,undefined,true);
-      k.box(0x50d9ac,x+i*w*.51,y+base,z,3,3,d,undefined,true);
+      k.box(0x4da893,x,y+base,z+i*d*.51,w+3,2,2,undefined,true);
+      k.box(0x4da893,x+i*w*.51,y+base,z,2,2,d,undefined,true);
     }
+  }
+  const low=y+base*(waist-.12);
+  for(let i=0;i<6;i++){
+    const a=x+(rand()-.36)*w*.8,b=z+d*.53;
+    const reach=dh*(.32+rand()*1.85),q=a+rand()*28-8;
+    k.bar(rand()>.45?rust:steel,[a,low+dh,b-3],[q,low+dh-reach,b+2+rand()*9],1.22);
+    if(i===2)k.span(tar,[q,low+dh-reach,b+5],[x+w*.45,low,b+1],.76,26);
   }
   if(!ruined){
     k.box(iron,x-5,y+h+6,z,w*.61,15,d*.61);

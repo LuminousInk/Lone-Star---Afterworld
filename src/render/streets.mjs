@@ -1,5 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
 import {rust,iron,brick,slate,tar,cream,wood,ocher,amber,ivory,glass,patina,steel,drum,mast,salt} from './workyard.mjs';
+import {wreckedFrontage} from './rubble.mjs';
 import {REGIONS} from '../sim/canon_texas.mjs';
 const {PI}=Math;
 const signCache=new Map(),sheet=new T.PlaneGeometry();
@@ -122,6 +123,7 @@ export function gate(k,r,walls,owner,dye=rust){
 }
 export function fortify(k,r,walls,owner,dye){
   const n=24,h=walls?78:43;
+  wreckedFrontage(k,r,h,walls);
   for(let i=1;i<n;i++){
     if(i===12)continue;
     const a=i*Math.PI/12,x=r*Math.sin(a),z=r*.87*Math.cos(a);
