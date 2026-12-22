@@ -9,7 +9,7 @@ import {tick} from '../src/sim/tick.mjs';
 import {EDEN_STAGES} from '../src/sim/origins.mjs';
 import assert from 'node:assert/strict';
 
-const target=process.argv[2]||'dist/owb-texas-3d.html',dir='artifacts/phases/p5/';
+const target=process.argv[2]||'dist/owb-texas-3d.html',dir=process.argv[3]||'artifacts/phases/p5/';
 await mkdir(dir,{recursive:true});
 const {browser,page,errors,warnings,requests}=await openBrowser(target);
 const report={browser:browser.version(),origin:'eden',seed:2077,stages:[],commands:[],errors,warnings,requests};

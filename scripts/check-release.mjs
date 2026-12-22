@@ -1,0 +1,102 @@
+// Independent read-only checks suitable for a fresh clone or extracted source
+// archive. Uses only Node.js standard modules and the pure simulation.
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {stateHash} from '../src/sim/hash.mjs';
+import {newGame,serialize,deserialize} from '../src/sim/state.mjs';
+import {issue} from '../src/sim/commands.mjs';
+import {tick,observeDay} from '../src/sim/tick.mjs';
+import {playBot} from '../src/sim/ai.mjs';
+
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const evidence='artifacts/gate3/';
+const report=JSON.parse(await readFile(evidence+'report.json','utf8'));
+const payload=await readFile('dist/owb-texas-3d.html');
+assert.equal(report.pass,true);
+assert.equal(report.sha256,hash(payload));
+assert.equal(report.bytes,payload.length);
+assert.equal(report.transport,'file:');
+assert.equal(report.offline,true);
+assert.deepEqual(report.files,['owb-texas-3d.html']);
+assert.equal(report.required.length,6);
+for(const name of report.required)assert.ok(report.pictures[name.replace(/\.png$/,'')]);
+for(const [name,info] of Object.entries(report.pictures)){
+  const image=await readFile(evidence+name+'.png');
+  assert.equal(hash(image),info.sha256,name);
+  assert.equal(image.toString('hex',0,8),'89504e470d0a1a0a');
+  assert.equal(image.readUInt32BE(16),1366);assert.equal(image.readUInt32BE(20),768);
+  assert.ok(info.colors>500);
+}
+for(const run of [report,report.storage]){
+  assert.deepEqual(run.errors,[]);assert.deepEqual(run.warnings,[]);assert.deepEqual(run.requests,[]);
+  assert.ok(run.screens.length);
+  for(const screen of run.screens){
+    assert.deepEqual(screen.document,[1366,768]);
+    assert.ok(screen.minContrast>=4.5);
+  }
+}
+for(const gl of [...report.gl,report.turntable,report.figure]){
+  assert.ok(gl.webgl2&&gl.programsOK&&gl.triangles>10000);assert.equal(gl.glError,0);
+}
+const manual=report.reload;
+assert.ok([manual.restored,manual.manual,manual.file].every(h=>h===manual.before));
+assert.equal(new Set(Object.values(report.storage.hashes)).size,1);
+assert.ok(report.storage.rejectedDamagedSave);
+console.log('Bundle and',Object.keys(report.pictures).length,'PNG checksums match.');
+
+// Replay every UI command and compare at every clock stop, including the
+// verdict at the end of day 50, which does not increment the date.
+let s=newGame(2077,'tex_bos'),i=0;
+for(const {label,day,hash:expected} of report.checks){
+  if(label==='clock'){
+    do{assert.ok(tick(s))}while(s.day<day);
+  }else if(label==='restored'){
+    s=deserialize(serialize(s));assert.equal(stateHash(s),manual.before);
+  }else if(label!=='begin'){
+    const {day:sent,...cmd}=report.commands[i++];
+    assert.equal(cmd.type,label);assert.equal(sent,day);assert.ok(issue(s,cmd).ok);
+  }
+  assert.equal(s.day,day);assert.equal(stateHash(s),expected,'Day '+day+' '+label);
+}
+assert.equal(i,report.commands.length);assert.equal(stateHash(s),report.dallas.hash);
+assert.ok(s.result.victory&&s.result.cause==='republic'&&s.factions.tex_bos.unionDays===30);
+assert.equal(report.checkpoints.length,6);
+for(const entry of report.checkpoints){
+  const x=newGame(entry.seed,entry.origin);
+  while(x.day<entry.day){playBot(x);assert.ok(tick(x))}
+  if(!entry.crisis)playBot(x);
+  assert.equal(stateHash(x),entry.hash);
+  for(const {cmd,hash:expected} of entry.commands){
+    assert.ok(issue(x,cmd).ok);assert.equal(stateHash(x),expected);
+  }
+  if(entry.outcome){
+    assert.ok(tick(x));assert.equal(stateHash(x),entry.outcome.hash);
+  }
+}
+console.log('Replayed',i,'orders,',report.checks.length,'Dallas checkpoints and',report.checkpoints.length,'late-game imports.');
+
+// Recreate the annual trajectories without overwriting any timing evidence.
+const sweep=JSON.parse(await readFile('artifacts/sim-sweep-50.json','utf8'));
+assert.ok(sweep.pass&&Object.values(sweep.checks).every(Boolean));
+assert.equal(sweep.runs.length,50);
+assert.equal(new Set(sweep.runs.map(r=>r.seed)).size,50);
+let days=0;
+for(const run of sweep.runs){
+  assert.ok(run.ms<300&&run.stats.customs>=2&&run.stats.ideas&&run.stats.crises);
+  const x=newGame(run.seed,run.origin);
+  let first=null;
+  for(let day=1;day<=365;day++){
+    assert.equal(x.day,day);
+    playBot(x);const result=observeDay(x);days++;
+    if(result&&!first){
+      first=result;
+      assert.equal(stateHash({...x,result,day,crisis:null}),run.verdictHash);
+      assert.equal(result.winner,run.winner);
+    }
+  }
+  assert.ok(first);
+  assert.equal(stateHash(x),run.yearHash,'Annual mismatch '+run.seed);
+}
+assert.ok(sweep.roster.every(id=>sweep.runs.filter(r=>r.winner===id).length<=25));
+console.log('Replayed',days,'days and all first-verdict and year-end hashes.');
