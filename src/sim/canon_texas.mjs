@@ -1,5 +1,6 @@
 // Canon identities are from section 3 of the supplied scenario. Geographic names
 // below the faction level are real places. Region links are overland game routes.
+import {TRAILS} from './trails.mjs';
 import {RECORDS} from './registry.mjs';
 import {EXTRAS,START_TAGS} from './origins.mjs';
 export const ORIGINS = {
@@ -125,9 +126,12 @@ const points = [
   ['mcallen','McAllen',-98.23,26.20,'Rio Grande','brownsville'],
   ['brownsville','Brownsville',-97.50,25.94,'Rio Grande','']
 ];
-export const REGIONS=Object.fromEntries(points.map(([id,name,lon,lat,river])=>[id,{id,name,lon,lat,river,
+export const SEATS=points.map(r=>r[0]);
+export const BACKCOUNTRY=TRAILS.map(r=>r[0]);
+const network=[...points,...TRAILS];
+export const REGIONS=Object.fromEntries(network.map(([id,name,lon,lat,river,,site])=>[id,{id,name,lon,lat,river,site:site||null,
   node:NODES[id]||null,ruin:RUINS[id]||null,minor:MINORS[id]||null, links:[]}]));
-for(const [id,,,,,others] of points) for(const to of others.split(' ').filter(Boolean)){
+for(const [id,,,,,others] of network) for(const to of others.split(' ').filter(Boolean)){
   REGIONS[id].links.push(to); REGIONS[to].links.push(id);
 }
 export const REGION_IDS=Object.keys(REGIONS);

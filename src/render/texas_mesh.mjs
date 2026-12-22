@@ -94,7 +94,7 @@ function atlasTexture(){
 function districtTexture(){
   const size=1536,ctx=mapCanvas(size),edge=mapCanvas(size);
   for(const [i,id] of REGION_IDS.entries()){
-    trace(ctx,cells[id]);ctx.fillStyle='rgb('+((i+1)*4)+',0,0)';ctx.fill();
+    trace(ctx,cells[id]);ctx.fillStyle='rgb('+((i+1)*2)+',0,0)';ctx.fill();
     trace(edge,cells[id]);edge.shadowBlur=14;edge.shadowColor='#00ff00';edge.lineWidth=.014;edge.strokeStyle='#0045ff';edge.stroke();
   }
   // Keep IDs exact even at shared antialiased borders and encode the inner
@@ -102,9 +102,9 @@ function districtTexture(){
   const field=ctx.getImageData(0,0,size,size),glow=edge.getImageData(0,0,size,size);
   for(let i=0;i<field.data.length;i+=4){
     const a=glow.data[i+3]/255;
-    if(field.data[i+3]&&field.data[i+3]<255||field.data[i]%4){
+    if(field.data[i+3]&&field.data[i+3]<255||field.data[i]%2){
       const pixel=i>>>2,x=((pixel%size+.5)/size-.5)*SIDE,z=((Math.floor(pixel/size)+.5)/size-.5)*SIDE;
-      field.data[i]=indexOf(nearest(x,z))*4;
+      field.data[i]=indexOf(nearest(x,z))*2;
     }
     field.data[i+1]=Math.min(255,glow.data[i+1]*a*2.6);
     field.data[i+2]=glow.data[i+2]*a;
@@ -174,7 +174,7 @@ function rim(scene) {
 export function makeMap(scene) {
   const atlas=atlasTexture(),districts=districtTexture(),rough=noiseMap();
   const previous=mapCanvas(768),current=mapCanvas(768);
-  const ownership=new T.DataTexture(new Uint8Array(64*4),64,1);
+  const ownership=new T.DataTexture(new Uint8Array(128*4),128,1);
   const uniforms={
     time:{value:0},atlas:{value:atlas},rough:{value:rough},districts:{value:districts},
     oldVision:{value:canvasTexture(previous)},vision:{value:canvasTexture(current)},ownership:{value:ownership},

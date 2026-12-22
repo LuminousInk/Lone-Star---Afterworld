@@ -28,7 +28,7 @@ test('four independent sfc32 streams reproduce and preserve the other three',()=
 test('all origins start small in the connected, partially unknown Texas graph',()=>{
   assert.deepEqual(CORE,['tex_bos','lon_star','alamo','austin','shale']);
   assert.equal(FACTIONS.length,39);assert.equal(Object.keys(RUINS).length,8);
-  assert.equal(Object.keys(NODES).length,5);assert.equal(REGION_IDS.length,42);
+  assert.equal(Object.keys(NODES).length,5);assert.equal(REGION_IDS.length,126);
   for(const id of REGION_IDS){
     assert.ok(pathTo('dallas',id));assert.equal(new Set(REGIONS[id].links).size,REGIONS[id].links.length);
     for(const k of REGIONS[id].links)assert.ok(REGIONS[k].links.includes(id));

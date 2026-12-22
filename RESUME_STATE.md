@@ -116,3 +116,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The updated [camera log](artifacts/phases/p7/flight.json) corresponds to the revised HTML. The silent 1280 × 720 tour has 419 WebGL frames at 24 fps. Every frame decoded, and all 419 thumbnail frames were distinct. This is a stepped recording, independent of hardware frame rates.
 - The optional player pack was checked against the distribution HTML. It contains one playable HTML, a quick guide, the eight examples, selected screens, the four roster sheets, a movie, test reports and credits. The base game remains a single self-contained HTML. Publishing copies exclude the owner briefs, machine account details, personal saves and Chromium binaries.
 - Final local tags are `p7-release-verified` and `m2-3d-playable-verified`. This verification covers the local build. The separate GitHub transfer requires the Codex connector to have write access to the named repository. No public site is part of the release.
+
+## Frontier expansion · R1 · 126 locations
+
+- Added 84 real Texas places with US Census Bureau reference coordinates, 241 back roads and a field activity type per place. The original 42 locations and 91 links remain. Every old location has an exit onto the new network. Only the first settlement is surveyed.
+- Widened the terrain ID and political lookup to support the whole map. Verified each center and label anchor falls on land and selects the correct district. The offline engine passed movement, raycast, dust, convoy alignment and Eden checks. See `artifacts/frontier/network.json`.
+- Checksum verification precedes the in-memory upgrade of earlier 42-place campaigns. All eight earlier scenario saves loaded with identical RNG states, including a traveling caravan. All 63 existing simulation checks and two new network checks passed. The first 10-year development sample was for profiling only. Full release gates follow after gameplay and graphics changes.

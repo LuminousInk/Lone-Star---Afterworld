@@ -14,6 +14,8 @@ This standalone scenario uses the supplied brief and the credited OWB Wiki pages
 
 Texas state outline from us-atlas. Six river courses simplified and clipped from [Natural Earth](https://www.naturalearthdata.com/) 1:10m rivers and North America river supplement, public domain. Relief resampled from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) Terrarium, zoom 7, attribution [Mapzen, USGS and contributing sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Elevation is exaggerated. Roads and region borders are schematic and unsuitable for navigation.
 
+Coordinates for 84 additional locations use the [US Census Bureau 2024 Gazetteer, Texas places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_48.txt) internal points rounded to five decimals. The location activities, connections and field conditions are gameplay design.
+
 ## Glyphs
 
 White-on-transparent adaptations from [Game-icons.net](https://game-icons.net/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The filenames in vendor/icons identify each artist and glyph. Adaptations use currentColor and SVG symbols for display. Artists are Lorc, Delapouite, sbed and Skoll.

@@ -1,3 +1,4 @@
+import {REGION_IDS} from '../src/sim/canon_texas.mjs';
 import {inline} from './bundle.mjs';
 import {openBrowser,nonblank} from './browser.mjs';
 import {assertRenderer} from './measure.mjs';
@@ -92,7 +93,7 @@ try{
     await wait(()=>board.stats().eden===4&&board.stats().shroud===1);
     await frame('restored-eden-fixture',true);
     report.raycasts=await page.evaluate(()=>board.hits);
-    report.anchors=42;report.vision=[blend,1];
+    report.anchors=REGION_IDS.length;report.vision=[blend,1];
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);assert.deepEqual(warnings,[]);
     await writeFile(dir+'report.json',JSON.stringify(report,null,2)+'\n');
   }finally{await browser.close()}

@@ -58,7 +58,7 @@ function validOrder(b){
 export function validate(s){
   expect(faction(s.player)&&integer(s.seed,0,4294967295)&&integer(s.day,1,365)&&integer(s.counter),'header');
   expect(STREAMS.every(k=>s.rng[k].length===4&&list(s.rng[k],x=>integer(x,0,4294967295))),'streams');
-  expect(Object.keys(s.regions).length===REGION_IDS.length&&REGION_IDS.every(k=>{
+  expect(s.mapRevision===2&&Object.keys(s.regions).length===REGION_IDS.length&&REGION_IDS.every(k=>{
     const a=s.regions[k];
     return a?.site===k&&stock(a.cache)&&numbers(a,['richness','water','threat','salvage','raid'])&&
       typeof a.cleared==='boolean'&&(a.wanderer===null||label(a.wanderer));

@@ -60,7 +60,7 @@ void main(){
   col+=vec3(.036,.028,.019)*c;
   col=mix(col,vec3(.65,.716,.29),weather*.16);
   vec4 borders=texelFetch(districts,ivec2(uv*vec2(textureSize(districts,0))),0);
-  float idx=floor(borders.r*63.75+.5);
+  float idx=floor(borders.r*127.5+.5);
   float highlight=1.-step(.25,min(abs(idx-selected),abs(idx-hovered)));
   alpha*=1.-highlight*.46;
   gl_FragColor=vec4(col,clamp(alpha,0.,.84));

@@ -39,7 +39,7 @@ float lineAt(float d,float thickness){
   return 1.-smoothstep(0.,thickness*max(fwidth(d),.0001),abs(fract(d+.5)-.5));
 }
 vec4 highlightAt(ivec2 pixel){
-  float region=floor(texelFetch(districts,pixel,0).r*63.75+.5);
+  float region=floor(texelFetch(districts,pixel,0).r*127.5+.5);
   vec4 team=texelFetch(ownership,ivec2(int(region),0),0);
   float focus=step(.5,region)*(1.-step(.25,min(abs(region-selected),abs(region-hovered))));
   return vec4(mix(team.rgb,accent,focus),1.)*max(focus,team.a*.85);
@@ -73,7 +73,7 @@ void main() {
   float lines=lineAt(h,1.14)*(1.-smoothstep(.35,.95,fwidth(h)));
   color*=1.-.19*lines;
   color+=vec3(.13,.084,.05)*lineAt(h*.2,.83);
-  float idx=floor(texelFetch(districts,ivec2(uv*vec2(textureSize(districts,0))),0).r*63.75+.5);
+  float idx=floor(texelFetch(districts,ivec2(uv*vec2(textureSize(districts,0))),0).r*127.5+.5);
   if(garden.z>=0.&&abs(garden.w-idx)<.25){
     float forest=1.-smoothstep(.48,1.,length((p-garden.xy)*vec2(1.,1.17))+.26*(earth-.5));
     vec3 tint=mix(vec3(.53,.145,.082),vec3(.28,.5,.169),garden.z*.25);
@@ -103,7 +103,7 @@ void main() {
   }
   float picked=step(.5,idx)*(1.-step(.25,abs(idx-selected)));
   float hover=step(.5,idx)*(1.-step(.25,abs(idx-hovered)));
-  vec4 flag=texture2D(ownership,vec2((idx+.5)/64.,.5));
+  vec4 flag=texture2D(ownership,vec2((idx+.5)/128.,.5));
   float owned=flag.a;
   color*=mix(vec3(.54,.57,.64),vec3(1.04,1.,.97),vis);
   color=mix(color,flag.rgb*.72+color*.34,(.065+political*.52)*owned*vis);
