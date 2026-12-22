@@ -252,6 +252,7 @@ export function makeEntities(scene,time){
       escorts:g.userData.team?.visible?g.userData.team.children.filter(a=>a.visible).length:0,
       scale:g.userData.detail.scale.x,offset:g.position.y-ground(g.position.x,g.position.z)})),
     closeups:[...objects.values()].filter(g=>g.userData.detail?.visible).length,
+    traffic:[...objects].filter(([,g])=>g.userData.moving).map(([key])=>key.slice(5)).sort(),
     moving:[...objects.values()].filter(g=>g.userData.moving).length,
     trucks:[...objects.values()].filter(g=>g.userData.type==='truck').length});
   return {refresh,advance,update,pick,objects,track,metrics,reset(){justLoaded=true}};

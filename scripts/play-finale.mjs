@@ -78,10 +78,10 @@ export async function finale(page,dir,report){
   assert.ok(defy.factions.shale.wars.includes('tex_bos'));
   await act('settings');await act('menu');
   for(const [seed,id,day,cause,screen,verdict] of [
-    [2082,'tex_bos',280,'dominion','fort-stockton-victory','8167c0d13545ad15'],
-    [2106,'shale',120,'dominion','dallas-falls','da406429d00b8f01'],
-    [2080,'austin',140,'collapse','austin-defeat','51b690e1d4fab70f'],
-    [6144,'eden',365,'year','eden-year-365','a4f080227fc80970']
+    [2122,'tex_bos',221,'dominion','fort-stockton-victory','c3e95b0cf509bb9e'],
+    [2081,'shale',216,'dominion','dallas-falls','e7bd39df0222cfbf'],
+    [2078,'austin',181,'collapse','austin-defeat','3db0793dceeee304'],
+    [6191,'eden',365,'year','eden-year-365','b7be92c1aeb6c483']
   ]){
     const s=checkpoint(seed,id,day,true);
     await load(s);assert.equal(s.crisis,null);
@@ -93,7 +93,7 @@ export async function finale(page,dir,report){
     (report.gl??=[]).push({name:screen,...assertRenderer(await stats())});
     await act('review');await check(screen+' review');
     if(id==='eden'){
-      await act('overview');await wait(()=>__OWB_3D__.stats().camera.distance>19.75);
+      await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});
       await picture('eden-year-overview');
     }
     await act('verdict');await act('menu');

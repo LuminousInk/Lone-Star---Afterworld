@@ -43,7 +43,7 @@ try{
        assert.equal(await hash(),stateHash(s));assert.equal(s.crisis,null);
      }else if(n===0){
        await click('[data-band="tex_bos-2"]');await page.keyboard.press('f');await page.keyboard.press('v');
-       await wait(()=>__OWB_3D__.stats().camera.distance<.617);
+       await wait(()=>{const v=__OWB_3D__.stats();return v.camera.distance<.617&&v.pixelRatio>=1});
        const st=assertRenderer(await stats());assert.equal(st.models.vehicles[0].load,'water');
        await picture('01-convoy');await page.keyboard.press('v');
      }else if(n===4){
@@ -60,9 +60,9 @@ try{
      }
      if(n===4)assert.ok(s.battles[0].won);
      if(n===5){
-      assert.equal(trial.after,'ffcf803353ba7c74');await wait(()=>__OWB_3D__.stats().eden===4);
+      assert.equal(trial.after,'65b7fd9bb89318e6');await wait(()=>__OWB_3D__.stats().eden===4);
       await page.keyboard.press('f');await page.keyboard.press('v');
-      await wait(()=>__OWB_3D__.stats().camera.distance<.617);await picture('06-paradise');
+      await wait(()=>{const v=__OWB_3D__.stats();return v.camera.distance<.15&&v.pixelRatio>=1});await picture('06-paradise');
       await page.keyboard.press('v');
      }
      await check(info.file+' next day');report.trials.push(trial);console.log(n+1,branch,trial.after,s.crisis?.id||'');

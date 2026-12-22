@@ -9,6 +9,7 @@ import {playBot} from '../src/sim/ai.mjs';
 import {tick} from '../src/sim/tick.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 import {bandsOf} from '../src/sim/world.mjs';
+import {REGION_IDS} from '../src/sim/canon_texas.mjs';
 import {equipmentStyle} from '../src/render/figures/kit.mjs';
 
 const dir='artifacts/phases/p7/';
@@ -63,7 +64,7 @@ export async function checkArt(report,origins,eden){
     assert.equal(createHash('sha256').update(sheet).digest('hex'),entry.sha256);
   }
   const engine=await summary('engine/report');
-  assert.equal(engine.transport,'file:');assert.equal(engine.anchors,42);
+  assert.equal(engine.transport,'file:');assert.equal(engine.anchors,REGION_IDS.length);assert.equal(REGION_IDS.length,126);
   assert.deepEqual(engine.vision,[0,1]);
   for(const recording of engine.frames){
     assert.ok(recording.programsOK&&recording.webgl2&&recording.glError===0);
@@ -75,7 +76,7 @@ export async function checkArt(report,origins,eden){
   }
   const views=await summary('layout');
   assert.equal(views.screens,views.fixtures.length);assert.deepEqual(views.failures,[]);
-  assert.ok(views.screens>=284&&views.minimumContrast>=4.5);
+  assert.ok(views.screens>=705&&views.minimumContrast>=4.5);
   const pictures=[
     ...Object.keys(origins.pictures).map(n=>'origins/'+n),
     ...Object.keys(eden.pictures).map(n=>'origins/'+n),
@@ -88,8 +89,11 @@ export async function checkArt(report,origins,eden){
   }
   const flight=await summary('flight');
   assert.equal(flight.sha256,report.sha256);
-  assert.equal(flight.frames,419);
-  assert.equal(flight.scenes.length,9);
+  assert.equal(flight.frames,491);
+  assert.equal(flight.scenes.length,10);
+  assert.ok(flight.scenes.every(s=>s.stats.detail==='full'&&s.stats.pixelRatio===1));
+  const rose=flight.scenes.find(s=>s.name==='Rose Assaultron');
+  assert.ok(rose.stats.models.details.some(m=>m.look==='rose'&&m.ink&&m.fine));
   assert.equal(flight.scenes.at(-1).hash,eden.stages.at(-1).hash);
   assert.ok(flight.scenes.every(s=>s.stats.programsOK&&s.stats.webgl2&&s.stats.glError===0));
   console.log('Confirmed 80 uniform records, 4 roster sheets,',pictures.length,'supplemental PNGs and',flight.scenes.length,'recorded 3D scenes.');

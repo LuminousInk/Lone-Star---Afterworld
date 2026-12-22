@@ -18,7 +18,7 @@ const hash=data=>createHash('sha256').update(data).digest('hex');
 const dir=await mkdtemp(join(tmpdir(),'texas-outfits-')),file=join(dir,'register.html');
 const late=newGame(2082,'tex_bos');
 while(late.day<143){playBot(late);assert.ok(tick(late))}
-assert.equal(stateHash(late),'282df9c680d5d934');
+assert.equal(stateHash(late),'05a021ee1304d11b');
 async function font(name,f){
   const data=await readFile('vendor/fonts/'+f+'.woff2');
   return '@font-face{font-family:'+name+';src:url(data:font/woff2;base64,'+data.toString('base64')+')}';

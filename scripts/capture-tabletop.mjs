@@ -50,6 +50,7 @@ async function shoot(n,ms,key=null){
     const url=await page.evaluate(d=>window.drawFrame(d,true),ms);
     const jpeg=Buffer.from(url.split(',')[1],'base64');
     assert.ok(jpeg.length>28000,'Empty frame '+frame);
+    if(frame%24===0)console.log('Capturing',frame);
     await writeFile(join(dir,counter(frame)+'.jpg'),jpeg);
     frame++;
   }
@@ -57,7 +58,7 @@ async function shoot(n,ms,key=null){
 }
 async function paradise(){
   // Replay the published Eden playthrough with the same order timing.
-  const record=JSON.parse(await readFile('artifacts/phases/p5/eden.json','utf8'));
+  const record=JSON.parse(await readFile('artifacts/phases/p7/eden.json','utf8'));
   const s=newGame(record.seed,'eden');
   for(const {day,...command} of record.commands){
     while(s.day<day)assert.ok(tick(s));
@@ -85,13 +86,24 @@ try{
       if(capture)return document.getElementById('tabletop').toDataURL('image/jpeg',.963);
     };
   });
+  await act('settings');await click('[data-detail="full"]');await act('close');
   await act('begin');await warm(3);
   await act('dismiss');await act('overview');await warm();
   await scene('Texas');await shoot(16,38);
   await act('home');await shoot(30,14);
   await scene('Dallas');await page.keyboard.press('f');await shoot(43,15);
   await scene('Iron Spur');await shoot(39,21,'z');await shoot(9,24);
-  await act('home');await warm();
+  // Use the same validated appearance setting and day-one ledger as the
+  // player. Keep the scouts and town moving behind the illustrated armor.
+  const patrol=await page.evaluate(()=>__OWB_3D__.hash());
+  await order({type:'SetLook',bandId:'tex_bos-1',look:'rose',ink:true});
+  await page.keyboard.press('f');await warm(6);
+  await scene('Rose Assaultron');
+  assert.ok(log.scenes.at(-1).stats.models.details.some(m=>m.look==='rose'&&m.ink&&m.fine));
+  await shoot(11,29);await shoot(47,29,'x');await shoot(14,32);
+  await order({type:'SetLook',bandId:'tex_bos-1',look:''});
+  assert.equal(await page.evaluate(()=>__OWB_3D__.hash()),patrol);
+  await page.keyboard.press('f');await warm(4);await act('home');await warm();
   await order({type:'Move',bandId:'tex_bos-1',targetRegionId:'waco'});
   await scene('The road south');await shoot(11,32);await day();await shoot(19,35);
   await day();await scene('Waco Railhead');await shoot(34,37);
@@ -107,6 +119,7 @@ try{
   await scene('Vault Watch');await shoot(32,22,'z');await shoot(13,27);
   assert.equal(await page.evaluate(()=>__OWB_3D__.stats().eden),4);
   assert.deepEqual(errors,[]);assert.deepEqual(warnings,[]);assert.deepEqual(requests,[]);
+  assert.ok(log.scenes.every(s=>s.stats.detail==='full'&&s.stats.pixelRatio===1));
   log.frames=frame;
   await writeFile(join(dir,'flight.json'),JSON.stringify(log,null,2)+'\n');
 }finally{await browser.close()}

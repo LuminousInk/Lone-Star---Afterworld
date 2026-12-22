@@ -2,6 +2,7 @@ import {readFile,mkdtemp,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
+import {checkNeeds} from './verify-conditions.mjs';
 import {controls} from './pilot.mjs';
 import {assertRenderer} from './measure.mjs';
 import {newGame,deserialize} from '../src/sim/state.mjs';
@@ -112,6 +113,11 @@ export async function dallas(page,dir,report){
   await click('[data-theme="green"]');await check('green');
   await click('[data-theme="contrast"]');await check('high contrast');
   await click('[data-theme="amber"]');await check('amber');
+  for(const mode of ['battery','full','auto']){
+    await click('[data-detail="'+mode+'"]');
+    assert.equal(await page.locator('#overlay [data-detail][aria-pressed=true]').getAttribute('data-detail'),mode);
+    await check('resolution '+mode);
+  }
   await act('audio');
   const initial=await page.evaluate(()=>audioNotes.length);
   await act('crt');await act('crt');
@@ -128,14 +134,16 @@ export async function dallas(page,dir,report){
   assert.equal(await page.locator('.roster-row').count(),2);
   assert.equal(await page.locator('.resource[data-tip*="Daily production"][data-tip*="Demand"]').count(),4);
   await picture('dallas');
-  await act('overview');await wait(()=>__OWB_3D__.stats().camera.distance>19.75);
+  await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});
   await picture('01-shrouded-texas-3d');
   await gl('overview');await act('home');
   await wait(()=>Math.abs(__OWB_3D__.stats().camera.distance-4.6)<.03);
   await page.keyboard.press('f');await page.keyboard.press('v');
-  await wait(()=>__OWB_3D__.stats().camera.distance<.616);
-  await picture('iron-spur-on-location');
-  assert.ok((await gl('ground')).models.closeups>=2);
+  await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance<.097&&s.pixelRatio>=1});
+  await page.keyboard.press('h');await picture('iron-spur-on-location');
+  const ground=await gl('ground');
+  assert.ok(ground.models.closeups>=2);
+  assert.equal(ground.models.details.find(d=>d.id===a).escorts,2);
   await page.keyboard.press('v');await act('home');
   await act('equipment');await send(order('Equip',{item:'powerArmor',amount:1}));
   assert.equal(paladin.gear.powerArmor,9);assert.equal(capital(s).stock.powerArmor,0);
@@ -154,9 +162,17 @@ export async function dallas(page,dir,report){
   await days(1);
   await picture('04-owb-crisis-modal');await answer('orthodoxy',1);
   await page.keyboard.press('f');await page.keyboard.press('v');
-  await wait(()=>__OWB_3D__.stats().camera.distance<.616);
+  await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance<.616&&s.pixelRatio>=1&&s.models.vehicles[0]?.laneOffset<.001});
+  await page.keyboard.press('h');
   const truck=await gl('convoy');
-  assert.ok(truck.models.trucks===1&&truck.models.arcs===1&&truck.models.moving===1);
+  // An Austin band now travels the same surveyed road in the other
+  // direction. Count only units visible under the shroud on this day.
+  const traffic=s.bands.filter(x=>x.order.route?.length&&
+    (x.factionId===s.player||[x.regionId,x.order.route[0]].every(k=>f.seen.includes(k)))).map(x=>x.id).sort();
+  assert.deepEqual(traffic,['austin-1',b]);
+  assert.deepEqual(truck.models.traffic,traffic);
+  assert.equal(truck.models.moving,traffic.length);
+  assert.equal(truck.models.trucks,1);assert.equal(truck.models.arcs,1);
   const vehicle=truck.models.vehicles[0];
   assert.equal(vehicle.load,'water');assert.equal(vehicle.axles,3);assert.ok(Math.abs(vehicle.rotation)>1);
   await picture('convoy-on-the-road');await page.keyboard.press('v');await act('home');
@@ -187,9 +203,11 @@ export async function dallas(page,dir,report){
   assert.ok(battleLog.includes(String(s.battles[0].attack)));await check('battle reports');await act('close');
   await custom(a);await send(route(a,'austin'));await days(3);await custom(b);await days(1);
   await answer('storm',0);assert.equal(f.relations.austin,40);
+  report.pressure=await checkNeeds(page,s,picture);
+  await act('close');await act('close');
   await click('[data-band="'+a+'"]');await send(order('Charter',{bandId:a}));
   assert.equal(unity(s).nodes.length,3);await days(1);
-  await send(route(a,'dallas'));await days(3);await answer('petition',0);await days(2);
+  await send(route(a,'dallas'));await days(1);await answer('petition',0);await days(4);
   await click('[data-band="'+b+'"]');await act('convoy');await click('[data-tab="migrate"]');
   await select('dest','waco');await page.locator('#overlay [data-field="relocate"]').uncheck();
   await page.locator('#overlay [data-field="abandon"]').check();await check('evacuation warning');
@@ -198,7 +216,8 @@ export async function dallas(page,dir,report){
   const caravan=await gl('migration');
   assert.ok(caravan.models.vehicles.some(v=>v.load==='belongings'));
   await days(5);assert.equal(townAt(s,'waco').owner,s.player);
-  await custom(b);await days(1);await custom(a);await days(17);
+  assert.equal(scribes.pride,940);assert.deepEqual(scribes.offers,[]);
+  await days(2);await custom(b);await days(7);await custom(a);await days(9);
   assert.equal(f.unionDays,29);assert.equal(s.result,null);
   await act('goals');await picture('union-mandate');await act('close');
   await days(1);

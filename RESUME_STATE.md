@@ -244,3 +244,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - All 136 tests passed on the first candidate. The first [layout run](artifacts/frontier/moments-layout.json) covered 777 desktop screens, and the [smaller layouts](artifacts/frontier/moments-small.json) added 156 checks. The [offline release candidate](artifacts/frontier/moments.json) then played all ten, restored the last moment and resumed the original campaign with matching hashes. A 390 × 844 emulated phone completed Eden and opened the storm vault. Both profiles reported no errors, warnings or requests.
 - [The gameplay guide](GAMEPLAY.md) compares the routes in those positions. A [separate simulation audit](artifacts/phases/p7/decisions.json) confirms all 78 starting bands, the connected 126-place map, the costs of both vault paths and both choices in five crisis positions. A setting or an influence cannot establish equivalence to another game.
 - The expanded candidate was made available to the owner. Final release checks and an additional graphics pass follow. The earlier map baseline and tags remain intact.
+
+## Frontier expansion · R7c · rehearsal for the larger map
+
+- Fresh release checks will follow two groups on the road to Waco and wait for the actual Pride threshold. The camera counter reports the IDs of moving pieces so the test can identify the intended traveler. The final recording will include a tenth scene with the illustrated Rose.
+- Ran syntax checks on all seven changed modules. The first full browser rehearsal stopped on an outdated timing assumption in Dallas. The new timing and late campaign seeds were checked in the simulation. A clean browser replay, regenerated evidence and the single-file release remain pending.
+- A proposed visual and rules overhaul was reviewed in an isolated checkout. Its map and input experiments inform the next graphics pass. The private release retains its own promises, vault, equipment and campaign state.
