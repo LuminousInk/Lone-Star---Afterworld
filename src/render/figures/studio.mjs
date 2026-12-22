@@ -43,7 +43,17 @@ export function portraitStudio(){
   }
   let figure=null,visible=false,drag=null,frames=0,dirty=0,rotation=-.42,tilt=.065,zoom=0,prev=0,frameId=0,stage;
   const minimal=matchMedia('(prefers-reduced-motion: reduce)');
-  const clean=()=>{if(figure){figure.removeFromParent();figure.traverse(m=>m.geometry?.dispose());figure=null}};
+  function clean(){
+    if(!figure)return;
+    figure.removeFromParent();
+    const owned=new Set();
+    figure.traverse(m=>{
+      if(m.geometry)owned.add(m.geometry);
+      if(m.material&&m.material!==mat)owned.add(m.material);
+    });
+    for(const asset of owned)asset.dispose();
+    figure=null;
+  }
   function draw(now){
     frameId=0;
     if(!visible||!figure||!stage?.isConnected)return;
@@ -119,7 +129,7 @@ export function portraitStudio(){
     visible=false;drag=null;observer.disconnect();canvas.remove();
     if(frameId)cancelAnimationFrame(frameId);frameId=0;
   }
-  const stats=()=>({frames,visible,rotation,tilt,zoom,model:figure?.userData.style.key,webgl2:gl instanceof WebGL2RenderingContext,
+  const stats=()=>({frames,visible,rotation,tilt,zoom,model:figure?.userData.style.key,ink:!!figure?.userData.style.ink,webgl2:gl instanceof WebGL2RenderingContext,
     triangles:renderer.info.render.triangles,draws:renderer.info.render.calls,shaders:renderer.info.programs.length,
     programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),
     width:canvas.width,height:canvas.height,glError:gl.getError()});

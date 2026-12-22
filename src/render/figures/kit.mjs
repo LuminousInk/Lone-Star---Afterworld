@@ -70,7 +70,8 @@ export function equipmentStyle(b){
   kit.key=[faction,id,kit.cover,+reverse,+gear,+armed,+laser,+kit.powered,+kit.loaded,+kit.medic,+kit.boots,...kit.ribbons.map(c=>c.id+c.level)].join('/');
   if(validLook(b.look)){
     kit.look=b.look;kit.name=looks[b.look];kit.bird=false;
-    kit.key+='@'+b.look;
+    kit.ink=b.ink===true;
+    kit.key+='@'+b.look+(kit.ink?'#ink':'');
   }
   return kit;
 }

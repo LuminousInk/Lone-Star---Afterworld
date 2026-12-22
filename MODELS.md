@@ -8,7 +8,11 @@ The five optional appearances use the same 3D meshes in the catalogue and the ga
 
 ## In the game
 
-Open **3D models** on the title screen to browse. Add `#rose` to the game link to go straight to [the illustrated model](artifacts/frontier/model-link.png). The close button returns to the title screen without starting a campaign or changing an existing save. In a campaign, press **B**, select the desired band, choose **Models** and press **Assign model**. The **Follow** button in the inspection panel takes the camera to that band. **Use standard kit** returns to the generated equipment appearance. The choice persists in campaign saves. It leaves the band leader, norms, health, gear, consumables and campaign rolls untouched.
+Open **3D models** on the title screen, or add `#rose` to a game link to open [the illustrated model](artifacts/frontier/model-link.png). Choose **Ink** or **Metal** and **Use at start**. Pick a nation and begin a new campaign. The first band wears the selected model. An existing campaign keeps its own band assignments when you choose **Continue**.
+
+During a campaign, press **B**, select a band and open **Models**. Choose **Assign model** to keep the finish and shape, or **Standard kit** to restore the gear-based appearance. Open **Inspect** and press **Follow** to see the band on the ground. Your choice persists in portable saves. It leaves the leader, norms, health, gear, consumables and campaign rolls untouched.
+
+[Rose in Dallas](artifacts/frontier/rose-ground.jpg) · [From the side](artifacts/frontier/rose-orbit.jpg)
 
 ![Model selection during a campaign](artifacts/frontier/crew-select.jpg)
 

@@ -46,3 +46,39 @@ test('Unknown, inherited, malformed and foreign model assignments are rejected',
   }
   assert.ok(explain(s,costume(s.bands.find(other=>other.factionId!==s.player),'scout')));
 });
+test('Ink and metal survive independently per band and preserve the game ledger',()=>{
+  const s=newGame(9981,'eden'),[b,other]=bandsOf(s),initial=serialize(s);
+  const force=power(s,b);
+  for(const look of Object.keys(looks)){
+    const set=costume(b,look);
+    assert.ok(issue(s,set).ok);
+    const old=serialize(s),metal=equipmentStyle(b);
+    assert.equal(metal.ink,false);
+    assert.ok(issue(s,{...set,ink:true}).ok);
+    const saved=deserialize(serialize(s));
+    assert.equal(stateHash(saved),stateHash(s));
+    const restored=bandById(saved,b.id);
+    assert.equal(restored.ink,true);
+    assert.equal(equipmentStyle(restored).ink,true);
+    assert.notEqual(equipmentStyle(restored).key,metal.key);
+    assert.equal(power(saved,restored),force);
+    assert.equal(other.ink,undefined);
+    assert.ok(issue(s,{...set,ink:false}).ok);
+    assert.equal(serialize(s),old);
+    assert.ok(issue(s,{...set,ink:true}).ok);
+    assert.ok(issue(s,costume(b,'')).ok);
+    assert.equal(serialize(s),initial);
+  }
+});
+test('Malformed finishes or ink without a model cannot enter a save',()=>{
+  const s=newGame(718,'tex_bos'),b=bandsOf(s)[0],initial=serialize(s);
+  for(const ink of [null,0,1,{},'true',[]]){
+    assert.ok(!issue(s,{...costume(b,'rose'),ink}).ok);
+    assert.equal(serialize(s),initial);
+    b.look='rose';b.ink=ink;
+    assert.throws(()=>validate(s));
+    delete b.ink;delete b.look;
+  }
+  assert.ok(!issue(s,{...costume(b,''),ink:true}).ok);
+  b.ink=true;assert.throws(()=>validate(s));
+});

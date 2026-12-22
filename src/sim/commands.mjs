@@ -57,7 +57,10 @@ export function explain(s,c,id=s.player){
   const b=bandById(s,c.bandId);
   if(!b||b.factionId!==id)return 'Select one of your bands.';
   const r=b.regionId,a=s.regions[r],t=townAt(s,r),stock=assetsAt(s,r,id);
-  if(c.type==='SetLook')return c.look===''||validLook(c.look)?'':'Unknown band model.';
+  if(c.type==='SetLook'){
+    if(c.ink!==undefined&&typeof c.ink!=='boolean'||c.ink&&!c.look)return 'Invalid model finish.';
+    return c.look===''||validLook(c.look)?'':'Unknown band model.';
+  }
   if(c.type==='Pledge')return pledgeReason(s,b,c.request);
   if(c.type==='Custom')return b.offers.includes(c.custom)?'':'Earn 100 Pride and select an offered Custom.';
   if(c.type==='Coerce')return '';
@@ -180,6 +183,9 @@ export function issue(s,c,id=s.player){
     case 'SetLook':
       if(c.look)b.look=c.look;
       else delete b.look;
+      // Older campaigns omit this field and keep their original metal finish.
+      if(c.ink)b.ink=true;
+      else delete b.ink;
       break;
     case 'Custom':adopt(s,b,c.custom);break;
     case 'Pledge':promise(s,b,c.request);break;

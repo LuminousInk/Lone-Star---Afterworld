@@ -131,6 +131,7 @@
  .sector:has(.orders>.btn:nth-of-type(4)) .details{margin-top:8px;padding-top:6px}
 }
 .utility .browse-models{padding-inline:14px;color:#ffeec9;background:#101713de;border-color:#fbd69780;min-height:35px}
+.utility .browse-models.outfitted{color:var(--accent);border-color:var(--accent)}
 .utility .browse-models:hover{background:#272820;color:var(--accent);border-color:var(--accent)}
 .figure-card .figure-actions{display:flex;border-top:1px solid var(--rule)}
 .figure-actions .btn{flex:1;border:0;background:#0008;color:var(--lit);min-height:39px;padding:4px 5px;font-size:14px}

@@ -149,6 +149,8 @@ function start(state,brief=true){
       modal.classList.add('visible');return;
     }
   }
+  if(brief&&u.outfit)issue(state,{type:'SetLook',bandId:u.band,...u.outfit});
+  u.outfit=null;
   s=state;scene.active(true);scene.cam.center(u.region,5.35,true);
   render();autosave();
 }
@@ -223,7 +225,7 @@ function act(id,initial=''){
   if(id==='outfits'){
     const b=s&&chosen(s,u);
     setSpeed(0);studio?.hide();hideTip();
-    chooseModel(b,initial,{execute,render,toast,locked:!!s?.result});return;
+    chooseModel(b,initial,{execute,render,toast,locked:!!s?.result,setup:s?null:u});return;
   }
   if(id==='begin'){
     if(started)return;

@@ -8,28 +8,35 @@
       "id": "opened",
       "width": 390,
       "height": 844,
-      "colors": 1395,
+      "colors": 1431,
       "issues": []
     },
     {
       "id": "print",
       "width": 390,
       "height": 844,
-      "colors": 2773,
+      "colors": 2774,
       "issues": []
     },
     {
       "id": "compact-print",
       "width": 320,
       "height": 568,
-      "colors": 1984,
+      "colors": 1979,
       "issues": []
     },
     {
       "id": "compact-model",
       "width": 320,
       "height": 568,
-      "colors": 908,
+      "colors": 837,
+      "issues": []
+    },
+    {
+      "id": "horizontal-model",
+      "width": 568,
+      "height": 320,
+      "colors": 888,
       "issues": []
     }
   ],
@@ -47,5 +54,10 @@
     958,
     1280
   ],
-  "opaquePixels": 479639
+  "opaquePixels": 479639,
+  "origin": "eden",
+  "band": "eden-1",
+  "finish": "ink",
+  "hash": "b42b15fe726a4af3",
+  "continueUnchanged": true
 }

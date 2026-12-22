@@ -21,12 +21,14 @@ function ring(color){
 }
 function remove(g){
   g.removeFromParent();
+  const materials=new Set();
   g.traverse(o=>{
     if(o.isInstancedMesh)o.dispose();
     if(o.isSkinnedMesh)o.skeleton.dispose();
-    if(o.material&&!o.material.userData.keep&&o.material!==lit&&o.material!==surface&&o.material!==portraitMaterial)o.material.dispose();
+    if(o.material&&!o.material.userData.keep&&o.material!==lit&&o.material!==surface&&o.material!==portraitMaterial)materials.add(o.material);
     if(o.geometry?.isTubeGeometry||o.userData.owned)o.geometry.dispose();
   });
+  for(const m of materials)m.dispose();
 }
 const arcVertex=/* glsl */`
 varying vec2 v;
@@ -244,7 +246,7 @@ export function makeEntities(scene,time){
   const metrics=()=>({sites:[...objects.values()].filter(g=>g.userData.place).map(g=>g.userData.place),vehicles:[...objects.values()].filter(g=>g.userData.type==='truck').map(g=>({
       load:g.userData.load,clearance:g.userData.clearance,laneOffset:laneOffset(g),axles:g.userData.axles.length,rotation:g.userData.axles[0].rotation.x})),objects:objects.size,arcs:traces.children.length,alarms:alarms.children.length,
     details:[...objects.values()].filter(g=>g.userData.detail?.visible).map(g=>({id:g.userData.band,
-      look:g.userData.detail.userData.style.look||'',fine:g.userData.fine,stand:g.userData.base.visible,
+      look:g.userData.detail.userData.style.look||'',ink:!!g.userData.detail.userData.style.ink,fine:g.userData.fine,stand:g.userData.base.visible,
       escorts:g.userData.team?.visible?g.userData.team.children.filter(a=>a.visible).length:0,
       scale:g.userData.detail.scale.x,offset:g.position.y-ground(g.position.x,g.position.z)})),
     closeups:[...objects.values()].filter(g=>g.userData.detail?.visible).length,

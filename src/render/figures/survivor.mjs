@@ -1,4 +1,6 @@
 import {walker} from './trudge.mjs';
+import {illustratedFinish,strokes} from './atelier/ink.mjs';
+import {illustration} from './atelier/rose/illustration.mjs';
 import {makeLook} from './atelier/index.mjs';
 import {decorations} from './insignia.mjs';
 import {flock} from './flock.mjs';
@@ -11,7 +13,15 @@ import {arms} from './arms.mjs';
 import {portrait as buildHead} from './face.mjs';
 
 export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
-  if(kit.look)return makeLook(kit.look,mat,fine,kit);
+  if(kit.look){
+    if(!kit.ink)return makeLook(kit.look,mat,fine,kit);
+    const rose=kit.look==='rose';
+    const figure=makeLook(kit.look,rose?illustration():illustratedFinish(),fine,kit);
+    // At map scale the stroke overwhelms tiny weapons. Bring it back
+    // when the full castings replace the distant silhouette.
+    if(fine)strokes(figure,(rose?.609:.88)*(onRoad?.82:1));
+    return figure;
+  }
   if(kit.bird)return flock(kit,mat,fine,onRoad);
   const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine||kit.escort);
   lowerBody(legs,kit);torso(chest,kit);arms(chest,kit);

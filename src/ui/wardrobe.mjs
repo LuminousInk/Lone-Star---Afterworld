@@ -24,7 +24,7 @@ function icon(glyph){
 const button=(key,label,glyph='',tip=label)=>'<button type="button" data-ward="'+key+'" title="'+tip+'" aria-label="'+tip+'">'+(glyph?icon(glyph):'')+label+'</button>';
 const number=i=>String(i+1).padStart(2,'0');
 
-export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',leave}={}){
+export function wardrobe({start='rose',list=Object.keys(looks),metal=false,setup=false,apply,band='',leave}={}){
   if(document.querySelector('dialog.wardrobe'))return;
   const root=document.createElement('dialog');root.className='wardrobe';root.setAttribute('aria-label','Survivor models');
   root.innerHTML=`<div class="ward-shell">
@@ -45,11 +45,11 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
       <div class="ward-option"><strong>Finish</strong><div>${button('ink','Ink')}${button('metal','Metal')}</div></div>
       <div class="ward-index">${list.map((id,i)=>`<button type="button" data-ward="item" data-model="${id}"><span>${number(i)}</span>${looks[id]}</button>`).join('')}</div>
       <p class="ward-spec"></p>
-      ${apply?'<div class="ward-apply"><small></small>'+button('wear','Assign model')+button('standard','Use standard kit')+'</div>':''}
+      ${apply?'<div class="ward-apply"><small></small>'+button('wear',setup?'Use at start':'Assign model')+button('standard','Standard kit')+'</div>':''}
     </div>
   </div>`;
   const one=q=>root.querySelector(q),act=a=>one('[data-ward="'+a+'"]');
-  const press=(el,b)=>el.setAttribute('aria-pressed',String(b));
+  const press=(el,b)=>el.setAttribute('aria-pressed',String(!!b));
   const canvas=one('canvas');
   let index=Math.max(0,list.indexOf(start)),view,key='',disposed=false;
   if(apply)one('.ward-apply small').textContent=band;
@@ -71,8 +71,9 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
   }
   const finish=(selected)=>{
     if(disposed)return;
+    const ink=!!selected&&view?.stats().material===0;
     disposed=true;view?.dispose();root.close();root.remove();
-    if(selected!==undefined)apply?.(selected);
+    if(selected!==undefined)apply?.(selected,ink);
     leave?.();
   };
   function command(name,id){
@@ -113,7 +114,9 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
   root.addEventListener('cancel',e=>{e.preventDefault();if(leave)finish()});
   document.body.append(root);root.showModal();
   try{
-    view=stage(canvas,render);view.select(list[index]);canvas.focus({preventScroll:true});
+    view=stage(canvas,render);view.select(list[index]);
+    if(metal)view.act('paint');
+    canvas.focus({preventScroll:true});
   }catch(err){
     const message=document.createElement('p');
     message.textContent='Could not start the 3D viewer. Enable WebGL2 in your browser and try again.';
@@ -124,12 +127,19 @@ export function wardrobe({start='rose',list=Object.keys(looks),apply,band='',lea
 
 // A direct model link opens the same viewer as the band inspector. The
 // assignment only changes when the player explicitly accepts an outfit.
-export function chooseModel(b,initial,{execute,render,toast,locked}){
+export function chooseModel(b,initial,{execute,render,toast,locked,setup}){
   let changed=false;
-  wardrobe({start:b?.look||initial||'rose',band:b?.name||'',
-    apply:b&&!locked?look=>{
-      const result=execute({type:'SetLook',bandId:b.id,look});
-      if(result.ok){changed=true;toast(b.name+(look?' · Model assigned.':' · Standard kit restored.'))}
+  const previous=b||setup?.outfit;
+  const stage=(look,ink)=>{
+    setup.outfit=look?{look,ink}:null;
+    render();
+    toast(look?looks[look]+' · First band of your next new campaign.':'Standard equipment will appear on your first band.');
+  };
+  wardrobe({start:initial||previous?.look||'rose',setup:!!setup,
+    band:b?.name||'First band of a new campaign',metal:!initial&&!!previous?.look&&!previous.ink,
+    apply:setup?stage:b&&!locked?(look,ink)=>{
+      const result=execute({type:'SetLook',bandId:b.id,look,ink});
+      if(result.ok){changed=true;toast(b.name+(look?(ink?' · Ink model assigned.':' · Metal model assigned.'):' · Standard kit restored.'))}
     }:undefined,
     leave(){
       if(initial)try{history.replaceState(null,'',location.href.split('#')[0])}catch{}

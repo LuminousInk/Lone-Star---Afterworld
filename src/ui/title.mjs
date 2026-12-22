@@ -4,10 +4,12 @@ import {icon,crest} from './icons.mjs';
 
 export function titleScreen(u,recent){
   const o=ORIGINS[u.origin],index=FACTIONS.indexOf(u.origin);
+  const short={rose:'Rose',mohawk:'Gunner',oracle:'Mystic',halo:'Halo',scout:'Scout'};
+  const label=u.outfit?short[u.outfit.look]+' · '+(u.outfit.ink?'Ink':'Metal'):'3D models';
   const start=Math.min(Math.floor(index/5)*5,FACTIONS.length-5);
   return `<section class="title-screen" aria-label="Campaign setup">
   <div class="hero-paint"></div><div class="hero-fade"></div><div class="embers"></div>
-  <div class="utility">${btn('outfits','3D models','three-friends','tiny browse-models')}${iconBtn('audio',u.muted?'mute':'sound',u.muted?'Enable sound':'Mute sound')}${iconBtn('help','help','Field manual')}${iconBtn('settings','settings','Settings')}</div>
+  <div class="utility">${btn('outfits',label,'three-friends','tiny browse-models'+(u.outfit?' outfitted':''),u.outfit?'First band in a new campaign · Change model':'Browse 3D models')}${iconBtn('audio',u.muted?'mute':'sound',u.muted?'Enable sound':'Mute sound')}${iconBtn('help','help','Field manual')}${iconBtn('settings','settings','Settings')}</div>
   <div class="origin-pane">
     <header class="wordmark">
       <h1><span>AFTERWORLD</span><small><i></i>${icon('star')}<em>×</em> OWB TEXAS ${icon('star')}<i></i></small></h1>

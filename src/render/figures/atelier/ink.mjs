@@ -43,7 +43,7 @@ export function illustratedFinish(){
   return mat;
 }
 
-// Outline only in the large model viewer. The original geometry, skeleton
+// Optional outlines for the viewer and field models. The geometry, skeleton
 // and GLB export are untouched. A clip-space offset keeps the line legible
 // when moving between portrait and full-body views.
 export function strokes(figure,width=1){
