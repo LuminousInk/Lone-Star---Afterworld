@@ -27,6 +27,7 @@ uniform sampler2D rough;
 uniform sampler2D vision;
 uniform sampler2D oldVision;
 uniform float blend;
+uniform vec4 garden;
 uniform float time;
 uniform float political;
 uniform float selected;
@@ -66,6 +67,12 @@ void main() {
   float lines=lineAt(h,1.14)*(1.-smoothstep(.35,.95,fwidth(h)));
   color*=1.-.19*lines;
   color+=vec3(.13,.084,.05)*lineAt(h*.2,.83);
+  float idx=floor(texelFetch(districts,ivec2(uv*vec2(textureSize(districts,0))),0).r*63.75+.5);
+  if(garden.z>=0.&&abs(garden.w-idx)<.25){
+    float forest=1.-smoothstep(.48,1.,length((p-garden.xy)*vec2(1.,1.17))+.26*(earth-.5));
+    vec3 tint=mix(vec3(.53,.145,.082),vec3(.28,.5,.169),garden.z*.25);
+    color=mix(color,tint*(.48+.86*earth)+.16*tiny.r,forest*.81);
+  }
   float river=smoothstep(.09,.86,tex.b);
   if(tex.b>.085)color=mix(color,stream(p,time,1.),river);
   float road=tex.r;
@@ -73,7 +80,6 @@ void main() {
   color=mix(color,vec3(.145,.109,.094),smoothstep(.255,.46,road)*.93);
   color=mix(color,vec3(1.,.813,.47),smoothstep(.53,.91,road)*.96);
   float vis=mix(texture2D(oldVision,uv).r,texture2D(vision,uv).r,blend);
-  float idx=floor(texelFetch(districts,ivec2(uv*vec2(textureSize(districts,0))),0).r*63.75+.5);
   float picked=step(.5,idx)*(1.-step(.25,abs(idx-selected)));
   float hover=step(.5,idx)*(1.-step(.25,abs(idx-hovered)));
   vec4 flag=texture2D(ownership,vec2((idx+.5)/64.,.5));

@@ -1,43 +1,5 @@
-import i0 from '../../vendor/icons/delapouite-aero-bike.svg';
-import i1 from '../../vendor/icons/delapouite-barracks-tent.svg';
-import i2 from '../../vendor/icons/delapouite-binoculars.svg';
-import i3 from '../../vendor/icons/delapouite-book-cover.svg';
-import i4 from '../../vendor/icons/delapouite-bottle-cap.svg';
-import i5 from '../../vendor/icons/delapouite-chest-armor.svg';
-import i6 from '../../vendor/icons/delapouite-factory.svg';
-import i7 from '../../vendor/icons/delapouite-heart-beats.svg';
-import i8 from '../../vendor/icons/delapouite-jerrycan.svg';
-import i9 from '../../vendor/icons/delapouite-military-fort.svg';
-import i10 from '../../vendor/icons/delapouite-mining-helmet.svg';
-import i11 from '../../vendor/icons/delapouite-radio-tower.svg';
-import i12 from '../../vendor/icons/delapouite-ribbon-medal.svg';
-import i13 from '../../vendor/icons/delapouite-robot-helmet.svg';
-import i14 from '../../vendor/icons/delapouite-three-friends.svg';
-import i15 from '../../vendor/icons/delapouite-truck.svg';
-import i16 from '../../vendor/icons/lorc-bullets.svg';
-import i17 from '../../vendor/icons/lorc-campfire.svg';
-import i18 from '../../vendor/icons/lorc-cog.svg';
-import i19 from '../../vendor/icons/lorc-gas-mask.svg';
-import i20 from '../../vendor/icons/lorc-gear-hammer.svg';
-import i21 from '../../vendor/icons/lorc-hospital-cross.svg';
-import i22 from '../../vendor/icons/lorc-justice-star.svg';
-import i23 from '../../vendor/icons/lorc-light-bulb.svg';
-import i24 from '../../vendor/icons/lorc-meat.svg';
-import i25 from '../../vendor/icons/lorc-radioactive.svg';
-import i26 from '../../vendor/icons/lorc-rally-the-troops.svg';
-import i27 from '../../vendor/icons/lorc-rocket.svg';
-import i28 from '../../vendor/icons/lorc-satellite.svg';
-import i29 from '../../vendor/icons/lorc-scales.svg';
-import i30 from '../../vendor/icons/lorc-skull-crossed-bones.svg';
-import i31 from '../../vendor/icons/lorc-wheat.svg';
-import i32 from '../../vendor/icons/lorc-winged-sword.svg';
-import i33 from '../../vendor/icons/sbed-laser-gun.svg';
-import i34 from '../../vendor/icons/sbed-rifle.svg';
-import i35 from '../../vendor/icons/sbed-water-drop.svg';
-import i36 from '../../vendor/icons/sbed-wrench.svg';
-import i37 from '../../vendor/icons/skoll-atom.svg';
-import i38 from '../../vendor/icons/skoll-footsteps.svg';
-const source={'aero-bike':i0,'barracks-tent':i1,'binoculars':i2,'book-cover':i3,'bottle-cap':i4,'chest-armor':i5,'factory':i6,'heart-beats':i7,'jerrycan':i8,'military-fort':i9,'mining-helmet':i10,'radio-tower':i11,'ribbon-medal':i12,'robot-helmet':i13,'three-friends':i14,'truck':i15,'bullets':i16,'campfire':i17,'cog':i18,'gas-mask':i19,'gear-hammer':i20,'hospital-cross':i21,'justice-star':i22,'light-bulb':i23,'meat':i24,'radioactive':i25,'rally-the-troops':i26,'rocket':i27,'satellite':i28,'scales':i29,'skull-crossed-bones':i30,'wheat':i31,'winged-sword':i32,'laser-gun':i33,'rifle':i34,'water-drop':i35,'wrench':i36,'atom':i37,'footsteps':i38};
+import {ORIGINS} from '../sim/canon_texas.mjs';
+import {source} from '../assets/symbols.mjs';
 const paths={
   sound:'M3 9h4l5-4v14l-5-4H3z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14',
   mute:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',
@@ -89,5 +51,8 @@ export function crest(id) {
     austin:'<g fill="none" stroke="currentColor" stroke-width="4">'+[0,60,120].map(n=>'<ellipse cx="50" cy="50" rx="43" ry="17" transform="rotate('+n+' 50 50)"/>').join('')+'</g><circle cx="50" cy="50" r="10"/>',
     shale:'<path d="M6 10 30 27 25 64 12 46ZM94 10 70 27 75 64 88 46Z"/><use href="#ico-skull-crossed-bones" x="14" y="12" width="72" height="81"/>'
   };
-  return '<svg class="crest" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">'+(logo[id]||logo.lon_star)+'</svg>';
+  const o=ORIGINS[id],glyph=o?.glyph||'star';
+  const border=o?.group==='alternate'?'M50 3 93 26V74L50 97 7 74V26Z':o?.group==='expedition'?'M50 3 97 50 50 97 3 50Z':'M10 9H90V55Q90 76 50 94Q10 76 10 55Z';
+  const ext='<path d="'+border+'" stroke="currentColor" fill="none" stroke-width="4"/><use href="#ico-'+glyph+'" x="22" y="20" width="56" height="56"/>';
+  return '<svg class="crest"  viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">'+(logo[id]||ext)+'</svg>';
 }

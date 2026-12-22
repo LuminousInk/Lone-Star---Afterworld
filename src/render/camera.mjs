@@ -5,35 +5,47 @@ import {nearest,onLand,worldPoint,centers} from './texas_mesh.mjs';
 export function tabletop(canvas,terrain,handlers){
   const camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.035,80);
   const focus=new T.Vector3(),dest=new T.Vector3();
+  let tracking=null;
   let distance=18.8,zoom=18.8,pitch=62,tilt=62,yaw=0,azimuth=0,drag=null;
   const held=new Set(),ray=new T.Raycaster(),pointer=new T.Vector2();
   function resize(){camera.aspect=(canvas.clientWidth||innerWidth)/(canvas.clientHeight||innerHeight);camera.updateProjectionMatrix()}
   function clamp(){
     dest.x=T.MathUtils.clamp(dest.x,-5.68,5.68);dest.z=T.MathUtils.clamp(dest.z,-5.55,5.55);
-    dest.y=height(dest.x,dest.z)*Math.min(1,6/zoom);
-    zoom=T.MathUtils.clamp(zoom,1.48,23);
-    tilt=T.MathUtils.clamp(tilt,35,65);
+    if(tracking&&!tracking.parent)tracking=null;
+    if(tracking){
+      dest.copy(tracking.position);dest.y+=tracking.userData.type==='truck'?.087:.121;
+    }else dest.y=height(dest.x,dest.z)*Math.min(1,6/zoom);
+    zoom=T.MathUtils.clamp(zoom,.54,23);
+    tilt=T.MathUtils.clamp(tilt,17,69);
   }
   function north(){
     // Set the nearest full turn, so resetting north never spins through a full circle.
     azimuth=Math.round(yaw/(Math.PI*2))*Math.PI*2;
   }
   function overview(immediate=false){
-    north();
+    tracking=null;north();
     dest.set(0,0,.67);zoom=Math.min(23,Math.max(19.8,30/camera.aspect));tilt=64;
     clamp();if(immediate){yaw=azimuth=0;focus.copy(dest);pitch=tilt;distance=zoom;update(0)}
   }
   function center(id,d=4.7,immediate=false){
+    tracking=null;
     if(!centers[id])return;
     dest.copy(worldPoint(id));zoom=d;tilt=d<4?43:d<8?51:58;
     dest.x+=d*.01;dest.z+=d*.023;clamp();
     if(immediate){yaw=azimuth=0;focus.copy(dest);distance=zoom;pitch=tilt;update(0)}
   }
-  function changeZoom(delta){zoom*=delta;tilt+=Math.log(delta)*10.5;clamp()}
+  function follow(obj,immediate=false){
+    if(!obj)return;
+    tracking=obj;zoom=.61;tilt=21;azimuth=Math.round(yaw/(Math.PI*2))*Math.PI*2+.63;
+    clamp();
+    if(immediate){focus.copy(dest);distance=zoom;pitch=tilt;yaw=azimuth;update(0)}
+  }
+  function changeZoom(delta){zoom*=delta;if(zoom>3.5)tracking=null;tilt+=Math.log(delta)*10.5;clamp()}
   function update(dt){
     if(handlers.enabled()){
       const speed=dt*zoom*.45;
       const dx=(held.has('KeyD')-held.has('KeyA'))*speed,dz=(held.has('KeyS')-held.has('KeyW'))*speed;
+      if(dx||dz)tracking=null;
       dest.x+=Math.cos(yaw)*dx+Math.sin(yaw)*dz;
       dest.z+=Math.cos(yaw)*dz-Math.sin(yaw)*dx;
       if(held.has('KeyZ'))azimuth-=dt*1.45;
@@ -69,7 +81,7 @@ export function tabletop(canvas,terrain,handlers){
     e.preventDefault();if(!handlers.enabled())return;
     const point=cast(e,false)?.point;
     const before=zoom;changeZoom(Math.exp(T.MathUtils.clamp(e.deltaY,-190,190)*.0015));
-    if(point)dest.lerp(point,1-zoom/before);
+    if(point&&!tracking)dest.lerp(point,1-zoom/before);
     if(zoom>17)dest.lerp(new T.Vector3(0,0,.73),.26);
   },{passive:false});
   canvas.addEventListener('pointerdown',e=>{
@@ -86,7 +98,7 @@ export function tabletop(canvas,terrain,handlers){
       if(drag.orbit){
         azimuth=drag.azimuth-dx*.007;tilt=drag.tilt+dy*.14;
       }else{
-        const d=zoom*.65/canvas.clientHeight,orthogonal=dy/Math.sin(pitch*Math.PI/180);
+        tracking=null;const d=zoom*.65/canvas.clientHeight,orthogonal=dy/Math.sin(pitch*Math.PI/180);
         dest.x=drag.origin.x-(dx*Math.cos(drag.yaw)+orthogonal*Math.sin(drag.yaw))*d;
         dest.z=drag.origin.z-(orthogonal*Math.cos(drag.yaw)-dx*Math.sin(drag.yaw))*d;
       }
@@ -102,7 +114,7 @@ export function tabletop(canvas,terrain,handlers){
   });
   canvas.addEventListener('pointercancel',()=>drag=null);
   canvas.addEventListener('pointerleave',()=>handlers.hover(null));
-  canvas.addEventListener('dblclick',e=>{const hit=cast(e,true);if(hit&&handlers.enabled())center(hit.region,2.55)});
+  canvas.addEventListener('dblclick',e=>{const hit=cast(e,true);if(hit&&handlers.enabled()){if(hit.band)follow(handlers.track(hit.band));else center(hit.region,2.14)}});
   addEventListener('keydown',e=>{
     if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
     if(handlers.enabled())held.add(e.code);
@@ -110,5 +122,5 @@ export function tabletop(canvas,terrain,handlers){
   addEventListener('keyup',e=>held.delete(e.code));
   addEventListener('blur',()=>held.clear());
   resize();overview(true);
-  return {camera,update,screen,resize,center,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
+  return {camera,update,screen,resize,center,follow,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
 }

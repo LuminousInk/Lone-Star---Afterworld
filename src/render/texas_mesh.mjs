@@ -170,6 +170,7 @@ export function makeMap(scene) {
   const uniforms={
     time:{value:0},atlas:{value:atlas},rough:{value:rough},districts:{value:districts},
     oldVision:{value:canvasTexture(previous)},vision:{value:canvasTexture(current)},ownership:{value:ownership},
+    garden:{value:new T.Vector4(...centers.junction,-1,indexOf('junction'))},
     blend:{value:1},dust:{value:0},weather:{value:0},selected:{value:0},hovered:{value:0},
     political:{value:0},accent:{value:new T.Vector3(1,.71,.24)},sun:{value:new T.Vector3(-.84,.59,-.46).normalize()}
   };
@@ -204,6 +205,7 @@ export function makeMap(scene) {
       uniforms.vision.value.needsUpdate=uniforms.oldVision.value.needsUpdate=true;
       uniforms.blend.value=first?1:0;seenKey=key;lastState=s;
     }
+    uniforms.garden.value.z=f.seen.includes('junction')?(s.factions.eden?.eden||0):-1;
     uniforms.dust.value=(s.seed%193)*.31;
     uniforms.weather.value=+(s.weather.type==='Rad-storm');
     uniforms.selected.value=indexOf(ui.region);uniforms.political.value=+ui.political;

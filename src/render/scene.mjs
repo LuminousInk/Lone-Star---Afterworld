@@ -1,9 +1,10 @@
 import * as T from '../../vendor/three.module.min.js';
 import {makeMap,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
-import {makeEntities,scatter} from './entities3d.mjs';
+import {scatter} from './miniatures.mjs';
+import {makeEntities} from './entities3d.mjs';
 import {tabletop} from './camera.mjs';
 import {height} from './geo.mjs';
-import {REGIONS,ORIGINS,REGION_IDS,HOSTILES,MINORS,sites} from '../sim/canon_texas.mjs';
+import {REGIONS,ORIGINS,REGION_IDS,HOSTILES,factionName} from '../sim/canon_texas.mjs';
 import {bandById,townAt,frontier,explored} from '../sim/world.mjs';
 
 function labels(container,cam,hooks){
@@ -33,20 +34,21 @@ function labels(container,cam,hooks){
       el.type='button';el.dataset.region=id;
       el.className='map-pin'+(known?' known':' unknown')+(selected?' selected':'')+(t?' city':'')+(enemy?' hostile':'')+(own?' friendly':'');
       el.style.setProperty('--owner',ORIGINS[t?.owner]?.color||'#f7d293');
-      const mark=capital?'★':!known?'?':enemy?'!':t?'◆':r.ruin?'✦':'•';
-      const title=(!known?'Unsurveyed · ':t?ORIGINS[t.owner]?.name?ORIGINS[t.owner].name+' · ':MINORS[id]+' · ':'')+r.name;
+      const ruin=known&&(r.ruin||s.regions[id].wreck);
+      const mark=capital?'★':!known?'?':enemy?'!':t?'◆':ruin?'✦':'•';
+      const title=(!known?'Unsurveyed · ':t?factionName(t.owner)+' · ':'')+r.name;
       el.setAttribute('aria-label',title);
       el.innerHTML='<i>'+mark+'</i><span>'+r.name+'</span>';
       el.addEventListener('click',()=>hooks.select({region:id}));
       el.addEventListener('dblclick',()=>cam.center(id,2.7));
       el.addEventListener('mouseenter',e=>hooks.hover({region:id},e));
       el.addEventListener('mouseleave',()=>hooks.hover(null));
-      const p=worldPoint(id,t?.34:known&&r.ruin?.233:.113);
-      add(el,p,selected?115:capital?110:own?94:known&&t?79:known&&r.ruin?54:known?49:band&&REGIONS[band.regionId].links.includes(id)?38:15,
+      const p=worldPoint(id,t?.34:ruin?.233:.113);
+      add(el,p,selected?115:capital?110:own?94:known&&t?79:ruin?54:known?49:band&&REGIONS[band.regionId].links.includes(id)?38:15,
         {id,known,city:!!t,force:capital||selected,base:worldPoint(id,.04)});
       if(t&&ui.political){
         const [x,z]=anchors[id],banner=document.createElement('span');banner.className='faction-banner';
-        banner.textContent=ORIGINS[t.owner]?.short||'Houston Rockets';banner.style.color=ORIGINS[t.owner]?.color||'#fff';
+        banner.textContent=ORIGINS[t.owner]?.short||'Independent';banner.style.color=ORIGINS[t.owner]?.color||'#fff';
         add(banner,new T.Vector3(x,height(x,z)+.17,z),22,{banner:true});
       }
     }
@@ -72,7 +74,7 @@ function labels(container,cam,hooks){
     const boxes=exclusion.slice(),dist=cam.distance;
     for(const m of stamps){
       const p=cam.screen(m.p);
-      let ok=p.visible&&p.y>62&&p.y<innerHeight-61;
+      let ok=dist>1.15&&p.visible&&p.y>62&&p.y<innerHeight-61;
       if(m.note==='geo'&&dist<8||m.note==='river'&&dist>12||m.note==='interstate'&&dist>16)ok=false;
       let x=p.x,y=p.y-(m.city?15:0);
       const w=m.width/2+4,h=m.height/2+4;
@@ -110,11 +112,11 @@ export function createScene(canvas,container,hooks) {
   sun.position.set(-6,6,-3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
   sun.shadow.camera.near=.1;sun.shadow.camera.far=28;
   sun.shadow.bias=-.00032;sun.shadow.normalBias=.005;
-  const fill=new T.DirectionalLight(0xc3e8ff,1.01);fill.position.set(3,2,4);
+  const fill=new T.DirectionalLight(0xe8eee7,1.14);fill.position.set(4,3,3);
   scene.add(ambient,sun,sun.target,fill);
   const map=makeMap(scene);scatter(scene);
   const entities=makeEntities(scene,map.uniforms.time);
-  const events={...hooks,pick:entities.pick,hover(hit,e){
+  const events={...hooks,pick:entities.pick,track:entities.track,hover(hit,e){
     const id=hit?.region,f=current?.factions[current.player];
     map.uniforms.hovered.value=indexOf(id&&f&&(explored(f,id)||frontier(f,id))?id:null);
     if(!hit)canvas.style.cursor='';
@@ -136,8 +138,9 @@ export function createScene(canvas,container,hooks) {
     if(reduce.matches&&now-last<115)return;
     if(dirty)dirty--;
     const dt=Math.min(.16,Math.max(.001,(now-last)/1000));last=now;
-    cam.update(dt);map.update(reduce.matches?dt*.18:dt);entities.update(dt,cam.distance);
-    const half=Math.max(1.2,cam.distance*.65);
+    cam.update(dt);map.update(reduce.matches?dt*.18:dt);entities.update(dt,cam.distance,cam.camera);
+    fill.intensity=1.14+Math.max(0,2.75-cam.distance)*.78;
+    const half=Math.max(.42,cam.distance*.65);
     const dir=cam.camera.getWorldDirection(new T.Vector3());
     sun.target.position.copy(cam.camera.position).addScaledVector(dir,cam.distance);
     sun.position.copy(sun.target.position).add(new T.Vector3(-7,6,-4));
@@ -150,8 +153,10 @@ export function createScene(canvas,container,hooks) {
   const stats=()=>({frames,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
     calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
     textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
-    programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),pieces:entities.objects.size});
-  return {sync,cam,stats,active(v){active=v;if(v)dirty=2},dim(v){slow=v},
+    programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
+  return {sync,cam,stats,focusBand:(id,instant=false)=>cam.follow(entities.track(id),instant),
+    unitScreen:id=>{const unit=entities.track(id);if(!unit)return null;const p=unit.position.clone();p.y+=.108;return cam.screen(p)},
+    active(v){active=v;if(v)dirty=2},dim(v){slow=v},
     screen:id=>cam.screen(worldPoint(id,.005)),reveal:id=>cam.center(id),
     dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
