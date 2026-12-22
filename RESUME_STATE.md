@@ -250,3 +250,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Fresh release checks will follow two groups on the road to Waco and wait for the actual Pride threshold. The camera counter reports the IDs of moving pieces so the test can identify the intended traveler. The final recording will include a tenth scene with the illustrated Rose.
 - Ran syntax checks on all seven changed modules. The first full browser rehearsal stopped on an outdated timing assumption in Dallas. The new timing and late campaign seeds were checked in the simulation. A clean browser replay, regenerated evidence and the single-file release remain pending.
 - A proposed visual and rules overhaul was reviewed in an isolated checkout. Its map and input experiments inform the next graphics pass. The private release retains its own promises, vault, equipment and campaign state.
+
+## Wasteland · R8a · field lighting and dry terrain
+
+- The owner withdrew the proposed overhaul. Its code never entered this branch or the playable site. The pre-change build matched the owner's live copy byte for byte at SHA-256 370d85ab5960c65db1476f473df1c39a8b949d2633a015247fc90f397e49effc. The trial map and interface were discarded. This phase starts from the existing 3D campaign.
+- Derived a second relief layer from 400 zoom 9 Terrarium tiles and registered a NASA Blue Marble mosaic to the existing topography. At eye level the soil and roads now show cracked clays, exposed aggregate and eroded road paint. Three photographic skies, directional lighting and distance-dependent scattering replace the procedural cloud bands.
+- Compared lighting using 4 views and then tested 7 ground views including the Dallas convoy, Eden, Fort Stockton and the full map on local WebGL2. No console, shader or GL errors or network requests. Additional surface, road, ruins and vegetation work precedes the final offline regression and site update.

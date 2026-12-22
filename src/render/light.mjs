@@ -1,15 +1,17 @@
 // Only the diorama changes the light. Returning to command always restores
 // the campaign palette. This viewer never advances a clock or consumes a roll.
 import * as T from '../../vendor/three.module.min.js';
+import {openSkies} from './skies.mjs';
 const tones={
-  noon:{sky:0xdaf0ff,land:0xb49a74,hemi:2.02,key:0xfff6df,power:3.42,side:0xc1d9ff,
-    direction:[-4.75,9.4,2.76],disc:[-.42,.84,.25],fill:1.27,reach:.52,evening:.02,night:0},
-  sunset:{sky:0xfcebd6,land:0x926b57,hemi:1.51,key:0xffd599,power:3.77,side:0xc9e3ff,
-    direction:[-7,4.75,-5],disc:[-.81,.082,-.58],fill:1.14,reach:.78,evening:.54,night:0},
+  noon:{sky:0xdbefff,land:0xa08a70,hemi:1.81,key:0xfff4db,power:3.16,side:0xd3e5ff,
+    direction:[-4.75,9.4,2.76],disc:[-.42,.84,.25],fill:.94,reach:.43,evening:.02,night:0},
+  sunset:{sky:0xd0e6ff,land:0xa77659,hemi:1.36,key:0xffd29d,power:3.91,side:0xe8efff,
+    direction:[-7,3.62,-5],disc:[-.81,.136,-.58],fill:.93,reach:.54,evening:.54,night:0},
   moon:{sky:0xabcbff,land:0x594765,hemi:.56,key:0x88bdff,power:2.68,side:0xe2e8ff,
     direction:[4.32,5.36,-7],disc:[.525,.164,-.85],fill:.23,reach:.412,evening:1,night:1}
 };
 export function lightRig(scene,u){
+  const skies=openSkies(u);
   const ambient=new T.HemisphereLight();
   const sun=new T.DirectionalLight();
   sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
@@ -24,7 +26,7 @@ export function lightRig(scene,u){
   function select(name){
     const key=Object.hasOwn(tones,name)?name:'sunset';
     if(current===key)return;
-    current=key;
+    current=key;skies.use(key);
     const p=tones[key];
     ambient.color.set(p.sky);ambient.groundColor.set(p.land);ambient.intensity=p.hemi;
     sun.color.set(p.key);sun.intensity=p.power;fill.color.set(p.side);
@@ -63,5 +65,5 @@ export function lightRig(scene,u){
     u.torch.value.set(lamp.position.x,lamp.position.y,lamp.position.z,lamp.intensity);
   }
   select('sunset');
-  return {select,update,disc,get name(){return current},dispose(){sun.shadow.dispose()}};
+  return {select,update,disc,get name(){return current},dispose(){skies.dispose();sun.shadow.dispose()}};
 }

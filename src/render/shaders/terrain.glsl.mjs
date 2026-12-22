@@ -20,7 +20,7 @@ varying vec3 n;
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
-uniform sampler2D basin,grass,gravel,gravelN,scree;
+uniform sampler2D basin,grass,gravel,gravelN,scree,texas,relief,playa,roadbed;
 uniform float range,parched,evening,weather,night;
 uniform vec4 torch;
 uniform sampler2D atlas;
@@ -76,59 +76,92 @@ void main() {
   float coastal=1.-smoothstep(.04,.145,altitude);
   float north=smoothstep(2.22,3.9,-p.y);
   float outcrop=clamp(bands+smoothstep(.63,.87,soil.r+grit.b*.19)*.43+smoothstep(.7,1.,altitude)*.19,0.,1.);
-  vec3 talus=vec3(1.73,1.45,1.33)*red;
-  vec3 steppe=vec3(.84,.7,.44)+.96*(soil-vec3(.484,.37,.254));
-  vec3 sand=vec3(.745,.431,.236)+(soil-vec3(.48,.373,.25))*1.14;
-  vec3 prairie=vec3(.465,.513,.24)+vec3(.65,.69,.56)*(meadow-vec3(.446,.381,.143));
-  prairie=mix(prairie,vec3(.24,.375,.248)+meadow*.149,smoothstep(.77,1.05,humid)*.83);
-  prairie=mix(prairie,vec3(.56,.39,.21),parched*.41);
-  vec3 color=mix(steppe,sand,desert*(1.-north*.61));
-  color=mix(color,vec3(.73,.631,.395)+(dust-.44)*.66,coastal*.45);
-  color=mix(color,prairie,green*(1.-.41*bands));
-  color=mix(color,talus,outcrop*.79);
-  color+=vec3(.11,.126,.101)*smoothstep(.68,1.09,altitude);
-  color+=vec3(.335,.268,.166)*(earth-.49);
+  // Mineral colour comes from the local satellite footprint. Let dry
+  // pastures and burn scars break up the mosaic, leaving traces of live
+  // brush near the rivers. These are visual landforms, never player state.
+  vec3 image=texture2D(texas,uv).rgb;
+  vec3 detail=texture2D(relief,uv).rgb;
+  float reflectance=dot(image,vec3(.30,.56,.14));
+  float growth=smoothstep(.015,.117,image.g-image.r);
+  float alluvium=smoothstep(.03,.52,tex.g);
+  float crack=texture2D(playa,turn*p*.794+soil.rg*.016).g;
+  float scorch=smoothstep(.36,.67,earth*.56+grit.b*.44+(soil.r-.46)*.42);
+  float arid=clamp(.57*desert+.15*parched+.50*(1.-green)+.35*north,0.,1.);
+  float oasis=clamp(max(alluvium*.86,growth*.58+.12*green)*(1.-.77*parched),0.,1.);
+  vec3 talus=vec3(1.47,1.33,1.18)*red;
+  vec3 steppe=vec3(.567,.468,.345);
+  vec3 sand=vec3(.744,.524,.338);
+  vec3 coast=vec3(.633,.565,.442);
+  vec3 clay=mix(steppe,sand,arid*(1.-.48*north));
+  clay=mix(clay,coast,coastal*.52+north*.26);
+  // Warm ashes in the east, caliche and bare sandstone in the west.
+  vec3 prairie=mix(vec3(.369,.336,.227),vec3(.322,.342,.226),alluvium);
+  vec3 color=mix(clay,prairie,oasis);
+  color=mix(color,talus,outcrop*.68);
+  color+=vec3(.168,.155,.134)*(earth-.49);
+  color+=vec3(.11,.102,.092)*smoothstep(.66,.92,altitude);
   vec3 bedrock=dust-vec3(.58,.45,.307);
-  color+=bedrock*(.39+.28*closeView);
+  float deposit=(soil.r-.486)*.55+(crack-.46)*.51+(meadow.g-.396)*.216;
+  float wide=smoothstep(.31,2.7,distance(cameraPosition,w));
+  float remote=mix(.21,1.,wide);
+  color+=deposit*mix(1.05,.47,wide)+bedrock*(.225+.16*closeView);
+  color+=remote*((reflectance-.29)*vec3(.54,.52,.495)+(image-vec3(reflectance))*.42);
+  color*=1.-(.038+scorch*.18)*(1.-.48*desert);
+  // Rotate the residual slopes out of the baked basis before shading.
+  // Lighting follows the same sun as the three-dimensional settlements.
+  vec2 slopes=(detail.rg-.5)/.48;
+  vec2 grad=vec2(dot(slopes,vec2(.58,-.8146)),dot(slopes,vec2(-.8146,-.58)));
   vec2 normalDetail=texture2D(gravelN,microUV).rg-vec2(.518,.508);
-  vec3 norm=normalize(n+vec3(normalDetail.x,.0,-normalDetail.y)*(.39+.52*closeView)+
-    vec3(grit.g-.5,0.,grit.b-.5)*.46);
+  vec3 norm=normalize(normalize(n)+vec3(normalDetail.x,.0,-normalDetail.y)*(.22+.53*closeView)+
+    vec3(grad.x,-.11*length(grad),grad.y)*remote*1.12+vec3(grit.g-.5,0.,grit.b-.5)*.244);
   float light=dot(norm,sun);
-  vec3 shadow=mix(vec3(.605,.658,.774),vec3(.514,.583,.68),evening);
-  color*=shadow+max(0.,light)*vec3(.88,.72,.57);
-  color+=vec3(.048,.063,.075)*max(0.,-light);
-  color*=1.-smoothstep(.20,.76,slope)*.18;
-  // Thin etched survey contours fall away as the camera meets the road.
+  vec3 shadow=mix(vec3(.679,.715,.769),vec3(.669,.711,.778),evening);
+  color*=shadow+max(0.,light)*mix(vec3(.57,.51,.43),vec3(1.002,.751,.498),step(.12,evening));
+  color+=vec3(.027,.041,.058)*max(0.,-light);
+  color*=1.-.47*remote*(1.-detail.b);
+  color*=1.-smoothstep(.23,.83,slope)*.111;
+  // Survey lines recede into the natural contours at close range.
   float h=(w.y+.004*(grit.g-.5))*46.;
   float lines=lineAt(h,.92)*(1.-smoothstep(.36,.86,fwidth(h)));
-  color*=1.-.15*lines*smoothstep(1.4,7.,range);
-  color+=vec3(.092,.068,.042)*lineAt(h*.2,.72)*smoothstep(2.,6.,range);
+  color*=1.-.085*lines*smoothstep(1.4,7.,range);
+  color+=vec3(.052,.049,.033)*lineAt(h*.2,.72)*smoothstep(2.,6.,range);
   float idx=floor(texelFetch(districts,ivec2(borderUV*vec2(textureSize(districts,0))),0).r*127.5+.5);
   if(garden.z>=0.&&abs(garden.w-idx)<.25){
     float forest=1.-smoothstep(.48,1.,length((p-garden.xy)*vec2(1.,1.17))+.26*(earth-.5));
-    vec3 tint=mix(vec3(.53,.145,.082),vec3(.28,.5,.169),garden.z*.25);
+    vec3 tint=mix(vec3(.485,.234,.144),vec3(.306,.417,.202),garden.z*.25);
     color=mix(color,tint*(.48+.86*earth)+.16*tiny.r,forest*.81);
   }
   float river=smoothstep(.11,.87,tex.b);
   vec3 water=stream(p,time,1.);
-  color=mix(color,vec3(.18,.323,.24),smoothstep(.0,.3,tex.b)*.57);
+  color=mix(color,vec3(.212,.232,.163),smoothstep(.0,.3,tex.b)*.64);
   color=mix(color,water,river);
   float road=tex.r;
   if(road>.012){
     float fleck=texture2D(rough,p*6.8).b;
     float coarse=texture2D(rough,p*1.8).r;
     float gritline=.57*coarse+.43*fleck;
-    float chipped=road+(gritline-.5)*.029*closeView;
+    float chip=texture2D(roadbed,turn*p*4.67+vec2(.09,.43)).g-.334;
+    float seal=texture2D(roadbed,p*1.12+(grit.rg-.5)*.024).g-.334;
+    float chipped=road+(.054*(gritline-.5)+.176*chip+.119*seal)*(.72+.28*closeView);
     float tracks=smoothstep(.024,.113,chipped);
-    vec3 dirt=mix(vec3(.82,.586,.326),vec3(.385,.257,.146),smoothstep(.073,.153,chipped));
-    color=mix(color,dirt+bedrock*.7,tracks*(.27+.55*vis)*(.82+.18*closeView)*(1.-.67*smoothstep(4.,14.,range)));
-    color=mix(color,vec3(.81,.629,.395)+bedrock*.41,smoothstep(.17,.264,chipped));
-    vec3 asphalt=mix(vec3(.19,.142,.106),vec3(.212,.20,.173),closeView);
-    asphalt+=closeView*((fleck-.5)*.07+(coarse-.5)*.084)+.22*(red-.23);
-    float worn=smoothstep(.335,.416,chipped)*(1.-smoothstep(.423,.469,chipped));
-    asphalt*=1.-.24*closeView*worn;
-    color=mix(color,asphalt,smoothstep(.254,.324,chipped)*.96);
-    color=mix(color,vec3(.99,.773,.423),smoothstep(.58,.88,chipped)*(.94-.63*closeView*smoothstep(.56,.76,fleck)));
+    vec3 dirt=mix(vec3(.628,.483,.337),vec3(.31,.214,.141),smoothstep(.063,.139,chipped));
+    color=mix(color,dirt+bedrock*.62+seal*.48,tracks*(.239+.55*vis)*(.79+.21*closeView)*(1.-.64*smoothstep(4.,14.,range)));
+    float shoulder=smoothstep(.153,.252,chipped);
+    float paving=smoothstep(.256,.342,chipped);
+    color=mix(color,vec3(.676,.531,.379)+bedrock*.35+seal*.65,shoulder*.69);
+    vec3 asphalt=mix(vec3(.253,.229,.207),vec3(.278,.261,.241),closeView);
+    float patchy=texture2D(rough,p*.665).g;
+    float broken=smoothstep(.517,.786,patchy-.52*seal+.124*(coarse-.49));
+    asphalt=mix(asphalt,vec3(.419,.346,.279),broken*.9);
+    asphalt+=closeView*((fleck-.5)*.069+(coarse-.5)*.091)+.143*(red-.224)+chip*.715+seal*.832;
+    float worn=smoothstep(.333,.399,chipped)*(1.-smoothstep(.415,.47,chipped));
+    asphalt*=1.-.19*worn;
+    // Road paint wears through at the fractures. Dark fissures run across
+    // the dashes and the shoulder instead of stopping at the paint line.
+    color=mix(color,asphalt,paving*.941);
+    float paint=smoothstep(.574,.899,chipped)*(.76-.41*broken-.37*closeView*smoothstep(.556,.758,fleck));
+    color=mix(color,vec3(.868,.719,.492)+chip*.86+seal*.65,paint);
+    color*=1.-.44*(1.-smoothstep(-.097,-.039,min(seal,chip)))*shoulder;
   }
   // At boot level, the large scale albedo alone would cover a whole
   // screen with a few gravel stones. Retain the region's painted palette
@@ -143,13 +176,16 @@ void main() {
     float ash=texture2D(rough,p*6.55).b;
     float gravelLight=dot(normalize(vec3(smallNormal.x*1.53,.65,-smallNormal.y*1.53)),sun);
     float paving=smoothstep(.25,.36,road);
-    float pasture=green*(1.-smoothstep(.008,.09,road));
-    vec3 clean=mix(vec3(.512,.424,.297),vec3(.568,.371,.232),desert);
-    vec3 groundPigment=mix(mix(clean,shoots*1.34,pasture),vec3(.24,.23,.209),paving);
-    float fine=.18*(ash-.5)+.24*(gravelLight-.41)+.43*(chips.g-.24);
-    vec3 weathered=mix(color,groundPigment,.237);
-    weathered+=fine*vec3(.94,.872,.72)+.37*(beads-vec3(.53,.445,.318));
-    weathered=mix(weathered,color+fine*.35,smoothstep(.55,.95,road));
+    float pasture=oasis*(1.-smoothstep(.008,.09,road));
+    float crust=texture2D(playa,p*7.33+(beads.rb-.52)*.006).g-.461;
+    float tar=texture2D(roadbed,p*13.18).g-.331;
+    vec3 clean=mix(vec3(.538,.439,.334),vec3(.592,.409,.296),desert);
+    vec3 groundPigment=mix(mix(clean,shoots*1.27,pasture*.42),vec3(.25,.24,.222),paving);
+    float fine=.171*(ash-.5)+.179*(gravelLight-.41)+.34*(chips.g-.24);
+    fine+=mix(crust*.71,tar*.8,paving);
+    vec3 weathered=mix(color,groundPigment,.194);
+    weathered+=fine*vec3(.959,.884,.77)+(.335-.18*paving)*(beads-vec3(.53,.445,.318));
+    weathered=mix(weathered,color+fine*.46,smoothstep(.55,.95,road));
     color=mix(color,weathered,boots*(1.-river));
   }
   if(night>.01){
