@@ -1,7 +1,7 @@
 // Synthetic worst cases for typography and layout only. These states never
 // enter a live campaign or the shipped game.
 import {newGame} from '../src/sim/state.mjs';
-import {GEAR_KEYS,CUSTOMS,inventory} from '../src/sim/constants.mjs';
+import {GEAR_KEYS,CUSTOMS,NEEDS,inventory} from '../src/sim/constants.mjs';
 import {proposals} from '../src/sim/pledges.mjs';
 import {FIELD} from '../src/sim/field.mjs';
 import {fieldDesign} from '../src/sim/ideas.mjs';
@@ -24,6 +24,17 @@ function draw(s,dialog='',params={}){
   modal.classList.toggle('visible',!!dialog);
   modal.dataset.modal=dialog;
   modal.innerHTML=dialog?panel(s,u):'';
+}
+for(const tab of NEEDS)for(const origin of ['tex_bos','eden','choir']){
+  add('Motivation '+tab+' '+origin,()=>{
+    const s=newGame(2077,origin),[a,b]=bandsOf(s);
+    const crew=origin==='choir'?a:b;
+    crew.resentment=874;crew.hunger=2;crew.health=542;
+    s.weather.type=tab==='hydration'?'Drought':'Rad-storm';
+    const site=REGIONS[crew.regionId].links[0];
+    s.factions[origin].seen.push(site);s.regions[site].raid=3;
+    draw(s,'condition',{tab,band:crew.id});
+  });
 }
 for(const detail of ['auto','full','battery'])add('Graphics '+detail,()=>{
   draw(newGame(2077,'eden'),'settings',{detail});

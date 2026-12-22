@@ -3,7 +3,7 @@ import {fieldAt} from './field.mjs';
 import {log,townAt,explored} from './world.mjs';
 import {U,knows,law} from './constants.mjs';
 export const TRIGGERS={
-  river:'Reach the Brazos, Trinity, Colorado or Rio Grande',contact:'Reach another settlement or trade camp',
+  river:'Reach the Brazos, Trinity, Colorado or Rio Grande',contact:'Reach a market or meet a friendly band',
   military:'Salvage Fort Hood, Dyess or Fort Sam Houston',weather:'Survive a drought or rad-storm',
   mutants:'Fight or parley with super mutants'
 };
@@ -62,6 +62,17 @@ export function discover(s,b,region){
   if(RIVER_IDEAS.includes(r.river))trigger(s,f.id,'river',r.river+' River');
   const t=townAt(s,region);
   if((t?.owner?t.owner!==f.id:!!r.minor)||s.regions[region].wanderer)trigger(s,f.id,'contact',sites(region));
+  // Meetings away from a settlement count for both parties. A column
+  // travelling between stops has already left its last camp.
+  if(b.regionId!==region||b.order.type==='Attack')return;
+  for(const other of s.bands){
+    if(other.factionId===f.id||other.regionId!==region||!other.pop||other.order.route)continue;
+    const g=s.factions[other.factionId];
+    if(!g.alive||g.wars.includes(f.id)||f.wars.includes(g.id))continue;
+    if(Math.max(g.relations[f.id]||0,f.relations[g.id]||0)<25)continue;
+    trigger(s,f.id,'contact',sites(region)+' · '+other.name);
+    trigger(s,g.id,'contact',sites(region)+' · '+b.name);
+  }
 }
 export function researchReason(f,i){
   if(!i?.unlocked)return 'No field report yet.';

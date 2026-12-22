@@ -29,9 +29,9 @@ export function inspect(s,u){
     <div class="mood-label"><span>${b.isDominated?'Dominated':'Standard'} motivation</span><strong>${mood(b)} · ${pct(b.motivation)}</strong></div>
     ${meter(b.motivation,b.isDominated?'red segmented':'segmented')}
     ${sub('Memories & traumas')}<div class="tags memories">${b.traumas.map(t=>'<span>'+esc(t)+'</span>').join('')||'<small>No lasting memories yet.</small>'}</div>`;
-  const needs=`<div class="needs">${sub('Seven needs','<small>Weight</small>')}
-    ${NEEDS.map(k=>`<div class="need" ${hint(notes[k])}><span>${title(k)}</span>${meter(b.needs[k],b.needs[k]<450?'red':'green')}<b>${pct(b.needs[k])}</b><small class="${w[k]>=4?'bad':''}">×${w[k]}</small></div>`).join('')}
-    ${sub('Tribe policy',b.resentment?'<small class="bad">Mutiny · '+pct(b.resentment)+'%</small>':'<small>Stable</small>')}
+  const needs=`<div class="needs">${sub('Seven needs','<small>Select for details</small>')}
+    ${NEEDS.map(k=>`<button type="button" class="need" data-do="need:${k}" ${hint(notes[k]+' Select to see how motivation changes.')}><span>${title(k)}</span>${meter(b.needs[k],b.needs[k]<450?'red':'green')}<b>${pct(b.needs[k])}</b><small class="${w[k]>=4?'bad':''}">×${w[k]}</small>${icon('next')}</button>`).join('')}
+    ${sub('Tribe policy',b.resentment?'<small class="bad">Resentment · '+pct(b.resentment)+'%</small>':'<small>Stable</small>')}
     <div class="button-row dense">
       ${command(s,{type:'Seat',bandId:b.id},f.council===b.id?'Seated':'Seat','scales','','Grant the council seat to improve standing.')}
       ${command(s,{type:'Gift',bandId:b.id},'Gift · 10','bottle-cap','','Spend 10 caps on '+gift.name+'. Standing target +'+pct(gift.standing)+' · Loyalty +'+pct(gift.loyalty)+'. Lowers resentment.')}

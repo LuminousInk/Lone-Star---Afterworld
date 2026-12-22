@@ -274,6 +274,8 @@ function act(id,initial=''){
     const next=id.slice(5);u.tray=u.tray===next?'':next;setSpeed(0);render();return;
   }
   if(['focusBand','locate','home','overview','day','photo'].includes(id)||id.startsWith('loc:'))u.tray='';
+  if(id.startsWith('need:')){open('condition',true,id.slice(5));return}
+  if(id.startsWith('advice:')){u.region=chosen(s,u).regionId;open(id.slice(7),true);return}
   if(id==='model'||id==='council'){open(id,true);return}
   if(id==='fieldHere'){u.region=chosen(s,u).regionId;open('field',true);return}
   if(id.startsWith('rotateSite:')){shed?.turn(id.endsWith('left')?.48:-.48);return}

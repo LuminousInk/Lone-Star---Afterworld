@@ -74,11 +74,35 @@ export function luxury(b){
   if(/Attis|Raider/.test(norm))return {name:'a place of honor at the council',standing:220,loyalty:40};
   return standard;
 }
+// Fighting one road away changes priorities only after that road has
+// been surveyed. Never use a hidden raid as an early-warning sensor.
+export function reportedRaid(s,b){
+  const id=b.regionId;
+  if(s.regions[id].raid)return id;
+  const f=s.factions[b.factionId];
+  let site=null;
+  for(const neighbor of REGIONS[id].links){
+    const days=s.regions[neighbor].raid;
+    if(days&&(!site||days>s.regions[site].raid)&&f.seen.includes(neighbor))site=neighbor;
+  }
+  return site;
+}
 export function needWeights(s,b) {
-  const r=s.regions[b.regionId];
   return {nutrition:b.hunger?5:2,hydration:s.weather.type==='Drought'?4:2,shelter:s.weather.type==='Rad-storm'?5:1,
-    trust:b.isDominated?4:2,standing:1,security:(b.inCombat||r.raid||s.dominion.active&&!s.dominion.tribute)?2:1,
+    trust:b.isDominated?4:2,standing:1,security:(b.inCombat||s.dominion.active&&!s.dominion.tribute||reportedRaid(s,b))?2:1,
     medicine:b.health<600?4:1};
+}
+// Used by the daily simulation and the breakdown in the band inspector.
+// Values are signed tenths. The display must round in the same direction.
+export function motivationTerms(b,weights){
+  let score=0,total=0;
+  for(const key of NEEDS){score+=weights[key]*b.needs[key];total+=weights[key]}
+  const mean=div(score,total),health=div(b.health-800,4),trust=div(b.needs.trust-600,3),loyalty=div(b.loyalty,3);
+  const target=clamp(mean+health+trust+loyalty);
+  return {total,mean,health,trust,loyalty,target,step:approach(b.motivation,target,30)-b.motivation};
+}
+export function revoltChance(resentment){
+  return resentment>=1000?100:resentment>=700?7:0;
 }
 export function demand(f,b){
   return {rations:Math.max(2,div((b.pop+1)*(law(f,'seize')?80:100),200)),
@@ -144,18 +168,15 @@ export function sustain(s,b) {
   }
   b.health=clamp(b.health-harm+(harm?Math.max(0,heal-20):heal));
   if(!b.health||b.pop<10){log(s,f.id,b.name+' could no longer survive as a band.','danger',loc);b.pop=0;return}
-  const weights=needWeights(s,b);
-  let score=0,w=0;
-  for(const k of NEEDS){score+=weights[k]*needs[k];w+=weights[k]}
-  const target=clamp(div(score,w)+div(b.health-800,4)+div(needs.trust-600,3)+div(b.loyalty,3));
-  b.motivation=approach(b.motivation,target,30);
+  b.motivation+=motivationTerms(b,needWeights(s,b)).step;
   if(b.isDominated){
     b.resentment+=needs.trust<340?14:6;
     if(b.motivation<500)b.resentment+=12;
     if(law(f,'warlord'))b.resentment+=6;
   }else if(b.motivation<250||needs.trust<100)b.resentment+=25;
   else b.resentment=Math.max(0,b.resentment-14);
-  if(b.resentment>=1000||(b.resentment>=700&&roll(s,'events',100)<7)){revolt(s,b,t);return}
+  const chance=revoltChance(b.resentment);
+  if(chance===100||(chance&&roll(s,'events',100)<chance)){revolt(s,b,t);return}
   if(b.resentment>=520&&b.resentment<550)log(s,f.id,b.name+' is close to armed revolt.','danger',loc);
   b.loyalty=approach(b.loyalty,0,1); b.privilege=approach(b.privilege,0,3);
   b.inCombat=Math.max(0,b.inCombat-1);b.rest=Math.max(0,b.rest-1);
