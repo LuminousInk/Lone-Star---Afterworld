@@ -25,10 +25,15 @@ const draw=(ms,capture=false)=>page.evaluate(([d,c])=>window.captureStep(d,c),[m
 async function mark(name){
   const data=await page.evaluate(()=>{
     const api=__OWB_3D__,s=api.state(),r=api.stats(),b=s.bands.find(i=>i.id===api.ui().band);
-    return {day:s.day,state:api.hash(),order:b.order.type,where:b.regionId,gl:r.glError,models:r.models,
+    return {centre:api.unitScreen(b.id),day:s.day,state:api.hash(),order:b.order.type,where:b.regionId,gl:r.glError,models:r.models,
       shaders:r.programsOK,view:r.camera,webgl2:r.webgl2};
   });
   assert.ok(data.shaders&&data.webgl2&&data.gl===0);
+  if(shot==='road'){
+    assert.ok(data.centre.visible&&Math.abs(data.centre.x-width/2)<width*.04&&Math.abs(data.centre.y-height/2)<height*.05,
+      'Camera lost contact with the traveller at '+name+' '+JSON.stringify(data.centre));
+    if(name==='End')assert.ok(data.models.details.find(b=>b.id==='tex_bos-1')?.fine,'Lost the close view at Waco');
+  }
   report.events.push({name,frame:report.frames,...data});
   console.log(name,report.frames,'day',data.day,data.order,data.where,data.state);
 }

@@ -355,3 +355,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The old five-campaign assertion correctly flagged a change to the title screen. Test the exact six featured IDs, play through each briefing including Eden, and open the field report through Intel in the compact HUD.
 - Both offline and WebGL2 contracts passed in Chrome for Testing from file URLs. The full catalogue still has 39 starts.
+
+## Field camera · R11b · arriving in Waco
+
+- In close view, tracking stays with the selected band as its last leg finishes. Hold the arrival position through the turn and let an escort fade as it crosses the sight line. A strategic view can still recenter on the destination.
+- Three approach tests passed. Captured all 95 frames of the 768 × 432 road shot. On departure, arrival and finish the target stayed at (384, 216), GL returned 0, and the arrival and finish hashes matched at 4a786b4bd0b8631a. The whole MP4 decoded successfully.

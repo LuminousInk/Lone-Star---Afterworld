@@ -1,7 +1,8 @@
 import * as T from '../../vendor/three.module.min.js';
 import {survivor} from './figures/survivor.mjs';
 import {equipmentStyle} from './figures/kit.mjs';
-import {fieldScale} from './approach.mjs';
+import {fieldScale,chest,escortVisibility} from './approach.mjs';
+import {equipmentFinish} from './figures/finish.mjs';
 import {ground,onLand} from './geo.mjs';
 const {cos,sin}=Math;
 
@@ -33,33 +34,43 @@ function party(member,index){
   kit.medic=!!member.gear.medStims&&index===1;
   return kit;
 }
-export function supportTeam(member,material){
+export function supportTeam(member){
   const root=new T.Group(),count=member.pop>=16?2:member.pop>=5?1:0;
-  const actors=[];
+  const actors=[],sight=new T.Vector3();
   for(let i=0;i<count;i++){
     const style=party(member,i);
-    const actor=survivor(member,material,false,true,style);
-    root.add(actor);actors.push(actor);
+    const finish=equipmentFinish();
+    finish.alphaHash=true;
+    const actor=survivor(member,finish,false,true,style);
+    root.add(actor);actors.push({actor,finish,emblem:actor.getObjectByName('Faction emblem')});
   }
   root.name='Band escort';
-  root.userData.pose=(g,distance,t)=>{
+  root.userData.pose=(g,distance,t,camera)=>{
     const d=g.userData;
     const s=fieldScale(distance);
-    for(const [i,o] of actors.entries()){
-      const heading=d.moving?g.rotation.y:d.angle;
-      const a=heading-g.rotation.y;
+    const point=chest(distance);
+    sight.subVectors(camera.position,g.position);sight.y-=point;sight.normalize();
+    for(const [i,{actor:o,finish,emblem}] of actors.entries()){
+      const w=d.walk,delta=d.angle-g.rotation.y;
+      const a=(1-w)*Math.atan2(sin(delta),cos(delta)),heading=g.rotation.y+a;
       // A staggered column opens into a shallow wedge on the road.
-      const x=d.moving?(i?.022:-.055):(i?.045:-.043);
-      const z=d.moving?(i?-.057:-.008):(i?-.042:-.031);
+      const x=T.MathUtils.lerp(i?.045:-.043,i?.022:-.055,w);
+      const z=T.MathUtils.lerp(i?-.042:-.031,i?-.057:-.008,w);
       const px=x*cos(heading)+z*sin(heading),pz=z*cos(heading)-x*sin(heading);
       const wx=g.position.x+px,wz=g.position.z+pz;
       o.visible=onLand(wx,wz);
       if(!o.visible)continue;
       const y=ground(wx,wz)-g.position.y+.00008;
+      // Fade only a foreground companion that would block the view of
+      // the active band. Positions and strides stay fixed in the world.
+      finish.opacity=escortVisibility(sight,px,y+(i?.085:.091)*s-point,pz);
+      if(emblem)emblem.visible=finish.opacity>.63;
+      o.visible=finish.opacity>.015;
+      if(!o.visible)continue;
       o.position.set(x*cos(a)+z*sin(a),y,z*cos(a)-x*sin(a));
       o.scale.setScalar((i?.000893:.000961)*s);
-      o.rotation.y=a+(d.moving?0:(i?.53:-.78));
-      o.userData.pose(t+(i?.623:.151),+d.moving);
+      o.rotation.y=a+(1-w)*(i?.53:-.78);
+      o.userData.pose(t+(i?.623:.151),w);
     }
   };
   return root;

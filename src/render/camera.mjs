@@ -22,7 +22,17 @@ export function tabletop(canvas,terrain,handlers){
   }
   function clamp(){
     dest.x=T.MathUtils.clamp(dest.x,-5.68,5.68);dest.z=T.MathUtils.clamp(dest.z,-5.55,5.55);
-    if(tracking&&!tracking.parent)tracking=tracking.userData.band?handlers.track(tracking.userData.band):null;
+    if(tracking&&!tracking.parent){
+      // A convoy replaces the walking group while it is loaded. Keep the
+      // same band centred through either change of model and subject size.
+      const previous=tracking;
+      tracking=previous.userData.band?handlers.track(previous.userData.band):null;
+      if(tracking&&!!tracking.userData.axles!==!!previous.userData.axles){
+        const ratio=zoom/cameraRange(previous,camera.aspect);
+        zoom=cameraRange(tracking,camera.aspect)*T.MathUtils.clamp(ratio,.9,2);
+        tilt=tracking.userData.axles?9.2:4.2;
+      }
+    }
     zoom=T.MathUtils.clamp(zoom,tracking?.userData.axles?.4:.064,Math.max(23,chartDistance()));
     if(tracking){
       dest.copy(tracking.position);dest.y+=tracking.userData.axles?.087:chest(zoom);
@@ -215,5 +225,6 @@ export function tabletop(canvas,terrain,handlers){
   addEventListener('keyup',e=>held.delete(e.code));
   addEventListener('blur',()=>held.clear());
   resize();overview(true);
-  return {camera,update,screen,resize,interacting,moving,center,follow,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
+  function following(id){return !!id&&tracking?.userData.band===id}
+  return {camera,update,screen,resize,interacting,moving,center,follow,following,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
 }

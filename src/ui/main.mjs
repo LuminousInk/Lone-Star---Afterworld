@@ -173,7 +173,10 @@ function selectBand(id,focus=true){
   const b=bandById(s,id);
   if(!b||b.factionId!==s.player)return;
   u.band=id;u.region=b.regionId;
-  if(focus)scene.cam.center(b.regionId,Math.min(scene.cam.distance,5.35));
+  if(focus){
+    if(scene.cam.distance<1.15)scene.focusBand(id);
+    else scene.cam.center(b.regionId,Math.min(scene.cam.distance,5.35));
+  }
 }
 function oneDay(){
   if(!s||s.crisis||s.result)return false;
@@ -193,7 +196,9 @@ function oneDay(){
       if(u.pauseOrder)stop=true;
       if(u.band===id){
         u.region=band.regionId;
-        if(loc!==band.regionId)scene.cam.center(u.region,Math.min(scene.cam.distance,6.3));
+        if(loc!==band.regionId&&!u.photo&&!scene.cam.following(id)){
+          scene.cam.center(u.region,Math.max(1.3,Math.min(scene.cam.distance,6.3)));
+        }
       }
     }
   }

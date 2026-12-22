@@ -142,7 +142,12 @@ export function makeEntities(scene,environment){
             paths.push([path[j-1],path[j],o.type==='Attack'?0xff5941:truck?0x85ffe0:0xffda77,true]);
           }
         }
-      }else obj.rotation.y=i%2?-.53:.31;
+      }else{
+        const resting=i%2?-.53:.31;
+        if(obj.userData.moving&&!truck&&!justLoaded)obj.userData.arrival={yaw:obj.rotation.y,resting,elapsed:0};
+        if(!obj.userData.arrival)obj.rotation.y=resting;
+      }
+      if(moving||justLoaded)delete obj.userData.arrival;
       obj.userData.angle=moving?obj.rotation.y+.61:
         Math.atan2(px-start.x,pz-start.z)+(i%2?-.36:.37);
       obj.userData.slot=i;
@@ -173,7 +178,19 @@ export function makeEntities(scene,environment){
       g.position.lerp(d.dest,1-Math.exp(-dt*rate));
       const {x,z}=g.position;
       if(d.axles)d.clearance=suspend(g,ground,x-x0,z-z0);
-      else g.position.y=ground(x,z)+.00009+.00291*T.MathUtils.smoothstep(distance,.37,1.17);
+      else{
+        g.position.y=ground(x,z)+.00009+.00291*T.MathUtils.smoothstep(distance,.37,1.17);
+        d.walk=+d.moving;
+        if(d.arrival){
+          const a=d.arrival;
+          a.elapsed+=dt;
+          const stand=T.MathUtils.smoothstep(a.elapsed,.44,.98);
+          const diff=a.resting-a.yaw;
+          g.rotation.y=a.yaw+Math.atan2(Math.sin(diff),Math.cos(diff))*stand;
+          d.walk=1-stand;
+          if(stand===1)delete d.arrival;
+        }
+      }
     }
   }
   function update(dt,distance,camera){
@@ -200,8 +217,8 @@ export function makeEntities(scene,environment){
             d.detail=survivor(member,portraitMaterial,fine,true,style);d.fine=fine;g.add(d.detail);
           }
           d.detail.scale.setScalar(.00102*size);d.detail.position.y=heel;
-          d.detail.userData.pose(now,+d.moving);
-          orient(d.detail,distance,d.angle,d.moving);
+          d.detail.userData.pose(now,d.walk);
+          orient(d.detail,distance,d.angle,d.walk);
         }else if(d.detail&&range>3.6){
           remove(d.detail);d.detail=null;
         }
@@ -210,7 +227,7 @@ export function makeEntities(scene,environment){
           const key=[d.detail.userData.style.key,member.pop,...Object.values(member.gear)].join('/');
           if(d.team?.userData.key!==key){
             if(d.team)remove(d.team);
-            d.team=supportTeam(member,portraitMaterial);d.team.userData.key=key;g.add(d.team);
+            d.team=supportTeam(member);d.team.userData.key=key;g.add(d.team);
           }
           d.team.visible=true;
         }else if(d.team){
@@ -221,12 +238,12 @@ export function makeEntities(scene,environment){
         if(!close){
           d.pawn.scale.setScalar(.00102*size);d.pawn.position.y=heel;
           d.pawn.rotation.y=-(d.pawn.userData.forwardYaw||0);
-          d.pawn.userData.pose(now,+d.moving);
+          d.pawn.userData.pose(now,d.walk);
         }
         d.level=chest(distance);
         d.radius=.112*size;
       }
-      if(g.userData.team?.visible)g.userData.team.userData.pose(g,distance,now);
+      if(g.userData.team?.visible)g.userData.team.userData.pose(g,distance,now,camera);
       for(const m of g.children)if(m.userData.flagTime)m.userData.flagTime.value=now;else if(m.userData.rotor)m.rotation.z=-now*.87;else if(m.userData.beacon){
         m.material.color.setRGB(2,.19+.65*Math.max(0,Math.sin(now*4)),.025);
         m.scale.setScalar(.0055+Math.max(0,Math.sin(now*4))*.009);
