@@ -86,7 +86,7 @@ export function makeEntities(scene,time){
       const ours=b.factionId===s.player;
       if(!ours&&(!explored(f,b.regionId)||b.order.route?.length&&!explored(f,b.order.route[0])))continue;
       const o=b.order,moving=!!o.route?.length,truck=o.type==='Convoy'||o.type==='Migrate';
-      const obj=set('band-'+b.id,truck?'truck':'band',()=>squad(b.factionId,truck,b.id.endsWith('2')));
+      const obj=set('band-'+b.id,truck?'truck':'band',()=>squad(b.factionId,truck,b.id.endsWith('2'),b.id==='feast-1'));
       obj.userData.survivor=!truck?b:null;
       const i=counts[b.regionId]||0;counts[b.regionId]=i+1;
       const to=worldPoint(b.regionId),start=to.clone();

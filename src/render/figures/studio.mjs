@@ -54,10 +54,12 @@ export function portraitStudio(){
         const ratio=renderer.getPixelRatio();
         if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))renderer.setSize(w,h,false);
         camera.aspect=w/h;camera.updateProjectionMatrix();
-        const hero=zoom===0;
-        const dist=hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,168/camera.aspect):Math.max(111,101/camera.aspect);
-        const target=hero?86:zoom===1?134:162;
-        camera.position.set(0,target+dist*Math.sin(tilt),dist*Math.cos(tilt));camera.lookAt(0,target,0);
+        const hero=zoom===0,bird=figure.userData.style.bird;
+        const dist=bird?(hero?Math.max(481,404/camera.aspect):zoom===1?Math.max(252,206/camera.aspect):Math.max(136,112/camera.aspect)):
+          hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,168/camera.aspect):Math.max(111,101/camera.aspect);
+        const target=bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
+        const forward=bird?[-4,20,34][zoom]:0,x=forward*Math.sin(rotation),z=forward*Math.cos(rotation);
+        camera.position.set(x,target+dist*Math.sin(tilt),z+dist*Math.cos(tilt));camera.lookAt(x,target,z);
         figure.rotation.y=rotation;
         figure.userData.pose(minimal.matches||software?0:now/1000);
         renderer.render(scene,camera);frames++;prev=now;

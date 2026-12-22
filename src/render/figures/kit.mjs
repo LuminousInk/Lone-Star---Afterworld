@@ -14,7 +14,7 @@ export const iron=0x3b4240,steel=0x7b8380,edge=0xb7ac90,brass=0xc0904e,copperTon
   oxide=0xa33121,amber=0xffb130,ruby=0xff4118,trim=0xeee0be;
 export function equipmentStyle(b){
   const id=portraitIndex(b),g=b.gear,faction=b.factionId;
-  const bird=faction==='feast'&&b.id.endsWith('-1');
+  const bird=b.id==='feast-1';
   const name=bird?'Mutated flock':faction==='eden'?(id===3?'Vault watch':'Vault medic'):leadFinish[id];
   const mutant=[6,8].includes(id)||id===7&&['austin','shale','crusher'].includes(faction);
   const night=id===7;

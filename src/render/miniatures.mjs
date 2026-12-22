@@ -281,7 +281,7 @@ export function ruin(id){
   for(let i=0;i<22;i++)k.add(stone,i%2?plate:brick,rand()*.24-.12,.012,rand()*.18-.078,.025,.02,.026);
   return k.finish();
 }
-export function squad(faction,convoy,variant){
+export function squad(faction,convoy,variant,bird=false){
   const k=new Kit(),color=ORIGINS[faction]?.color||'#f5bc46',mutant=isMutant(faction);
   if(convoy){
     k.block(iron,0,.03,0,.091,.03,.187);
@@ -308,7 +308,20 @@ export function squad(faction,convoy,variant){
     flag(k,-.068,-.045,.222,faction,.065);
   }
   const g=k.finish();
-  if(!convoy){
+  if(!convoy&&bird){
+    const body=new Kit();
+    for(let i=-6;i<=6;i++){
+      const a=i*.205,dx=Math.sin(a),dy=Math.cos(a);
+      body.add(ball,0x8d5e3c,.04*dx,.106+.04*dy,-.036,.012,.05,.007,[-.35,0,-a]);
+      body.add(ball,0xf6d592,.082*dx,.106+.082*dy,-.05,.01,.011,.006);
+    }
+    for(const i of [-1,1])body.beam(rust,[i*.012,.035,0],[i*.012,.105,0],.008);
+    body.add(ball,0x53453c,0,.117,.004,.038,.042,.047);
+    body.cylinder(0xb72c25,0,.158,.029,.012,.056);
+    body.add(ball,0xc1c3ac,0,.188,.029,.015,.015,.017);
+    body.add(cone,color,0,.188,.05,.008,.021,.008,[Math.PI/2,0,0]);
+    g.userData.pawn=body.finish();g.add(g.userData.pawn);
+  }else if(!convoy){
     const body=new Kit(),suit=mutant?0x7a864f:variant?0x967453:0x78807c;
     for(const j of [-1,1]){
       const x=j*.016;
