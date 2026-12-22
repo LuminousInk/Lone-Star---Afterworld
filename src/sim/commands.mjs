@@ -4,6 +4,7 @@ import {NODES,HOSTILES,REGION_IDS,sites,isMutant} from './canon_texas.mjs';
 import {U,div,law,knows,clamp,GEAR,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
 import {log,free,createBand,bandById,bandsOf,townAt,capital,explored,pathTo,isEnemy,declareWar,assetsAt} from './world.mjs';
 import {dispatch} from './orders.mjs';
+import {validLook} from './appearances.mjs';
 import {legalOpinion,adopt,pride,openingNeeds,luxury} from './bands.mjs';
 import {crisisReason,resolveCrisis} from './crises.mjs';
 import {price,goodsMove} from './economy.mjs';
@@ -54,6 +55,7 @@ export function explain(s,c,id=s.player){
   const b=bandById(s,c.bandId);
   if(!b||b.factionId!==id)return 'Select one of your bands.';
   const r=b.regionId,a=s.regions[r],t=townAt(s,r),stock=assetsAt(s,r,id);
+  if(c.type==='SetLook')return c.look===''||validLook(c.look)?'':'Unknown band model.';
   if(c.type==='Custom')return b.offers.includes(c.custom)?'':'Earn 100 Pride and select an offered Custom.';
   if(c.type==='Coerce')return '';
   if(c.type==='Seat')return f.council===b.id?'Already represents the council.':'';
@@ -157,6 +159,10 @@ export function issue(s,c,id=s.player){
       t.queue={item:c.item,daysLeft:Math.max(1,v.days-(t.buildings.includes('workshop')?1:0)-(f.legacy==='lines'?1:0))};
       log(s,id,sites(t.regionId)+' began '+v.name+'.','industry',t.regionId);break;
     }
+    case 'SetLook':
+      if(c.look)b.look=c.look;
+      else delete b.look;
+      break;
     case 'Custom':adopt(s,b,c.custom);break;
     case 'Coerce':
       b.isDominated=!b.isDominated;b.needs.trust=clamp(b.needs.trust+(b.isDominated?-130:60));

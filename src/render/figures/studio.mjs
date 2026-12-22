@@ -54,11 +54,13 @@ export function portraitStudio(){
         const ratio=renderer.getPixelRatio();
         if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))renderer.setSize(w,h,false);
         camera.aspect=w/h;camera.updateProjectionMatrix();
-        const hero=zoom===0,bird=figure.userData.style.bird;
-        const dist=bird?(hero?Math.max(481,404/camera.aspect):zoom===1?Math.max(252,206/camera.aspect):Math.max(136,112/camera.aspect)):
+        const hero=zoom===0,{bird,look}=figure.userData.style;
+        const dist=look?(hero?Math.max(look==='oracle'?516:474,(look==='rose'?306:327)/camera.aspect):
+          zoom===1?Math.max(271,201/camera.aspect):Math.max(126,114/camera.aspect)):bird?(hero?Math.max(481,404/camera.aspect):zoom===1?Math.max(252,206/camera.aspect):Math.max(136,112/camera.aspect)):
           hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,168/camera.aspect):Math.max(111,101/camera.aspect);
-        const target=bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
-        const forward=bird?[-4,20,34][zoom]:0,x=forward*Math.sin(rotation),z=forward*Math.cos(rotation);
+        const target=look?(hero?(look==='oracle'?102:91):zoom===1?135:166):bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
+        const forward=bird?[-4,20,34][zoom]:0;
+        const x=look==='rose'&&hero?-10:forward*Math.sin(rotation),z=forward*Math.cos(rotation);
         camera.position.set(x,target+dist*Math.sin(tilt),z+dist*Math.cos(tilt));camera.lookAt(x,target,z);
         figure.rotation.y=rotation;
         figure.userData.pose(minimal.matches||software?0:now/1000);
@@ -72,7 +74,10 @@ export function portraitStudio(){
     dirty=1;
     if(visible&&!frameId)frameId=requestAnimationFrame(draw);
   }
-  const reset=()=>{rotation=-.42;tilt=.065;zoom=0};
+  const reset=()=>{
+    const look=figure?.userData.style.look;
+    rotation=look==='rose'?0:look==='mohawk'?.26:look==='halo'?.11:-.42;tilt=look==='rose'?0:.065;zoom=0;
+  };
   const observer=new ResizeObserver(redraw);
   canvas.addEventListener('pointerdown',e=>{
     e.stopPropagation();canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,rotation,tilt};
@@ -99,12 +104,15 @@ export function portraitStudio(){
     if(command){e.preventDefault();e.stopPropagation();control(command)}
   });
   function attach(el,b){
-    if(!visible)reset();
+    const appearing=!visible;
     visible=true;stage=el;
     const style=equipmentStyle(b);
     if(figure?.userData.style.key!==style.key){
+      const prev=figure?.userData.style.look;
       clean();figure=survivor(b,mat);scene.add(figure);
+      if(style.look!==prev)reset();
     }
+    if(appearing)reset();
     el.append(canvas);observer.disconnect();observer.observe(el);redraw();
   }
   function hide(){

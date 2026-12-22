@@ -4,6 +4,7 @@ import {tick} from '../sim/tick.mjs';
 import {issue,explain} from '../sim/commands.mjs';
 import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
 import {reports} from './reports.mjs';
+import {wardrobe} from './wardrobe.mjs';
 import {portraitStudio} from '../render/figures/studio.mjs';
 import {capital,bandsOf,bandById,explored,frontier,free} from '../sim/world.mjs';
 import {createScene} from '../render/scene.mjs';
@@ -220,6 +221,22 @@ function change(field,v){
 }
 function act(id){
   if(!id)return;
+  if(id==='outfits'){
+    const b=s&&chosen(s,u);
+    setSpeed(0);studio?.hide();hideTip();
+    let changed=false;
+    wardrobe({start:b?.look||'rose',band:b?.name||'',
+      apply:b&&!s.result?look=>{
+        const result=execute({type:'SetLook',bandId:b.id,look});
+        if(result.ok){changed=true;toast(b.name+(look?' · Model assigned.':' · Standard kit restored.'))}
+      }:undefined,
+      leave(){
+        if(!changed&&b)render();
+        document.querySelector((b?'#overlay':'#main')+' [data-do="outfits"]')?.focus({preventScroll:true});
+      }
+    });
+    return;
+  }
   if(id==='begin'){
     if(started)return;
     started=true;

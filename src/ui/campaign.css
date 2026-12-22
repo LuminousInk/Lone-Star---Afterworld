@@ -130,3 +130,12 @@
  .sector:has(.orders>.btn:nth-of-type(4)) .region-info{padding-top:10px;padding-bottom:9px}
  .sector:has(.orders>.btn:nth-of-type(4)) .details{margin-top:8px;padding-top:6px}
 }
+.utility .browse-models{padding-inline:14px;color:#ffeec9;background:#101713de;border-color:#fbd69780;min-height:35px}
+.utility .browse-models:hover{background:#272820;color:var(--accent);border-color:var(--accent)}
+.figure-card .figure-actions{display:flex;border-top:1px solid var(--rule)}
+.figure-actions .btn{flex:1;border:0;background:#0008;color:var(--lit);min-height:39px;padding:4px 5px;font-size:14px}
+.figure-actions .btn+.btn{border-left:1px solid var(--rule);color:var(--accent)}
+.figure-actions .btn:hover{background:var(--rule);color:var(--strong)}
+@media(max-width:760px){
+ .utility .browse-models{padding-inline:9px;font-size:14px}
+}

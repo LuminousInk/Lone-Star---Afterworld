@@ -1,3 +1,4 @@
+import {looks,validLook} from '../../sim/appearances.mjs';
 import {FACTIONS,ORIGINS} from '../../sim/canon_texas.mjs';
 
 const variants={watch:3,patrol:3,independent:2,carers:5,trade:2,riders:3,scouts:7,scholars:1,
@@ -67,5 +68,9 @@ export function equipmentStyle(b){
   kit.cover=b.id.includes('-new-')?null:covers[faction]?.[+reverse]??null;
   kit.ribbons=bird?[]:b.customs.map(c=>({id:c.id,level:c.level}));
   kit.key=[faction,id,kit.cover,+reverse,+gear,+armed,+laser,+kit.powered,+kit.loaded,+kit.medic,+kit.boots,...kit.ribbons.map(c=>c.id+c.level)].join('/');
+  if(validLook(b.look)){
+    kit.look=b.look;kit.name=looks[b.look];kit.bird=false;
+    kit.key+='@'+b.look;
+  }
   return kit;
 }

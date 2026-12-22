@@ -134,3 +134,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Paused the town scenery work to prioritize the five supplied character drawings. All five use posed 3D geometry. Rose has a 22-joint rig, an orthographic reference camera, ink and metal finishes, three fingers on each hand and two animation cycles. The rear surfaces and unseen feet are interpretations. No source image is embedded in the viewer.
 - Verified 1,020 samples across five figures, two detail levels and two cycles. All five GLBs passed the Khronos validator without issues and the Blender 4.3 and 5.3 checks. Switching clips and returning to the same frame restored every measured joint position and bound.
 - The 1,236,555-byte optional viewer passed 13 clean-directory Chromium captures across desktop, portrait and landscape with zero network requests, warnings, errors or control overflows. [Model guide and evidence](MODELS.md). No change to the released HTML yet.
+
+## Frontier expansion · R4b · assign a model to a band
+
+- Added **3D models** at the title and **Models** in the band inspector. The chosen appearance follows its band through a save and back into the world. Standard equipment models still respond to the physical ledger. Load validation rejects unknown appearances.
+- All 78 tests passed. The [isolated campaign run](artifacts/frontier/crew-campaign.json) at 1366 × 768 passed the title, selection, assignment, inspection and follow checks without errors or cropped controls. Reload restored the exact assigned hash. Returning to the standard kit restored the exact starting hash.
+- The new source builds via npm run build. The release in dist remains the prior P7 file until the expanded campaign clears the final release tests. Next steps are town detail, the close camera, band operations and full revalidation.

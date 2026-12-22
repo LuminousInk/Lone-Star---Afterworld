@@ -1,3 +1,4 @@
+import {validLook} from './appearances.mjs';
 // Portable campaigns contain data only. A valid checksum catches accidents,
 // but it is not proof that the embedded data fits this version of the game.
 import {FACTIONS,REGION_IDS,REGIONS,NODES,liveFactions,isMarketSite,VISITORS} from './canon_texas.mjs';
@@ -70,7 +71,7 @@ export function validate(s){
     REGION_IDS.length)&&unique(s.towns.map(t=>t.regionId)),'settlements');
   expect(list(s.bands,b=>region(b.regionId)&&faction(b.factionId)&&label(b.name)&&
     new RegExp('^'+b.factionId+'-(?:1|2|new-[0-9]+)$').test(b.id)&&
-    label(b.prominentLeader.name)&&label(b.prominentLeader.trait)&&
+    (b.look===undefined||validLook(b.look))&&label(b.prominentLeader.name)&&label(b.prominentLeader.trait)&&
     b.coreNorms.length===2&&list(b.coreNorms,k=>Object.hasOwn(PREFERENCES,k))&&
     list(b.traumas,label)&&list(b.offers,custom,3)&&unique(b.offers)&&(!b.offers.length||b.offers.length===3&&b.pride===1000)&&
     list(b.customs,c=>custom(c.id)&&integer(c.level,1,3),7)&&unique(b.customs.map(c=>c.id))&&

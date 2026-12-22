@@ -1,3 +1,4 @@
+import {makeLook} from './atelier/index.mjs';
 import {decorations} from './insignia.mjs';
 import {flock} from './flock.mjs';
 import * as T from '../../../vendor/three.module.min.js';
@@ -10,6 +11,7 @@ import {portrait as buildHead} from './face.mjs';
 
 export function survivor(b,mat,fine=true){
   const kit=equipmentStyle(b);
+  if(kit.look)return makeLook(kit.look,mat,fine,kit);
   if(kit.bird)return flock(kit,mat,fine);
   const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine);
   lowerBody(legs,kit);torso(chest,kit);arms(chest,kit);

@@ -41,7 +41,7 @@ export function inspect(s,u){
     '<div class="tags customs">'+(b.customs.length?b.customs.map(c=>'<span '+hint(CUSTOMS[c.id].effect+' per level')+'>'+CUSTOMS[c.id].name+' '+pips(c.level)+'</span>').join(''):'<small>Earn 100 Pride by exploring, salvaging, trading or defending a crossing.</small>')+'</div>';
   return shell('Band inspector','Survivor bands &nbsp; / &nbsp; '+sites(b.regionId),'three-friends',
     `<div class="inspector split">
-    <div class="figure-card"><div class="figure-stage"></div>${btn('model','Inspect miniature','expand','tiny')}</div>
+    <div class="figure-card"><div class="figure-stage"></div><div class="figure-actions">${btn('model','Inspect','expand','tiny')}${btn('outfits','Models','three-friends','tiny')}</div></div>
     <div>${identity}</div>${needs}</div>
     <div class="custom-wrap">${sub(b.offers.length?'Choose a Custom · 100 Pride':'Customs',btn('equipment','Equipment','rifle','link'))}${customs}</div>`,
     'big inspect-panel',focusBand(s,u));
@@ -67,8 +67,8 @@ export function model(s,u){
         <p>${b.pop} survivors · ${esc(status(b))}</p>
         ${sub('Band equipment','<small>Strength '+power(s,b)+'</small>')}
         ${gear}
-        <p class="figure-guide">${missing.length?'<span class="bad">Out of '+missing.join(' and ')+'. Each shortage cuts strength by 45%.</span>':style.ribbons.length?'Drag to turn. Each ribbon is a Custom. Brass marks show the level earned.':'Drag to turn the miniature and scroll for a closer look. Field kit reflects what the band carries.'}</p>
-        <div class="button-row">${btn('focusBand','Follow','target')}${btn('equipment','Equipment','rifle','primary')}</div>
+        <p class="figure-guide">${missing.length?'<span class="bad">Out of '+missing.join(' and ')+'. Each shortage cuts strength by 45%.</span>':style.look?'Custom appearance. The band uses the gear listed here.':style.ribbons.length?'Drag to turn. Each ribbon is a Custom. Brass marks show the level earned.':'Drag to turn the miniature and scroll for a closer look. Field kit reflects what the band carries.'}</p>
+        <div class="button-row">${btn('outfits','Models','three-friends')}${btn('focusBand','Follow','target')}${btn('equipment','Equipment','rifle','primary')}</div>
       </div>
     </div>`,'model-panel',focusBand(s,u));
 }

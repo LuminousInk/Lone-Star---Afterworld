@@ -6,6 +6,16 @@ The five optional appearances use the same 3D meshes in the catalogue and the ga
 
 **Feather scout**, **Ridge gunner**, **Halo commander** and **Signal mystic** have individual clothing, tools and moving parts. They represent band members. Equipping a model never gives its weapon or armor to the band.
 
+## In the game
+
+Open **3D models** on the title screen to browse. In a campaign, press **B**, select the desired band, choose **Models** and press **Assign model**. The **Follow** button in the inspection panel takes the camera to that band. **Use standard kit** returns to the generated equipment appearance. The choice persists in campaign saves. It leaves the band leader, norms, health, gear, consumables and campaign rolls untouched.
+
+![Model selection during a campaign](artifacts/frontier/crew-select.jpg)
+
+The [campaign test](artifacts/frontier/crew-campaign.json) used the packed game, assigned Rose, inspected the model, followed the band, loaded the autosave and removed the appearance. Run `node scripts/crew/campaign.mjs` after `npm run build` to repeat it.
+
+![Studio renders of the five rigs](artifacts/frontier/crew-family.jpg)
+
 ## Controls
 
 - Drag to turn. Pinch or scroll to zoom. Shift-drag moves the framing vertically.

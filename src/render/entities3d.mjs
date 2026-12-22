@@ -152,7 +152,8 @@ export function makeEntities(scene,time){
             d.detail=survivor(member,portraitMaterial);
             d.detail.scale.setScalar(.00102);d.detail.position.y=.034;g.add(d.detail);
           }
-          d.detail.userData.pose(now);
+          d.detail.userData.pose(now,+d.moving);
+          d.detail.rotation.y=-(d.detail.userData.forwardYaw||0);
         }
         if(d.detail)d.detail.visible=close;
         d.pawn.visible=!close;
