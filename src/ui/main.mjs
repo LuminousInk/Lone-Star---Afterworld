@@ -152,7 +152,9 @@ function start(state,brief=true,inMoment=false){
   }
   if(brief&&u.outfit)issue(state,{type:'SetLook',bandId:u.band,...u.outfit});
   u.outfit=null;
-  s=state;scene.active(true);scene.cam.center(u.region,5.35,true);
+  s=state;scene.active(true);
+  const opening=innerWidth>=1060&&innerHeight>=645?4.16:5.35;
+  scene.cam.center(u.region,opening,true);
   render();autosave();
 }
 function goMenu(){

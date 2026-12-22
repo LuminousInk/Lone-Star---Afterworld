@@ -13,9 +13,10 @@ import playa from '../../vendor/terrain/playa.webp';
 import roadbed from '../../vendor/terrain/roadbed.webp';
 
 import swell from '../../vendor/terrain/swell.webp';
+import sandstorm from '../../vendor/terrain/dust.webp';
 
 export function strata(){
-  const maps={basin,grass,gravel,gravelN,scree,texas,relief,playa,roadbed,swell},out={};
+  const maps={basin,grass,gravel,gravelN,scree,texas,relief,playa,roadbed,swell,sandstorm},out={};
   const loader=new T.TextureLoader();
   for(const key in maps){
     const t=loader.load(maps[key]);

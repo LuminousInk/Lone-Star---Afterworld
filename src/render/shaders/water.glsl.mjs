@@ -69,6 +69,7 @@ void main(){
   vec3 sky=dome(mirrored,sun,1.53);
   float shine=pow(1.-max(0.,dot(eye,norm)),4.74);
   float grain=texture2D(rough,w.xz*1.8-time*.031).b;
+  float farField=smoothstep(3.,16.,range);
   vec3 bed=mix(vec3(.006,.028,.038),vec3(.041,.067,.056),shoal);
   bed*=1.+.46*a.z+.38*b.z+.196*(grain-.49);
   bed*=mix(vec3(1.),vec3(.064,.136,.199),night);
@@ -77,6 +78,11 @@ void main(){
   float alignment=clamp(dot(mirrored,key),.0,1.);
   float glint=pow(alignment,mix(83.,259.,nearWater));
   vec3 flame=mix(vec3(1.,.713,.423),vec3(.37,.52,.794),night);
+  // Broaden highlights on the small-scale Gulf as each pixel starts to
+  // integrate several wave fronts, retaining the warm reflected sky.
+  float facets=smoothstep(.59,.872,texture2D(swell,w.xz*vec2(.24,.51)+time*.007).g+.31*a.z);
+  float lightPath=1.-smoothstep(.09,1.8,abs(w.x-3.13+.25*(w.z-3.)+.64*b.z));
+  water+=farField*(vec3(.001,.009,.013)+flame*facets*(.085+.371*lightPath));
   water+=flame*(glint*1.24+.094*pow(alignment,18.))*(1.-night*.58);
   float breaker=sin(coast*30.+a.z*11.+b.z*8.+grain*8.-time*1.69);
   float wash=smoothstep(.331,.811,.62*grain+.49*cap.z+.14*breaker);
