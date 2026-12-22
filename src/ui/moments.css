@@ -44,9 +44,3 @@
  .episode{display:grid;grid-template-columns:24% 1fr}
  .episode .art{height:100%;max-height:none;aspect-ratio:auto;background-size:410% 302%;border-bottom:0;border-right:1px solid var(--rule)}
 }
-.seed-line .continue{display:flex;align-items:center;gap:5px;min-height:31px;padding:4px 9px;border:1px solid var(--strong);background:var(--base)}
-.seed-line .continue:hover{color:var(--lit);border-color:var(--accent)}
-.seed-line .continue .ico{width:14px;height:14px}
-@media(max-width:540px),(max-height:535px){
- .seed-line .continue{font-size:11px;gap:2px;padding:4px 6px;min-height:34px}
-}

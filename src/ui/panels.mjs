@@ -1,3 +1,4 @@
+import {firstSurvey} from './first-orders.mjs';
 import {tradeList,nodePanel} from './trade-node.mjs';
 import {stormVault} from './vault.mjs';
 import {moments} from './moments.mjs';
@@ -29,9 +30,7 @@ const introImg={tex_bos:0,lon_star:2,alamo:1,austin:0,shale:5};
 function briefing(s,u){
   const o=ORIGINS[s.player],b=chosen(s,u);
   const location=sites(o.home);
-  const suggested={tex_bos:'waco',alamo:'sam',lon_star:'dyess',austin:'hood',shale:'junction',eden:'brady'}[s.player];
-  const target=[suggested,...REGIONS[o.home].links].find(id=>id&&!explored(s.factions[s.player],id)&&
-    !explain(s,{type:'Move',bandId:b.id,targetRegionId:id}));
+  const target=firstSurvey(s,b);
   return shell('A foothold in '+location,'Day 001 &nbsp; / &nbsp; '+o.leader,'flag',`
     ${art(introImg[s.player]??storyArt(o),'panorama')}
     <div class="story-copy">

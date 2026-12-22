@@ -314,3 +314,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Reduce the persistent roster to portrait, band name and activity. Open the band for morale, numbers and Needs. Keep threats, discoveries, cache status and urgent events visible. Expand the region line to inspect salvage and lore. Move navigation tools into Map and small-screen campaign tabs into Manage. Leave the camera, Play/Pause, speed and Next day at hand. Preserve keys and make raster lines opt-in for new profiles.
 - The campaign briefing has a destination shortcut based on a legal Move preview. It leaves the order to the player. Extended the browser routes to check a no-cost Waco preview, cycle time speeds while paused, expand and close region info, and use the phone menu.
 - Passed all 778 desktop fixtures at 1366 × 768 including the late Eden case and 306 touch checks at six dimensions. Verified the opening screen of the rebuilt offline application visually. Full interactive replay and mobile gestures will run after the remaining UI changes.
+
+## Campaign setup · R9b · the current nation and the first road
+
+- Present one starting dilemma at a time on the existing illustrated cover. Six quick crests now include Eden. All 39 nations remain in the searchable register. Consolidate the cover and responsive rules into one stylesheet. Keep the seed, saves, tutorial, model viewer and moments in reach.
+- Tested the new cover with the longest legal decimal seed. The old input spacing let Continue overflow 2 px at 320 px. Corrected spacing and reran 40 title states at each of 11 sizes, from 320 × 568 to 1920 × 1080. All 440 measurements passed.
+- Extracted firstSurvey and tested it against all 39 openings. Every suggestion is uncharted, reachable and legal, with identical campaign state before and after preview. The existing Move command still owns validation and costs.
