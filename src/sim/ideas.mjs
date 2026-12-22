@@ -34,6 +34,8 @@ export function discover(s,b,region){
   const f=s.factions[b.factionId],r=REGIONS[region];
   if(!explored(f,region)){
     f.seen.push(region);
+    const report=({lubbock:'broadcast',odessa:'battlewagon',carthage:'gas'})[region];
+    if(report&&f.id===s.player)s.effects.push({type:report,due:s.day});
     const find=r.ruin||MINORS[region]||s.regions[region].wanderer||r.node||r.river;
     log(s,f.id,`${b.name} surveyed ${sites(region)}${find?' · '+find:''}.`,'survey',region);
   }

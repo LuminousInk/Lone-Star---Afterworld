@@ -4,7 +4,7 @@ export const ORIGINS = {
   tex_bos: {
     name:'Texan Brotherhood', short:'Brotherhood', leader:'Edward J. Rusk', home:'dallas',
     color:'#ffb642', glyph:'winged-sword', specialty:'Power armor',
-    briefing:'Rusk wants a republic that can feed itself. Kathrine Törni wants the Brotherhood to keep its technology out of wasteland hands. Your first patrol can look for the vault in Fort Worth or head south to Waco.',
+    briefing:'Elder Rhombus brought the Brotherhood east to fight Attis. Rusk wants to build a republic with Lone Star. Kathrine Törni would keep the chapter’s technology under lock and key. Your first patrol can look for the vault in Fort Worth or head south to Waco.',
     tension:'Unite Texas without losing the Brotherhood to its purists.',
     bands:[
       ['Paladin Patrol "Iron Spur"','Brotherhood Orthodoxy','Lawkeepers',31,'Paladin', [10,12,8,3,28,14,5]],
@@ -14,7 +14,7 @@ export const ORIGINS = {
   lon_star: {
     name:'Lone Star', short:'Lone Star', leader:'Cho Bang', home:'abilene',
     color:'#63ccbc',glyph:'justice-star',specialty:'Trade wealth',
-    briefing:'Cho Bang has caps and a trading partner in Dallas. Between Lone Star and the western markets, the Hand Gang waits on I-20. Salvage Dyess before committing the Guild to the road.',
+    briefing:'Survivors from Vault 39 and Dyess helped rebuild Abilene. Cho Bang now trades with Dallas. Between Lone Star and the western markets, the Hand Gang waits on I-20. Salvage Dyess before committing the Guild to the road.',
     tension:'Keep the Texas Economic Union supplied through the Hand Gang blockade.',
     bands:[
       ['I-20 Caravan Guild','Frontier Mercantile','Convoy Runners',39,'Caravaneer',[17,0,0,9,20,24,4]],
@@ -24,7 +24,7 @@ export const ORIGINS = {
   alamo: {
     name:'Alamo Chapter',short:'Alamo',leader:'Kathrine Törni',home:'san_antonio',
     color:'#a6bafa',glyph:'military-fort',specialty:'Elite knights',
-    briefing:'Törni has the best suits in Texas and too few hands to repair them. Fort Sam Houston is close. Decide what the chapter will share when Edward J. Rusk calls for a common charter.',
+    briefing:'Törni took the traditionalists to the Alamo. They have power armor and too few hands to repair it. Fort Sam Houston is close. Decide what the chapter will share when Edward J. Rusk calls for a common charter.',
     tension:'Guard pre-war technology with the smallest force in Texas.',
     bands:[
       ['Alamo Knights','Brotherhood Orthodoxy','Fortress Defenders',22,'Paladin',[3,16,13,2,34,18,7]],
@@ -34,7 +34,7 @@ export const ORIGINS = {
   austin: {
     name:'Unity of Austin', short:'Unity',leader:'Mayor Keats',home:'austin',
     color:'#bacf72',glyph:'three-friends',specialty:'Mutant scouts',
-    briefing:'Mayor Keats promised humans and super mutants a voice on the Colorado. Lieutenant Crusher answers to another ambition. Send the Nightkin to Fort Hood or trade south with the Alamo.',
+    briefing:'Mayor Keats rebuilt Austin for humans and mutants alike. Lieutenant Crusher lost the election and still wants the city. Send the Nightkin to Fort Hood or trade south with the Alamo.',
     tension:'Keep a shared democracy alive as Lieutenant Crusher courts Shale.',
     bands:[
       ['Austin Civic Mutants','Mutant Solidarity','Civic Builders',43,'Diplomat',[20,3,1,3,20,12,9]],
@@ -44,7 +44,7 @@ export const ORIGINS = {
   shale: {
     name:"Shale's Army",short:"Shale",leader:'Shale',home:'stockton',
     color:'#f0775b',glyph:'skull-crossed-bones',specialty:'Assault strength',
-    briefing:'Fort Stockton answers to Shale. CALIX, the Shop-Tec terminal, has marked the road east. Reach the Colorado or the markets of Lone Star before Rusk can bring the trade nodes together.',
+    briefing:'Shale, once a commander under Attis, is gathering the scattered army at Fort Stockton. CALIX, the Shop-Tec terminal, has marked the road east. Reach the Colorado or the markets of Lone Star before Rusk can bring the trade nodes together.',
     tension:'Break Rusk’s coalition or bring the trade nodes under your command.',
     bands:[
       ['Attis Warband Veterans','Attis Supremacy','Raider Brutality',52,'Warlord',[29,5,4,6,32,16,5]],
@@ -128,4 +128,4 @@ export const HIGHWAYS={
 };
 export const sites=id=>REGIONS[id].name;
 export const factionName=id=>ORIGINS[id]?.name??MINORS[id]??'Independent';
-export const isMutant=id=>id==='austin'||id==='shale';
+export const isMutant=id=>id==='austin'||id==='shale'||id==='odessa';

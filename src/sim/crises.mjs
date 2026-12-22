@@ -8,6 +8,31 @@ import {trigger} from './ideas.mjs';
 const option=(label,detail,effects,bandTrustDeltas={},spawnBandOrWar=null)=>({label,detail,effects,bandTrustDeltas,spawnBandOrWar});
 const event=(id,title,canonContext,triggerCondition,...choices)=>({id,title,canonContext,triggerCondition,choices});
 export const EVENTS={
+  signal:event('signal','A voice in the West',
+    'Törni wants access to the Houston Space Center to contact the Western Brotherhood. The Houston Rockets answer to their own governing body. Who should hold the transmitter?',
+    'Salvage the Houston Space Center',
+    option('Share the uplink','Spend 12 scrap. Gain 30 reputation in Houston and 10 trust.',{scrap:-12,houston:30,loyalty:10}),
+    option('Give Törni priority','Gain 4 laser rifles and 20 Alamo reputation. Lose 8 trust.',{laserRifles:4,alamo:20,loyalty:-8})),
+  depot:event('depot','The Fort Hood manifests',
+    'The recovered manifests list conventional arms alongside experimental equipment. A second expedition can bring back one load before the tunnels close.',
+    'Scavenge the military reservation',
+    option('Haul out the ammunition','Add 28 ammo and 6 scrap rifles to the capital.',{ammo:28,scrapRifles:6}),
+    option('Preserve the prototypes','Add 3 suits to the capital. Each band earns 16 Pride.',{powerArmor:3,pride:16},{'Relic Preservers':12})),
+  broadcast:event('broadcast','A signal from KXII',
+    'The Tubeheads want to put a television in every camp they visit. Mr. Entertainment has offered your bands a place on his weekly program, if the council will pay for the mast.',
+    'Meet the Tubeheads',
+    option('Raise the signal mast','Spend 10 scrap. Gain 18 standing and 10 trust.',{scrap:-10,standing:18,loyalty:10}),
+    option('Trade for spare parts','Gain 12 scrap and 6 caps.',{scrap:12,caps:6})),
+  battlewagon:event('battlewagon','Tracks in the dust',
+    'A Battlewagon has passed through. The Ironmongers build these machines in captured Texan Arms Association factories. The tracks lead toward a convoy route.',
+    'Encounter an Ironmongers patrol',
+    option('Warn the caravans','Spend 5 fuel. Gain 25 Lone Star reputation and 20 Pride.',{fuel:-5,lon_star:25,pride:20}),
+    option('Strip the discarded tracks','Gain 21 scrap. Convoy runners lose 14 trust.',{scrap:21},{'Convoy Runners':-14})),
+  gas:event('gas','The Carthage gas fields',
+    'The Carthaginians have turned the town’s gas reserves into a power grid and a protection racket. Accepting a fuel shipment means paying the gang.',
+    'Reach Carthage',
+    option('Pay for the shipment','Spend 15 caps for 30 fuel. Lawkeepers lose 10 trust.',{caps:-15,fuel:30},{'Lawkeepers':-10}),
+    option('Refuse the deal','Gain 10 trust and 12 standing.',{loyalty:10,standing:12})),
   orthodoxy:event('orthodoxy','The price of purity',
     'Kathrine Törni demands that the Brotherhood seal its stores against outsiders. Rusk’s scribes say one open workshop could equip half the road to Abilene.',
     'Brotherhood leadership dispute',
@@ -106,7 +131,7 @@ export function resolveCrisis(s,index){
   const bands=bandsOf(s).sort((a,b)=>a.needs.trust-b.needs.trust);
   for(const [k,v] of Object.entries(x)){
     if(Object.hasOwn(t.stock,k))t.stock[k]+=(['caps','rations','water','scrap'].includes(k)?U(v):v);
-    if(ORIGINS[k])f.relations[k]=(f.relations[k]||0)+v;
+    if(ORIGINS[k]||k==='houston')f.relations[k]=(f.relations[k]||0)+v;
   }
   if(x.council!=null)f.laws[1]=makeSlot(1,x.council);
   if(x.status!=null)f.laws[2]=makeSlot(2,x.status);

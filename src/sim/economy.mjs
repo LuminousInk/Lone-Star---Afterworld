@@ -77,7 +77,8 @@ export function scavenge(s,b){
   f.stats.scavenges++;
   pride(s,b,(large?55:32)+(law(f,'keepers')?12:0),'salvage');
   log(s,id,(r.ruin||sites(loc))+' · '+message+(home?' in stores.':'. Loose supplies cached on site.'),'salvage',loc);
-  if(loc==='worth'&&!s.history.some(c=>c.id==='vault')&&id===s.player)s.effects.push({type:'vault',due:s.day});
+  const report=({worth:'vault',space:'signal',hood:'depot'})[loc];
+  if(report&&id===s.player&&!s.history.some(c=>c.id===report))s.effects.push({type:report,due:s.day});
 }
 export function settle(s,b,o){
   const id=b.factionId,loc=b.regionId,f=s.factions[id];
