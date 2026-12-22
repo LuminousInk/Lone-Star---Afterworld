@@ -1,0 +1,30 @@
+✔ a journey reveals only visited regions and a river idea on arrival, never when queued (10.788537ms)
+✔ military salvage opens a prerequisite chain and places loose supplies at the ruin (2.469826ms)
+✔ contact, weather survival and a real mutant engagement produce distinct field reports (4.926949ms)
+✔ 100 Pride draws three weighted choices. A frequently practiced custom reaches III and is retired (5.849147ms)
+✔ all seven needs react to conditions and mood thresholds flip under coercion (1.536ms)
+✔ Council orders change political needs and direct coercion can provoke armed mutiny (0.677671ms)
+✔ workshop and equipment transfers conserve physical items, with finite ammo and fuel (5.3085ms)
+✔ ten suits of armor decisively improve the same armed 25-person band (1.547885ms)
+✔ migrating carries a share of real inventory, establishes a new valley capital and enables deliveries (4.913488ms)
+✔ a caravan buys gear, gains reputation and can be physically intercepted (1.537305ms)
+✔ three signed trade nodes with high trust and motivation require 30 uninterrupted days (24.713183ms)
+✔ Day 6 moral choice pauses time. Different choices yield different follow-up crises (33.907237ms)
+✔ the vault requires on-site scavenging and one branch leads to a quarantine (2.080094ms)
+✔ asymmetric demands, real tribute payments, defiance and a legal inbound Dominion march (2.984579ms)
+✔ the war, year, starvation and total mutiny endings have independent verdicts (8.454178ms)
+✔ canonical FNV-1a 64 matches published vectors and ignores object key insertion order (6.719747ms)
+✔ four independent sfc32 streams reproduce and preserve the other three (69.752898ms)
+✔ all origins start small in the connected, partially unknown Texas graph (11.375352ms)
+✔ invalid commands never mutate the state or its random streams (23.74067ms)
+✔ owb-3d.save.v1 round trip and continuation through choice, travel and combat (555.310058ms)
+✔ at day boundaries all simulation state numbers are finite integers and stores are nonnegative (66.75046ms)
+✔ simulation is independent of renderers, browser globals, wall time and random globals (6.535736ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 969.050055
