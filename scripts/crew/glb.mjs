@@ -47,12 +47,37 @@ const uvAxes=[[1,2],[2,0],[0,1]];
 function assembly(mode,paint,metal,emit){
   return {points:[],normals:[],tangents:[],uv:[],weights:[],joints:[],colors:[],indices:[],mode,paint,metal,emit,dict:new Map()};
 }
-function extract(rig,bones){
+// A detailed outfit uses a rigid pivot per part. A campaign uniform
+// also has two weighted sections. Remap their local skeleton indices
+// when both sections share a single glTF skin.
+function appendWeights(q,geometry,index,fallback,mapping){
+  if(!mapping){q.joints.push(fallback,0,0,0);q.weights.push(255,0,0,0);return}
+  const {skinIndex,skinWeight}=geometry.attributes;
+  const offset=index*4;
+  let total=0,largest=0;
+  const bytes=[];
+  for(let j=0;j<4;j++){
+    const n=Math.round(skinWeight.array[offset+j]*255);
+    if(n>bytes[largest])largest=j;
+    bytes.push(n);total+=n;
+  }
+  bytes[largest]+=255-total;
+  for(let j=0;j<4;j++){
+    const n=bytes[j];
+    const b=n?mapping[skinIndex.array[offset+j]]:0;
+    assert.ok(b>=0&&b<256&&n>=0&&n<=255);
+    q.joints.push(b);q.weights.push(n);
+  }
+}
+function extract(bones,worldSpace){
   const batches=new Map(),v=new T.Vector3(),d=new T.Vector3();
   for(const [bone,joint] of bones.entries())for(const m of joint.children){
     if(!m.isMesh)continue;
-    const g=m.geometry,{position:p,normal:n,color:c,finish:f}=g.attributes,tri=g.index.array,origin=joint.userData.pivot;
-    const ao=g.userData.ao;
+    const g=worldSpace?m.geometry.clone().applyMatrix4(m.matrixWorld):m.geometry;
+    const {position:p,normal:n,color:c,finish:f}=g.attributes,tri=g.index.array;
+    const origin=worldSpace?[0,0,0]:joint.userData.pivot;
+    const ao=m.geometry.userData.ao;
+    const mapping=m.isSkinnedMesh?m.skeleton.bones.map(j=>bones.indexOf(j)):null;
     for(const a of batches.values())a.dict.clear();
     for(let t=0;t<tri.length;t+=3){
       const i=tri[t],j=tri[t+1],k=tri[t+2];
@@ -81,7 +106,7 @@ function extract(rig,bones){
           if(Math.abs(v.dot(d))>.999)v.set(0,0,0).setComponent(w,1);
           v.addScaledVector(d,-d.dot(v)).normalize();
           q.tangents.push(v.x,v.y,v.z,d.getComponent(side)>=0?1:-1);
-          q.joints.push(bone,0,0,0);q.weights.push(255,0,0,0);
+          appendWeights(q,g,index,bone,mapping);
           const tone=q.emit?1.05:Math.min(1.26,ao[index]*1.16);
           const col=[c.getX(index),c.getY(index),c.getZ(index)];
           q.colors.push(...col.map(x=>Math.max(0,Math.min(255,Math.round(255*x*tone)))),255);
@@ -155,16 +180,16 @@ export function bind(model,pack){
     inverseBindMatrices:pack.access(Float32Array.from(inverse),'MAT4')});
   return bones;
 }
-export async function exportFigure(model,file){
+export async function exportFigure(model,file,skin=null){
   const pack=packer(model.name),{json}=pack;
   model.userData.pose(0,0);ambient(model);
-  const bones=bind(model,pack);
+  const bones=skin?skin(model,pack):bind(model,pack);
   const tiles={};
   for(const name of ['iron','cloth']){
     const {normal,paint}=surfaceTile(name);
     tiles[name]={normal:pack.texture(normal,name+' • detail'),paint:pack.texture(paint,name+' • wear')};
   }
-  const groups=extract(model,bones);
+  const groups=extract(bones,!!skin);
   let vertices=0,triangles=0;
   const primitives=groups.map((q,i)=>{
     vertices+=q.points.length/3;triangles+=q.indices.length/3;
@@ -173,7 +198,7 @@ export async function exportFigure(model,file){
   json.meshes.push({name:model.name,primitives});
   json.nodes.push({name:model.name+' • costume',mesh:0,skin:0});
   json.scenes[0].nodes.push(0,bones.length);
-  animation(pack,model,bones,'Watch',4,0);animation(pack,model,bones,'March',1.2,1);
+  animation(pack,model,bones,'Watch',4,0);animation(pack,model,bones,'March',model.userData.cycle?.march??1.2,1);
   const bytes=pack.finish();await writeFile(file,bytes);
   return {name:model.name,vertices,triangles,joints:bones.length,materials:primitives.length,
     bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};

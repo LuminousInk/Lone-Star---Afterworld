@@ -1,0 +1,1572 @@
+{
+  "seed": 2077,
+  "nations": 39,
+  "validator": "Khronos 2.0.0-dev.3.10",
+  "blender": "4.3.2",
+  "samplesPerClip": 9,
+  "framesPerSecond": 30,
+  "errors": 0,
+  "warnings": 0,
+  "models": [
+    {
+      "nation": "Texan Brotherhood",
+      "band": "Paladin Patrol \"Iron Spur\"",
+      "file": "tex_bos-1.glb",
+      "triangles": 67580,
+      "joints": 20,
+      "sha256": "0ac79ad7e86000d853d4679caea683eb0d7ac15f3cdb427f4940e949e0a2500d",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Texan Brotherhood",
+      "band": "Dallas Tech-Scribes",
+      "file": "tex_bos-2.glb",
+      "triangles": 79276,
+      "joints": 20,
+      "sha256": "ac29ef1f8f393421e43ad7f328d512a44e261ab780f7629c58200855cea24a4d",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Lone Star",
+      "band": "I-20 Caravan Guild",
+      "file": "lon_star-1.glb",
+      "triangles": 72056,
+      "joints": 20,
+      "sha256": "52fb6f7f4b19e6bb7a7125f63358e7afcf3175ae3b4c2d3952b518862f8181c8",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Lone Star",
+      "band": "Lone Star Lawmen",
+      "file": "lon_star-2.glb",
+      "triangles": 74388,
+      "joints": 20,
+      "sha256": "35533f8c11271cf1fdf8edcc51e5f7624c7a7b8b3b07615319dc71309c800eca",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Alamo Chapter",
+      "band": "Alamo Knights",
+      "file": "alamo-1.glb",
+      "triangles": 63284,
+      "joints": 20,
+      "sha256": "f8b6ae57e747d3c412226be78e45e69401b543d679c51ef052ef57b3e9604c38",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Alamo Chapter",
+      "band": "Fort Sam Salvage Scribes",
+      "file": "alamo-2.glb",
+      "triangles": 65776,
+      "joints": 20,
+      "sha256": "5446ae181243a4699cbfd144d5258437f5d4d414b10548e319fa3b8d6d6b30a6",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Unity of Austin",
+      "band": "Austin Civic Mutants",
+      "file": "austin-1.glb",
+      "triangles": 57180,
+      "joints": 20,
+      "sha256": "96695d0405bbbfc3aa0ac31966128fa475a177cd8830c163124c46f686eadf09",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.688242,
+          "seamError": 9.1075e-18
+        }
+      }
+    },
+    {
+      "nation": "Unity of Austin",
+      "band": "Nightkin Peacekeepers",
+      "file": "austin-2.glb",
+      "triangles": 65872,
+      "joints": 20,
+      "sha256": "7374358e3f12b543ad0c73947f1e7bf570b6e09af58ca6d9a81c34dc6f469d8b",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.688242,
+          "seamError": 9.1075e-18
+        }
+      }
+    },
+    {
+      "nation": "Shale's Army",
+      "band": "Attis Warband Veterans",
+      "file": "shale-1.glb",
+      "triangles": 57212,
+      "joints": 20,
+      "sha256": "9734f72c21f68ef84e8e9b93b3f3fd68b782067ba10afe490894213e065f00ce",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.688242,
+          "seamError": 9.1075e-18
+        }
+      }
+    },
+    {
+      "nation": "Shale's Army",
+      "band": "Stockton Vats Overseers",
+      "file": "shale-2.glb",
+      "triangles": 63904,
+      "joints": 20,
+      "sha256": "ef6be1b42c386bac601573482a704e31a9c7b63184e1e85924e3d42c0088fa79",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Eden",
+      "band": "Eden Vault Watch",
+      "file": "eden-1.glb",
+      "triangles": 76080,
+      "joints": 20,
+      "sha256": "892990562f6a5470104ac9885d8e0dbb5c87817d503b7b579263d0fb044a0d3e",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Eden",
+      "band": "Eden Field Medics",
+      "file": "eden-2.glb",
+      "triangles": 66544,
+      "joints": 20,
+      "sha256": "a7d107f029b6628eb25e1220e9b905da8213e8509d6910399bf2dc58333809b6",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Houston Rockets",
+      "band": "Houston Settlers",
+      "file": "houston-1.glb",
+      "triangles": 69372,
+      "joints": 20,
+      "sha256": "9f02066fc203f52000970691fd3951880e9553b2dcd57f6664d89a3722d5331c",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Houston Rockets",
+      "band": "Space Center Crew",
+      "file": "houston-2.glb",
+      "triangles": 57828,
+      "joints": 20,
+      "sha256": "6629f5a2afd58b17a5de3bb1c836746914c5a9b2e368616f029f303a8ddeb67b",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Ironmongers",
+      "band": "Battlewagon Crew",
+      "file": "ironmongers-1.glb",
+      "triangles": 61272,
+      "joints": 20,
+      "sha256": "b7f9e35a694453a9370437b6223c92cc00f9a5938d1e2b8732283543193a37f6",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.688242,
+          "seamError": 9.1075e-18
+        }
+      }
+    },
+    {
+      "nation": "Ironmongers",
+      "band": "Forge of Giants",
+      "file": "ironmongers-2.glb",
+      "triangles": 51312,
+      "joints": 20,
+      "sha256": "be77a8b62c7ee1295acd1e7bb01c26018c3917e057046ef83bef7d6a42ef432f",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.688242,
+          "seamError": 9.1075e-18
+        }
+      }
+    },
+    {
+      "nation": "Texan Arms Association",
+      "band": "T.A.A. Gun Runners",
+      "file": "taa-1.glb",
+      "triangles": 72056,
+      "joints": 20,
+      "sha256": "360ec6fa54417e0dcca4b597c39b59413cd6c01164eafa1dbc0d114cd748cd20",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Texan Arms Association",
+      "band": "Estate Militia",
+      "file": "taa-2.glb",
+      "triangles": 75584,
+      "joints": 20,
+      "sha256": "dbb0b4ae2ab66b66c8c96f8105e3a957849fa2cd53cf4ec6036f3854380aa623",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Assassin City",
+      "band": "Assassin City Rollergirls",
+      "file": "assassin-1.glb",
+      "triangles": 69724,
+      "joints": 20,
+      "sha256": "3afaaa46c2885d65061671c0b1694dca3147e19eb5501a79f7325e4eae00fe3b",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Assassin City",
+      "band": "Paris Skate Patrol",
+      "file": "assassin-2.glb",
+      "triangles": 70860,
+      "joints": 20,
+      "sha256": "7387584dc452990b5e201e7462896652f3c1e5e8584ccfae0c3465925ca161ea",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Carbon",
+      "band": "Carbon Builders",
+      "file": "carbon-1.glb",
+      "triangles": 68672,
+      "joints": 20,
+      "sha256": "180770fb9716be2a71ceb3d1aa28d34542870ba9415bc3ed9c8d6211c75e5093",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Carbon",
+      "band": "Carbon Town Watch",
+      "file": "carbon-2.glb",
+      "triangles": 75312,
+      "joints": 20,
+      "sha256": "8ff7d9fd6b283307ab36912788d2406f5c90fc3c6a9358400602d249c9a3a04f",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Cypher Warband",
+      "band": "Cypher Warband",
+      "file": "cypher-1.glb",
+      "triangles": 58004,
+      "joints": 20,
+      "sha256": "0362b7f3f2fd67d9e2d1a6a2292eccca084e8438de9feca6eacb78dbe86028b4",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Cypher Warband",
+      "band": "Armadillo Scouts",
+      "file": "cypher-2.glb",
+      "triangles": 69596,
+      "joints": 20,
+      "sha256": "c8415acd23c6bff8c5bbae01e4ca8920d0f0393144c8980ab968ad3fd65a6535",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Los",
+      "band": "Church of the Lost",
+      "file": "los-1.glb",
+      "triangles": 65776,
+      "joints": 20,
+      "sha256": "be642973f333b105790e2f43bd47dd8c2b57ab5354b57bd0eb434fc9203b408f",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Los",
+      "band": "Los Pilgrims",
+      "file": "los-2.glb",
+      "triangles": 80016,
+      "joints": 20,
+      "sha256": "304441dd70c988d3b454aed6c1f33aec81f27f89517e323e02cd326b0264242d",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Lubbock",
+      "band": "Lubbock Expedition",
+      "file": "lubbock-1.glb",
+      "triangles": 75584,
+      "joints": 20,
+      "sha256": "515ae5bfe95a8c4676e3aacacfd45aa334dd8fafe65a33b9269fb3c37359bd0f",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Lubbock",
+      "band": "Lubbock Settlers",
+      "file": "lubbock-2.glb",
+      "triangles": 69372,
+      "joints": 20,
+      "sha256": "79783066e1818bf696fd9be90bcd149d6e3538f9592c6fafdb359118254e694f",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Pecos Colony",
+      "band": "Pecos Caravans",
+      "file": "pecos-1.glb",
+      "triangles": 72056,
+      "joints": 20,
+      "sha256": "545ebafe9ab669160cb8d81833c31aac43c82cde492eb5e91e6c290a3372af63",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Pecos Colony",
+      "band": "Colony Settlers",
+      "file": "pecos-2.glb",
+      "triangles": 69596,
+      "joints": 20,
+      "sha256": "bc1f3b69d554d25b971eb7771b669763ba1678345e1501c7ef21dbc3efaf7281",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Carthaginians",
+      "band": "Carthaginian Guard",
+      "file": "carthage-1.glb",
+      "triangles": 75584,
+      "joints": 20,
+      "sha256": "55c1cc27146123529a8c5c2eb11d05586ab06d51685fe81cbb026f1c46a14321",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Carthaginians",
+      "band": "Gas Field Crews",
+      "file": "carthage-2.glb",
+      "triangles": 65400,
+      "joints": 20,
+      "sha256": "b68cd4cf9188bbcdf524cecec42979e05f648f2f241606dd72598bb55ceb1263",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Last Lodge",
+      "band": "Lodgehouse Watch",
+      "file": "lodge-1.glb",
+      "triangles": 73632,
+      "joints": 20,
+      "sha256": "2a8ed1fa8f14fd540d19860c11b37176b74c77189770415e6bc9462afe99592a",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Last Lodge",
+      "band": "Lodge Keepers",
+      "file": "lodge-2.glb",
+      "triangles": 65776,
+      "joints": 20,
+      "sha256": "26301b46505f4c9b8be774705ecbb2daed2744479325c5829e3565a4f72a055a",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Pursuant",
+      "band": "McAllen Hunters",
+      "file": "pursuant-1.glb",
+      "triangles": 69596,
+      "joints": 20,
+      "sha256": "4a025e632fbba14c61c94325bcb1c5d324861647d79884e744e1c5a92e9da3d6",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Pursuant",
+      "band": "Lodge Trackers",
+      "file": "pursuant-2.glb",
+      "triangles": 65872,
+      "joints": 20,
+      "sha256": "5d7da6485c94266e6b31d151d84f47e1690690794c9c6dcd3657377ee793dbe2",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Tubeheads",
+      "band": "KXII Station Crew",
+      "file": "tubeheads-1.glb",
+      "triangles": 65052,
+      "joints": 20,
+      "sha256": "ebc80ce6ac8ffedd00c4ad87aa84669b50522fc6eb1c074d65a3be76dac8d6c2",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Tubeheads",
+      "band": "Tubehead Missionaries",
+      "file": "tubeheads-2.glb",
+      "triangles": 60376,
+      "joints": 20,
+      "sha256": "86e5b1badce6cceaac3777ad3511c89dbc4a97d543075f9f12a61d83341007b6",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Chained Choir",
+      "band": "The Possessed",
+      "file": "choir-1.glb",
+      "triangles": 75536,
+      "joints": 20,
+      "sha256": "3853b2d3a6800e4bef516073af13af47eace98e90871b3a6b99ac4aed6d7bfbd",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Chained Choir",
+      "band": "Choir Voices",
+      "file": "choir-2.glb",
+      "triangles": 65776,
+      "joints": 20,
+      "sha256": "d5e49f9f76cbaeb6613d3445b920717805fc25b4939c04dcf3712eb6407b1269",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Chickasaw-Muscogee Coalition",
+      "band": "Big Spend Traders",
+      "file": "coalition-1.glb",
+      "triangles": 69372,
+      "joints": 20,
+      "sha256": "9759f852ceb5bc1e14809e8fef94d711cc12787ba306f73bde44bae93cd13a81",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Chickasaw-Muscogee Coalition",
+      "band": "River Patrol",
+      "file": "coalition-2.glb",
+      "triangles": 75584,
+      "joints": 20,
+      "sha256": "ab1cffe4ee871e13da7bc34f48e37e2f4c073883928a9bb9e8a509f069065f6e",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Executives",
+      "band": "Vault Security",
+      "file": "executives-1.glb",
+      "triangles": 63284,
+      "joints": 20,
+      "sha256": "371a3cb9adaea5d342a95f079f6c906b01332d19b838996616e797ed05510947",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Executives",
+      "band": "Executive Research",
+      "file": "executives-2.glb",
+      "triangles": 57828,
+      "joints": 20,
+      "sha256": "3851431b4481d85eb5b6c80adf9d9bef8a7745e0097c0164a40c788cba6d80db",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Last Patrol",
+      "band": "National Guard Patrol",
+      "file": "lastpatrol-1.glb",
+      "triangles": 75584,
+      "joints": 20,
+      "sha256": "c777df6eda3afabf9642aecdbc5804dc7b12da37c0e3b2b3531e41d463214aeb",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Last Patrol",
+      "band": "Ghoul Infantry",
+      "file": "lastpatrol-2.glb",
+      "triangles": 73632,
+      "joints": 20,
+      "sha256": "6854ea243cd59037604672247da9c0bf4e1954a46493fe0303a0d08f57d11e56",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Patrolmen",
+      "band": "I-10 Patrolmen",
+      "file": "patrolmen-1.glb",
+      "triangles": 73632,
+      "joints": 20,
+      "sha256": "ee17fe827e7d3909b5d78fcc9f1905d053ecdc23a35b85dc2109635d22f70b32",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Patrolmen",
+      "band": "Lafayette Militia",
+      "file": "patrolmen-2.glb",
+      "triangles": 75312,
+      "joints": 20,
+      "sha256": "4d223e2d1b36f4780e6f9f100c0b53e725d9a979d5fb7de70ce2b0e0294d0aa5",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Gator Maws",
+      "band": "Gator Maws",
+      "file": "maws-1.glb",
+      "triangles": 75536,
+      "joints": 20,
+      "sha256": "0d31aa809b533e97fe98e3bd97fb9c64be837d15e083f2230f818d6f4c5a9b5b",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Gator Maws",
+      "band": "Alexandria Hunters",
+      "file": "maws-2.glb",
+      "triangles": 69372,
+      "joints": 20,
+      "sha256": "84b8f23f9aa99a0c9bafb281594ba5a923b6370c738228b6a644e0477cec8dba",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Bayou Motors",
+      "band": "Cannery Shipwrights",
+      "file": "bayou-1.glb",
+      "triangles": 68672,
+      "joints": 20,
+      "sha256": "9c8dedfdb4e12b1549c04ca212c9bcd2260ba78fa9de505b4dc5c3cd7a652ff7",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Bayou Motors",
+      "band": "Gulf Traders",
+      "file": "bayou-2.glb",
+      "triangles": 66100,
+      "joints": 20,
+      "sha256": "e96d4b8bf369fddcdb2b3f88f11631027af09e51c46cb45fdda1d6657fff78c1",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Cherokee Nation",
+      "band": "Unusual Research",
+      "file": "cherokee-1.glb",
+      "triangles": 65052,
+      "joints": 20,
+      "sha256": "f3beead3895d81f14909d96268756c66ca941dd5bdadcb2fb3124fe5c2c47c00",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Cherokee Nation",
+      "band": "Tulsa Field Medics",
+      "file": "cherokee-2.glb",
+      "triangles": 65776,
+      "joints": 20,
+      "sha256": "708167d78020e7c79a3a2e033c28ed0e4a1ae226ac4702a6e813081683486a0e",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Choctaw Nation",
+      "band": "Choctaw Storytellers",
+      "file": "choctaw-1.glb",
+      "triangles": 80016,
+      "joints": 20,
+      "sha256": "ec15b50812969303f1a526cbf6b8c3e93b5b572c06a5fef68ac7eab8665e49e5",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Choctaw Nation",
+      "band": "Poteau Settlers",
+      "file": "choctaw-2.glb",
+      "triangles": 69372,
+      "joints": 20,
+      "sha256": "8ac88876e7ec41c8d1d1f41d3b3350e70e31b5903253f0370e0a88385457ede2",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Desperados",
+      "band": "Shreveport Desperados",
+      "file": "desperados-1.glb",
+      "triangles": 74388,
+      "joints": 20,
+      "sha256": "3d16549dfaaca818e7076a540100a7cbc0c0c64f82470e212cba4cf215f296df",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Desperados",
+      "band": "Cartel Couriers",
+      "file": "desperados-2.glb",
+      "triangles": 69596,
+      "joints": 20,
+      "sha256": "b754b596e350900c26ae3b48d40add69c541cfb9ae69c22f13ff7d45ef022e92",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Blue Rose Society",
+      "band": "Roswell Special Forces",
+      "file": "rose-1.glb",
+      "triangles": 63284,
+      "joints": 20,
+      "sha256": "612202a2df4dcc71a08cc952a9ce221afbdee4e42c004586b77f0bd800b9e9bf",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Blue Rose Society",
+      "band": "Bunker Research",
+      "file": "rose-2.glb",
+      "triangles": 65052,
+      "joints": 20,
+      "sha256": "b738f7c1ac1a86f75f65e6e3215ae1e391969fdc73eb75f984c8799ba0477331",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Lanius's Cohort",
+      "band": "Legion Vanguard",
+      "file": "lanius-1.glb",
+      "triangles": 67580,
+      "joints": 20,
+      "sha256": "5f1a6fdd133d5be27dc074c0a26ff1662d9dd725594d64db0449cee60558397b",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Lanius's Cohort",
+      "band": "Cohort Scouts",
+      "file": "lanius-2.glb",
+      "triangles": 68180,
+      "joints": 20,
+      "sha256": "629d29263d965b3cd67a43313e5a9b577c4fbf566dbcf85fad20805229459187",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Baggers",
+      "band": "Boulder Observers",
+      "file": "baggers-1.glb",
+      "triangles": 65052,
+      "joints": 20,
+      "sha256": "68c33d849cc55f982193796dc13a46558bb585e7991603fd09aa2791e6c92fe0",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Baggers",
+      "band": "NCR Field Team",
+      "file": "baggers-2.glb",
+      "triangles": 68228,
+      "joints": 20,
+      "sha256": "2d718ad90f85cbad82933b1894dea999dc76516388a23491f451a5484b370b46",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Hand Warband",
+      "band": "Hand Gang",
+      "file": "hand-1.glb",
+      "triangles": 74388,
+      "joints": 20,
+      "sha256": "b3f12b7a5532ca3510125473ae6811e1a10a4179f8c20cd85f209006e4a218e7",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Hand Warband",
+      "band": "I-20 Ambushers",
+      "file": "hand-2.glb",
+      "triangles": 68180,
+      "joints": 20,
+      "sha256": "d5f4419a883fc0c53b488f90f506699f487c95d673d887d0a1f5410830ab2926",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Crusher’s Army",
+      "band": "San Saba Mutineers",
+      "file": "crusher-1.glb",
+      "triangles": 61212,
+      "joints": 20,
+      "sha256": "9020c7899512b2df24059b927f37b62914f67a2d0083186cbcd0277027e86c4c",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.688242,
+          "seamError": 9.1075e-18
+        }
+      }
+    },
+    {
+      "nation": "Crusher’s Army",
+      "band": "Nightkin Scouts",
+      "file": "crusher-2.glb",
+      "triangles": 65872,
+      "joints": 20,
+      "sha256": "7b84288db0bf2d45972cd4b6f5f3f68a29163bd3efa07225415c8aa8cd34a496",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.688242,
+          "seamError": 9.1075e-18
+        }
+      }
+    },
+    {
+      "nation": "Painted Rock",
+      "band": "Painted Rock Hunters",
+      "file": "painted-1.glb",
+      "triangles": 69596,
+      "joints": 20,
+      "sha256": "c8f6c174314752d48c986c612be4891dc6a0068e98bd9dde67ce124726d4aff0",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Painted Rock",
+      "band": "Rock Warriors",
+      "file": "painted-2.glb",
+      "triangles": 67580,
+      "joints": 20,
+      "sha256": "66ef7344585ea81cfc8f48df2221e612927285ce52599d8a374f33092b3161c4",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Shreveport Soviet",
+      "band": "Liberation Army",
+      "file": "soviet-1.glb",
+      "triangles": 73632,
+      "joints": 20,
+      "sha256": "21eee4b21184e55eb937c0ee70c7943f3c67ea4772c4699cc74fc07bd12bfb20",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Shreveport Soviet",
+      "band": "Texarkana Volunteers",
+      "file": "soviet-2.glb",
+      "triangles": 69644,
+      "joints": 20,
+      "sha256": "bcb19514701cd2f30ebf1a90498dcbe36544fc9f86131de57b2d527ba0e9813d",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Texan Louisiana Territories",
+      "band": "Territorial Garrison",
+      "file": "territories-1.glb",
+      "triangles": 75584,
+      "joints": 20,
+      "sha256": "bbe9bb96cc6406af04928d5ae7e581d6ed62d44d9cd27cb7f351b0ccb2bdac59",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Texan Louisiana Territories",
+      "band": "Louisiana Settlers",
+      "file": "territories-2.glb",
+      "triangles": 69372,
+      "joints": 20,
+      "sha256": "a8a217176eca43b29a1c689ab8e05eff55941c73ba97958cc85e1c4b12a909d3",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Texan Enclave",
+      "band": "Enclave Patrol",
+      "file": "enclave-1.glb",
+      "triangles": 63284,
+      "joints": 20,
+      "sha256": "76c5279f8733631346728157a0ad5fe05934f67bd0bc8ff914012545b02a0156",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "Texan Enclave",
+      "band": "Pecos Garrison",
+      "file": "enclave-2.glb",
+      "triangles": 67580,
+      "joints": 20,
+      "sha256": "7bdbdda269f5cd421dcf9967db08d0ad03a2213fb8d74d9ed0eb8ddb9fc6f11c",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.465675,
+          "seamError": 7.8377e-18
+        }
+      }
+    },
+    {
+      "nation": "The Final Feast",
+      "band": "Turkeyclaws",
+      "file": "feast-1.glb",
+      "triangles": 85790,
+      "joints": 12,
+      "sha256": "db0cd9e3769217d96a1a767e16c822339d6ad239adea4bc3543ba0cb5ed6b5d7",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.312902,
+          "seamError": 4.8986e-18
+        },
+        "March": {
+          "seconds": 1.025,
+          "motion": 0.496134,
+          "seamError": 0
+        }
+      }
+    },
+    {
+      "nation": "The Final Feast",
+      "band": "Harvest Carriers",
+      "file": "feast-2.glb",
+      "triangles": 65776,
+      "joints": 20,
+      "sha256": "e1318bf335fbf77154d36f2e8d92fd0eed96be09d5f3d98e6ee69d22de03099f",
+      "actions": {
+        "Watch": {
+          "seconds": 4,
+          "motion": 0.153175,
+          "seamError": 0
+        },
+        "March": {
+          "seconds": 1.2,
+          "motion": 0.603721,
+          "seamError": 7.8377e-18
+        }
+      }
+    }
+  ]
+}

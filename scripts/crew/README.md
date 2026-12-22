@@ -1,0 +1,29 @@
+# Character production
+
+The game builds its characters locally in Three.js. Players need none of these tools. The optional GLBs are editor copies, with static surface finishes, of the selectable starting pair for each nation at seed 2077. The browser adds campaign insignia, honours, time-of-day lighting and its own wear shader at run time. Several nations share a body and equipment family.
+
+## Export and verify the 39 starting pairs
+
+Run from the project root with the development dependencies installed. These commands use a separate workspace for the validator and the art. For reproducibility the check used Blender 4.3.2 and Khronos glTF Validator 2.0.0-dev.3.10.
+
+```sh
+D=.work/nation-production
+mkdir -p "$D"
+node scripts/crew/export-nations.mjs "$D/actors"
+blender -b -t 2 --python-exit-code 1 -P scripts/crew/blender_check.py -- "$D/check.json" "$D"/actors/*.glb
+npm install --prefix "$D/lint" --ignore-scripts --no-audit --no-fund gltf-validator@2.0.0-dev.3.10
+node scripts/crew/audit-nations.mjs "$D/actors" "$D/check.json" "$D/validation.json" "$D/lint"
+python3 scripts/crew/pack-nations.py "$D/actors" "$D/packs"
+```
+
+The checker evaluates 9 poses per action in Blender. It checks that the bones move, that each clip returns to its start, and that the mesh bounds stay near the floor. Action duration is four seconds for Watch and 1.2 seconds for March. The flock has a shorter 1.025 second gait. GLB units are metres. The game works in centimetres before applying the scene scale.
+
+## Test every contact and grip
+
+```sh
+node scripts/crew/ground.mjs "$D/soles.json"
+node scripts/crew/check.mjs "$D/custom.json"
+node --test tests/render.grips.test.mjs
+```
+
+The first script checks the campaign figures. The second covers the five optional designs at both resolutions. The third checks the independent elbow and hand solvers. View and step the poses inside the game from the band's portrait. Playback is independent of the campaign clock.
