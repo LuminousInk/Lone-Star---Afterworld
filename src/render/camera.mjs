@@ -11,7 +11,7 @@ export function tabletop(canvas,terrain,handlers){
   function resize(){camera.aspect=(canvas.clientWidth||innerWidth)/(canvas.clientHeight||innerHeight);camera.updateProjectionMatrix()}
   function clamp(){
     dest.x=T.MathUtils.clamp(dest.x,-5.68,5.68);dest.z=T.MathUtils.clamp(dest.z,-5.55,5.55);
-    if(tracking&&!tracking.parent)tracking=null;
+    if(tracking&&!tracking.parent)tracking=tracking.userData.band?handlers.track(tracking.userData.band):null;
     if(tracking){
       dest.copy(tracking.position);dest.y+=tracking.userData.type==='truck'?.087:.121;
     }else dest.y=height(dest.x,dest.z)*Math.min(1,6/zoom);

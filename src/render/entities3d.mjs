@@ -53,11 +53,13 @@ export function makeEntities(scene,time){
   const target=ring(0xffdf85);scene.add(target);
   let selected,territory='',alarmKey='',arcKey='',focus,justLoaded=true;
   const fixed=new Set(['san_antonio','sam','dyess','abilene','dallas','worth','houston','space','galveston']);
-  function set(key,type,build){
+  function set(key,type,build,load=''){
     let obj=objects.get(key);
-    if(obj?.userData.type!==type){
+    if(obj?.userData.type!==type||obj.userData.load!==load){
+      const prev=obj?.userData.dest?obj.position:null;
       if(obj)remove(obj);
-      obj=build();objects.set(key,obj);scene.add(obj);obj.userData.type=type;
+      obj=build();objects.set(key,obj);scene.add(obj);obj.userData.type=type;obj.userData.load=load;
+      if(prev){obj.position.copy(prev);obj.userData.dest=prev}
     }
     obj.userData.active=true;
     return obj;
@@ -86,7 +88,8 @@ export function makeEntities(scene,time){
       const ours=b.factionId===s.player;
       if(!ours&&(!explored(f,b.regionId)||b.order.route?.length&&!explored(f,b.order.route[0])))continue;
       const o=b.order,moving=!!o.route?.length,truck=o.type==='Convoy'||o.type==='Migrate';
-      const obj=set('band-'+b.id,truck?'truck':'band',()=>squad(b.factionId,truck,b.id.endsWith('2'),b.id==='feast-1'));
+      const load=o.type==='Convoy'?(o.cargo.water?'water':o.cargo.ammo?'ammo':'supplies'):truck?'belongings':'';
+      const obj=set('band-'+b.id,truck?'truck':'band',()=>squad(b.factionId,truck,b.id.endsWith('2'),b.id==='feast-1',load),load);
       obj.userData.survivor=!truck?b:null;
       const i=counts[b.regionId]||0;counts[b.regionId]=i+1;
       const to=worldPoint(b.regionId),start=to.clone();
@@ -105,11 +108,11 @@ export function makeEntities(scene,time){
           }
         }
       }else obj.rotation.y=i%2?-.69:.28;
-      to.y=height(to.x,to.z)+.033;
+      to.y=height(to.x,to.z)+(truck?.006:.033);
       obj.userData.region=b.regionId;obj.userData.band=ours?b.id:null;
       if(!obj.userData.dest||justLoaded||obj.position.distanceTo(to)>2.6)obj.position.copy(to);
       obj.userData.dest=to;obj.userData.moving=moving;
-      if(!ours)obj.scale.setScalar(.76);
+      obj.scale.setScalar(ours?1:.76);
     }
     for(const [k,o] of objects)if(!o.userData.active){remove(o);objects.delete(k)}
     const key=JSON.stringify(paths);
@@ -142,8 +145,17 @@ export function makeEntities(scene,time){
         d.pawn.visible=!close;
       }
       if(g.userData.dest){
+        const {x:x0,z:z0}=g.position;
         g.position.lerp(g.userData.dest,1-Math.exp(-dt*4.2));
-        g.position.y=height(g.position.x,g.position.z)+.029+(g.userData.moving?.007*Math.sin(now*9):0);
+        const {x,z}=g.position;
+        if(g.userData.axles){
+          const vx=Math.sin(g.rotation.y),vz=Math.cos(g.rotation.y),r=.076;
+          const grade=(a,b)=>Math.atan2(height(x+a*r,z+b*r)-height(x-a*r,z-b*r),2*r);
+          g.rotation.order='YXZ';g.rotation.x=-grade(vx,vz);g.rotation.z=grade(vz,-vx);
+          const turn=((x-x0)*vx+(z-z0)*vz)/(.024*g.scale.x);
+          for(const axle of g.userData.axles)axle.rotation.x+=turn;
+          g.position.y=height(x,z)+.006+.0015*Math.sin(now*9);
+        }else g.position.y=height(x,z)+.029+(g.userData.moving?.007*Math.sin(now*9):0);
       }
       for(const m of g.children)if(m.userData.flagTime)m.userData.flagTime.value=now;else if(m.userData.rotor)m.rotation.z=-now*.87;else if(m.userData.beacon){
         m.material.color.setRGB(2,.19+.65*Math.max(0,Math.sin(now*4)),.025);
@@ -170,7 +182,8 @@ export function makeEntities(scene,time){
     return hit;
   }
   const track=id=>objects.get('band-'+id);
-  const metrics=()=>({objects:objects.size,arcs:traces.children.length,alarms:alarms.children.length,
+  const metrics=()=>({vehicles:[...objects.values()].filter(g=>g.userData.type==='truck').map(g=>({
+      load:g.userData.load,axles:g.userData.axles.length,rotation:g.userData.axles[0].rotation.x})),objects:objects.size,arcs:traces.children.length,alarms:alarms.children.length,
     closeups:[...objects.values()].filter(g=>g.userData.detail?.visible).length,
     moving:[...objects.values()].filter(g=>g.userData.moving).length,
     trucks:[...objects.values()].filter(g=>g.userData.type==='truck').length});

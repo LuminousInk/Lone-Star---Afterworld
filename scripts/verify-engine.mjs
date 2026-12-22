@@ -7,7 +7,7 @@ import {tmpdir} from 'node:os';
 import assert from 'node:assert/strict';
 
 const temp=await mkdtemp(join(tmpdir(),'texas-engine-'));
-const file=join(temp,'engine.html'),dir='artifacts/phases/p4/';
+const file=join(temp,'engine.html'),dir=process.argv[2]||'artifacts/phases/p4/';
 await mkdir(dir,{recursive:true});
 try{
   const code=await inline('scripts/engine-fixture.mjs');
@@ -65,6 +65,21 @@ try{
     await wait(()=>board.stats().models.trucks===1);
     const convoy=await frame('convoy');
     assert.equal(convoy.models.arcs,1);
+    assert.equal(convoy.models.vehicles[0].load,'water');
+    assert.equal(convoy.models.vehicles[0].axles,3);
+    const wheel=convoy.models.vehicles[0].rotation;
+    await page.evaluate(()=>{board.day();board.ctrl.focusBand('tex_bos-2')});
+    await wait(()=>board.stats().camera.distance<.614);
+    const road=await frame('water-tanker',true);
+    assert.ok(Math.abs(road.models.vehicles[0].rotation-wheel)>1,'The tires must turn as the convoy travels');
+    // The return journey has discharged the water and uses the dry bed.
+    await page.evaluate(()=>{board.day();board.day()});
+    await wait(()=>board.stats().models.vehicles[0]?.load==='supplies');
+    await wait(()=>{
+      const {x,y}=board.position('tex_bos-2');
+      return Math.abs(x-683)<26&&Math.abs(y-384)<100;
+    });
+    await frame('supply-return',true);
     await page.evaluate(()=>board.init('eden',2.35));
     await wait(()=>board.stats().eden===0&&board.stats().models.closeups>=2);
     await frame('vault-of-eden',true);

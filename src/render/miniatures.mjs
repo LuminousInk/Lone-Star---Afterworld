@@ -1,3 +1,4 @@
+import {truck} from './truck.mjs';
 import {banner,weatheredMetal} from './banners.mjs';
 import * as T from '../../vendor/three.module.min.js';
 import {ORIGINS,REGIONS,isMutant} from '../sim/canon_texas.mjs';
@@ -281,22 +282,12 @@ export function ruin(id){
   for(let i=0;i<22;i++)k.add(stone,i%2?plate:brick,rand()*.24-.12,.012,rand()*.18-.078,.025,.02,.026);
   return k.finish();
 }
-export function squad(faction,convoy,variant,bird=false){
+export function squad(faction,convoy,variant,bird=false,cargo=null){
+  let axles;
   const k=new Kit(),color=ORIGINS[faction]?.color||'#f5bc46',mutant=isMutant(faction);
   if(convoy){
-    k.block(iron,0,.03,0,.091,.03,.187);
-    k.block(0xb36a29,0,.072,.044,.088,.074,.066);
-    k.block(0x273334,0,.082,.059,.094,.029,.049);
-    k.block(color,0,.102,.052,.1,.011,.065);
-    k.block(rust,0,.058,.089,.08,.035,.045);
-    k.block(plate,0,.066,-.045,.098,.068,.105);
-    k.add(tube,0x927b54,0,.092,-.044,.048,.103,.025,[Math.PI/2,0,0]);
-    for(const x of [-.05,.05])for(const z of [-.073,-.024,.063]){
-      k.cylinder(dark,x,.028,z,.026,.017,[0,0,Math.PI/2]);
-      k.cylinder(iron,x*1.22,.028,z,.012,.01,[0,0,Math.PI/2]);
-    }
-    for(const x of [-.027,.027])k.add(box,0xffecb0,x,.061,.111,.019,.013,.006,[0,0,0],true);
-    flag(k,.043,-.073,.174,faction,.059);
+    axles=truck(k,Kit,color,cargo);
+    flag(k,.043,-.073,.188,faction,.059);
   }else{
     k.add(disc,0x242523,0,.01,0,.097,.021,.097);
     k.add(disc,color,0,.022,0,.094,.008,.094);
@@ -308,6 +299,7 @@ export function squad(faction,convoy,variant,bird=false){
     flag(k,-.068,-.045,.222,faction,.065);
   }
   const g=k.finish();
+  if(axles){g.userData.axles=axles;g.add(...axles)}
   if(!convoy&&bird){
     const body=new Kit();
     for(let i=-6;i<=6;i++){
