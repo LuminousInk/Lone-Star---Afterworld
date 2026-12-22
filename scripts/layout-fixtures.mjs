@@ -3,6 +3,7 @@
 import {newGame} from '../src/sim/state.mjs';
 import {GEAR_KEYS,CUSTOMS,NEEDS,inventory} from '../src/sim/constants.mjs';
 import {proposals} from '../src/sim/pledges.mjs';
+import {vaultAt} from '../src/sim/vault.mjs';
 import {FIELD} from '../src/sim/field.mjs';
 import {fieldDesign} from '../src/sim/ideas.mjs';
 import {REGIONS,REGION_IDS,FACTIONS,NODES} from '../src/sim/canon_texas.mjs';
@@ -24,6 +25,18 @@ function draw(s,dialog='',params={}){
   modal.classList.toggle('visible',!!dialog);
   modal.dataset.modal=dialog;
   modal.innerHTML=dialog?panel(s,u):'';
+}
+for(const situation of ['near','away','low','remote','town'])for(const tab of ['','refuge','emptied','open','stripped','map']){
+  add('Vault '+situation+' '+(tab||'sealed'),()=>{
+    const s=newGame(2077,'shale'),[b]=bandsOf(s);
+    const region=REGION_IDS.find(id=>vaultAt(s,id));
+    s.factions.shale.seen.push(region);
+    if(situation!=='away'&&situation!=='remote')b.regionId=region;
+    if(situation==='low')b.gear.fuel=0;
+    if(situation==='town')capital(s).regionId=region;
+    if(['open','stripped'].includes(tab))s.regions[region].vault=tab==='open'?'refuge':'emptied';
+    draw(s,tab==='map'?'':'stormVault',{region,tab});
+  });
 }
 for(const tab of NEEDS)for(const origin of ['tex_bos','eden','choir']){
   add('Motivation '+tab+' '+origin,()=>{

@@ -1,0 +1,228 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "9995a10dfa0d2866811e20217987bf9a6274475add6f8446ab7958adee4f303a",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "visits": [
+    {
+      "name": "sealed",
+      "view": {
+        "region": "bigbend",
+        "status": "vault-sealed",
+        "frames": 6,
+        "yaw": 0.42,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 14986,
+        "programsOK": true
+      },
+      "place": {
+        "id": "bigbend",
+        "site": null,
+        "condition": "sealed",
+        "kind": "vault"
+      },
+      "hash": "efe48d038445098c"
+    },
+    {
+      "name": "collapse-preview",
+      "view": {
+        "region": "bigbend",
+        "status": "vault-emptied",
+        "frames": 6,
+        "yaw": -0.06,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 11426,
+        "programsOK": true
+      },
+      "place": {
+        "id": "bigbend",
+        "site": null,
+        "condition": "sealed",
+        "kind": "vault"
+      },
+      "hash": "efe48d038445098c"
+    },
+    {
+      "name": "shelter-preview",
+      "view": {
+        "region": "bigbend",
+        "status": "vault-refuge",
+        "frames": 6,
+        "yaw": -0.06,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 15226,
+        "programsOK": true
+      },
+      "place": {
+        "id": "bigbend",
+        "site": null,
+        "condition": "sealed",
+        "kind": "vault"
+      },
+      "hash": "efe48d038445098c"
+    },
+    {
+      "name": "refuge",
+      "view": {
+        "region": "bigbend",
+        "status": "vault-refuge",
+        "frames": 14,
+        "yaw": -0.06,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 15226,
+        "programsOK": true
+      },
+      "place": {
+        "id": "bigbend",
+        "site": null,
+        "condition": "refuge",
+        "kind": "vault"
+      },
+      "hash": "a0e528dc3167dca9"
+    },
+    {
+      "name": "emptied",
+      "view": {
+        "region": "bigbend",
+        "status": "vault-emptied",
+        "frames": 8,
+        "yaw": -0.06,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 11426,
+        "programsOK": true
+      },
+      "place": {
+        "id": "bigbend",
+        "site": null,
+        "condition": "emptied",
+        "kind": "vault",
+        "close": false
+      },
+      "hash": "15a873a44f183f92"
+    }
+  ],
+  "results": [
+    {
+      "plan": "refuge",
+      "hash": "a0e528dc3167dca9",
+      "gear": {
+        "scrapRifles": 29,
+        "laserRifles": 5,
+        "powerArmor": 4,
+        "scrapBikes": 6,
+        "ammo": 32,
+        "fuel": 11,
+        "medStims": 5
+      }
+    },
+    {
+      "plan": "emptied",
+      "hash": "15a873a44f183f92",
+      "gear": {
+        "scrapRifles": 29,
+        "laserRifles": 5,
+        "powerArmor": 4,
+        "scrapBikes": 6,
+        "ammo": 46,
+        "fuel": 22,
+        "medStims": 10
+      }
+    }
+  ],
+  "screens": [
+    {
+      "name": "sealed",
+      "modal": "stormVault",
+      "theme": "amber",
+      "controls": 46,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "collapse-preview",
+      "modal": "stormVault",
+      "theme": "amber",
+      "controls": 46,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "shelter-preview",
+      "modal": "stormVault",
+      "theme": "amber",
+      "controls": 46,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "refuge",
+      "modal": "stormVault",
+      "theme": "amber",
+      "controls": 44,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "emptied",
+      "modal": "stormVault",
+      "theme": "amber",
+      "controls": 44,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "pictures": {
+    "sealed": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5116
+    },
+    "collapse-preview": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5130
+    },
+    "shelter-preview": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5132
+    },
+    "refuge": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4837
+    },
+    "emptied": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4779
+    }
+  },
+  "pass": true
+}

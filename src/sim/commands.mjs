@@ -5,6 +5,7 @@ import {U,div,law,knows,clamp,GEAR,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from '
 import {log,free,createBand,bandById,bandsOf,townAt,capital,explored,pathTo,isEnemy,declareWar,assetsAt} from './world.mjs';
 import {pledgeReason,promise,closePledge} from './pledges.mjs';
 import {workOrder,workReason} from './field.mjs';
+import {openVault,vaultReason} from './vault.mjs';
 import {startWork} from './repair.mjs';
 import {dispatch} from './orders.mjs';
 import {charterHolder,charterCost} from './markets.mjs';
@@ -78,6 +79,7 @@ export function explain(s,c,id=s.player){
     if(stock.water<10&&stock.rations<10)return 'No supplies at this site.';
     return b.pack.water>=210&&b.pack.rations>=210?'Both packs are full.':'';
   }
+  if(c.type==='OpenVault')return vaultReason(s,b,c);
   if(workOrder(c))return c.targetRegionId!==undefined&&c.targetRegionId!==r?
     'The crew must be at that work site.':workReason(s,b,c.type);
   if(c.type==='Scavenge'){
@@ -179,6 +181,7 @@ export function issue(s,c,id=s.player){
       t.queue={item:c.item,daysLeft:Math.max(1,v.days-(t.buildings.includes('workshop')?1:0)-(f.legacy==='lines'?1:0))};
       log(s,id,sites(t.regionId)+' began '+v.name+'.','industry',t.regionId);break;
     }
+    case 'OpenVault':openVault(s,b,c.plan);break;
     case 'Restore':case 'Strip':startWork(s,b,c.type);break;
     case 'SetLook':
       if(c.look)b.look=c.look;

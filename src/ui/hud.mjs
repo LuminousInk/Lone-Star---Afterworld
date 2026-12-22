@@ -1,6 +1,7 @@
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
 import {commandDock,drawerTitle} from './command-dock.mjs';
 import {progress} from './council.mjs';
+import {vaultAt} from '../sim/vault.mjs';
 import {fieldDetails} from './field.mjs';
 import {reports} from './reports.mjs';
 import {icon,crest} from './icons.mjs';
@@ -62,6 +63,7 @@ function sector(s,u,b){
   const path=pathTo(b.regionId,id,f);
   const trip=!here&&free(b)&&planJourney(s,b,path,{type:'Move'}),eta=trip?.days;
   const alert=warning(trip);
+  const vault=known&&vaultAt(s,id);
   const category=!known?'Unsurveyed':own?id===f.capital?'Capital':'Settlement':t?'Trade settlement':r.ruin||area.wreck?'Pre-war ruin':hostile?'Hostile camp':'Surveyed';
   const title2=known?[r.node?'Trade node':null,r.river?r.river+' River':null].filter(Boolean).join(' · '):'Dust shroud';
   let details='',actions='';
@@ -69,9 +71,10 @@ function sector(s,u,b){
   else{
     if(t)details+='<div class="owner-line">'+crest(t.owner)+esc(factionName(t.owner))+'</div>';
     if(own&&id===ORIGINS[s.player].home&&ORIGINS[s.player].group!=='core'&&!ORIGINS[s.player].route&&ORIGINS[s.player].capital!==r.name)details+='<p class="seat-label">'+esc(ORIGINS[s.player].capital)+'</p>';
-    const find=[r.ruin||(!t?r.minor:''),area.wreck?'Collapsed depot':'',area.wanderer].filter(Boolean);
+    const find=[r.ruin||(!t?r.minor:''),!vault&&area.wreck?'Collapsed depot':'',area.wanderer].filter(Boolean);
     if(find.length)details+='<p class="find">'+esc([...new Set(find)].join(' · '))+'</p>';
     if(reports(s).some(x=>x.site===id))details+=btn('archive','Field report','book-cover','link');
+    if(vault)details+=btn('stormVault',({sealed:'Sealed storm vault',refuge:'Storm refuge',emptied:'Empty storm vault'})[vault],'barracks-tent','link');
     if(r.site&&(!here||!free(b)))details+=fieldDetails(s,id);
     else details+='<div class="info-line"><span>Salvage runs</span><b>'+area.salvage+'</b></div>';
     if(!own)details+='<div class="info-line"><span>Road ambush risk</span><b>'+ambushRisk(s,b,id)+'%</b></div>';

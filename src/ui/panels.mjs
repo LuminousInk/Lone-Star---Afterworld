@@ -1,4 +1,5 @@
 import {tradeList,nodePanel} from './trade-node.mjs';
+import {stormVault} from './vault.mjs';
 import {condition} from './condition.mjs';
 import {council} from './council.mjs';
 import {field} from './field.mjs';
@@ -328,7 +329,7 @@ function credits(){
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){
-  const pages={eden,node:nodePanel,council,condition,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
+  const pages={eden,node:nodePanel,council,condition,stormVault,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
     attack:battle,goals,log:journal,crisis,ending,settings,save:savePanel,load:savePanel,help,credits};
   return pages[u.modal]?.(s,u)||'';
 }

@@ -33,6 +33,9 @@ export const FIELD={
 export const fieldAt=id=>FIELD[REGIONS[id]?.site];
 export const workOrder=o=>o.type==='Restore'||o.type==='Strip';
 export const operating=a=>a?.field?.status==='restored';
+// Both shelters count for rest, medicine and storm protection. A drained
+// underground shelter has no workshop, output or road patrol of its own.
+export const hasRoof=a=>operating(a)||a?.vault==='refuge';
 export function station(s,id){
   const a=s.regions[id];
   if(!operating(a))return null;

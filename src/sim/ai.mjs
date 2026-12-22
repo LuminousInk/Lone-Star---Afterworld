@@ -1,5 +1,6 @@
 // No direct state edits here. Rivals and the optional headless player use the
 // public command validator. Target choice uses each actor's own surveyed map.
+import {vaultPlan} from './vault.mjs';
 import {marketOrder,extendSurvey} from './market-order.mjs';
 import {workHere,standWatch,recoverStock} from './stewardship.mjs';
 import {REGIONS,ORIGINS,NODES,HOSTILES} from './canon_texas.mjs';
@@ -64,6 +65,10 @@ function expedition(s,b,f,act,home,auto){
   const willing=s.day>=diplomatic;
   const go=(type,targetRegionId,other={})=>act(type,{bandId:b.id,targetRegionId,...other});
   const field=r!==h,scarce=b.pack.water<35||b.pack.rations<30;
+  if(here.wreck){
+    const plan=vaultPlan(s,b);
+    if(plan)go('OpenVault',r,{plan});
+  }
   if(here.wanderer&&home.stock.caps>=U(65))act('Enlist',{bandId:b.id});
   if(s.dominion.active&&f.id===s.dominion.id&&!s.dominion.tribute&&s.day>=s.dominion.next&&b.health>600){
     const target=s.factions[s.player].capital;

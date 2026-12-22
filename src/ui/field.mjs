@@ -69,6 +69,17 @@ function record(s,id,t,b){
       command(s,{type:'Supply',bandId:b.id},'Refill packs','water-drop')+'</div>':''}
   </div>`;
 }
+export function turntable(mode,view){
+  return `<div class="site-turntable">
+    <div class="site-stage" data-mode="${mode}"></div>
+    <span class="kicker">${view}</span>
+    <div class="inspect-rotation">
+      ${iconBtn('rotateSite:left','prev','Turn site left')}
+      <button type="button" data-tab="" ${hint('Return to the current condition')}>Current site</button>
+      ${iconBtn('rotateSite:right','next','Turn site right')}
+    </div>
+  </div>`;
+}
 export function field(s,u){
   const b=chosen(s,u),id=u.region,site=fieldAt(id),f=s.factions[s.player];
   if(!site||!b||!explored(f,id))return '';
@@ -90,15 +101,7 @@ export function field(s,u){
   return shell(siteName(id),esc(sites(id))+' &nbsp; / &nbsp; Field work','gear-hammer',`
     <div class="site-visit">
       <div>
-        <div class="site-turntable">
-          <div class="site-stage" data-mode="${next}"></div>
-          <span class="kicker">${view}</span>
-          <div class="inspect-rotation">
-            ${iconBtn('rotateSite:left','prev','Turn site left')}
-            <button type="button" data-tab="" ${hint('Return to the current condition')}>Current site</button>
-            ${iconBtn('rotateSite:right','next','Turn site right')}
-          </div>
-        </div>
+        ${turntable(next,view)}
         ${sub(t?.owner===s.player?'Settlement stores':'Field cache','<small>'+fmt(store.scrap)+' scrap</small>')}
         <div class="resources-mini field-stock">${goods(store)}</div>
       </div>

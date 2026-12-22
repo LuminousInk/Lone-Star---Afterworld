@@ -4,7 +4,7 @@
 import {REGION_IDS} from './canon_texas.mjs';
 import {law,knows,LAW_DEFS,PREFERENCES,clamp} from './constants.mjs';
 import {free,townAt,log,remember} from './world.mjs';
-import {fieldAt,operating} from './field.mjs';
+import {fieldAt,hasRoof} from './field.mjs';
 import {pride} from './bands.mjs';
 
 const terms=(name,request,task,goal,unit,days,reward,activity,icon,action)=>({
@@ -16,7 +16,7 @@ const choice={
   repair:terms('A fire by the road','We could leave a roof and a light for the next crew.',
     'Have this band finish restoring a rural site. Bring scrap or scavenge it there.',1,'site',22,50,'guard','factory','route'),
   salvage:terms('First pick of the ruins','Tools are wearing out. Give us time to hunt for parts.',
-    'Have this band finish two successful salvage runs. Stripping a site also counts.',2,'runs',16,38,'salvage','gear-hammer','route'),
+    'Have this band finish two successful salvage runs. Stripping a site or opening vault lockers also counts.',2,'runs',16,38,'salvage','gear-hammer','route'),
   freight:terms('Safe passage','The merchants only remember the wagons that make it home.',
     'Send this band on a convoy. Complete a delivery, trade or cache pickup and survive the return trip.',1,'round trip',28,52,'trade','truck','convoy'),
   watch:terms('Stand the watch','Our own streets need a guard. Give us a week on the walls.',
@@ -128,7 +128,7 @@ export function settlePledge(s,b){
   if(!p||!b.pop)return;
   const term=pledgeTerms(p.key),n=b.needs,g=b.gear,f=s.factions[b.factionId];
   if(term.unit==='days'){
-    const t=townAt(s,b.regionId),sheltered=!b.order.route&&(t?t.owner===b.factionId:operating(s.regions[b.regionId]));
+    const t=townAt(s,b.regionId),sheltered=!b.order.route&&(t?t.owner===b.factionId:hasRoof(s.regions[b.regionId]));
     const ok=p.key==='watch'?free(b)&&townAt(s,b.regionId)?.owner===f.id&&g.ammo>=4:
       p.key==='arm'?4*(g.scrapRifles+g.laserRifles)>=3*b.pop&&g.ammo>=14&&g.medStims>=2:
       p.key==='relief'?sheltered&&b.health>700&&n.nutrition>=800&&n.hydration>=800&&g.medStims>0:law(f,term.lawId);

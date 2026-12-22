@@ -1,6 +1,7 @@
 import {edenCanopy} from './foliage.mjs';
 import * as T from '../../vendor/three.module.min.js';
 import {REGIONS} from '../sim/canon_texas.mjs';
+import {vaultAt} from '../sim/vault.mjs';
 import {townAt,explored} from '../sim/world.mjs';
 import {ground,berths,townScale} from './geo.mjs';
 import {suspend} from './suspension.mjs';
@@ -83,9 +84,10 @@ export function makeEntities(scene,time){
         canopy.userData.region=id;canopy.position.copy(worldPoint(id));
       }
       if(t||r.site||r.ruin||a.wreck||r.minor||a.wanderer){
+        const vault=vaultAt(s,id);
         const type=t?'city'+t.owner+t.buildings.join(''):r.site?'field-'+(a.field?.status||'intact'):
-          (r.ruin||a.wreck?'ruin':'camp');
-        const obj=set('place-'+id,type,()=>place(id,t,a,time));
+          vault?'vault-'+vault:(r.ruin||a.wreck?'ruin':'camp');
+        const obj=set('place-'+id,type,()=>place(id,t,a,time,vault));
         obj.userData.region=id;
         obj.scale.setScalar(townScale[id]);
       }

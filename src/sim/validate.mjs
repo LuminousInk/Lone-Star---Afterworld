@@ -1,3 +1,4 @@
+import {vaultAt} from './vault.mjs';
 import {validLook} from './appearances.mjs';
 // Portable campaigns contain data only. A valid checksum catches accidents,
 // but it is not proof that the embedded data fits this version of the game.
@@ -76,7 +77,9 @@ export function validate(s){
   expect(STREAMS.every(k=>s.rng[k].length===4&&list(s.rng[k],x=>integer(x,0,4294967295))),'streams');
   expect(s.mapRevision===2&&Object.keys(s.regions).length===REGION_IDS.length&&REGION_IDS.every(k=>{
     const a=s.regions[k];
-    return a?.site===k&&(a.field===undefined||!!fieldAt(k)&&['stripped','restored'].includes(a.field.status)&&
+    return a?.site===k&&(a.wreck===undefined||a.wreck===true)&&
+      (a.vault===undefined||['refuge','emptied'].includes(a.vault)&&vaultAt(s,k)===a.vault)&&
+      (a.field===undefined||!!fieldAt(k)&&['stripped','restored'].includes(a.field.status)&&
       integer(a.field.day,1,s.day)&&Object.hasOwn(s.factions,a.field.sponsor)&&
       (a.field.status!=='stripped'||a.salvage===0))&&stock(a.cache)&&numbers(a,['richness','water','threat','salvage','raid'])&&
       typeof a.cleared==='boolean'&&(a.wanderer===null||label(a.wanderer));

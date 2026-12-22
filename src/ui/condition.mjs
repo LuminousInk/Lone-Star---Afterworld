@@ -1,7 +1,7 @@
 import {NEEDS,fmt,knows} from '../sim/constants.mjs';
 import {REGIONS,sites} from '../sim/canon_texas.mjs';
 import {assetsAt,townAt,free} from '../sim/world.mjs';
-import {operating} from '../sim/field.mjs';
+import {hasRoof} from '../sim/field.mjs';
 import {demand,socialTargets,mood,reportedRaid,revoltChance,needWeights,motivationTerms,luxury} from '../sim/bands.mjs';
 import {icon} from './icons.mjs';
 import {shell,focusBand,line} from './panel-parts.mjs';
@@ -35,12 +35,12 @@ export function explainNeed(s,b,k){
     if(duty)act('Supply','Refill packs','truck');
     jump('convoy','Logistics','truck');
   }else if(k==='shelter'){
-    const roof=operating(a)&&!b.order.route&&(!t||home);
-    fact('Shelter',atHome?(t.buildings.includes('walls')?'Walls':'Settlement'):roof?'Restored site':'Exposed');
+    const roof=hasRoof(a)&&!b.order.route&&(!t||home);
+    fact('Shelter',atHome?(t.buildings.includes('walls')?'Walls':'Settlement'):roof?a.vault==='refuge'?'Storm refuge':'Restored site':'Exposed');
     fact('Weather',s.weather.type);
     fact('Rad-Scrubber Clinics',knows(f,'clinics')?'Active':'Unavailable');
     card.reason=storm?'A rad-storm makes shelter five times as important.':'Settlements and working field sites protect people from storms.';
-    card.advice=atHome?'Walls improve shelter and help defend the settlement.':'Restoring a field site gives the band shelter there. A moving band remains exposed.';
+    card.advice=atHome?'Walls improve shelter and help defend the settlement.':roof?'Stay here during a storm to reduce injuries. A moving band remains exposed.':'A restored site or a drained vault shelters the band while it rests there.';
     jump('workshop','Workshop','factory');jump('route','Plan route','map');
   }else if(k==='security'){
     const raid=reportedRaid(s,b),danger=s.dominion.active&&!s.dominion.tribute;

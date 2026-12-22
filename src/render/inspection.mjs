@@ -115,7 +115,8 @@ export function inspection(){
       disposePart(model);
       if(region!==id){disposePart(base);base=platform(id);scene.add(base);yaw=.42;pitch=.34}
       region=id;status=mode;frames=0;
-      model=place(id,null,{field:{status}},clock);
+      const vault=mode.startsWith('vault-')?mode.slice(6):null;
+      model=place(id,null,vault?{}:{field:{status}},clock,vault);
       model.position.set(0,0,0);scene.add(model);
       canvas.dataset.frame='0';canvas.dataset.mode=mode;
     }

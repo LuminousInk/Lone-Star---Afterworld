@@ -1,6 +1,6 @@
 import {U,div,clamp,percentage,NEEDS,CUSTOMS,law,level,knows} from './constants.mjs';
 import {bandsOf,log,remember,townAt,free} from './world.mjs';
-import {operating} from './field.mjs';
+import {hasRoof} from './field.mjs';
 import {roll} from './rng.mjs';
 import {REGIONS,HOSTILES,sites} from './canon_texas.mjs';
 
@@ -136,7 +136,7 @@ export function sustain(s,b) {
   const f=s.factions[b.factionId],loc=b.regionId,r=REGIONS[loc],area=s.regions[loc],t=townAt(s,loc);
   const atHome=t?.owner===f.id&&!b.order.route;
   const stock=atHome?t.stock:area.cache;
-  const shelter=operating(area)&&!b.order.route&&(!t||atHome);
+  const shelter=hasRoof(area)&&!b.order.route&&(!t||atHome);
   const needs=b.needs,d=demand(f,b);
   const nutrition=eat(f,b,r,'rations',d.rations,stock,atHome);
   const hydration=eat(f,b,r,'water',d.water,stock,atHome);

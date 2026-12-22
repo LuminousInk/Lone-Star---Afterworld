@@ -1,4 +1,5 @@
 import {REGIONS,RIVER_IDEAS,MINORS,sites} from './canon_texas.mjs';
+import {vaultAt} from './vault.mjs';
 import {fieldAt} from './field.mjs';
 import {log,townAt,explored} from './world.mjs';
 import {U,knows,law} from './constants.mjs';
@@ -56,7 +57,9 @@ export function discover(s,b,region){
     f.seen.push(region);
     const report=({denton:'broadcast',odessa:'battlewagon',carthage:'gas'})[region];
     if(report&&f.id===s.player&&townAt(s,region)?.owner!==f.id)s.effects.push({type:report,due:s.day});
-    const find=r.ruin||MINORS[region]||s.regions[region].wanderer||r.node||(s.regions[region].wreck?'Collapsed depot':fieldAt(region)?.name||r.river);
+    const vault=vaultAt(s,region);
+    const find=r.ruin||MINORS[region]||s.regions[region].wanderer||r.node||(vault?({sealed:'Sealed storm vault',refuge:'Storm refuge',emptied:'Empty vault'})[vault]:null)||
+      (s.regions[region].wreck?'Collapsed depot':fieldAt(region)?.name||r.river);
     log(s,f.id,`${b.name} surveyed ${sites(region)}${find?' · '+find:''}.`,'survey',region);
   }
   if(RIVER_IDEAS.includes(r.river))trigger(s,f.id,'river',r.river+' River');
