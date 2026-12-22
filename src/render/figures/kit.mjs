@@ -12,6 +12,12 @@ export const leadFinish=['Armored outrider','Field technician','Caravan rider','
 export const iron=0x3b4240,steel=0x7b8380,edge=0xb7ac90,brass=0xc0904e,copperTone=0xaa572c,
   coal=0x1e2423,boot=0x382d26,wax=0x734328,tan=0xb47a44,seam=0xd0a56f,ivory=0xe6d6b2,
   oxide=0xa33121,amber=0xffb130,ruby=0xff4118,trim=0xeee0be;
+// Dye the extended starts' field clothing with the muted colors of their
+// banner. A second band wearing the same pattern gets the reverse trim.
+function tint(rgb,dye,fraction,shade){
+  const channel=s=>Math.min(255,Math.round(((rgb>>s)&255)*(1-fraction)+((dye>>s)&255)*fraction*shade));
+  return (channel(16)<<16)+(channel(8)<<8)+channel(0);
+}
 export function equipmentStyle(b){
   const id=portraitIndex(b),g=b.gear,faction=b.factionId;
   const bird=b.id==='feast-1';
@@ -37,6 +43,14 @@ export function equipmentStyle(b){
   else if(faction==='hand'){kit.linen=0x82452d;kit.scarf=0x292422}
   else if(faction==='houston'){kit.linen=0xb59977;kit.scarf=0x90452f}
   else if(faction==='assassin'){kit.linen=0x67334b;kit.scarf=0x332b37}
-  kit.key=[faction,id,+gear,+armed,+laser,+kit.powered,+kit.loaded,+kit.medic,+kit.boots].join('/');
+  const reverse=b.id.endsWith('-2');
+  if(ORIGINS[faction].group!=='core'&&faction!=='eden'){
+    const dye=parseInt(color.slice(1),16);
+    kit.linen=tint(kit.linen,dye,reverse?.34:.49,reverse?.47:.32);
+    kit.paintwork=tint(kit.paintwork,dye,reverse?.48:.29,.63);
+    kit.scarf=tint(kit.scarf,dye,reverse?.37:.75,reverse?.39:.72);
+  }
+  kit.ribbons=bird?[]:b.customs.map(c=>({id:c.id,level:c.level}));
+  kit.key=[faction,id,+reverse,+gear,+armed,+laser,+kit.powered,+kit.loaded,+kit.medic,+kit.boots,...kit.ribbons.map(c=>c.id+c.level)].join('/');
   return kit;
 }

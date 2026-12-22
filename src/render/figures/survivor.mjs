@@ -1,3 +1,4 @@
+import {decorations} from './insignia.mjs';
 import {flock} from './flock.mjs';
 import * as T from '../../../vendor/three.module.min.js';
 import {Sculpt} from './sculpt.mjs';
@@ -13,8 +14,10 @@ export function survivor(b,mat,fine=true){
   const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine);
   lowerBody(legs,kit);torso(chest,kit);arms(chest,kit);
   buildHead(head,kit);
+  const mount=decorations(chest,kit);
   body.name=kit.name;
   const lower=legs.bake(mat,'Field kit'),upper=chest.bake(mat,'Armament'),portrait=head.bake(mat,'Head');
+  mount(upper);
   const shoulders=new T.Group();shoulders.position.y=100;
   upper.position.y=-100;
   // Adjust the relative breadth of chest and head for each field role.

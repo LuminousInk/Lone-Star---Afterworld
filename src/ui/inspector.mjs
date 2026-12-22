@@ -67,7 +67,7 @@ export function model(s,u){
         <p>${b.pop} survivors · ${esc(status(b))}</p>
         ${sub('Band equipment','<small>Strength '+power(s,b)+'</small>')}
         ${gear}
-        <p class="figure-guide">${missing.length?'<span class="bad">Out of '+missing.join(' and ')+'. Each shortage cuts strength by 45%.</span>':'Drag to turn the miniature and scroll for a closer look. Field kit reflects what the band carries.'}</p>
+        <p class="figure-guide">${missing.length?'<span class="bad">Out of '+missing.join(' and ')+'. Each shortage cuts strength by 45%.</span>':style.ribbons.length?'Drag to turn. Each ribbon is a Custom. Brass marks show the level earned.':'Drag to turn the miniature and scroll for a closer look. Field kit reflects what the band carries.'}</p>
         <div class="button-row">${btn('focusBand','Follow','target')}${btn('equipment','Equipment','rifle','primary')}</div>
       </div>
     </div>`,'model-panel',focusBand(s,u));
