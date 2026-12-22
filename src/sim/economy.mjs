@@ -27,6 +27,14 @@ export function production(s,t){
     scrap:7+(count?4:0)+(built('workshop')?18:0)+(knows(f,'tooling')?10:0)+(home&&law(f,'segregate')?10:0),
     caps:(REGIONS[t.regionId].node?12:5)+(home&&law(f,'mayors')?10:0)
   };
+  if(f.legacy==='foundry')result.scrap+=12;
+  if(f.legacy==='traders')result.caps+=15;
+  if(f.legacy==='fields')result.rations+=15;
+  if(f.legacy==='pumps')result.water+=20;
+  if(t.owner==='eden'&&t.regionId==='junction'){
+    result.rations=Math.max(0,result.rations+[-10,-5,0,12,42][f.eden]);
+    if(f.eden===4)result.water+=24;
+  }
   if(t.damage)for(const k in result)result[k]=div(result[k],2);
   return result;
 }
@@ -57,7 +65,7 @@ export function scavenge(s,b){
   const area=s.regions[loc],r=REGIONS[loc];
   if(area.salvage<=0){log(s,id,'Nothing remained at '+sites(loc)+'.');return}
   area.salvage--;
-  const large=!!r.ruin,bonus=100+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
+  const large=!!r.ruin,bonus=100+(f.legacy==='salvage'?30:0)+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
   const gear=[2+roll(s,'world',6),large?1+roll(s,'world',4):0,0,roll(s,'world',4),6+roll(s,'world',9),5+roll(s,'world',7),1+roll(s,'world',3)];
   if(MILITARY.includes(loc)){gear[2]=2+roll(s,'world',6);trigger(s,id,'military',r.ruin)}
   if(loc==='sam')gear[6]+=10;
@@ -99,7 +107,7 @@ export function settle(s,b,o){
 export const ambushRisk=(s,b,loc)=>{
   const r=s.regions[loc];
   return clamp((HOSTILES.includes(loc)&&!r.cleared?68:div(r.threat,2))+
-    (r.raid?24:0)-level(b,'guard')*9-(b.prominentLeader.trait==='Caravaneer'?5:0),0,95);
+    (r.raid?24:0)-level(b,'guard')*9-(s.factions[b.factionId].legacy==='escort'?15:0)-(b.prominentLeader.trait==='Caravaneer'?5:0),0,95);
 };
 export function intercept(s,b,o){
   const loc=b.regionId,area=s.regions[loc],f=s.factions[b.factionId];
@@ -139,7 +147,7 @@ export function unload(s,b,o){
     log(s,f.id,b.name+' returned to '+sites(loc)+' with the convoy.','trade',loc);
     pride(s,b,27,'trade');return;
   }
-  if(t&&t.owner!==f.id&&REGIONS[loc].node&&!f.wars.includes(t.owner)){
+  if(t&&t.owner!==f.id&&t.market&&!f.wars.includes(t.owner)){
     const {quantity:amount,cost,revenue}=marketQuote(f,t,o.cargo,o.purchase);
     if(amount)goodsMove(t.market,o.cargo,o.purchase,amount);
     goodsMove(o.cargo,t.market,'caps',cost);

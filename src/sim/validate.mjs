@@ -1,10 +1,11 @@
 // Portable campaigns contain data only. A valid checksum catches accidents,
 // but it is not proof that the embedded data fits this version of the game.
-import {FACTIONS,REGION_IDS,REGIONS,NODES} from './canon_texas.mjs';
+import {FACTIONS,REGION_IDS,REGIONS,NODES,liveFactions,isMarketSite} from './canon_texas.mjs';
 import {PREFERENCES,CUSTOMS,NEEDS,STOCK,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
 import {ideaTree} from './ideas.mjs';
 import {EVENTS,crisisFor} from './crises.mjs';
 import {STREAMS} from './rng.mjs';
+import {LEGACIES} from './origins.mjs';
 import {canonical} from './hash.mjs';
 
 function expect(condition,part){
@@ -41,7 +42,7 @@ function validOrder(b){
   if(!region(o.targetRegionId)||!integer(o.legDays,1,10)||!integer(o.daysLeft,1,o.legDays))return false;
   if(o.type==='Scavenge')return o.targetRegionId===b.regionId&&!o.route;
   if(!['Convoy','Migrate','Attack','Move'].includes(o.type)||!region(o.origin)||
-    !list(o.route,region,48)||!list(o.travelled,region,48))return false;
+    !list(o.route,region,REGION_IDS.length)||!list(o.travelled,region,REGION_IDS.length))return false;
   if(!o.route.length)return o.type==='Attack'&&o.targetRegionId===b.regionId;
   let here=b.regionId;
   for(const next of o.route){
@@ -57,32 +58,32 @@ function validOrder(b){
 export function validate(s){
   expect(faction(s.player)&&integer(s.seed,0,4294967295)&&integer(s.day,1,365)&&integer(s.counter),'header');
   expect(STREAMS.every(k=>s.rng[k].length===4&&list(s.rng[k],x=>integer(x,0,4294967295))),'streams');
-  expect(REGION_IDS.every(k=>{
+  expect(Object.keys(s.regions).length===REGION_IDS.length&&REGION_IDS.every(k=>{
     const a=s.regions[k];
     return a?.site===k&&stock(a.cache)&&numbers(a,['richness','water','threat','salvage','raid'])&&
       typeof a.cleared==='boolean'&&(a.wanderer===null||label(a.wanderer));
   }),'terrain');
   expect(list(s.towns,t=>region(t.regionId)&&owner(t.owner)&&stock(t.stock)&&
-    (NODES[t.regionId]?stock(t.market):t.market===null)&&numbers(t,['guard','damage'])&&
+    (!t.market?!NODES[t.regionId]:isMarketSite(t.regionId)&&stock(t.market))&&numbers(t,['guard','damage'])&&
     list(t.buildings,k=>Object.hasOwn(BUILDINGS,k),4)&&unique(t.buildings)&&
     (t.queue===null||integer(t.queue.daysLeft,1,10)&&(GEAR_KEYS.includes(t.queue.item)||Object.hasOwn(BUILDINGS,t.queue.item))),
-    48)&&unique(s.towns.map(t=>t.regionId)),'settlements');
+    REGION_IDS.length)&&unique(s.towns.map(t=>t.regionId)),'settlements');
   expect(list(s.bands,b=>region(b.regionId)&&faction(b.factionId)&&label(b.name)&&
     new RegExp('^'+b.factionId+'-(?:1|2|new-[0-9]+)$').test(b.id)&&
     label(b.prominentLeader.name)&&label(b.prominentLeader.trait)&&
     b.coreNorms.length===2&&list(b.coreNorms,k=>Object.hasOwn(PREFERENCES,k))&&
-    list(b.traumas,label)&&list(b.offers,custom,3)&&unique(b.offers)&&
+    list(b.traumas,label)&&list(b.offers,custom,3)&&unique(b.offers)&&(!b.offers.length||b.offers.length===3&&b.pride===1000)&&
     list(b.customs,c=>custom(c.id)&&integer(c.level,1,3),7)&&unique(b.customs.map(c=>c.id))&&
     numbers(b.needs,NEEDS,1000)&&numbers(b.gear,GEAR_KEYS)&&numbers(b.pack,['water','rations'])&&
-    numbers(b,['health','motivation','resentment'],1000)&&integer(b.pride,0,1990)&&typeof b.isDominated==='boolean'&&
+    numbers(b,['health','motivation','resentment'],1000)&&integer(b.pride,0,1000)&&typeof b.isDominated==='boolean'&&
     numbers(b.recent,['explore','battle','trade','salvage','recover','guard'])&&
     numbers(b,['hunger','inCombat','rest','since'])&&integer(b.privilege,-400,400)&&integer(b.loyalty,-450,450)&&
     integer(b.pop,10,120)&&validOrder(b),20)&&unique(s.bands.map(b=>b.id)),'survivor bands');
-  expect(Object.keys(s.factions).length===FACTIONS.length&&FACTIONS.every(id=>{
+  expect(Object.keys(s.factions).length===liveFactions(s.player).length&&liveFactions(s.player).every(id=>{
     const f=s.factions[id];
-    return f?.id===id&&typeof f.alive==='boolean'&&
+    return f?.id===id&&typeof f.alive==='boolean'&&(!f.legacy||Object.hasOwn(LEGACIES,f.legacy))&&integer(f.eden??0,0,4)&&
       (!f.alive||s.towns.some(t=>t.regionId===f.capital&&t.owner===id)&&s.bands.some(b=>b.factionId===id&&f.council===b.id))&&
-      list(f.seen,region,48)&&unique(f.seen)&&list(f.wars,owner)&&f.laws.length===4&&list(f.laws,validSlot)&&
+      list(f.seen,region,REGION_IDS.length)&&unique(f.seen)&&list(f.wars,owner)&&f.laws.length===4&&list(f.laws,validSlot)&&
       Object.keys(f.charters).every(k=>NODES[k]&&owner(f.charters[k]))&&
       Object.values(f.relations).every(v=>integer(v,-1000,1000))&&
       numbers(f,['renown','unionDays','policyDay'])&&
@@ -99,6 +100,6 @@ export function validate(s){
   expect(s.result===null?s.factions[s.player].alive:
     (s.result.winner===null||faction(s.result.winner))&&s.result.day===s.day&&
     ['dominion','republic','year','mutiny','collapse'].includes(s.result.cause)&&
-    list(s.result.ranking,p=>faction(p.id)&&integer(p.score),5),'verdict');
+    list(s.result.ranking,p=>faction(p.id)&&integer(p.score),6),'verdict');
   return s;
 }

@@ -1,0 +1,21 @@
+✔ a council starts with seven integer needs, two distinct norms, a leader and portable equipment (10.419603ms)
+✔ all standard and dominated mood endpoints including the last tenth in each tier (1.46429ms)
+✔ drought doubles water priority and a local raid doubles security priority (5.576824ms)
+✔ 100 Pride locks three contextual offers across saves. Every Custom can reach III, none can exceed it (585.118023ms)
+✔ domination trades trust for forced labor and can end a campaign in mass mutiny (9.084249ms)
+✔ canonical FNV-1a 64 matches published vectors and ignores object key insertion order (2.346109ms)
+✔ four independent sfc32 streams reproduce and preserve the other three (38.818084ms)
+✔ all origins start small in the connected, partially unknown Texas graph (29.256125ms)
+✔ invalid commands never mutate the state or its random streams (19.824272ms)
+✔ owb-3d.save.v1 round trip and continuation through choice, travel and combat (402.958487ms)
+✔ at day boundaries all simulation state numbers are finite integers and stores are nonnegative (65.057433ms)
+✔ simulation is independent of renderers, browser globals, wall time and random globals (5.033146ms)
+✔ portable imports reject impossible campaigns even when a checksum is present (130.590727ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 845.647888

@@ -34,14 +34,14 @@ export function discover(s,b,region){
   const f=s.factions[b.factionId],r=REGIONS[region];
   if(!explored(f,region)){
     f.seen.push(region);
-    const report=({lubbock:'broadcast',odessa:'battlewagon',carthage:'gas'})[region];
-    if(report&&f.id===s.player)s.effects.push({type:report,due:s.day});
+    const report=({denton:'broadcast',odessa:'battlewagon',carthage:'gas'})[region];
+    if(report&&f.id===s.player&&townAt(s,region)?.owner!==f.id)s.effects.push({type:report,due:s.day});
     const find=r.ruin||MINORS[region]||s.regions[region].wanderer||r.node||r.river;
     log(s,f.id,`${b.name} surveyed ${sites(region)}${find?' · '+find:''}.`,'survey',region);
   }
   if(RIVER_IDEAS.includes(r.river))trigger(s,f.id,'river',r.river+' River');
   const t=townAt(s,region);
-  if(t?.owner&&t.owner!==f.id||r.minor)trigger(s,f.id,'contact',sites(region));
+  if(t?.owner?t.owner!==f.id:!!r.minor)trigger(s,f.id,'contact',sites(region));
 }
 export function researchReason(f,i){
   if(!i?.unlocked)return 'No field report yet.';

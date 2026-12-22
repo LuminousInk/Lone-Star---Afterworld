@@ -30,3 +30,9 @@ The owner supplied a revised handoff after Gate 2. The unchanged attachment is i
 - Ran `node scripts/gate0.mjs` again in Chrome for Testing 141 over file:// at 1366×768. A real pointer click changed the raycast intersection. The image contained 4,986 sampled colors. No GL errors, warnings, console errors or external requests. See `artifacts/gate0/`.
 - Git ignores the actual .work browser, .chrome-for-testing, Playwright caches, dependencies, generated saves and transient test output. No browser binary or installed dependency is tracked.
 - The CLI still reports invalid GitHub credentials and there is no origin. No push was attempted. Next up is P1, with the revised map size and expanded origin roster. Tag `p0-boot`.
+
+## P1 · bands and campaign starts verified
+
+- The revised 42-region graph retains every required trade node, ruin, starting position and highway. Five main factions are active together. A chosen additional faction joins as a sixth mobile society. The regional register includes 39 starts, including Eden. See `SOURCES.md` for the difference between home seats, expeditions and alternate scenarios.
+- Capped Pride at 100, kept three distinct offers through level III, and added celebrations of mastered Customs for the last spare choices. A local raid doubles the security weight and drought doubles hydration. Leaders have role and glyph data. States use four sfc32 streams, integer tenths, canonical FNV-1a and the owb-3d.save.v1 envelope. This build requires the revised 42-region map in its saves.
+- `node --test tests/sim.determinism.test.mjs tests/sim.bands.test.mjs` passed all 13 tests. See `artifacts/phases/p1.txt`. The other 21 simulation tests also passed, including 39 legal campaigns and replay of both opening decisions for all 34 additional starts. Tag `p1-bands`. Next up is P2 exploration and logistics.

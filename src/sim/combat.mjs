@@ -9,12 +9,12 @@ export function power(s,b,defense=false,enemy=null){
   const lasers=Math.min(b.pop,g.laserRifles),scrap=Math.min(b.pop-lasers,g.scrapRifles);
   const weapons=lasers*GEAR.laserRifles.power+scrap*GEAR.scrapRifles.power;
   const suits=Math.min(g.powerArmor,b.pop);
-  const armor=div(suits*GEAR.powerArmor.power*(100+20*level(b,'drill')+(b.prominentLeader.trait==='Paladin'?12:0)),100);
-  const base=b.pop*(isMutant(f.id)?4:2)+div(weapons*Math.min(g.ammo,4),4)+
+  const armor=div(suits*GEAR.powerArmor.power*(100+(f.legacy==='drill'?25:0)+20*level(b,'drill')+(b.prominentLeader.trait==='Paladin'?12:0)),100);
+  const base=b.pop*(isMutant(f.id)?4:2)+(b.factionId==='feast'?b.pop*6:0)+div(weapons*Math.min(g.ammo,4),4)+
     (g.fuel?armor+Math.min(g.scrapBikes,b.pop)*2:div(armor,10));
   const will=b.isDominated?Math.max(620,b.motivation):b.motivation;
-  const bonus=defense?(knows(f,'doctrine')?15:0):(level(b,'raider')*10+(law(f,'warlord')?12:0)+(b.prominentLeader.trait==='Warlord'?12:0));
-  return div(base*(500+div(b.health,2))*(400+div(will*6,10))*(100+bonus+(isMutant(enemy)&&g.ammo&&knows(f,'heavy')?35:0)),100000000)
+  const bonus=defense?(knows(f,'doctrine')?15:0):((f.legacy==='raiding'?15:0)+level(b,'raider')*10+(law(f,'warlord')?12:0)+(b.prominentLeader.trait==='Warlord'?12:0));
+  return div(base*(500+div(b.health,2))*(400+div(will*6,10))*(100+bonus-(f.id==='eden'&&!f.eden?18:0)+(isMutant(enemy)&&g.ammo&&knows(f,'heavy')?35:0)),100000000)
     +(defense?level(b,'sentinel')*35:0);
 }
 function spend(s,b){
@@ -38,7 +38,7 @@ export function defenses(s,region,actor){
   const militia=(HOSTILES.includes(region)&&!r.cleared)?135:0;
   if(!t||t.owner===actor)return {value:militia,defenders:[]};
   const defenders=bandsOf(s,t.owner).filter(b=>b.regionId===region&&!b.order.route);
-  const walls=t.buildings.includes('walls')?95:0;
+  const walls=(t.buildings.includes('walls')?95:0)+(s.factions[t.owner]?.legacy==='watch'?55:0);
   return {value:militia+t.guard+walls+defenders.reduce((sum,b)=>sum+power(s,b,true,actor),0),defenders};
 }
 export function resolveBattle(s,b,origin){

@@ -1,11 +1,11 @@
-import {ORIGINS,FACTIONS,REGION_IDS,REGIONS} from './canon_texas.mjs';
+import {ORIGINS,FACTIONS,REGION_IDS,REGIONS,liveFactions,OUTPOSTS} from './canon_texas.mjs';
 import {validate} from './validate.mjs';
 import {makeSlot,inventory} from './constants.mjs';
 import {makeRng,roll,choose} from './rng.mjs';
 import {stateHash} from './hash.mjs';
 import {openingNeeds} from './bands.mjs';
 import {ideaTree} from './ideas.mjs';
-import {createBand,addTown,log} from './world.mjs';
+import {createBand,addTown,log,declareWar} from './world.mjs';
 export const VERSION='owb-3d.save.v1';
 const policies={tex_bos:[0,0,1,0],lon_star:[0,1,0,2],alamo:[1,0,1,0],austin:[0,1,0,0],shale:[1,2,1,1]};
 export function newGame(seed=2077,player='tex_bos'){
@@ -20,20 +20,35 @@ export function newGame(seed=2077,player='tex_bos'){
       richness:75+roll(s,'world',61),water:r.river?145:60+roll(s,'world',66),threat:roll(s,'world',18),
       wanderer:null,cleared:false,raid:0};
   }
-  const options=REGION_IDS.filter(id=>!REGIONS[id].minor&&!REGIONS[id].node&&!REGIONS[id].ruin&&id!=='stockton');
+  const options=REGION_IDS.filter(id=>!REGIONS[id].minor&&!REGIONS[id].node&&!REGIONS[id].ruin&&id!=='stockton'&&!OUTPOSTS.some(k=>ORIGINS[k].home===id)&&id!==ORIGINS[player].home);
   for(const name of ['Brazos Brahmin Herders','Attis Remnant Veterans','Abilene Caravan Guild']){
     const id=choose(s,'world',options);s.regions[id].wanderer=name;options.splice(options.indexOf(id),1);
   }
-  for(const id of FACTIONS){
-    const o=ORIGINS[id],rich=id==='lon_star';
+  for(const id of liveFactions(player)){
+    const o=ORIGINS[id],rich=['lon_star','taa','bayou','coalition','pecos'].includes(id);
     const f=s.factions[id]={id,capital:o.home,alive:true,seen:[o.home],ideas:ideaTree(),research:null,unionDays:0,
-      laws:policies[id].map((choice,i)=>makeSlot(i,choice)),policyDay:0,council:id+'-1',renown:0,
+      legacy:null,eden:0,laws:(policies[id]||o.doctrine).map((choice,i)=>makeSlot(i,choice)),policyDay:0,council:id+'-1',renown:0,
       charters:{},relations:{tex_bos:rich?35:0,lon_star:id==='tex_bos'?35:0},
       wars:[],stats:{customs:0,ideas:0,crises:0,trades:0,victories:0,defeats:0,scavenges:0,migrations:0,mutinies:0,intercepts:0}};
     addTown(s,id,o.home,inventory([104,122,48,rich?174:68],[12,2,1,3,26,20,9]));
     o.bands.forEach((b,i)=>openingNeeds(s,createBand(s,id+'-'+(i+1),id,o.home,b)));
   }
-  addTown(s,'houston','houston',inventory([60,70,32,95],[14,4,0,2,35,16,5])).guard=115;
+  // Independent towns trade and defend their holdings. The five regional
+  // powers and the chosen expedition have mobile bands and full councils.
+  for(const id of OUTPOSTS){
+    const loc=ORIGINS[id].home;
+    if(!s.towns.some(t=>t.regionId===loc)){
+      const t=addTown(s,id,loc,inventory([36,38,17,60],[10,1,0,2,22,15,4]));
+      t.guard=id==='ironmongers'?84:105;
+    }
+  }
+  const h=ORIGINS[player].home;
+  s.regions[h].cleared=true;
+  if(['tubeheads','lubbock','territories'].includes(player))s.factions[player].relations.tex_bos=35;
+  if(player==='hand')declareWar(s,player,'lon_star');
+  if(player==='crusher')declareWar(s,player,'austin');
+  if(player==='choir')s.bands.find(b=>b.factionId===player).isDominated=true;
+  if(player!=='houston')addTown(s,'houston','houston',inventory([60,70,32,95],[14,4,0,2,35,16,5])).guard=115;
   log(s,player,ORIGINS[player].leader+' took command in '+REGIONS[ORIGINS[player].home].name+'.','report',ORIGINS[player].home);
   return s;
 }

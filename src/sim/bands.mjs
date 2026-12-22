@@ -8,23 +8,31 @@ export function mood(b){
   return names[b.motivation<U(25)?0:b.motivation<U(50)?1:b.motivation<U(80)?2:3];
 }
 export function pride(s,b,points,activity){
-  b.pride=Math.min(1990,b.pride+U(points));
+  b.pride=clamp(b.pride+U(points));
   b.recent[activity]+=points;
-  if(b.pride>=1000&&!b.offers.length)offer(s,b);
+  if(b.pride===1000&&!b.offers.length&&b.customs.filter(c=>c.level===3).length<Object.keys(CUSTOMS).length)offer(s,b);
 }
 function offer(s,b){
-  const ranked=Object.entries(CUSTOMS).filter(([id])=>level(b,id)<3).map(([id,c])=>({
-    id,weight:b.recent[c.action]*2+c.norms.filter(n=>b.coreNorms.includes(n)).length*42+
+  const ranked=Object.entries(CUSTOMS).map(([id,c])=>({
+    id,mastered:level(b,id)===3,weight:b.recent[c.action]*2+c.norms.filter(n=>b.coreNorms.includes(n)).length*42+
       (b.traumas.includes(c.memory)?38:0)+roll(s,'events',24)
   }));
-  b.offers=ranked.sort((a,b)=>b.weight-a.weight).slice(0,3).map(v=>v.id);
-  if(b.offers.length)log(s,b.factionId,b.name+' earned a Custom. Choose a tradition.','custom',b.regionId);
-  else b.pride=1000;
+  b.offers=ranked.sort((a,b)=>a.mastered-b.mastered||b.weight-a.weight).slice(0,3).map(v=>v.id);
+  log(s,b.factionId,b.name+' earned a Custom. Choose a tradition.','custom',b.regionId);
 }
 export function adopt(s,b,id){
   const c=b.customs.find(x=>x.id===id);
+  b.pride=0;b.offers=[];
+  // Near the end of the advancement tree, holding a celebration of an
+  // existing tradition fills spare slots without creating a fourth rank.
+  if(c?.level===3){
+    b.needs.trust=clamp(b.needs.trust+120);
+    b.privilege=clamp(b.privilege+80,-300,400);
+    b.resentment=Math.max(0,b.resentment-160);
+    log(s,b.factionId,b.name+' celebrated '+CUSTOMS[id].name+'.','custom',b.regionId);
+    return;
+  }
   if(c)c.level++;else b.customs.push({id,level:1});
-  b.pride-=1000;b.offers=[];
   for(const k in b.recent)b.recent[k]=div(b.recent[k],3);
   const f=s.factions[b.factionId];f.stats.customs++;f.renown+=4;
   log(s,f.id,b.name+' adopted '+CUSTOMS[id].name+' '+['','I','II','III'][level(b,id)]+'.','custom',b.regionId);
@@ -40,7 +48,7 @@ export function socialTargets(f,b,town){
   const integration=knows(f,'integration')&&!law(f,'purge')?120:0;
   const merit=law(f,'merit')?(free(b)?-70:95):0;
   return {
-    trust:clamp(590+opinion+b.loyalty+(council?35:0)+integration-ostracism-(b.isDominated?415:0)),
+    trust:clamp(590+opinion+b.loyalty+(f.legacy==='council'?100:0)+(council?35:0)+integration-ostracism-(b.isDominated?415:0)),
     standing:clamp(480+div(opinion,2)+merit+(council?160:0)+(friend?100:0)+b.privilege-div(ostracism,2)-(b.isDominated?180:0))
   };
 }
@@ -67,8 +75,8 @@ export function luxury(b){
 }
 export function needWeights(s,b) {
   const r=s.regions[b.regionId];
-  return {nutrition:b.hunger?5:2,hydration:s.weather.type==='Drought'?6:2,shelter:s.weather.type==='Rad-storm'?5:1,
-    trust:b.isDominated?4:2,standing:1,security:(b.inCombat||r.raid||s.dominion.active&&!s.dominion.tribute)?5:1,
+  return {nutrition:b.hunger?5:2,hydration:s.weather.type==='Drought'?4:2,shelter:s.weather.type==='Rad-storm'?5:1,
+    trust:b.isDominated?4:2,standing:1,security:(b.inCombat||r.raid||s.dominion.active&&!s.dominion.tribute)?2:1,
     medicine:b.health<600?4:1};
 }
 export function demand(f,b){
@@ -76,8 +84,8 @@ export function demand(f,b){
     water:Math.max(2,div((b.pop*6+9)*(knows(f,'rationing')?75:100),1000))};
 }
 function approach(x,target,rate){return x+Math.sign(target-x)*Math.min(Math.abs(target-x),rate)}
-function eat(b,r,k,amount,stock,atHome){
-  const field=level(b,'scout')*20;
+function eat(f,b,r,k,amount,stock,atHome){
+  const field=level(b,'scout')*20+(f.legacy==='forage'?35:0);
   let forage=atHome?0:percentage(k==='water'?(r.river?amount:4):5,100+field);
   const wanted=Math.max(0,amount-forage);
   let drawn=Math.min(stock[k],wanted);stock[k]-=drawn;
@@ -104,8 +112,8 @@ export function sustain(s,b) {
   const atHome=t?.owner===f.id&&!b.order.route;
   const stock=atHome?t.stock:area.cache;
   const needs=b.needs,d=demand(f,b);
-  const nutrition=eat(b,r,'rations',d.rations,stock,atHome);
-  const hydration=eat(b,r,'water',d.water,stock,atHome);
+  const nutrition=eat(f,b,r,'rations',d.rations,stock,atHome);
+  const hydration=eat(f,b,r,'water',d.water,stock,atHome);
   const storm=s.weather.type==='Rad-storm',walls=atHome&&t.buildings.includes('walls');
   const {trust,standing}=socialTargets(f,b,atHome?t:null);
   const security=(atHome?840:670)+(walls?80:0)+(b.gear.ammo?35:-125)-area.threat*5-
@@ -128,7 +136,7 @@ export function sustain(s,b) {
     harm+=knows(f,'clinics')?div(damage,2):damage;
     if(!atHome)remember(b,'Rad-Scarred');
   }
-  let heal=(atHome?10:2)+level(b,'medic')*10+(knows(f,'clinics')?10:0);
+  let heal=(atHome?10:2)+(f.legacy==='clinic'?10:0)+level(b,'medic')*10+(knows(f,'clinics')?10:0);
   if(b.health<740&&b.gear.medStims&&s.day%3===0&&b.hunger<2){
     b.gear.medStims--;heal+=b.prominentLeader.trait==='Medic'?155:100;pride(s,b,6,'recover');
   }

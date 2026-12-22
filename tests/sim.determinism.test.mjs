@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {newGame,serialize,deserialize,VERSION} from '../src/sim/state.mjs';
-import {FACTIONS,REGIONS,REGION_IDS,NODES,RUINS,ORIGINS} from '../src/sim/canon_texas.mjs';
+import {CORE,FACTIONS,REGIONS,REGION_IDS,NODES,RUINS,ORIGINS} from '../src/sim/canon_texas.mjs';
 import {stateHash,fnv1a,canonical} from '../src/sim/hash.mjs';
 import {roll,STREAMS} from '../src/sim/rng.mjs';
 import {pathTo,bandsOf,townsOf,capital} from '../src/sim/world.mjs';
@@ -26,8 +26,9 @@ test('four independent sfc32 streams reproduce and preserve the other three',()=
   assert.notDeepEqual(a.rng.world,b.rng.world);
 });
 test('all origins start small in the connected, partially unknown Texas graph',()=>{
-  assert.equal(FACTIONS.length,5);assert.equal(Object.keys(RUINS).length,8);
-  assert.equal(Object.keys(NODES).length,5);assert.ok(REGION_IDS.length>=36&&REGION_IDS.length<=48);
+  assert.deepEqual(CORE,['tex_bos','lon_star','alamo','austin','shale']);
+  assert.equal(FACTIONS.length,39);assert.equal(Object.keys(RUINS).length,8);
+  assert.equal(Object.keys(NODES).length,5);assert.equal(REGION_IDS.length,42);
   for(const id of REGION_IDS){
     assert.ok(pathTo('dallas',id));assert.equal(new Set(REGIONS[id].links).size,REGIONS[id].links.length);
     for(const k of REGIONS[id].links)assert.ok(REGIONS[k].links.includes(id));

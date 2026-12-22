@@ -1,5 +1,5 @@
-import {ORIGINS,FACTIONS} from './canon_texas.mjs';
-import {} from './constants.mjs';
+import {ORIGINS} from './canon_texas.mjs';
+import {restoreEden} from './legacy.mjs';
 import {bandsOf,townsOf,townAt,capital,unity,leaders,log,resettle,severCharters} from './world.mjs';
 import {sustain} from './bands.mjs';
 import {advanceOrder} from './orders.mjs';
@@ -51,7 +51,7 @@ export function tick(s){
   climate(s);
   for(const r of Object.values(s.regions))if(r.raid)r.raid--;
   // 2. The four rivals use the same command API as the player.
-  for(const id of FACTIONS)if(id!==s.player)aiTurn(s,id);
+  for(const id of Object.keys(s.factions))if(id!==s.player)aiTurn(s,id);
   // 3. Production, repairs and finite workshop queues
   for(const t of s.towns)produce(s,t);
   // 4. Orders in deterministic band creation order, including interception and combat
@@ -60,6 +60,7 @@ export function tick(s){
   for(const b of s.bands)if(b.pop)sustain(s,b);
   // 6. Research
   for(const f of Object.values(s.factions))if(f.alive)think(s,f);
+  if(s.player==='eden')restoreEden(s);
   // 7. Remove lost governments and settle seats
   collapse(s);
   // 8. Crises only interrupt at day boundaries

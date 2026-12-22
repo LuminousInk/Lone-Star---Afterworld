@@ -1,3 +1,4 @@
+import {EXTRAS,LEGACIES} from './origins.mjs';
 import {ORIGINS} from './canon_texas.mjs';
 import {U,clamp,law,makeSlot} from './constants.mjs';
 import {bandsOf,capital,log,remember,declareWar} from './world.mjs';
@@ -109,6 +110,18 @@ export const EVENTS={
     option('March on Dallas','Declare war. Gain 18 Pride. Capture Dallas to scatter the coalition.',{resist:true,pride:18},{},'tex_bos'),
     option('Pay the indemnity','Send 20 caps every 30 days. Lose 12 trust.',{submit:true,loyalty:-12}))
 };
+// Extended origins follow the same two-branch crisis contract. Each
+// choice changes an immediate stock or mood and leaves a lasting policy.
+for(const [id,o] of Object.entries(EXTRAS)){
+  const p=o.opening;
+  const branch=([label,key])=>{
+    const [,detail,effects]=LEGACIES[key];
+    const immediate=Object.entries(effects).map(([k,v])=>(v>0?'+':'')+v+' '+(({medStims:'Med-Stims',scrapRifles:'scrap rifles',scrapBikes:'bikes',laserRifles:'laser rifles',powerArmor:'armor suits',loyalty:'trust'})[k]||k)).join(', ');
+    return option(label,detail+'. '+immediate+'.',{...effects,legacy:key});
+  };
+  const key='opening_'+id;
+  EVENTS[key]=event(key,p.title,p.question,o.name+' opening council',branch(p.left),branch(p.right));
+}
 export function crisisReason(s,choice){
   if(!choice)return 'Select a listed response.';
   const t=capital(s);if(!t)return 'The capital is lost.';
@@ -137,6 +150,7 @@ export function resolveCrisis(s,index){
     if(Object.hasOwn(t.stock,k))t.stock[k]+=(['caps','rations','water','scrap'].includes(k)?U(v):v);
     if(ORIGINS[k]||k==='houston')f.relations[k]=(f.relations[k]||0)+v;
   }
+  if(x.legacy)f.legacy=x.legacy;
   if(x.council!=null)f.laws[1]=makeSlot(1,x.council);
   if(x.status!=null)f.laws[2]=makeSlot(2,x.status);
   if(x.clear){s.regions[x.clear].cleared=true;s.regions[x.clear].threat=0}
@@ -182,13 +196,13 @@ export function events(s){
     if(t.stock.caps>=U(20)){t.stock.caps-=U(20);log(s,player,'Tribute paid · 20 caps.','trade')}
     else {d.tribute=false;d.next=s.day+6;declareWar(s,player,d.id);log(s,player,'Tribute default. The Dominion is marching.','danger')}
   }
-  if(s.day>=6&&launch(s,({tex_bos:'orthodoxy',lon_star:'ambush',alamo:'orthodoxy',austin:'crusher',shale:'calix'})[player]))return;
+  if(s.day>=6&&launch(s,({tex_bos:'orthodoxy',lon_star:'ambush',alamo:'orthodoxy',austin:'crusher',shale:'calix'})[player]||'opening_'+player))return;
   while(s.effects.some(x=>x.due<=s.day)){
     const item=s.effects.splice(s.effects.findIndex(e=>e.due<=s.day),1)[0];
     if(launch(s,item.type))return;
   }
   if(bandsOf(s).some(b=>b.needs.trust<300||b.motivation<420)&&launch(s,'dissent'))return;
   if(s.weather.type!=='Clear'&&launch(s,s.weather.type==='Drought'?'drought':'storm'))return;
-  if(f.seen.includes('austin')&&player!=='shale'&&launch(s,'crusher'))return;
-  if(f.seen.includes('sweetwater')||s.day>=47&&f.seen.includes('abilene'))launch(s,'ambush');
+  if(f.seen.includes('austin')&&!['shale','crusher'].includes(player)&&launch(s,'crusher'))return;
+  if(player!=='hand'&&(f.seen.includes('sweetwater')||s.day>=47&&f.seen.includes('abilene')))launch(s,'ambush');
 }

@@ -1,5 +1,7 @@
 // Canon identities are from section 3 of the supplied scenario. Geographic names
 // below the faction level are real places. Region links are overland game routes.
+import {RECORDS} from './registry.mjs';
+import {EXTRAS,START_TAGS} from './origins.mjs';
 export const ORIGINS = {
   tex_bos: {
     name:'Texan Brotherhood', short:'Brotherhood', leader:'Edward J. Rusk', home:'dallas',
@@ -52,7 +54,16 @@ export const ORIGINS = {
     ]
   }
 };
+export const CORE=Object.keys(ORIGINS);
+for(const id of CORE){
+  const tag=START_TAGS[id];
+  ORIGINS[id]={...RECORDS[tag],...ORIGINS[id],tag,id,group:'core'};
+}
+Object.assign(ORIGINS,EXTRAS);
 export const FACTIONS=Object.keys(ORIGINS);
+export const liveFactions=player=>CORE.includes(player)?CORE:[...CORE,player];
+export const OUTPOSTS=['eden','ironmongers','taa','assassin','carbon','cypher','los','lubbock','pecos','carthage','lodge','pursuant','tubeheads'];
+export const isMarketSite=region=>!!NODES[region]||OUTPOSTS.some(id=>ORIGINS[id].home===region);
 export const NODES={dallas:'Dallas–Fort Worth',abilene:'Lone Star (Abilene)',austin:'Austin',san_antonio:'San Antonio (The Alamo)',houston:'Houston'};
 export const RUINS={
   space:'Houston Space Center (JSC)',hood:'Fort Hood Military Reservation',
@@ -61,7 +72,7 @@ export const RUINS={
   galveston:'Galveston Petro-Docks',dyess:'Dyess Strategic Airfield'
 };
 export const MILITARY=['hood','sam','dyess'];
-export const MINORS={sweetwater:'Hand Gang',odessa:'Ironmongers',lubbock:'Tubeheads',carthage:'Carthage',texarkana:'Texarkana / Patrolmen',beaumont:'Gator Maws',houston:'Houston Rockets'};
+export const MINORS={sweetwater:'Hand Gang',odessa:'Ironmongers',denton:'Tubeheads',carthage:'Carthage',texarkana:'Texarkana / Patrolmen',beaumont:'Gator Maws',houston:'Houston Rockets'};
 export const HOSTILES=['sweetwater','odessa','beaumont'];
 export const RIVER_IDEAS=['Colorado','Trinity','Brazos'];
 // [id, map label, longitude, latitude, river, links not already defined]
@@ -72,39 +83,33 @@ const points = [
   ['childress','Childress',-100.20,34.42,'Red','wichita lubbock abilene'],
   ['wichita','Wichita Falls',-98.49,33.91,'Red','denton worth abilene'],
   ['lubbock','Lubbock',-101.86,33.57,'','odessa midland sweetwater'],
-  ['el_paso','El Paso',-106.46,31.76,'Rio Grande','guadalupe marfa'],
+  ['el_paso','El Paso',-106.46,31.76,'Rio Grande','guadalupe alpine'],
   ['guadalupe','Guadalupe Mountains',-104.85,31.87,'','pecos odessa'],
-  ['marfa','Marfa',-104.02,30.31,'','pecos alpine'],
-  ['alpine','Alpine',-103.66,30.36,'','stockton bigbend'],
+  ['alpine','Alpine',-103.66,30.36,'','pecos stockton bigbend'],
   ['bigbend','Big Bend',-103.26,29.34,'Rio Grande','stockton delrio'],
   ['pecos','Pecos',-103.49,31.42,'','stockton odessa'],
-  ['stockton','Fort Stockton',-102.88,30.89,'','odessa midland angelo junction delrio'],
+  ['stockton','Fort Stockton',-102.88,30.89,'','odessa midland junction delrio'],
   ['odessa','Odessa',-102.37,31.85,'','midland'],
-  ['midland','Midland',-102.07,32.00,'','sweetwater angelo'],
-  ['sweetwater','Sweetwater',-100.40,32.47,'','dyess abilene angelo'],
-  ['dyess','Dyess',-99.88,32.40,'','abilene angelo brownwood'],
+  ['midland','Midland',-102.07,32.00,'','sweetwater junction'],
+  ['sweetwater','Sweetwater',-100.40,32.47,'','dyess abilene junction'],
+  ['dyess','Dyess',-99.88,32.40,'','abilene brownwood'],
   ['abilene','Abilene',-99.73,32.45,'','brownwood worth eastland'],
   ['eastland','Eastland',-98.82,32.40,'','worth brownwood waco'],
-  ['angelo','San Angelo',-100.44,31.46,'','junction brownwood'],
   ['brownwood','Brownwood',-98.99,31.71,'','hood junction'],
   ['denton','Denton',-97.13,33.21,'','worth dallas paris'],
   ['worth','Fort Worth',-97.33,32.75,'Trinity','dallas waco'],
-  ['dallas','Dallas',-96.80,32.78,'Trinity','paris tyler waco'],
-  ['paris','Paris',-95.55,33.66,'Red','texarkana tyler'],
-  ['texarkana','Texarkana',-94.08,33.39,'','carthage tyler'],
-  ['tyler','Tyler',-95.30,32.35,'','carthage waco lufkin huntsville'],
+  ['dallas','Dallas',-96.80,32.78,'Trinity','paris carthage waco'],
+  ['paris','Paris',-95.55,33.66,'Red','texarkana carthage'],
+  ['texarkana','Texarkana',-94.08,33.39,'','carthage'],
   ['carthage','Carthage',-94.34,32.16,'','lufkin'],
-  ['waco','Waco',-97.15,31.55,'Brazos','hood bryan huntsville austin'],
+  ['waco','Waco',-97.15,31.55,'Brazos','hood lufkin houston austin'],
   ['hood','Killeen',-97.76,31.13,'','austin'],
-  ['lufkin','Lufkin',-94.73,31.34,'','huntsville beaumont'],
-  ['huntsville','Huntsville',-95.55,30.72,'Trinity','houston bryan beaumont'],
-  ['bryan','Bryan',-96.36,30.67,'Brazos','austin houston'],
+  ['lufkin','Lufkin',-94.73,31.34,'','houston beaumont'],
   ['junction','Junction',-99.77,30.49,'','austin delrio san_antonio'],
-  ['austin','Austin',-97.74,30.27,'Colorado','san_antonio sam columbus'],
-  ['columbus','Columbus',-96.54,29.71,'Colorado','sam victoria houston'],
+  ['austin','Austin',-97.74,30.27,'Colorado','san_antonio sam houston'],
   ['delrio','Del Rio',-100.89,29.37,'Rio Grande','san_antonio laredo'],
   ['san_antonio','San Antonio',-98.49,29.42,'','sam laredo corpus victoria'],
-  ['sam','Fort Sam Houston',-98.44,29.47,'','victoria'],
+  ['sam','Fort Sam Houston',-98.44,29.47,'','victoria houston'],
   ['houston','Houston',-95.37,29.76,'','space beaumont victoria'],
   ['beaumont','Beaumont',-94.12,30.08,'','space'],
   ['space','Clear Lake',-95.09,29.56,'','galveston'],
@@ -122,10 +127,10 @@ for(const [id,,,,,others] of points) for(const to of others.split(' ').filter(Bo
 }
 export const REGION_IDS=Object.keys(REGIONS);
 export const HIGHWAYS={
-  'I-20':'pecos odessa midland sweetwater dyess abilene eastland worth dallas tyler carthage',
+  'I-20':'pecos odessa midland sweetwater dyess abilene eastland worth dallas carthage',
   'I-35':'laredo san_antonio sam austin waco worth denton',
-  'I-10':'el_paso marfa alpine stockton junction san_antonio sam columbus houston beaumont'
+  'I-10':'el_paso alpine stockton junction san_antonio sam houston beaumont'
 };
 export const sites=id=>REGIONS[id].name;
 export const factionName=id=>ORIGINS[id]?.name??MINORS[id]??'Independent';
-export const isMutant=id=>id==='austin'||id==='shale'||id==='odessa';
+export const isMutant=id=>id==='austin'||id==='shale'||id==='odessa'||id==='ironmongers'||id==='crusher';

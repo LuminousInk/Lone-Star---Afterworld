@@ -1,4 +1,4 @@
-import {REGIONS,NODES,ORIGINS,FACTIONS,sites} from './canon_texas.mjs';
+import {REGIONS,NODES,ORIGINS,isMarketSite,sites} from './canon_texas.mjs';
 import {div,inventory,U,gear,idle,NEEDS} from './constants.mjs';
 export const bandsOf=(s,id=s.player)=>s.bands.filter(b=>b.factionId===id&&b.pop>0);
 export const townsOf=(s,id=s.player)=>s.towns.filter(t=>t.owner===id);
@@ -15,7 +15,7 @@ export function log(s,id,text,kind='report',regionId=null){
   if(s.log.length>75)s.log.pop();
 }
 export function createBand(s,id,origin,loc,[name,norm1,norm2,pop,trait,kit,leader]){
-  const b={id,name,factionId:origin,regionId:loc,pop,prominentLeader:{name:leader||ORIGINS[origin].leader,trait},
+  const b={id,name,factionId:origin,regionId:loc,pop,prominentLeader:{name:leader||ORIGINS[origin].leader,trait,portraitGlyph:ORIGINS[origin].glyph},
     coreNorms:[norm1,norm2],customs:[],traumas:[],pride:0,health:U(93),motivation:U(70),
     isDominated:false,needs:Object.fromEntries(NEEDS.map(k=>[k,U(76)])),gear:gear(kit),order:idle(),
     pack:{rations:U(13),water:U(15)},recent:{explore:0,battle:0,trade:0,salvage:0,recover:0,guard:0},
@@ -25,7 +25,7 @@ export function createBand(s,id,origin,loc,[name,norm1,norm2,pop,trait,kit,leade
 export function addTown(s,owner,regionId,stock=inventory([18,18,4,4])){
   // Civilian traders hold a separate, finite inventory. A charter or a
   // military occupation cannot make the same equipment appear twice.
-  const market=NODES[regionId]?inventory([0,0,0,regionId==='abilene'?320:205],
+  const market=isMarketSite(regionId)?inventory([0,0,0,regionId==='abilene'?320:205],
     [32,regionId==='dallas'?16:9,regionId==='san_antonio'?6:3,regionId==='abilene'?17:7,60,45,25]):null;
   const town={regionId,owner,stock,market,buildings:[],queue:null,guard:65,damage:0,growth:0};
   s.towns.push(town);return town;
@@ -44,7 +44,7 @@ export function score(s,id) {
   return u.nodes.length*90+townsOf(s,id).length*36+bandsOf(s,id).reduce((n,b)=>n+b.pop,0)
     +div(u.trust+u.motivation,20)+f.seen.length+f.ideas.filter(i=>i.researched).length*10+f.renown;
 }
-export const leaders=s=>FACTIONS.filter(id=>s.factions[id].alive).map(id=>({id,score:score(s,id)})).sort((a,b)=>b.score-a.score);
+export const leaders=s=>Object.keys(s.factions).filter(id=>s.factions[id].alive).map(id=>({id,score:score(s,id)})).sort((a,b)=>b.score-a.score);
 // BFS is stable in the authored adjacency order. Unknown ground can only be the final leg.
 export function pathTo(from,to,f=null){
   if(!Object.hasOwn(REGIONS,from)||!Object.hasOwn(REGIONS,to))return null;
