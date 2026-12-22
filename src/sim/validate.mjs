@@ -3,6 +3,7 @@ import {validLook} from './appearances.mjs';
 // but it is not proof that the embedded data fits this version of the game.
 import {FACTIONS,REGION_IDS,REGIONS,NODES,liveFactions,isMarketSite,VISITORS} from './canon_texas.mjs';
 import {PREFERENCES,CUSTOMS,NEEDS,STOCK,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
+import {pledgeTerms} from './pledges.mjs';
 import {fieldAt,workOrder} from './field.mjs';
 import {ideaTree,fieldDesign} from './ideas.mjs';
 import {EVENTS,crisisFor} from './crises.mjs';
@@ -39,6 +40,14 @@ function validSlot(l,n){
   const j=LAW_DEFS[n]?.[2].findIndex(a=>a[0]===l.activeLawId);
   return j>=0&&eq(makeSlot(n,j),l);
 }
+function validPledge(b,day){
+  const p=b.pledge,last=b.lastPledge;
+  if(last!==undefined&&(!last||!pledgeTerms(last.key)||!integer(last.day,1,day)||typeof last.kept!=='boolean'))return false;
+  if(p===undefined)return true;
+  const t=p&&pledgeTerms(p.key);
+  return !!t&&!b.isDominated&&integer(p.day,1,day)&&(!last||p.day>=last.day+14)&&
+    p.due===Math.min(365,p.day+t.days-1)&&p.due>=day&&integer(p.count,0,t.goal-1);
+}
 function validOrder(b){
   const o=b.order;
   if(o.type==='Idle')return o.daysLeft===0&&o.targetRegionId===null&&!o.route;
@@ -54,7 +63,7 @@ function validOrder(b){
     here=next;
   }
   if(here!==o.targetRegionId)return false;
-  if(o.type==='Convoy')return stock(o.cargo)&&stock(o.backhaul)&&
+  if(o.type==='Convoy')return stock(o.cargo)&&stock(o.backhaul)&&(o.receipt===undefined||o.receipt===true&&o.returning)&&
     (o.collect===undefined||o.collect===true&&!o.purchase&&!o.leaveCache&&(o.returning||STOCK.every(k=>!o.cargo[k])))&&
     (o.leaveCache===undefined||o.leaveCache===true&&!o.purchase)&&
     (!o.purchase||GEAR_KEYS.includes(o.purchase))&&typeof o.returning==='boolean';
@@ -87,7 +96,7 @@ export function validate(s){
     numbers(b,['health','motivation','resentment'],1000)&&integer(b.pride,0,1000)&&typeof b.isDominated==='boolean'&&
     numbers(b.recent,['explore','battle','trade','salvage','recover','guard'])&&
     numbers(b,['hunger','inCombat','rest','since'])&&integer(b.privilege,-400,400)&&integer(b.loyalty,-450,450)&&
-    integer(b.pop,10,120)&&validOrder(b),20)&&unique(s.bands.map(b=>b.id)),'survivor bands');
+    integer(b.pop,10,120)&&validPledge(b,s.day)&&validOrder(b),20)&&unique(s.bands.map(b=>b.id)),'survivor bands');
   const activeWork=s.bands.filter(b=>workOrder(b.order)).map(b=>b.regionId);
   expect(unique(activeWork)&&activeWork.every(id=>!s.regions[id].field)&&
     s.bands.every(b=>b.order.type!=='Scavenge'||!activeWork.includes(b.regionId)),'work orders');

@@ -12,6 +12,7 @@ import {capital,bandsOf,bandById,explored,frontier,free} from '../sim/world.mjs'
 import {createScene} from '../render/scene.mjs';
 import {titleScreen,PAGE} from './title.mjs';
 import {photoBar,photoAction} from './photography.mjs';
+import {hideTip,showTip} from './tooltips.mjs';
 import {hud} from './hud.mjs';
 import {panel,destinations} from './panels.mjs';
 import {sprite} from './icons.mjs';
@@ -20,7 +21,7 @@ import {sound} from './sfx.mjs';
 import {read,store,decodeCampaign,saveLocal,loadLocal,exportCampaign,importCampaign} from './storage.mjs';
 
 const $=id=>document.getElementById(id);
-const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers'),tip=$('tip');
+const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers');
 document.body.insertAdjacentHTML('afterbegin',sprite());
 const u={origin:'tex_bos',seed:2077,theme:'amber',muted:false,crt:true,pauseOrder:true,political:false,
   modal:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
@@ -41,27 +42,6 @@ function toast(text,duration=3200){
   const t=$('toasts');clearTimeout(toastTimer);t.textContent=text;t.classList.add('show');
   toastTimer=setTimeout(()=>t.classList.remove('show'),duration);
 }
-function hideTip(){tip.hidden=true}
-function showTip(text,e){
-  if(!text||!e){hideTip();return}
-  tip.textContent=text;tip.hidden=false;
-  const w=tip.offsetWidth,h=tip.offsetHeight;
-  tip.style.left=Math.min(innerWidth-w-12,Math.max(12,e.clientX+14))+'px';
-  tip.style.top=(e.clientY+h+25>innerHeight?Math.max(10,e.clientY-h-13):e.clientY+18)+'px';
-}
-document.addEventListener('pointerover',e=>{
-  const x=e.target.closest('[data-tip]');
-  if(x)showTip(x.dataset.tip,e);
-  else if(!e.target.closest('#markers')&&e.target!==canvas)hideTip();
-});
-document.addEventListener('pointerout',e=>{if(e.target.closest('[data-tip]'))hideTip()});
-document.addEventListener('focusin',e=>{
-  const el=e.target.closest('[data-tip]');
-  if(el&&el.matches(':focus-visible')){
-    const r=el.getBoundingClientRect();showTip(el.dataset.tip,{clientX:r.left+10,clientY:r.bottom});
-  }
-});
-document.addEventListener('focusout',hideTip);
 function saved(){
   try{recent=loadLocal('auto')}catch{recent=null}
 }
@@ -177,13 +157,17 @@ function selectBand(id,focus=true){
 }
 function oneDay(){
   if(!s||s.crisis||s.result)return false;
-  const units=bandsOf(s).map(b=>[b.id,b.order.type,b.offers.length,b.regionId]);
+  const units=bandsOf(s).map(b=>[b.id,b.order.type,b.offers.length,b.regionId,b.pledge?.key]);
   const battleCount=s.battles[0]?.day;
   if(!tick(s))return false;
   let stop=false;
-  for(const [id,order,offers,loc] of units){
+  for(const [id,order,offers,loc,pledge] of units){
     const band=bandById(s,id);
     if(!band){stop=true;continue}
+    if(pledge&&!band.pledge){
+      const kept=band.lastPledge?.kept;
+      audio(kept?'chime':'alarm');toast(bname(band)+(kept?' kept its promise.':' lost faith in your word.'),4200);stop=true;
+    }
     if(!offers&&band.offers.length){audio('chime');toast(bname(band)+' earned a Custom. Open Bands to choose.');stop=true}
     if(order!=='Idle'&&free(band)){
       if(u.pauseOrder)stop=true;
@@ -212,6 +196,7 @@ function execute(cmd){
     u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
   }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('chime')}
   else if(cmd.type==='Custom'){audio('chime');toast(s.log[0]?.text||'Custom adopted.')}
+  else if(cmd.type==='Pledge'){audio('chime');toast(s.log[0]?.text,4000)}
   else if(cmd.type==='Parley'){audio('chime');toast('The council accepted your water. Reputation +15.')}
   else if(cmd.type==='Law'){audio('select');toast('Law enacted. Trust and standing have changed.')}
   else if(cmd.type==='Manufacture'||cmd.type==='Build')toast('Production started at '+sites(cmd.regionId)+'.');
@@ -284,7 +269,8 @@ function act(id){
   }
   if(id==='older'||id==='newer'){u.page+=id==='older'?1:-1;render();return}
   if(!s)return;
-  if(id==='model'){open(id,true);return}
+  if(id==='model'||id==='council'){open(id,true);return}
+  if(id==='fieldHere'){u.region=chosen(s,u).regionId;open('field',true);return}
   if(id.startsWith('rotateSite:')){shed?.turn(id.endsWith('left')?.48:-.48);return}
   if(id.startsWith('turn:')){studio?.control(id.slice(5));return}
   if(id==='review'){u.review=true;close(true);return}
@@ -370,7 +356,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();setSpeed(u.speed?0:lastSpeed);render();return}
   if(e.code==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();act('day');return}
   if(['1','2','4'].includes(e.key)){setSpeed(Number(e.key));render();return}
-  const action=({KeyB:'band',KeyF:'focusBand',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
+  const action=({KeyB:'band',KeyR:'council',KeyF:'focusBand',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
   if(action){e.preventDefault();act(action)}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&s){setSpeed(0);autosave();render()}});

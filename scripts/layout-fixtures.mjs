@@ -2,6 +2,7 @@
 // enter a live campaign or the shipped game.
 import {newGame} from '../src/sim/state.mjs';
 import {GEAR_KEYS,CUSTOMS,inventory} from '../src/sim/constants.mjs';
+import {proposals} from '../src/sim/pledges.mjs';
 import {FIELD} from '../src/sim/field.mjs';
 import {fieldDesign} from '../src/sim/ideas.mjs';
 import {REGIONS,REGION_IDS,FACTIONS} from '../src/sim/canon_texas.mjs';
@@ -54,6 +55,18 @@ for(const type of Object.keys(FIELD))for(const tab of ['Restore','Strip','restor
     draw(s,'field',{region,tab});
   });
 }
+for(const id of FACTIONS)for(const slot of [0,1]){
+  add('Hear '+id+' '+slot,()=>{
+    const s=newGame(2077,id),b=bandsOf(s)[slot];
+    b.lastPledge={day:7,key:'law-2-1',kept:false};s.day=266;
+    draw(s,'council',{band:b.id});
+  });
+  add('Keep '+id+' '+slot,()=>{
+    const s=newGame(2077,id),b=bandsOf(s)[slot];
+    b.pledge={key:proposals(s,b)[0].key,day:216,due:235,count:0};s.day=230;
+    draw(s,'council',{band:b.id});
+  });
+}
 for(const id of FACTIONS)add('Full roster '+id,()=>{
   const s=newGame(2077,id),f=s.factions[id];
   for(const [i,r] of Object.values(s.regions).filter(x=>x.wanderer).entries()){
@@ -71,7 +84,8 @@ for(const theme of ['amber','green','contrast'])for(const dialog of ['band','ide
     Object.assign(s.dominion,{active:true,tribute:true,next:391});
     f.ideas.push(fieldDesign('depots'),fieldDesign('reclamation'));
     for(const idea of f.ideas)Object.assign(idea,{unlocked:true,source:'Fort Sam Houston Medical Depot',day:150});
-    b.customs=Object.keys(CUSTOMS).map(id=>({id,level:3}));b.traumas=['Survived Famine','Rad-Scarred','Broke the Siege','G.E.C.K. Restored'];
+    b.pledge={key:'law-2-1',day:350,due:365,count:5};
+    b.customs=Object.keys(CUSTOMS).map(id=>({id,level:3}));b.traumas=['Broken Promise','Ambushed','Exiled','Survived Famine','Rad-Scarred','Broke the Siege','G.E.C.K. Restored'];
     for(const k of GEAR_KEYS)b.gear[k]=0;
     s.log=Array.from({length:8},(_,i)=>({day:365-i,regionId:'austin',text:'The council at Austin accepted water. Reputation +15.',kind:'trade'}));
     if(dialog==='ending')s.result={cause:'year',day:365,winner:'eden',victory:true,ranking:leaders(s)};

@@ -1,3 +1,4 @@
+import {progress} from './council.mjs';
 import {icon} from './icons.mjs';
 import {sites} from '../sim/canon_texas.mjs';
 import {CUSTOMS,NEEDS,GEAR_KEYS,level,fmt} from '../sim/constants.mjs';
@@ -34,7 +35,7 @@ export function inspect(s,u){
     <div class="button-row dense">
       ${command(s,{type:'Seat',bandId:b.id},f.council===b.id?'Seated':'Seat','scales','','Grant the council seat to improve standing.')}
       ${command(s,{type:'Gift',bandId:b.id},'Gift · 10','bottle-cap','','Spend 10 caps on '+gift.name+'. Standing target +'+pct(gift.standing)+' · Loyalty +'+pct(gift.loyalty)+'. Lowers resentment.')}
-      ${command(s,{type:'Coerce',bandId:b.id},b.isDominated?'Release':'Coerce','flag',b.isDominated?'primary':'danger','Force obedience at the cost of trust. Prolonged coercion risks armed mutiny.')}
+      ${command(s,{type:'Coerce',bandId:b.id},b.isDominated?'Release':b.pledge?'Break word':'Coerce','flag',b.isDominated?'primary':'danger',b.pledge?'Coercion will break your promise. Lose an extra 11 trust and take 13 resentment.':'Force obedience at the cost of trust. Prolonged coercion risks armed mutiny.')}
     </div></div>`;
   const customs=b.offers.length?`<div class="custom-choices">${b.offers.map(id=>command(s,{type:'Custom',bandId:b.id,custom:id},level(b,id)===3?'Celebrate '+CUSTOMS[id].name:CUSTOMS[id].name+' '+pips(level(b,id)+1),'star','',
     level(b,id)===3?'Mastered · +12 trust, +8 standing, −16 resentment.':'Per level · '+CUSTOMS[id].effect)).join('')}</div>`:
@@ -43,7 +44,7 @@ export function inspect(s,u){
     `<div class="inspector split">
     <div class="figure-card"><div class="figure-stage"></div><div class="figure-actions">${btn('model','Inspect','expand','tiny')}${btn('outfits','Models','three-friends','tiny')}</div></div>
     <div>${identity}</div>${needs}</div>
-    <div class="custom-wrap">${sub(b.offers.length?'Choose a Custom · 100 Pride':'Customs',btn('equipment','Equipment','rifle','link'))}${customs}</div>`,
+    <div class="custom-wrap">${sub(b.offers.length?'Choose a Custom · 100 Pride':'Customs','<div>'+btn('council',progress(b)||'Band council','three-friends','link requests-link','Band council · R')+btn('equipment','Equipment','rifle','link')+'</div>')}${customs}</div>`,
     'big inspect-panel',focusBand(s,u));
 }
 

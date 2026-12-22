@@ -103,7 +103,7 @@ function revolt(s,b,t){
   f.stats.mutinies++;
   if(t?.owner===f.id){t.damage=18;t.stock.caps=div(t.stock.caps,2);t.stock.ammo=div(t.stock.ammo,2)}
   for(const ally of bandsOf(s,f.id))if(ally!==b&&ally.regionId===b.regionId){
-    ally.health=clamp(ally.health-(b.gear.ammo?170:70));ally.loyalty-=75;remember(ally,'Armed Mutiny');
+    ally.health=clamp(ally.health-(b.gear.ammo?170:70));ally.loyalty=clamp(ally.loyalty-75,-450,450);remember(ally,'Armed Mutiny');
   }
   log(s,f.id,b.name+' mutinied. The band has broken away.','danger',b.regionId);
   b.pop=0;

@@ -2,6 +2,7 @@ import {ORIGINS} from './canon_texas.mjs';
 import {advanceField,operating} from './field.mjs';
 import {restoreEden} from './legacy.mjs';
 import {bandsOf,townsOf,townAt,capital,unity,leaders,log,resettle,severCharters} from './world.mjs';
+import {settlePledge} from './pledges.mjs';
 import {sustain} from './bands.mjs';
 import {advanceOrder} from './orders.mjs';
 import {produce} from './economy.mjs';
@@ -69,7 +70,10 @@ function daysWork(s){
   // 4. Orders in deterministic band creation order, including interception and combat
   for(const b of s.bands)if(b.pop)advanceOrder(s,b);
   // 5. Needs, equipment consumption, Pride and mutinies
-  for(const b of s.bands)if(b.pop)sustain(s,b);
+  for(const b of s.bands)if(b.pop){
+    sustain(s,b);
+    if(b.pledge)settlePledge(s,b);
+  }
   // 6. Research
   for(const f of Object.values(s.factions))if(f.alive)think(s,f);
   if(s.player==='eden')restoreEden(s);

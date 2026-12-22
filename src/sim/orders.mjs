@@ -4,6 +4,7 @@ import {log,townAt,explored} from './world.mjs';
 import {pride} from './bands.mjs';
 import {discover} from './ideas.mjs';
 import {intercept,unload,settle,scavenge,goodsMove,deposit} from './economy.mjs';
+import {credit} from './pledges.mjs';
 import {workOrder} from './field.mjs';
 import {finishWork} from './repair.mjs';
 import {resolveBattle} from './combat.mjs';
@@ -57,7 +58,7 @@ export function advanceOrder(s,b){
     b.regionId=o.route.shift();o.travelled.push(prev);
     const fresh=!explored(f,b.regionId);
     discover(s,b,b.regionId);
-    if(fresh)pride(s,b,35,'explore');
+    if(fresh){credit(b,'survey');pride(s,b,35,'explore')}
     if(o.type==='Convoy')intercept(s,b,o);
   }
   if(o.route.length){beginLeg(b,o);return}

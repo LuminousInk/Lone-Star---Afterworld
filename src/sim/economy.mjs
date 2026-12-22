@@ -1,6 +1,7 @@
 import {REGIONS,MILITARY,HOSTILES,MINORS,sites} from './canon_texas.mjs';
 import {U,RES,STOCK,GEAR,div,percentage,knows,law,level,inventory,clamp} from './constants.mjs';
 import {townAt,assetsAt,capital,log,bandsOf,remember,addTown,severCharters} from './world.mjs';
+import {credit} from './pledges.mjs';
 import {pride,demand} from './bands.mjs';
 import {trigger} from './ideas.mjs';
 import {fieldAt,fieldOutput,operating,patrol} from './field.mjs';
@@ -71,7 +72,7 @@ export function scavenge(s,b){
   const id=b.factionId,f=s.factions[id],loc=b.regionId;
   const area=s.regions[loc],r=REGIONS[loc];
   if(area.salvage<=0){log(s,id,'Nothing remained at '+sites(loc)+'.');return}
-  area.salvage--;
+  area.salvage--;credit(b,'salvage');
   const large=!!r.ruin,bonus=100+(knows(f,'reclamation')?20:0)+(f.legacy==='salvage'?30:0)+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
   const gear=[2+roll(s,'world',6),large?1+roll(s,'world',4):0,0,roll(s,'world',4),6+roll(s,'world',9),5+roll(s,'world',7),1+roll(s,'world',3)];
   if(MILITARY.includes(loc)){gear[2]=2+roll(s,'world',6);trigger(s,id,'military',r.ruin)}
@@ -157,7 +158,9 @@ export function marketQuote(f,t,goods,purchase){
 }
 export function unload(s,b,o){
   const loc=b.regionId,f=s.factions[b.factionId],t=townAt(s,loc);
+  const pledged=b.pledge?.key==='freight';
   if(o.returning){
+    if(pledged&&o.receipt)credit(b,'freight');
     const dest=assetsAt(s,loc,f.id);
     deposit(o.cargo,dest);
     log(s,f.id,b.name+' returned to '+sites(loc)+' with the convoy.','trade',loc);
@@ -176,6 +179,7 @@ export function unload(s,b,o){
       goodsMove(t.market,o.cargo,'caps',revenue);
     }
     if(cost||revenue){
+      if(pledged)o.receipt=true;
       f.relations[t.owner]=Math.min(100,(f.relations[t.owner]||0)+25);
       f.stats.trades++;f.renown+=4;
       const summary=amount?'bought '+amount+' '+GEAR[o.purchase].name+' for '+div(cost,10)+' caps':
@@ -188,6 +192,7 @@ export function unload(s,b,o){
     const store=assetsAt(s,loc,f.id);
     // Collect cached equipment and scrap before dropping outbound supplies.
     if(!t&&!o.leaveCache)deposit(store,o.backhaul);
+    if(pledged&&STOCK.some(k=>o.cargo[k]>0||o.backhaul[k]>0))o.receipt=true;
     deposit(o.cargo,store);deposit(o.backhaul,o.cargo);
     log(s,f.id,(o.collect?'Cache collected at ':'Supplies delivered at ')+sites(loc)+'.','trade',loc);
   }

@@ -1,4 +1,5 @@
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
+import {progress} from './council.mjs';
 import {fieldDetails} from './field.mjs';
 import {reports} from './reports.mjs';
 import {icon,crest} from './icons.mjs';
@@ -25,7 +26,7 @@ function resources(s,t){
 function bandRail(s,u){
   const bands=bandsOf(s);
   return `<section class="plate roster ${bands.length>3?'compact':''}">
-    <header>${icon('flag')}Survivor bands <small>${pad(bands.length)}</small></header>
+    <header>${icon('flag')}Survivor bands <small>${pad(bands.length)}</small>${iconBtn('council','three-friends','Meet the selected band · R')}</header>
     ${bands.map(b=>`<div class="roster-row ${b.id===u.band?'selected':''}">
       <button data-band="${b.id}" ${hint('Select '+b.name+' · '+status(b)+'\nHealth '+pct(b.health)+' · Motivation '+pct(b.motivation)+' · Pride '+pct(b.pride))}>
       ${portrait(b)}
@@ -35,7 +36,7 @@ function bandRail(s,u){
         <span class="roster-status">${esc(status(b))}</span>
       </span>
       </button>
-      <button class="inspect" data-inspect="${b.id}" ${hint(b.offers.length?'Choose a Custom':'Inspect band')} aria-label="Inspect ${esc(b.name)}">${b.offers.length?icon('star'):icon('next')}</button>
+      <button class="inspect ${b.pledge?'sworn-mark':''}" data-inspect="${b.id}" ${hint(b.offers.length?'Choose a Custom':progress(b)||'Inspect band')} aria-label="Inspect ${esc(b.name)}">${b.offers.length?icon('star'):icon(b.pledge?'time':'next')}</button>
     </div>`).join('')}
   </section>`;
 }
@@ -98,6 +99,7 @@ function sector(s,u,b){
     </div>
     <div class="orders">
       <div class="order-unit">${icon('flag')}${esc(bname(b))}<span ${hint('Effective combat strength with current equipment and mood')}>${icon('rifle')}${power(s,b)}</span></div>
+      ${b.pledge?'<button class="promise-line" data-do="council">'+icon('time')+'<span>'+esc(progress(b))+'</span>'+icon('next')+'</button>':''}
       ${actions}
     </div>
   </section>`;

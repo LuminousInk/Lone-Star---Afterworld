@@ -1,6 +1,7 @@
 import {sites} from './canon_texas.mjs';
 import {clamp,div,idle,GEAR_KEYS} from './constants.mjs';
 import {log,townAt} from './world.mjs';
+import {credit} from './pledges.mjs';
 import {pride} from './bands.mjs';
 import {fieldLesson} from './ideas.mjs';
 import {deposit,goodsMove} from './economy.mjs';
@@ -41,6 +42,7 @@ export function finishWork(s,b){
     a.threat=clamp(a.threat+6,0,90);
     log(s,id,label+' stripped. '+(t?'Parts entered the stores.':'The crew took the gear and cached the surplus here.'),'salvage',r);
   }
+  credit(b,restore?'repair':'salvage');
   fieldLesson(s,b,restore?'depots':'reclamation');
   pride(s,b,points,restore?'guard':'salvage');
 }

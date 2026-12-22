@@ -1,0 +1,58 @@
+/* A meeting between the current society and one of its bands. */
+.council-meet{display:grid;grid-template-columns:minmax(220px,31%) 1fr;gap:22px}
+.council-meet .figure-stage{min-height:308px}
+.speaker{padding:13px 16px 15px;border-top:1px solid var(--rule);background:#090e0bc7}
+.speaker .kicker{font-size:11px}
+.speaker h3{font-size:25px;margin:5px 0}
+.speaker p{color:var(--paper);font-size:15px;line-height:1.26}
+.speaker small{font:500 12px var(--mono);display:block;margin-top:7px}
+.requests{display:flex;flex-direction:column;gap:10px;min-width:0}
+.requests .sub{margin:1px 0 0}
+.requests .sub>span+span{font-size:10px;letter-spacing:.04em;line-height:1.2;text-align:right}
+.request,.council-rest{display:flex;flex:1;flex-direction:column;gap:9px;padding:15px 17px;
+  background:linear-gradient(142deg,#bea0700b,transparent 50%),var(--base);border:1px solid var(--rule)}
+.request:hover,.sworn{border-color:var(--strong)}
+.request-title,.terms,.promise-line{display:flex;gap:10px;align-items:center;color:var(--accent)}
+.request-title strong{font-size:22px}
+.request-title .ico{width:22px;height:22px}
+.request-title small{margin-left:auto;font:500 12px var(--mono)}
+.request p{font-size:16px;line-height:1.27}
+.request .petition{color:var(--paper);font-size:18px}
+.request .readiness{color:var(--lit);font:500 13px var(--mono)}
+.request p+p{margin:0}
+.request .terms{justify-content:space-between;margin-top:auto;color:var(--muted);padding-top:5px}
+.terms span{font:500 13px var(--mono)}
+.terms b{font:inherit;color:var(--good)}
+.terms .btn.tiny{border-color:var(--accent);color:var(--lit);min-height:36px}
+.sworn{gap:17px;padding:20px 22px}
+.sworn .request-title strong{font-size:28px}
+.sworn .petition{font-size:22px}
+.sworn .promise-progress{margin-top:8px}
+.sworn .meter{width:100%;margin-top:10px;height:8px}
+.council-rest{justify-content:center;align-items:flex-start;padding:26px;gap:18px}
+.council-rest>.ico{width:36px;height:36px;color:var(--accent)}
+.btn.requests-link{min-width:115px}
+.custom-wrap .sub>div{display:flex;gap:20px}
+.plate>header .square{width:24px;min-height:22px;border:none;background:none}
+.plate>header .square:hover{color:var(--lit)}
+.plate>header .square .ico{width:18px;height:18px}
+.plate:has(.roster-row) header{padding-block:10px}
+.roster-row .inspect.sworn-mark{color:var(--accent)}
+.promise-line{font:600 15px/1.15 var(--heading);width:100%;justify-content:space-between;padding:5px 0}
+.promise-line:hover{color:var(--lit)}
+.promise-line .ico{width:16px;height:16px}
+@media(max-width:915px),(max-height:724px){
+ .council-panel{overflow:auto}
+ .council-meet{gap:12px}
+ .requests .sub{flex-wrap:wrap}
+}
+@media(max-width:740px){
+ .council-meet{grid-template-columns:1fr}
+ .council-meet .figure-card{flex-direction:row;align-items:stretch}
+ .council-meet .figure-stage{min-width:35%;min-height:168px}
+ .council-meet .speaker{width:65%;align-content:center;padding:9px}
+ .request,.sworn{padding:12px}
+ .request .terms,.request-title,.council-panel .bottom-row{flex-wrap:wrap}
+ .request-title small{margin-left:0}
+ .custom-wrap .sub,.custom-wrap .sub>div{flex-wrap:wrap;gap:9px}
+}

@@ -1,0 +1,60 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "name": "requests",
+      "day": 1,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4514
+      },
+      "problems": []
+    },
+    {
+      "name": "oath",
+      "day": 1,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4456
+      },
+      "problems": []
+    },
+    {
+      "name": "halfway",
+      "day": 3,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4397
+      },
+      "problems": []
+    },
+    {
+      "name": "broken",
+      "day": 5,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4233
+      },
+      "problems": []
+    }
+  ],
+  "before": "7988ac776e7a86ad",
+  "reloaded": "7988ac776e7a86ad",
+  "kept": {
+    "key": "arm",
+    "day": 4,
+    "kept": true
+  },
+  "broken": {
+    "key": "salvage",
+    "day": 5,
+    "kept": false
+  }
+}
