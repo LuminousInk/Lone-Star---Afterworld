@@ -1,5 +1,7 @@
 # Afterworld × OWB Texas
 
+This log records each phase as it happened. The distribution copy retains the implementation commits and phase tags. The two owner-supplied design documents stay in the local development checkout.
+
 Working branch `feature/afterworld-texas-3d` in a private local repository. The supplied attachment was saved unchanged as `Ashfall-Texas-OWB-Handoff.md` and read before implementation. The workspace had no checkout or origin and the GitHub CLI returned HTTP 401. No upload or deployment.
 
 ## Gate 0 · verified
@@ -82,3 +84,7 @@ The owner supplied `https://github.com/LuminousInk/Lone-Star---Afterworld` and e
 - The Dallas UI run matched the simulator at 49 checkpoints. The day 9 save restored as `ca0d9ed475b601d2` with an active convoy and a pending three-way Custom. The day 50 Republic ended at `785fca6ccbec0a68`. Six imported checkpoints covered both sides of the ultimatum, both military victories, Austin's defeat and Eden's day 365 victory. In a second, storage-denied profile all recoveries matched `1a1e716c0c1ba5bd`.
 - The standalone release checker independently replayed all browser orders and 18,250 annual simulation days and confirmed the verdict and year-end hashes. See [P7 methods](artifacts/phases/p7/README.md), [browser report](artifacts/gate3/report.json), [test output](artifacts/phases/p7/tests.txt) and [balance report](artifacts/sim-sweep-50.json).
 - The owner approved delivery to the public repository only. GitHub still reports no connector installation and has rejected HTTPS pushes with HTTP 403. The playable artifact and verification evidence are available locally. No site was deployed.
+
+### P7 · roster and restoration replay
+
+Repeated all 39 starts on the final HTML, including the opening decision and persistent policy for every additional government. The 326 browser screens had no overflow, errors, warnings or external requests. All post-decision hashes matched P5. A separate campaign using the Eden register entry, journey controls, construction and research reached Paradise on day 39, with all five stage hashes unchanged. The two reports under `artifacts/phases/p7/` contain the tested HTML digest.
