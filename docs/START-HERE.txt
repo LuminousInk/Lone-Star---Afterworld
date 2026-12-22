@@ -1,0 +1,54 @@
+AFTERWORLD × OWB TEXAS
+Eight moments you can play
+
+These are optional saves for owb-texas-3d.html. Each one starts a live,
+paused campaign. You can take it in any direction. The game works without
+these files.
+
+If you have a campaign in progress, use the disk icon and Export save
+first. Importing a campaign replaces the browser's autosave. The eight
+original files in this pack stay unchanged.
+
+Unzip this folder, open the game, choose Load, then Import file. Select
+one of the numbered files in saves. To try another, resolve any open
+council decision, press Escape and select Return to title.
+
+01   WATER TO WACO                         Texan Brotherhood · Day 7
+     Select Dallas Tech-Scribes. Press F to follow the water tanker
+     and V to hide the controls. Shift-drag to orbit. Press V again,
+     then Next day twice. Open Bands to choose Iron Spur’s first Custom.
+
+02   BLOOD ON I-20                         Lone Star · Day 7
+     Cho Bang can pay the Hand Gang or send an armed escort.
+     Check who gains trust. Safe passage may only last one trip.
+
+03   CRUSHER’S ULTIMATUM                   Unity of Austin · Day 7
+     Side with Mayor Keats or hear out Lieutenant Crusher.
+     Press B after the vote to see how your bands responded.
+
+04   HOUSTON SPACE CENTER                  Alamo Chapter · Day 10
+     The Knights have recovered the transmitter. Share access with
+     Houston or put Törni first. Their first Custom is waiting too.
+
+05   A FOOTHOLD IN HOUSTON                 Texan Brotherhood · Day 16
+     Select Iron Spur, then Assault to compare forces. Order assault
+     and advance a day to fight, or march away. J opens the battle log.
+
+06   EDEN                                  Eden · Day 38
+     Choose Next day once to finish restoration at Junction. Press F
+     and V to see the new canopy up close. Press V to resume command.
+
+07   THE PRICE OF SUBMISSION               Texan Brotherhood · Day 143
+     CALIX demands tribute. Hold the line or pay and use the reprieve
+     to rearm. You can renounce tribute from Campaign objective.
+
+08   RUSK’S LAST OFFER                     Shale’s Army · Day 96
+     Play the other side of the conflict. Dallas leads the coalition.
+     Can you keep your three bands together long enough to take it?
+
+A council reports the evening that triggered it. The day shown here
+is the morning on which you can respond. Each file is an independent
+campaign snapshot. The last two use different world seeds.
+
+Each save comes from regular campaign orders. The two late positions
+were played up to their council by the game's automated strategy player.
