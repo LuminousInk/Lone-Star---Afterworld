@@ -2,16 +2,17 @@
 // raycasts, district lookup, orders or the strategic state. At chart scale it
 // sinks through the survey table, exposing the raised, cut Texas boundary.
 import * as T from '../../vendor/three.module.min.js';
+import {clipGrid} from './patches.mjs';
 import {SIDE,SEGMENTS,ground,boundary,mapCanvas,trace} from './geo.mjs';
 
 const vertexShader=/* glsl */`
 varying vec3 w;
 varying vec3 n;
-uniform float range;
+uniform float drop;
 void main(){
   n=normal;
   w=position;
-  w.y-=smoothstep(4.18,5.64,range)*2.04;
+  w.y-=drop;
   gl_Position=projectionMatrix*modelViewMatrix*vec4(w,1.);
 }`;
 const fragmentShader=/* glsl */`
@@ -72,6 +73,13 @@ export function outskirts(scene,uniforms){
     tris.push(k,k+grid+1,k+1,k+grid+1,k+grid+2,k+1);
   }
   g.setIndex(tris);g.computeVertexNormals();
-  const mesh=new T.Mesh(g,new T.ShaderMaterial({uniforms,vertexShader,fragmentShader}));
-  scene.add(mesh);return mesh;
+  const clip=clipGrid(g,grid),drop={value:0};
+  const mesh=new T.Mesh(g,new T.ShaderMaterial({uniforms:{...uniforms,drop},vertexShader,fragmentShader}));
+  scene.add(mesh);
+  return (range,camera)=>{
+    mesh.visible=range<5.68;
+    if(!mesh.visible)return;
+    drop.value=T.MathUtils.smoothstep(range,4.18,5.64)*2.04;
+    clip(camera,-drop.value);
+  };
 }

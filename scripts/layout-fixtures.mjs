@@ -25,6 +25,13 @@ function draw(s,dialog='',params={}){
   modal.dataset.modal=dialog;
   modal.innerHTML=dialog?panel(s,u):'';
 }
+for(const detail of ['auto','full','battery'])add('Graphics '+detail,()=>{
+  draw(newGame(2077,'eden'),'settings',{detail});
+});
+for(let chapter=0;chapter<6;chapter++)add('Manual '+chapter,()=>{
+  draw(newGame(2077,'tex_bos'),'help',{tab:String(chapter)});
+});
+add('Credits',()=>draw(null,'credits'));
 for(const id of Object.keys(EVENTS))for(const lean of [true,false]){
   add('Crisis '+id+(lean?' · empty stores':''),()=>{
     const s=newGame(2077,id.startsWith('opening_')?id.slice(8):'tex_bos');

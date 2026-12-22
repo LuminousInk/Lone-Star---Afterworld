@@ -1,4 +1,5 @@
 import * as T from '../../vendor/three.module.min.js';
+import {clipGrid} from './patches.mjs';
 import {outskirts} from './horizon.mjs';
 import {strata} from './strata.mjs';
 import polylabel from '../../vendor/polylabel.mjs';
@@ -211,7 +212,8 @@ export function makeMap(scene) {
     blend:{value:1},dust:{value:0},weather:{value:0},selected:{value:0},hovered:{value:0},
     political:{value:0},accent:{value:new T.Vector3(1,.71,.24)},sun:{value:new T.Vector3(-.82,.64,-.53).normalize()}
   };
-  const surface=elevationMesh();
+  // The dust vertex shader lifts the shared surface by at most .126.
+  const surface=elevationMesh(),clip=clipGrid(surface,SEGMENTS,.13);
   const terrain=new T.Mesh(surface,new T.ShaderMaterial({uniforms:{...T.UniformsUtils.clone(T.UniformsLib.lights),...uniforms},lights:true,vertexShader:terrainVertex,fragmentShader:terrainFragment}));
   terrain.receiveShadow=true;
   scene.add(terrain);
@@ -256,8 +258,9 @@ export function makeMap(scene) {
     }
     ownership.needsUpdate=true;
   }
-  return {terrain,uniforms,refresh,update(dt){
-    background.visible=uniforms.range.value<5.68;
+  return {terrain,uniforms,refresh,update(dt,camera){
+    clip(camera);
+    background(uniforms.range.value,camera);
     brass.material.opacity=T.MathUtils.smoothstep(uniforms.range.value,1.55,4.96);
     uniforms.time.value+=dt;uniforms.blend.value=Math.min(1,uniforms.blend.value+dt*1.27)}};
 }

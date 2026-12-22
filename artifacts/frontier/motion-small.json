@@ -1,0 +1,35 @@
+{
+  "browser": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "fixtures": 10,
+  "controls": 600,
+  "checked": 60,
+  "viewports": {
+    "320x568": {
+      "count": 10,
+      "failures": []
+    },
+    "390x844": {
+      "count": 10,
+      "failures": []
+    },
+    "568x320": {
+      "count": 10,
+      "failures": []
+    },
+    "844x390": {
+      "count": 10,
+      "failures": []
+    },
+    "768x1024": {
+      "count": 10,
+      "failures": []
+    },
+    "1024x768": {
+      "count": 10,
+      "failures": []
+    }
+  }
+}

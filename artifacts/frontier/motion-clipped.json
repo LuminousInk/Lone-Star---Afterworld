@@ -1,0 +1,424 @@
+{
+  "engine": "141.0.7390.54",
+  "size": "1366x768",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "frames": [
+    {
+      "name": "idle",
+      "frames": [
+        {
+          "ms": 6437,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        },
+        {
+          "ms": 1913,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        },
+        {
+          "ms": 1964,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        },
+        {
+          "ms": 1926,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        }
+      ]
+    },
+    {
+      "name": "orbit",
+      "frames": [
+        {
+          "ms": 785,
+          "width": 683,
+          "height": 384,
+          "calls": 103,
+          "triangles": 199042,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.2482536170850488
+        },
+        {
+          "ms": 904,
+          "width": 683,
+          "height": 384,
+          "calls": 101,
+          "triangles": 197108,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.48065797188914916
+        },
+        {
+          "ms": 808,
+          "width": 683,
+          "height": 384,
+          "calls": 101,
+          "triangles": 197218,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.712670706107398
+        },
+        {
+          "ms": 817,
+          "width": 683,
+          "height": 384,
+          "calls": 102,
+          "triangles": 197089,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.944671107142115
+        },
+        {
+          "ms": 887,
+          "width": 683,
+          "height": 384,
+          "calls": 102,
+          "triangles": 194138,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 1.1766711197717747
+        },
+        {
+          "ms": 801,
+          "width": 683,
+          "height": 384,
+          "calls": 105,
+          "triangles": 199156,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 1.4086711201695166
+        }
+      ]
+    },
+    {
+      "name": "return",
+      "frames": [
+        {
+          "ms": 2440,
+          "width": 683,
+          "height": 384,
+          "calls": 102,
+          "triangles": 198944,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.051808725690549284
+        },
+        {
+          "ms": 868,
+          "width": 683,
+          "height": 384,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.0016315958496107494
+        },
+        {
+          "ms": 898,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.00005138333323169604
+        },
+        {
+          "ms": 11,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.0000016181990991392923
+        },
+        {
+          "ms": 4104,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.000001390055763113815
+        },
+        {
+          "ms": 1934,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 4.377658750710655e-8
+        },
+        {
+          "ms": 1989,
+          "width": 1366,
+          "height": 768,
+          "calls": 102,
+          "triangles": 199232,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 1.3786422563901435e-9
+        }
+      ]
+    },
+    {
+      "name": "approach",
+      "frames": [
+        {
+          "ms": 1547,
+          "width": 683,
+          "height": 384,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.10046701843735514,
+          "pitch": 4.242448576624956,
+          "yaw": -0.5321707565167296
+        },
+        {
+          "ms": 1247,
+          "width": 683,
+          "height": 384,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.09614067840205251,
+          "pitch": 4.20133681962874,
+          "yaw": -0.5326824433204841
+        },
+        {
+          "ms": 1173,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.0960044303405239,
+          "pitch": 4.2000421000387265,
+          "yaw": -0.5326985577115287
+        },
+        {
+          "ms": 2984,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.0960001395233161,
+          "pitch": 4.2000013258432345,
+          "yaw": -0.532699065196961
+        },
+        {
+          "ms": 2812,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.09600000439396376,
+          "pitch": 4.200000041754363,
+          "yaw": -0.5326990811790395
+        },
+        {
+          "ms": 3003,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.09600000013837771,
+          "pitch": 4.200000001314957,
+          "yaw": -0.5326990816823581
+        },
+        {
+          "ms": 2833,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.09600000000435789,
+          "pitch": 4.2000000000414115,
+          "yaw": -0.532699081698209
+        }
+      ]
+    },
+    {
+      "name": "close",
+      "frames": [
+        {
+          "ms": 5945,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.0960000000001179,
+          "pitch": 4.20000000000112,
+          "yaw": -0.5326990816987105
+        },
+        {
+          "ms": 2825,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.09600000000000372,
+          "pitch": 4.200000000000036,
+          "yaw": -0.5326990816987239
+        },
+        {
+          "ms": 2956,
+          "width": 1366,
+          "height": 768,
+          "calls": 84,
+          "triangles": 438723,
+          "range": 0.09600000000000011,
+          "pitch": 4.200000000000001,
+          "yaw": -0.5326990816987244
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "frames": 4,
+    "detail": "auto",
+    "pixelRatio": 1,
+    "lighting": "sunset",
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 102,
+    "triangles": 199232,
+    "geometries": 53,
+    "textures": 20,
+    "camera": {
+      "distance": 4.6,
+      "pitch": 47,
+      "yaw": 0
+    },
+    "shaders": 24,
+    "programsOK": true,
+    "flora": {
+      "oaks": 845,
+      "pines": 203,
+      "cacti": 585,
+      "outcrops": 1557,
+      "grasses": 14147
+    },
+    "pieces": 3,
+    "models": {
+      "sites": [
+        {
+          "id": "dallas",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 3,
+      "arcs": 0,
+      "alarms": 0,
+      "details": [],
+      "closeups": 0,
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": -1
+  },
+  "final": {
+    "frames": 42,
+    "detail": "auto",
+    "pixelRatio": 1,
+    "lighting": "sunset",
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 84,
+    "triangles": 438723,
+    "geometries": 104,
+    "textures": 26,
+    "camera": {
+      "distance": 0.096,
+      "pitch": 4.2,
+      "yaw": -0.5326990816987244
+    },
+    "shaders": 31,
+    "programsOK": true,
+    "flora": {
+      "oaks": 845,
+      "pines": 203,
+      "cacti": 585,
+      "outcrops": 1557,
+      "grasses": 14147
+    },
+    "pieces": 3,
+    "models": {
+      "sites": [
+        {
+          "id": "dallas",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 3,
+      "arcs": 0,
+      "alarms": 0,
+      "details": [
+        {
+          "id": "tex_bos-1",
+          "look": "",
+          "fine": true,
+          "stand": false,
+          "escorts": 2,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        },
+        {
+          "id": "tex_bos-2",
+          "look": "",
+          "fine": false,
+          "stand": false,
+          "escorts": 0,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        }
+      ],
+      "closeups": 2,
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": -1
+  },
+  "pass": true
+}

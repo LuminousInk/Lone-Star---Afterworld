@@ -27,14 +27,15 @@ import {read,store,decodeCampaign,saveLocal,loadLocal,exportCampaign,importCampa
 const $=id=>document.getElementById(id);
 const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers');
 document.body.insertAdjacentHTML('afterbegin',sprite());
-const u={origin:'tex_bos',seed:2077,theme:'amber',muted:false,crt:true,pauseOrder:true,political:false,
+const u={origin:'tex_bos',seed:2077,theme:'amber',detail:'auto',muted:false,crt:true,pauseOrder:true,political:false,
   modal:'',tray:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
 let s=null,scene=null,studio=null,shed=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
-const preferences=['theme','muted','crt','pauseOrder'];
+const preferences=['theme','detail','muted','crt','pauseOrder'];
 try{
   const opt=JSON.parse(read('settings')||'{}');
   for(const k of preferences)if(typeof opt[k]===typeof u[k])u[k]=opt[k];
   if(!['green','amber','contrast'].includes(u.theme))u.theme='amber';
+  if(!['auto','full','battery'].includes(u.detail))u.detail='auto';
 }catch{}
 function applyPrefs(){
   document.body.dataset.theme=u.theme;
@@ -315,6 +316,7 @@ document.addEventListener('click',e=>{
   else if(a.origin){u.origin=a.origin;render()}
   else if(a.idea){u.idea=a.idea;render()}
   else if(a.tab!=null){u.tab=a.tab;u.page=0;render()}
+  else if(a.detail){u.detail=a.detail;applyPrefs();render()}
   else if(a.theme){u.theme=a.theme;applyPrefs();render()}
   else if(a.speed!=null){u.tray='';setSpeed(Number(a.speed));render()}
 });

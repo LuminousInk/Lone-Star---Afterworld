@@ -1,4 +1,5 @@
 import * as T from '../../vendor/three.module.min.js';
+import {resolution} from './resolution.mjs';
 import {photograph} from './print.mjs';
 import {lightRig} from './light.mjs';
 import {fieldLens} from './finish.mjs';
@@ -106,7 +107,7 @@ export function createScene(canvas,container,hooks) {
   const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
   const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
   const adapter=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'unknown';
-  const software=/swiftshader|llvmpipe/i.test(adapter);
+  const software=/swiftshader|llvmpipe/i.test(adapter),scale=resolution(software);
   renderer.setPixelRatio(software?1:Math.min(devicePixelRatio,1.6));
   renderer.setSize(innerWidth,innerHeight,false);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -124,9 +125,11 @@ export function createScene(canvas,container,hooks) {
   const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);lens.resize();cam.resize();pins.measure();dirty=2};
   addEventListener('resize',resize);
   let frames=0,last=0,active=false,slow=false,current=null,ui=null,glError=0,dirty=2;
+  let measure=false,mode='auto';
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function sync(s,choice){
     if(s!==current){entities.reset();dirty=2}current=s;ui=choice;
+    if(mode!==(ui.detail||'auto')){mode=ui.detail||'auto';dirty=2;measure=false}
     lights.select(ui.photo?ui.lighting:null);
     map.refresh(s,ui);entities.refresh(s,ui);pins.refresh(s,ui);pins.layout();
   }
@@ -134,18 +137,29 @@ export function createScene(canvas,container,hooks) {
   function frame(now){
     // Freeze the diorama behind dialogs. The browser compositor can repaint
     // text and animated controls without paying for a hidden WebGL frame.
-    if(!active||document.hidden||(slow&&!dirty))return;
-    if(reduce.matches&&now-last<115)return;
+    if(!active||document.hidden||(slow&&!dirty)){measure=false;return}
+    const elapsed=now-last;
+    if(reduce.matches&&elapsed<115||mode==='battery'&&elapsed<32)return;
     if(dirty)dirty--;
-    const dt=Math.min(.16,Math.max(.001,(now-last)/1000));last=now;
-    entities.advance(dt,cam.distance);cam.update(dt);wilds.update(cam);small.update(cam);map.uniforms.range.value=cam.distance;map.update(reduce.matches?dt*.18:dt);entities.update(dt,cam.distance,cam.camera);
+    const seconds=Math.min(.38,Math.max(.001,elapsed/1000)),dt=Math.min(.16,seconds);
+    last=now;
+    entities.advance(dt,cam.distance);cam.update(dt,seconds);
+    const moving=!slow&&cam.moving();
+    const ratio=scale({width:innerWidth,height:innerHeight,ratio:devicePixelRatio,elapsed,mode,moving,
+      measure:measure&&!reduce.matches});
+    measure=!slow&&!moving&&!dirty&&frames>3;
+    if(ratio!==renderer.getPixelRatio()){renderer.setPixelRatio(ratio);lens.resize();measure=false}
+    wilds.update(cam);small.update(cam);
+    map.uniforms.range.value=cam.distance;
+    map.update(reduce.matches?dt*.18:dt,cam.camera);
+    entities.update(dt,cam.distance,cam.camera);
     lights.update(cam,entities.objects);
     pins.layout();
     draw();frames++;
     if(frames<=2)glError=glError||gl.getError();
   }
   renderer.setAnimationLoop(frame);
-  const stats=()=>({frames,lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
+  const stats=()=>({frames,detail:mode,pixelRatio:renderer.getPixelRatio(),lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
     calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
     textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
     programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
@@ -155,7 +169,7 @@ export function createScene(canvas,container,hooks) {
   }
   return {sync,cam,stats,picture,focusBand:(id,instant=false)=>cam.follow(entities.track(id),instant),
     unitScreen:id=>{const unit=entities.track(id);if(!unit)return null;const p=unit.position.clone();p.y+=unit.userData.level??.108;return cam.screen(p)},
-    active(v){active=v;if(v)dirty=2},dim(v){slow=v},
+    active(v){active=v;if(v)dirty=2},dim(v){if(v&&!slow&&renderer.getPixelRatio()<1)dirty=1;slow=v},
     screen:id=>cam.screen(worldPoint(id,.005)),reveal:id=>cam.center(id),
     dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose()});

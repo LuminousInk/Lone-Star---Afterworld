@@ -54,7 +54,16 @@ export function tabletop(canvas,terrain,handlers){
     if(immediate){focus.copy(dest);distance=zoom;pitch=tilt;yaw=azimuth;update(0)}
   }
   function changeZoom(delta){atOverview=false;zoom*=delta;if(zoom>3.5)tracking=null;tilt+=Math.log(delta)*10.5;clamp()}
-  function update(dt){
+  function moving(){
+    if(interacting())return true;
+    if(held.size&&handlers.enabled()){
+      for(const code of held)if(/^Key[WASDZXQE]$/.test(code))return true;
+    }
+    const threshold=.001*distance;
+    return Math.abs(distance-zoom)>threshold||Math.abs(pitch-tilt)>.065||
+      Math.abs(yaw-azimuth)>.001||focus.distanceToSquared(dest)>threshold*threshold;
+  }
+  function update(dt,seconds=dt){
     if(handlers.enabled()){
       const speed=dt*zoom*.45;
       const dx=(held.has('KeyD')-held.has('KeyA'))*speed,dz=(held.has('KeyS')-held.has('KeyW'))*speed;
@@ -67,7 +76,9 @@ export function tabletop(canvas,terrain,handlers){
       if(held.has('KeyE'))tilt+=30*dt;
     }
     clamp();
-    const damp=1-Math.exp(-dt*9.1);
+    // Keep held-key inputs bounded without prolonging the glide by
+    // several seconds on a slower software renderer.
+    const damp=1-Math.exp(-seconds*9.1);
     if(tracking){
       // Match translation exactly. Damping then applies to the approach,
       // yaw and zoom without losing a walking unit at a close focal length.
@@ -167,5 +178,5 @@ export function tabletop(canvas,terrain,handlers){
   addEventListener('keyup',e=>held.delete(e.code));
   addEventListener('blur',()=>held.clear());
   resize();overview(true);
-  return {camera,update,screen,resize,interacting,center,follow,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
+  return {camera,update,screen,resize,interacting,moving,center,follow,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
 }
