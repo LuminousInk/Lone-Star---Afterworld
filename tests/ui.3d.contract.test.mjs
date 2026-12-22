@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {openBrowser,nonblank} from '../scripts/browser.mjs';
 import {inspectViewport,assertViewport,assertRenderer} from '../scripts/measure.mjs';
-import {ORIGINS,FACTIONS} from '../src/sim/canon_texas.mjs';
+import {ORIGINS,CORE} from '../src/sim/canon_texas.mjs';
 import {newGame} from '../src/sim/state.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 const file='dist/owb-texas-3d.html';
@@ -42,7 +42,7 @@ test('file-based WebGL2 boot, five origins, themes, panel geometry and HUD contr
       assert.equal(await page.locator('body').getAttribute('data-theme'),name);
     }
     await action('close');
-    for(const id of [...FACTIONS.slice(1),'tex_bos']){
+    for(const id of [...CORE.slice(1),'tex_bos']){
       await button('[data-origin="'+id+'"]');await action('begin');
       await page.waitForFunction(id=>window.__OWB_3D__.ui().modal==='briefing'&&window.__OWB_3D__.state().player===id,id);
       const start=await page.evaluate(()=>({hash:__OWB_3D__.hash(),ui:__OWB_3D__.ui()}));
@@ -69,7 +69,7 @@ test('file-based WebGL2 boot, five origins, themes, panel geometry and HUD contr
       await button('#overlay [data-do="close"]');
     }
     report.renderer=assertRenderer(await page.evaluate(()=>__OWB_3D__.stats()));
-    assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
+    assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);assert.deepEqual(warnings,[]);
     if(capture)await writeFile(dir+'/report.json',JSON.stringify({...report,errors,warnings,requests},null,2)+'\n');
   }finally{await browser.close()}
 });

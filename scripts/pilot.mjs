@@ -1,0 +1,67 @@
+// Use rendered controls. Hidden dialogs and disabled commands are never bypassed.
+import {inspectViewport,assertViewport} from './measure.mjs';
+import {nonblank} from './browser.mjs';
+import assert from 'node:assert/strict';
+export function controls(page,dir,report){
+  const run=fn=>page.evaluate(fn);
+  const state=()=>run(()=>window.__OWB_3D__.state());
+  const hash=()=>run(()=>window.__OWB_3D__.hash());
+  const stats=()=>run(()=>window.__OWB_3D__.stats());
+  const wait=(fn,v)=>page.waitForFunction(fn,v,{timeout:125000});
+  const click=async sel=>page.evaluate(selector=>{
+    const overlay=document.querySelector('#overlay');
+    const scope=overlay.classList.contains('visible')?overlay:document;
+    const b=[...scope.querySelectorAll(selector)].find(e=>e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden');
+    if(!b||b.disabled)throw Error('Unavailable '+selector+' in '+(overlay.dataset.modal||'HUD')+' '+(b?.dataset.disabledReason||''));
+    b.click();
+  },sel);
+  const act=id=>click('[data-do="'+id+'"]');
+  const select=(field,value)=>page.locator('#overlay select[data-field="'+field+'"]').selectOption(String(value));
+  const order=(type,fields={})=>page.evaluate(({type,fields})=>{
+    const root=document.querySelector('#overlay.visible')||document.querySelector('#main');
+    const targets=[...root.querySelectorAll('button[data-cmd]')];
+    const b=targets.find(el=>{
+      if(!el.getClientRects().length)return false;
+      const c=JSON.parse(el.dataset.cmd);
+      return c.type===type&&Object.keys(fields).every(k=>c[k]===fields[k]);
+    });
+    if(!b||b.disabled)throw Error('Unavailable '+type+' '+JSON.stringify(fields)+' '+(b?.dataset.disabledReason||''));
+    const cmd=JSON.parse(b.dataset.cmd);b.click();return cmd;
+  },{type,fields});
+  const check=async name=>{
+    const v=assertViewport(await run(inspectViewport),name);
+    (report.screens??=[]).push({name,modal:v.modal,theme:v.theme,controls:v.controlCount,
+      document:[v.scrollWidth,v.scrollHeight],minContrast:Math.min(...Object.values(v.contrast))});
+    return v;
+  };
+  const picture=async name=>{
+    await page.mouse.move(1,1);
+    await page.locator('#toasts.show').waitFor({state:'hidden',timeout:12000});
+    await page.evaluate(()=>document.fonts.ready);
+    await check(name);
+    const path=dir+name+'.png';
+    await page.screenshot({path,animations:'disabled',timeout:125000});
+    const size=await nonblank(path);
+    assert.deepEqual([size.width,size.height],[1366,768]);
+    (report.pictures??={})[name]=size;
+  };
+  const route=async (bandId,id)=>{
+    await click('[data-band="'+bandId+'"]');
+    await act('route');await select('dest',id);
+    return order('Move',{bandId,targetRegionId:id});
+  };
+  const next=async (n=1)=>{
+    // Dispatch a fresh click after each full HUD refresh, until a modal appears.
+    const done=await page.evaluate(count=>{
+      let i=0;
+      while(i<count&&!document.querySelector('#overlay.visible')){
+        const btn=document.querySelector('button[data-do="day"]');
+        if(!btn||btn.disabled)throw Error('Clock stopped.');
+        btn.click();i++;
+      }
+      return i;
+    },n);
+    assert.equal(done,n,'An event interrupted the clock');
+  };
+  return {state,hash,stats,wait,click,act,select,order,check,picture,route,next};
+}
