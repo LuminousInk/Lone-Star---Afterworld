@@ -1,0 +1,137 @@
+// A single depth pass shared by the strategic map and the ground camera.
+// The sRGB attachment stores ordinary painted color with more shadow precision.
+// Lighting, haze accumulation and contact occlusion all operate in linear space.
+import * as T from '../../vendor/three.module.min.js';
+
+const vertexShader=/* glsl */`
+varying vec2 tex;
+void main(){tex=uv;gl_Position=vec4(position.xy,0.,1.);}`;
+const fragmentShader=/* glsl */`
+varying vec2 tex;
+uniform sampler2D picture,depth,noiseField;
+uniform vec2 pixel,span;
+uniform vec3 eye,glowDir;
+uniform mat3 basis;
+uniform float focus,clock,storm,evening;
+float worldZ(vec2 p){
+  float z=texture2D(depth,p).r;
+  return .035*80./(80.-z*(80.-.035));
+}
+float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
+float clouds(vec2 p){
+  vec2 q=vec2(p.x*.48,p.y*1.35);
+  float a=texture2D(noiseField,q).g;
+  float b=texture2D(noiseField,q*2.2+.004*clock).b;
+  float c=texture2D(noiseField,q*5.4).g;
+  return a*.65+b*.29+c*.12;
+}
+vec3 sunset(vec3 ray,vec3 gold,float scatter){
+  // The horizon stays in world space when the camera orbits the band.
+  float facing=max(0.,dot(normalize(ray.xz),normalize(glowDir.xz)));
+  float y=max(.0,ray.y);
+  float a=1.-exp(-y*9.);
+  vec3 horizon=mix(vec3(.71,.48,.28),gold,facing*facing*.8);
+  vec3 zenith=mix(vec3(.09,.30,.47),vec3(.035,.092,.185),evening);
+  vec3 sky=mix(horizon,zenith,a);
+  vec2 p=ray.xz/(y+.035)*.034+vec2(clock*.001,.0);
+  float cloud=clouds(p*.41+ray.xy*.164);
+  float shade=smoothstep(.48,.68,cloud);
+  float edge=smoothstep(.41,.51,cloud)*(1.-smoothstep(.51,.55,cloud));
+  sky=mix(sky,mix(vec3(.27,.20,.18),gold*.92,.49*facing),shade*.8);
+  sky+=vec3(1.,.63,.21)*edge*(.23+.2*scatter);
+  float radius=length(ray-glowDir);
+  float disc=1.-smoothstep(.035,.037,radius);
+  sky+=vec3(1.,.37,.068)*scatter*(1.-shade*.56)*.52;
+  sky=mix(sky,vec3(1.,.964,.67),disc*(1.-shade*.68));
+  // Successive cut ridges soften the join between the map and infinity.
+  float ridge=texture2D(noiseField,.19*ray.xz+.5).g;
+  float knob=texture2D(noiseField,1.66*ray.xz).b;
+  float peak=.011+(ridge-.41)*.091+(knob-.5)*.021;
+  float farRidge=1.-smoothstep(peak,peak+.003,ray.y);
+  float nearRidge=1.-smoothstep(.6*peak-.009,.6*peak-.006,ray.y);
+  sky=mix(sky,horizon,1.-smoothstep(-.012,.012,ray.y));
+  sky=mix(sky,vec3(.51,.239,.145)+vec3(.42,.29,.12)*scatter,farRidge*.62);
+  sky=mix(sky,vec3(.22,.145,.136)+vec3(.41,.19,.064)*scatter,nearRidge*.69);
+  sky=mix(sky,vec3(.28,.181,.132)+vec3(.35,.15,.032)*scatter,1.-smoothstep(-.073,.001,ray.y));
+  return mix(sky,vec3(.151,.202,.099)+.36*sky,storm*.81);
+}
+float occluder(float z,vec2 direction,float reach){
+  float d=(z-worldZ(tex+direction*pixel))/reach;
+  return smoothstep(.044,.28,d)*(1.-smoothstep(.32,1.7,d));
+}
+void main(){
+  float z=worldZ(tex);
+  vec2 ndc=tex*2.-1.;
+  vec3 ray=basis*normalize(vec3(ndc*span,-1.));
+  float close=1.-smoothstep(.83,3.7,focus);
+  float nearMap=1.-smoothstep(3.,9.,focus);
+  float optical=clamp(abs((z-focus)/max(z,.001)),0.,1.);
+  float blur=smoothstep(.18,.76,optical)*close;
+  vec3 src=texture2D(picture,tex).rgb;
+  // Local contrast antialiasing. On close focus use the same taps to take
+  // detail out of distant grass and scenery, keeping the figure crisp.
+  vec2 r=pixel*(.76+1.55*blur);
+  vec3 e=texture2D(picture,tex+vec2(r.x,0.)).rgb;
+  vec3 w=texture2D(picture,tex-vec2(r.x,0.)).rgb;
+  vec3 n=texture2D(picture,tex+vec2(0.,r.y)).rgb;
+  vec3 s=texture2D(picture,tex-vec2(0.,r.y)).rgb;
+  vec3 av=.25*(n+s+e+w);
+  float contrast=abs(luma(av-src));
+  float aa=.08+.3*smoothstep(.013,.27,contrast);
+  vec3 col=mix(src,av,max(aa,blur*.71));
+  float scale=min(1.35,.48+.75*nearMap)*(.6+.52*close);
+  vec2 rr=vec2(4.45,1.84)*scale;
+  float reach=z*.018;
+  float ao=occluder(z,rr,reach)+occluder(z,-rr,reach)+occluder(z,vec2(rr.y,-rr.x),reach)+occluder(z,vec2(-rr.y,rr.x),reach);
+  vec2 k=vec2(1.20,3.12)*scale;
+  ao+=occluder(z,k,reach*.48)+occluder(z,-k,reach*.48)+occluder(z,vec2(-k.y,k.x),reach*.48)+occluder(z,vec2(k.y,-k.x),reach*.48);
+  col*=1.-min(.46,ao*.075);
+  float gleam=max(0.,dot(ray,glowDir));
+  float scatter=pow(gleam,19.);
+  vec3 amber=mix(vec3(1.,.74,.39),vec3(1.,.43,.125),evening);
+  vec3 tint=mix(vec3(.365,.307,.26),amber,scatter*.79);
+  float path=max(0.,z-focus*1.16);
+  float haze=nearMap*.13*(1.-exp(-path*.63))+close*(1.-exp(-path*.55))*.74;
+  col=mix(col,tint,haze);
+  float horizon=close*smoothstep(1.8+focus*.6,6.8+focus,z)*smoothstep(-.215,-.025,ray.y);
+  if(horizon>.001)col=mix(col,sunset(ray,amber,scatter),horizon);
+  // A little dust catches the last light, especially in the direction of the sun.
+  col+=vec3(1.,.46,.13)*scatter*.066*close;
+  col+=max(av-.54,vec3(0.))*.13;
+  vec3 display=sRGBTransferOETF(vec4(max(col,vec3(0.)),1.)).rgb;
+  float lum=luma(display);
+  display=mix(vec3(lum),display,1.088);
+  display+=(vec3(-.009,.013,.035)*(1.-lum)+vec3(.026,.003,-.014)*lum)*nearMap;
+  display=display*(1.044-.028*lum)-.012;
+  display*=1.-.088*dot(ndc,ndc);
+  gl_FragColor=vec4(display,1.);
+}`;
+export function fieldLens(renderer,noiseField,software){
+  const viewport=new T.Vector2();
+  renderer.getDrawingBufferSize(viewport);
+  const depth=new T.DepthTexture(viewport.x,viewport.y,T.UnsignedIntType);
+  const target=new T.WebGLRenderTarget(viewport.x,viewport.y,{
+    depthTexture:depth,colorSpace:T.SRGBColorSpace,samples:software||renderer.getPixelRatio()>1.25?0:Math.min(4,renderer.capabilities.maxSamples)
+  });
+  const uniforms={picture:{value:target.texture},depth:{value:depth},noiseField,
+    pixel:{value:new T.Vector2(1/viewport.x,1/viewport.y)},span:{value:new T.Vector2()},basis:{value:new T.Matrix3()},
+    eye:{value:new T.Vector3()},glowDir:{value:new T.Vector3(-.81,.082,-.58).normalize()},
+    focus:{value:5},clock:{value:0},evening:{value:.35},storm:{value:0}};
+  const post=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,0,1);
+  const mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,depthTest:false,depthWrite:false});
+  const quad=new T.Mesh(new T.PlaneGeometry(2,2),mat);quad.frustumCulled=false;post.add(quad);
+  renderer.info.autoReset=false;
+  function render(scene,cam,t,weather,evening){
+    const c=cam.camera,h=Math.tan(c.fov*Math.PI/360);
+    uniforms.span.value.set(h*c.aspect,h);uniforms.basis.value.setFromMatrix4(c.matrixWorld);
+    uniforms.focus.value=cam.distance;uniforms.eye.value.copy(c.position);
+    uniforms.clock.value=t;uniforms.storm.value=weather;uniforms.evening.value=evening;
+    renderer.info.reset();renderer.setRenderTarget(target);renderer.render(scene,c);
+    renderer.setRenderTarget(null);renderer.render(post,camera);
+  }
+  function resize(){
+    renderer.getDrawingBufferSize(viewport);target.setSize(viewport.x,viewport.y);
+    uniforms.pixel.value.set(1/viewport.x,1/viewport.y);
+  }
+  return {render,resize,dispose(){target.dispose();depth.dispose();mat.dispose();quad.geometry.dispose()}};
+}

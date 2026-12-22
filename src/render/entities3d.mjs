@@ -4,7 +4,7 @@ import {REGIONS,HOSTILES} from '../sim/canon_texas.mjs';
 import {townAt,explored} from '../sim/world.mjs';
 import {ground} from './geo.mjs';
 import {suspend} from './suspension.mjs';
-import {worldPoint} from './texas_mesh.mjs';
+import {worldPoint,roadPoint} from './texas_mesh.mjs';
 import {buildings,ruin,squad,lit,surface,Kit} from './miniatures.mjs';
 import {survivor} from './figures/survivor.mjs';
 import {equipmentStyle} from './figures/kit.mjs';
@@ -34,7 +34,7 @@ uniform float time,glow;
 void main(){
   float f=fract(v.x*8.-time*1.13);
   float a=(.35+.65*smoothstep(.04,.2,f))*(1.-smoothstep(.83,.99,f));
-  gl_FragColor=vec4(color,glow>0.?.18:a);
+  gl_FragColor=sRGBTransferEOTF(vec4(color,glow>0.?.18:a));
 }`;
 function routeArc(a,b,color,time,high){
   const p=worldPoint(a,.077),q=worldPoint(b,.077);
@@ -105,9 +105,13 @@ export function makeEntities(scene,time){
           const len=Math.hypot(end.x-start.x,end.z-start.z);
           const apron=Math.min(.42,.34/len);
           const position=apron+(1-2*apron)*(.025+.95*(1-o.daysLeft/o.legDays));
-          to.copy(start).lerp(end,position);
-          obj.userData.lane={start,end};
-        }else to.lerp(end,progress);
+          const [x,z]=roadPoint(b.regionId,o.route[0],position);
+          to.set(x,0,z);
+          obj.userData.lane={start,end,from:b.regionId,to:o.route[0]};
+        }else {
+          const [x,z]=roadPoint(b.regionId,o.route[0],progress);
+          to.lerp(new T.Vector3(x,0,z),Math.min(1,progress*3));
+        }
         obj.rotation.y=Math.atan2(end.x-start.x,end.z-start.z);
         if(ours||o.type==='Attack'&&o.targetRegionId===s.factions[s.player].capital){
           const path=[b.regionId,...o.route];
@@ -191,9 +195,11 @@ export function makeEntities(scene,time){
   const track=id=>objects.get('band-'+id);
   function laneOffset(g){
     if(!g.userData.lane)return null;
-    const {start,end}=g.userData.lane;
+    const {start,end,from,to}=g.userData.lane;
     const dx=end.x-start.x,dz=end.z-start.z;
-    return Math.abs(dx*(g.position.z-start.z)-dz*(g.position.x-start.x))/Math.hypot(dx,dz);
+    const u=((g.position.z-start.z)*dz+(g.position.x-start.x)*dx)/(dx*dx+dz*dz);
+    const [x,z]=roadPoint(from,to,u);
+    return Math.hypot(g.position.x-x,g.position.z-z);
   }
   const metrics=()=>({vehicles:[...objects.values()].filter(g=>g.userData.type==='truck').map(g=>({
       load:g.userData.load,clearance:g.userData.clearance,laneOffset:laneOffset(g),axles:g.userData.axles.length,rotation:g.userData.axles[0].rotation.x})),objects:objects.size,arcs:traces.children.length,alarms:alarms.children.length,

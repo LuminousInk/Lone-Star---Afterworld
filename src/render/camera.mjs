@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
 import {ground} from './geo.mjs';
-import {nearest,onLand,worldPoint,centers} from './texas_mesh.mjs';
+import {regionAt,onLand,worldPoint,centers} from './texas_mesh.mjs';
 
 export function tabletop(canvas,terrain,handlers){
   const camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.035,80);
@@ -16,7 +16,7 @@ export function tabletop(canvas,terrain,handlers){
       dest.copy(tracking.position);dest.y+=tracking.userData.type==='truck'?.087:.121;
     }else dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom);
     zoom=T.MathUtils.clamp(zoom,.54,23);
-    tilt=T.MathUtils.clamp(tilt,17,69);
+    tilt=T.MathUtils.clamp(tilt,6,73);
   }
   function north(){
     // Set the nearest full turn, so resetting north never spins through a full circle.
@@ -30,13 +30,13 @@ export function tabletop(canvas,terrain,handlers){
   function center(id,d=4.7,immediate=false){
     tracking=null;
     if(!centers[id])return;
-    dest.copy(worldPoint(id));zoom=d;tilt=d<4?43:d<8?51:58;
+    dest.copy(worldPoint(id));zoom=d;tilt=d<2?21:d<3.9?35:d<8?47:58;
     dest.x+=d*.01;dest.z+=d*.023;clamp();
     if(immediate){yaw=azimuth=0;focus.copy(dest);distance=zoom;pitch=tilt;update(0)}
   }
   function follow(obj,immediate=false){
     if(!obj)return;
-    tracking=obj;zoom=.61;tilt=21;azimuth=Math.round(yaw/(Math.PI*2))*Math.PI*2+.63;
+    tracking=obj;zoom=.61;tilt=9.2;azimuth=Math.round(yaw/(Math.PI*2))*Math.PI*2+.63;
     clamp();
     if(immediate){focus.copy(dest);distance=zoom;pitch=tilt;yaw=azimuth;update(0)}
   }
@@ -59,6 +59,16 @@ export function tabletop(canvas,terrain,handlers){
     yaw+=damp*(azimuth-yaw);
     const r=T.MathUtils.degToRad(pitch),flat=distance*Math.cos(r);
     camera.position.set(focus.x+flat*Math.sin(yaw),focus.y+distance*Math.sin(r),focus.z+flat*Math.cos(yaw));
+    // Protect the near plane and the line of sight when climbing the
+    // high desert. A focus point on the far side of a ridge stays visible.
+    if(distance<4.1&&pitch<37){
+      const eye=camera.position,dx=eye.x-focus.x,dz=eye.z-focus.z;
+      for(let i=3;i<=18;i++){
+        const k=i/18;
+        const y=ground(focus.x+dx*k,focus.z+dz*k)+.055*k*k;
+        eye.y=Math.max(eye.y,focus.y+(y-focus.y)/k);
+      }
+    }
     camera.lookAt(focus);camera.updateMatrixWorld();
   }
   function screen(v) {
@@ -73,7 +83,7 @@ export function tabletop(canvas,terrain,handlers){
       const entity=handlers.pick(ray);if(entity)return entity;
     }
     const hit=ray.intersectObject(terrain,false)[0];
-    if(hit&&onLand(hit.point.x,hit.point.z))return {region:nearest(hit.point.x,hit.point.z),point:hit.point};
+    if(hit&&onLand(hit.point.x,hit.point.z))return {region:regionAt(hit.point.x,hit.point.z),point:hit.point};
     return null;
   }
   canvas.addEventListener('contextmenu',e=>e.preventDefault());

@@ -16,6 +16,10 @@ Texas state outline from us-atlas. Six river courses simplified and clipped from
 
 Coordinates for 84 additional locations use the [US Census Bureau 2024 Gazetteer, Texas places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_gaz_place_48.txt) internal points rounded to five decimals. The location activities, connections and field conditions are gameplay design.
 
+## Ground materials
+
+The world uses four CC0 1.0 [Poly Haven](https://polyhaven.com/license) scans by Rob Tuytel. [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock), [Dirt Aerial 02](https://polyhaven.com/a/dirt_aerial_02), [Dry Ground Rocks](https://polyhaven.com/a/dry_ground_rocks) and [Terrain Red 01](https://polyhaven.com/a/terrain_red_01) supply diffuse color. Dry Ground Rocks also contributes an OpenGL normal map. Each 1K source was reduced to 768×768 WebP. The shader blends them using elevation, soil moisture, slope, proximity to a waterway and weather.
+
 ## Glyphs
 
 White-on-transparent adaptations from [Game-icons.net](https://game-icons.net/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The filenames in vendor/icons identify each artist and glyph. Adaptations use currentColor and SVG symbols for display. Artists are Lorc, Delapouite, sbed and Skoll.

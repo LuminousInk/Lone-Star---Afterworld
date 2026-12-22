@@ -23,20 +23,20 @@ async function summary(name){
 export async function checkEmbedded(html){
   const types={webp:'image/webp',png:'image/png',woff2:'font/woff2'};
   const files=[];
-  for(const dir of ['src/ui/art','vendor/fonts']){
+  for(const dir of ['src/ui/art','vendor/fonts','vendor/terrain']){
     for(const name of await readdir(dir)){
       const mime=types[name.split('.').at(-1)];
       if(mime)files.push([dir+'/'+name,'data:'+mime+';base64,']);
     }
   }
-  assert.equal(files.length,10);
+  assert.equal(files.length,15);
   files.push(['vendor/survivor-heads.bin','']);
   const payload=html.toString('utf8');
   for(const [file,prefix] of files){
     const body=await readFile(file);
     assert.ok(body.length>0&&payload.includes(prefix+body.toString('base64')),'Missing or altered '+file);
   }
-  console.log('Matched the five image files, five fonts and 3D head geometry inside the HTML.');
+  console.log('Matched all ten art and terrain images, five fonts and 3D head geometry inside the HTML.');
 }
 
 export async function checkArt(report,origins,eden){

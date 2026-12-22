@@ -20,6 +20,8 @@ varying vec3 n;
 #include <lights_pars_begin>
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
+uniform sampler2D basin,grass,gravel,gravelN,scree;
+uniform float range,parched,evening,weather;
 uniform sampler2D atlas;
 uniform sampler2D districts;
 uniform sampler2D ownership;
@@ -48,64 +50,90 @@ void main() {
   vec2 uv=w.xz/11.4+.5;
   vec4 tex=texture2D(atlas,uv);
   if(tex.a<.44)discard;
-  vec4 id=texture2D(districts,uv);
   vec2 p=w.xz;
   vec3 grit=texture2D(rough,uv*3.76).rgb;
   vec3 pattern=texture2D(rough,uv*1.23).rgb;
   vec3 tiny=texture2D(rough,uv*19.2).rgb;
-  float earth=pattern.r*.32+grit.g*.50+tiny.b*.18;
+  float earth=pattern.b*.36+grit.g*.48+tiny.b*.16;
+  vec2 bend=sin(p.yx*13.4+sin(p*8.1))*.018+sin(p.yx*27.8+sin(p*20.2))*.010+sin(p.yx*76.7+p*28.)*.0043;
+  vec2 borderUV=uv+bend/11.4;
+  vec4 id=texture2D(districts,borderUV);
   float slope=1.-normalize(n).y;
   float altitude=w.y*.97;
-  float green=smoothstep(.18,.87,tex.g+earth*.36);
-  float desert=smoothstep(-2.2,2.9,-p.x+.32*p.y+altitude*3.+(earth-.5)*4.);
-  vec3 loam=mix(vec3(.43,.41,.225),vec3(.76,.465,.212),desert);
-  vec3 color=mix(vec3(.78,.636,.397),loam,smoothstep(.049,.158,altitude+earth*.054));
-  color=mix(color,vec3(.343,.427,.25),green*.76);
-  color=mix(color,vec3(.51,.296,.178),smoothstep(.15,.64,slope)*.79);
-  color=mix(color,vec3(.89,.716,.476),smoothstep(.67,1.09,altitude)*.73);
-  color+=vec3(.47,.4,.31)*(earth-.5)+vec3(.10,.083,.077)*(tiny.r-.5);
-  vec3 norm=normalize(n+vec3(grit.r-.5,0.,grit.b-.5)*.30);
-  float lit=dot(norm,sun);
-  color*=vec3(.67,.64,.68)+max(0.,lit)*vec3(.81,.71,.57);
-  color+=vec3(.09,.094,.108)*max(0.,-lit);
-  color*=1.-smoothstep(.31,.86,slope)*.15;
-  float h=(w.y+.004*(grit.g-.5))*76.;
-  float lines=lineAt(h,1.14)*(1.-smoothstep(.35,.95,fwidth(h)));
-  color*=1.-.19*lines;
-  color+=vec3(.13,.084,.05)*lineAt(h*.2,.83);
-  float idx=floor(texelFetch(districts,ivec2(uv*vec2(textureSize(districts,0))),0).r*127.5+.5);
+  float vis=mix(texture2D(oldVision,uv).r,texture2D(vision,uv).r,blend);
+  float closeView=1.-smoothstep(.98,4.25,length(cameraPosition-w));
+  vec2 microUV=p*.96+vec2(.23,.619);
+  mat2 turn=mat2(.798,.603,-.603,.798);
+  vec3 soil=texture2D(basin,turn*p*.398+(grit.gb-.5)*.11).rgb;
+  vec3 meadow=texture2D(grass,p*.78+turn*soil.rg*.073).rgb;
+  vec3 dust=texture2D(gravel,microUV).rgb;
+  vec3 red=texture2D(scree,turn*p*1.98).rgb;
+  float bands=smoothstep(.17,.61,slope+.15*(grit.g-.47));
+  float humid=p.x*.145-.04*p.y-altitude*.57+earth*.64+soil.r*.49-.29*parched;
+  float green=max(smoothstep(.47,.84,humid),smoothstep(.0,.56,tex.g)*.92);
+  float desert=smoothstep(.21,.84,altitude-p.x*.21+.24*p.y+.58*(earth-.5)+.16*parched);
+  float coastal=1.-smoothstep(.04,.145,altitude);
+  float north=smoothstep(2.22,3.9,-p.y);
+  float outcrop=clamp(bands+smoothstep(.63,.87,soil.r+grit.b*.19)*.43+smoothstep(.7,1.,altitude)*.19,0.,1.);
+  vec3 talus=vec3(1.73,1.45,1.33)*red;
+  vec3 steppe=vec3(.84,.7,.44)+.96*(soil-vec3(.484,.37,.254));
+  vec3 sand=vec3(.745,.431,.236)+(soil-vec3(.48,.373,.25))*1.14;
+  vec3 prairie=vec3(.465,.513,.24)+vec3(.65,.69,.56)*(meadow-vec3(.446,.381,.143));
+  prairie=mix(prairie,vec3(.24,.375,.248)+meadow*.149,smoothstep(.77,1.05,humid)*.83);
+  prairie=mix(prairie,vec3(.56,.39,.21),parched*.41);
+  vec3 color=mix(steppe,sand,desert*(1.-north*.61));
+  color=mix(color,vec3(.73,.631,.395)+(dust-.44)*.66,coastal*.45);
+  color=mix(color,prairie,green*(1.-.41*bands));
+  color=mix(color,talus,outcrop*.79);
+  color+=vec3(.11,.126,.101)*smoothstep(.68,1.09,altitude);
+  color+=vec3(.335,.268,.166)*(earth-.49);
+  vec3 bedrock=dust-vec3(.58,.45,.307);
+  color+=bedrock*(.39+.28*closeView);
+  vec2 normalDetail=texture2D(gravelN,microUV).rg-vec2(.518,.508);
+  vec3 norm=normalize(n+vec3(normalDetail.x,.0,-normalDetail.y)*(.39+.52*closeView)+
+    vec3(grit.g-.5,0.,grit.b-.5)*.46);
+  float light=dot(norm,sun);
+  vec3 shadow=mix(vec3(.605,.658,.774),vec3(.514,.583,.68),evening);
+  color*=shadow+max(0.,light)*vec3(.88,.72,.57);
+  color+=vec3(.048,.063,.075)*max(0.,-light);
+  color*=1.-smoothstep(.20,.76,slope)*.18;
+  // Thin etched survey contours fall away as the camera meets the road.
+  float h=(w.y+.004*(grit.g-.5))*46.;
+  float lines=lineAt(h,.92)*(1.-smoothstep(.36,.86,fwidth(h)));
+  color*=1.-.15*lines*smoothstep(1.4,7.,range);
+  color+=vec3(.092,.068,.042)*lineAt(h*.2,.72)*smoothstep(2.,6.,range);
+  float idx=floor(texelFetch(districts,ivec2(borderUV*vec2(textureSize(districts,0))),0).r*127.5+.5);
   if(garden.z>=0.&&abs(garden.w-idx)<.25){
     float forest=1.-smoothstep(.48,1.,length((p-garden.xy)*vec2(1.,1.17))+.26*(earth-.5));
     vec3 tint=mix(vec3(.53,.145,.082),vec3(.28,.5,.169),garden.z*.25);
     color=mix(color,tint*(.48+.86*earth)+.16*tiny.r,forest*.81);
   }
-  float river=smoothstep(.09,.86,tex.b);
-  if(tex.b>.085)color=mix(color,stream(p,time,1.),river);
-  float vis=mix(texture2D(oldVision,uv).r,texture2D(vision,uv).r,blend);
-  float closeView=1.-smoothstep(.98,4.25,length(cameraPosition-w));
+  float river=smoothstep(.11,.87,tex.b);
+  vec3 water=stream(p,time,1.);
+  color=mix(color,vec3(.18,.323,.24),smoothstep(.0,.3,tex.b)*.57);
+  color=mix(color,water,river);
   float road=tex.r;
-  if(road>.008){
+  if(road>.012){
     float fleck=texture2D(rough,p*6.8).b;
     float coarse=texture2D(rough,p*1.8).r;
-    float dust=.65*coarse+.35*fleck;
-    float chipped=road+(dust-.5)*.067*closeView;
-    float track=.63*closeView+.21;
-    color=mix(color,vec3(.53,.368,.20)*(.62+dust*.62),track*vis*smoothstep(.027,.101,chipped));
-    color=mix(color,vec3(.73,.564,.311)*(.70+dust*.71),closeView*vis*smoothstep(.107,.14,chipped));
-    float shoulder=mix(.381,.224,closeView);
-    color=mix(color,vec3(.754,.566,.342)*(.64+dust*.63),smoothstep(shoulder-.066,shoulder,chipped));
-    vec3 asphalt=mix(vec3(.196,.145,.107),vec3(.184,.162,.136),closeView);
-    asphalt+=closeView*((fleck-.5)*.087+(coarse-.5)*.179);
-    float worn=smoothstep(.304,.336,chipped)*(1.-smoothstep(.359,.382,chipped));
-    asphalt*=1.-.22*closeView*worn;
-    color=mix(color,asphalt,smoothstep(shoulder+.022,shoulder+.084,chipped)*.962);
-    color=mix(color,vec3(.96,.763,.458),smoothstep(.594,.873,chipped)*(.91-.62*closeView*smoothstep(.57,.73,fleck)));
+    float gritline=.57*coarse+.43*fleck;
+    float chipped=road+(gritline-.5)*.029*closeView;
+    float tracks=smoothstep(.024,.113,chipped);
+    vec3 dirt=mix(vec3(.82,.586,.326),vec3(.385,.257,.146),smoothstep(.073,.153,chipped));
+    color=mix(color,dirt+bedrock*.7,tracks*(.27+.55*vis)*(.82+.18*closeView)*(1.-.67*smoothstep(4.,14.,range)));
+    color=mix(color,vec3(.81,.629,.395)+bedrock*.41,smoothstep(.17,.264,chipped));
+    vec3 asphalt=mix(vec3(.19,.142,.106),vec3(.212,.20,.173),closeView);
+    asphalt+=closeView*((fleck-.5)*.07+(coarse-.5)*.084)+.22*(red-.23);
+    float worn=smoothstep(.335,.416,chipped)*(1.-smoothstep(.423,.469,chipped));
+    asphalt*=1.-.24*closeView*worn;
+    color=mix(color,asphalt,smoothstep(.254,.324,chipped)*.96);
+    color=mix(color,vec3(.99,.773,.423),smoothstep(.58,.88,chipped)*(.94-.63*closeView*smoothstep(.56,.76,fleck)));
   }
   float picked=step(.5,idx)*(1.-step(.25,abs(idx-selected)));
   float hover=step(.5,idx)*(1.-step(.25,abs(idx-hovered)));
   vec4 flag=texture2D(ownership,vec2((idx+.5)/128.,.5));
   float owned=flag.a;
-  color*=mix(vec3(.54,.57,.64),vec3(1.04,1.,.97),vis);
+  color*=mix(vec3(.595,.66,.755),vec3(1.02,1.,.972),vis);
   color=mix(color,flag.rgb*.72+color*.34,(.065+political*.52)*owned*vis);
   color+=accent*(picked*.035+hover*.10);
   float bevel=id.g;
@@ -115,16 +143,18 @@ void main() {
   color=mix(color,color*.43,outline*vis*.6);
   vec4 lineColor=vec4(edge,1.)*amplitude;
   if(bevel+outline>.01&&closeView>.01){
-    vec2 cell=uv*vec2(textureSize(districts,0))-.5;
+    vec2 cell=borderUV*vec2(textureSize(districts,0))-.5;
     ivec2 q=ivec2(floor(cell));vec2 subtile=fract(cell);
     vec4 aa=mix(mix(highlightAt(q),highlightAt(q+ivec2(1,0)),subtile.x),
       mix(highlightAt(q+ivec2(0,1)),highlightAt(q+ivec2(1,1)),subtile.x),subtile.y);
     lineColor=mix(lineColor,aa,closeView);
   }
-  color+=lineColor.rgb*(bevel*.37+outline*.8);
-  color+=vec3(.28,.23,.19)*outline*lineColor.a;
-  color*=mix(.5,1.,getShadowMask());
-  gl_FragColor=vec4(color,1.);
+  float marks=mix(smoothstep(1.1,3.8,range),1.,political);
+  color+=lineColor.rgb*(bevel*.292+outline*.84)*marks;
+  color+=vec3(.26,.23,.19)*outline*lineColor.a*marks;
+  color*=mix(vec3(.45,.53,.58),vec3(1.),getShadowMask());
+  color=mix(color,color*vec3(.858,.964,.74)+.024,weather);
+  gl_FragColor=sRGBTransferEOTF(vec4(color,1.));
 }`;
 // The separate metallic rim is not a screen-space stroke. Its strata follow
 // the elevation of every subdivided segment of the actual Texas boundary.
@@ -135,11 +165,12 @@ void main() {
   float feet=smoothstep(-.31,-.22,w.y);
   vec3 col=mix(vec3(.11,.08,.062),vec3(.36,.191,.09),feet)*(.91+.08*stratum);
   col+=vec3(.84,.52,.19)*exp(-abs(w.y+.227)*145.);
-  gl_FragColor=vec4(col,1.);
+  gl_FragColor=sRGBTransferEOTF(vec4(col,1.));
 }`;
 export const tableFragment=/* glsl */`
 varying vec3 w;
 uniform sampler2D rough;
+uniform float range;
 float gridLine(vec2 p) {
   vec2 g=abs(fract(p-.5)-.5)/max(fwidth(p),vec2(.0001));
   return 1.-min(min(g.x,g.y),1.);
@@ -153,5 +184,14 @@ void main(){
   float glow=1.-smoothstep(1.8,10.5,length(a));
   vec3 c=mix(vec3(.031,.044,.044),vec3(.133,.157,.149),glow);
   c+=vec3(1.,.94,.77)*(mark+(.5-grain)*.036);
-  gl_FragColor=vec4(c,1.);
+  vec2 o=a*.118;
+  float stain=texture2D(rough,o).g+.37*texture2D(rough,o*3.).g;
+  float contours=23.*stain;
+  float etched=1.-smoothstep(.024,.19,abs(fract(contours)-.5));
+  c+=vec3(.12,.161,.166)*(stain-.65);
+  c+=vec3(.058,.109,.107)*etched*(1.-smoothstep(.19,.44,fwidth(contours)));
+  c+=vec3(.079,.07,.045)*gridLine(a/.86)*.35;
+  c=mix(c,vec3(.194,.27,.26)*(.67+.45*stain)+.082*(stain-.64)+(grain-.43)*.019,
+    1.-smoothstep(1.1,5.6,range));
+  gl_FragColor=sRGBTransferEOTF(vec4(c,1.));
 }`;
