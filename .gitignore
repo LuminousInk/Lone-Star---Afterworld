@@ -2,3 +2,13 @@ node_modules/
 .work/
 *.owb-save.json
 *.log
+.chrome-for-testing/
+chrome-linux64/
+chrome-headless-shell*/
+.playwright/
+.playwright-cache/
+.cache/
+test-results/
+playwright-report/
+__pycache__/
+*.pyc

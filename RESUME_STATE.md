@@ -22,3 +22,11 @@ Working branch `feature/afterworld-texas-3d` in a private local repository. The 
 - Added finite civilian markets, norm-sensitive gifts, seed-sensitive opening needs and portable save validation. A separate stress pass accepted 12,606 legal daily states and 867 save reloads in 65 campaigns.
 - `GATE2_CAPTURE=1 npm test` passed 27 tests. The offline browser suite checked 26 screens across the five origins, starting hashes against Node, all display themes and 12 player panels. The lowest measured text palette contrast was 7.07 to 1. Zero overflow, missing symbols, unexplained disabled buttons, console errors or external requests. All 13 initial shader programs were runnable. Report, captures and suite output are in `artifacts/gate2`.
 - Tag `gate2-ui-verified`. Next up is the full-year balance sweep and isolated-file Chromium playthrough.
+
+## Revised P0 · boot verified
+
+The owner supplied a revised handoff after Gate 2. The unchanged attachment is in `OWB-Texas-Afterworld-72h-Handoff.md`. The P0–P7 checks supersede the earlier release gates. Existing work and tags are retained. Local branch `feature/afterworld-texas-3d` remains private.
+
+- Ran `node scripts/gate0.mjs` again in Chrome for Testing 141 over file:// at 1366×768. A real pointer click changed the raycast intersection. The image contained 4,986 sampled colors. No GL errors, warnings, console errors or external requests. See `artifacts/gate0/`.
+- Git ignores the actual .work browser, .chrome-for-testing, Playwright caches, dependencies, generated saves and transient test output. No browser binary or installed dependency is tracked.
+- The CLI still reports invalid GitHub credentials and there is no origin. No push was attempted. Next up is P1, with the revised map size and expanded origin roster. Tag `p0-boot`.

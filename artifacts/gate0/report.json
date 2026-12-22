@@ -17,15 +17,15 @@
     "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "clicks": 1,
     "highlight": [
-      -0.1520345125125739,
-      -0.06631579941753962
+      -0.15050327827588014,
+      -0.019338055443681057
     ],
     "glError": 0
   },
   "pixels": {
     "width": 1366,
     "height": 768,
-    "colors": 4640
+    "colors": 4986
   },
   "errors": [],
   "requests": [],
