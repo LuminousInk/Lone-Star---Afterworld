@@ -7,68 +7,98 @@
       "name": "title",
       "width": 1366,
       "height": 768,
-      "colors": 34744,
+      "colors": 34738,
       "overflow": []
     },
     {
       "name": "selector",
       "width": 1366,
       "height": 768,
-      "colors": 2150,
+      "colors": 2173,
       "overflow": []
     },
     {
       "name": "assigned",
       "width": 1366,
       "height": 768,
-      "colors": 4570,
+      "colors": 4558,
       "overflow": []
     },
     {
       "name": "inspect",
       "width": 1366,
       "height": 768,
-      "colors": 5253,
+      "colors": 5176,
       "overflow": []
     },
     {
       "name": "follow",
       "width": 1366,
       "height": 768,
-      "colors": 31180,
+      "colors": 31204,
       "overflow": []
     }
   ],
   "scene": {
-    "frames": 11,
+    "frames": 14,
+    "lighting": "sunset",
     "webgl2": true,
     "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "revision": "170",
     "glError": 0,
-    "calls": 135,
-    "triangles": 1146724,
-    "geometries": 94,
-    "textures": 20,
+    "calls": 121,
+    "triangles": 1183335,
+    "geometries": 117,
+    "textures": 25,
     "camera": {
-      "distance": 0.61003349907055,
-      "pitch": 9.200267144486665,
-      "yaw": 0.6299955475918889
+      "distance": 0.09600049983874091,
+      "pitch": 4.200004071773527,
+      "yaw": -0.5326990310204529
     },
-    "shaders": 25,
+    "shaders": 31,
     "programsOK": true,
     "flora": {
-      "oaks": 988,
-      "pines": 247,
-      "cacti": 680,
-      "outcrops": 1758,
-      "grasses": 16323
+      "oaks": 845,
+      "pines": 203,
+      "cacti": 585,
+      "outcrops": 1557,
+      "grasses": 14147
     },
     "pieces": 3,
     "models": {
+      "sites": [
+        {
+          "id": "dallas",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
       "vehicles": [],
       "objects": 3,
       "arcs": 0,
       "alarms": 0,
+      "details": [
+        {
+          "id": "tex_bos-1",
+          "look": "rose",
+          "fine": true,
+          "stand": false,
+          "escorts": 2,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        },
+        {
+          "id": "tex_bos-2",
+          "look": "",
+          "fine": false,
+          "stand": false,
+          "escorts": 0,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        }
+      ],
       "closeups": 2,
       "moving": 0,
       "trucks": 0

@@ -5,7 +5,7 @@ import {CUSTOMS,div,level} from './constants.mjs';
 import {townAt,pathTo} from './world.mjs';
 import {defenses,power} from './combat.mjs';
 
-const roads=Object.values(HIGHWAYS).map(route=>route.split(' '));
+const roads=new Set(Object.values(HIGHWAYS).flatMap(route=>route.split(' ')));
 export function bestOf(items,score){
   let best=null,value=-Infinity;
   for(const k of items){
@@ -23,14 +23,15 @@ export function traditionUtility(b,id){
   return equipment[id]+c.norms.filter(k=>b.coreNorms.includes(k)).length*30+
     Math.min(60,div(b.recent[c.action],2))+(b.traumas.includes(c.memory)?25:0);
 }
-export function surveyUtility(s,b,site){
+export function surveyUtility(s,b,site,roadsFrom=null){
   const f=s.factions[b.factionId];
-  const route=pathTo(b.regionId,site,f);
+  const route=roadsFrom?roadsFrom.path(site):pathTo(b.regionId,site,f);
   if(!route)return -Infinity;
   let danger=0;
   for(const k of route.slice(0,-1))danger+=s.regions[k].raid?45:div(s.regions[k].threat,3);
-  const nearRoad=roads.some(seq=>seq.includes(site));
-  const network=REGIONS[site].links.filter(k=>!f.seen.includes(k)).length;
+  const nearRoad=roads.has(site);
+  let network=0;
+  for(const k of REGIONS[site].links)if(roadsFrom?!roadsFrom.known.has(k):!f.seen.includes(k))network++;
   const cost=b.gear.fuel&&b.gear.scrapBikes?9:16;
   // A road junction is valuable even when nothing is known about its inhabitants.
   return (nearRoad?12:0)+network*4-route.length*cost-danger;

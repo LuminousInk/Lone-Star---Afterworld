@@ -11,7 +11,7 @@ import {inspect,model} from './inspector.mjs';
 import {icon,crest} from './icons.mjs';
 import {ORIGINS,REGIONS,REGION_IDS,NODES,sites,factionName} from '../sim/canon_texas.mjs';
 import {inventory,STOCK,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,RES,level,law,fmt,div,makeSlot} from '../sim/constants.mjs';
-import {capital,explored,frontier,townAt,bandsOf,assetsAt,pathTo,unity,leaders} from '../sim/world.mjs';
+import {capital,explored,townAt,bandsOf,assetsAt,routesFrom,unity,leaders} from '../sim/world.mjs';
 import {legalOpinion,demand} from '../sim/bands.mjs';
 import {production,forecast,price,marketQuote} from '../sim/economy.mjs';
 import {power,defenses,shortages} from '../sim/combat.mjs';
@@ -122,12 +122,14 @@ function laws(s,u){
 }
 export function destinations(s,u,explore=false){
   const f=s.factions[s.player],b=chosen(s,u);
-  return REGION_IDS.filter(k=>k!==b.regionId&&(explored(f,k)||explore&&frontier(f,k))).map(k=>{
-    const path=pathTo(b.regionId,k,f);
-    const known=explored(f,k),t=known&&townAt(s,k),stock=s.regions[k].cache;
+  const routes=routesFrom(b.regionId,f);
+  return REGION_IDS.filter(k=>k!==b.regionId&&(explore||routes.known.has(k))).map(k=>{
+    const path=routes.path(k);
+    if(!path)return null;
+    const known=routes.known.has(k),t=known&&townAt(s,k),stock=known&&s.regions[k].cache;
     const tag=!known?'':t?.market&&t.owner!==s.player?' · Trade':t?'':STOCK.some(i=>stock[i])?' · Cache':fieldAt(k)?' · '+fieldAt(k).name:'';
     return {id:k,path,label:(known?'':'? ')+sites(k)+tag};
-  }).filter(x=>x.path).sort((a,b)=>a.path.length-b.path.length);
+  }).filter(Boolean).sort((a,b)=>a.path.length-b.path.length);
 }
 function journey(s,u,explore=false){
   const b=chosen(s,u),f=s.factions[s.player],origin=b.regionId,t=townAt(s,origin);

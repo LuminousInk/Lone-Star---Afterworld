@@ -45,20 +45,34 @@ export function score(s,id) {
     +div(u.trust+u.motivation,20)+f.seen.length+f.ideas.filter(i=>i.researched).length*10+f.renown;
 }
 export const leaders=s=>Object.keys(s.factions).filter(id=>s.factions[id].alive).map(id=>({id,score:score(s,id)})).sort((a,b)=>b.score-a.score);
-// BFS is stable in the authored adjacency order. Unknown ground can only be the final leg.
+// The order of links determines ties. A survey reaches the first unknown
+// stretch but never expands it. Distant frontiers and the journey menu
+// share one queue per decision rather than rebuilding it per destination.
+export function routesFrom(from,f=null,goal=null){
+  const known=f?new Set(f.seen):null;
+  const parent=new Map(),queue=[];
+  if(Object.hasOwn(REGIONS,from)){parent.set(from,null);queue.push(from)}
+  search:for(const r of queue){
+    for(const next of REGIONS[r].links){
+      if(parent.has(next))continue;
+      parent.set(next,r);
+      if(next===goal)break search;
+      if(!known||known.has(next))queue.push(next);
+    }
+  }
+  function path(to){
+    if(!parent.has(to))return null;
+    const steps=[];
+    for(let k=to;k!==from;k=parent.get(k))steps.push(k);
+    return steps.reverse();
+  }
+  return {known,path};
+}
 export function pathTo(from,to,f=null){
   if(!Object.hasOwn(REGIONS,from)||!Object.hasOwn(REGIONS,to))return null;
   if(from===to)return [];
-  const queue=[[from,[]]],visited=new Set([from]);
-  for(const [r,route] of queue){
-    for(const next of REGIONS[r].links){
-      if(visited.has(next))continue;
-      if(next===to)return [...route,next];
-      if(f&&!explored(f,next))continue;
-      queue.push([next,[...route,next]]);visited.add(next);
-    }
-  }
-  return null;
+  if(REGIONS[from].links.includes(to))return [to];
+  return routesFrom(from,f,to).path(to);
 }
 export function severCharters(s,region){
   for(const f of Object.values(s.factions)) if(f.charters[region]){

@@ -50,8 +50,13 @@ function observe(seed,origin){
   assert.equal(executed,days);
   assert.ok(firstEnd?.result,'No terminal result for seed '+seed);
   const p=firstEnd.factions[origin],r=firstEnd.result;
+  const sites=Object.values(firstEnd.regions).filter(a=>a.field).map(a=>a.field);
+  const agreements=firstEnd.bands.filter(b=>b.lastPledge);
+  const frontier={restored:sites.filter(x=>x.status==='restored').length,stripped:sites.filter(x=>x.status==='stripped').length,
+    sponsored:sites.filter(x=>x.sponsor===origin).length,bySociety:tally(sites.map(x=>x.sponsor)),
+    latestKept:agreements.filter(b=>b.lastPledge.kept).length,latestBroken:agreements.filter(b=>!b.lastPledge.kept).length};
   return {seed,origin,days:executed,ms:round(ms),winner:r.winner,victory:r.victory,cause:r.cause,verdictDay:r.day,
-    stats:p.stats,ideas:p.ideas.filter(i=>i.unlocked).map(i=>i.id),research:p.ideas.filter(i=>i.researched).length,
+    frontier,stats:p.stats,ideas:p.ideas.filter(i=>i.unlocked).map(i=>i.id),research:p.ideas.filter(i=>i.researched).length,
     crises:firstEnd.history.map(h=>h.id),regions:p.seen.length,bands:bandsOf(firstEnd).length,
     dominionDay:state.dominion.day,dominionActive:state.dominion.active,dominionAttacks:state.dominion.attacks,
     verdictHash:stateHash(firstEnd),yearHash:stateHash(state),yearStats:f.stats};
@@ -92,6 +97,7 @@ const summary={wins,winnerShares,outcomes,playerWins:runs.filter(r=>r.victory).l
   customs:stats(runs.map(r=>r.stats.customs)),discoveries:stats(runs.map(r=>r.stats.ideas)),
   crises:stats(runs.map(r=>r.stats.crises)),researched:stats(runs.map(r=>r.research)),
   traded:stats(runs.map(r=>r.stats.trades)),battlesWon:stats(runs.map(r=>r.stats.victories)),
+  frontierAtVerdict:Object.fromEntries(['restored','stripped','sponsored','latestKept','latestBroken'].map(k=>[k,stats(runs.map(r=>r.frontier[k]))])),
   sampledDays:sum(runs.map(r=>r.days))};
 const checks={
   completed:runs.length===count&&runs.every(r=>r.days===365&&r.verdictDay<=365&&r.winner),

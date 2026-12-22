@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {REGIONS,REGION_IDS,SEATS,BACKCOUNTRY} from '../src/sim/canon_texas.mjs';
 import {newGame,serialize,deserialize} from '../src/sim/state.mjs';
-import {pathTo,bandsOf,frontier} from '../src/sim/world.mjs';
+import {pathTo,routesFrom,bandsOf,frontier} from '../src/sim/world.mjs';
 import {issue} from '../src/sim/commands.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 import {tick} from '../src/sim/tick.mjs';
@@ -23,6 +23,26 @@ test('every old seat has a road into the new network, with real choices at every
   assert.deepEqual(pathTo('dallas','greenville',f),['greenville']);
   assert.equal(pathTo('dallas','sulphur_springs',f),null);
   assert.ok(!f.seen.some(k=>BACKCOUNTRY.includes(k)));
+});
+test('a shared search preserves authored route ties and never extends an unknown road',()=>{
+  // Compare all pairs against an independent breadth-first walk. Reach a
+  // closed node at the fringe, but never use it as a shortcut in a route.
+  for(const from of REGION_IDS)for(const fog of [false,true]){
+    const f=fog?{seen:REGION_IDS.filter((r,i)=>r===from||i%3!==2)}:null;
+    const tree=routesFrom(from,f),q=[[from,[]]],routes=new Map(q);
+    for(const [here,path] of q)for(const to of REGIONS[here].links){
+      if(routes.has(to))continue;
+      const route=[...path,to];
+      routes.set(to,route);
+      if(!fog||f.seen.includes(to))q.push([to,route]);
+    }
+    for(const to of REGION_IDS){
+      const expected=routes.get(to)??null;
+      assert.deepEqual(tree.path(to),expected);
+      if(from==='dallas'||from==='stockton')assert.deepEqual(pathTo(from,to,f),expected);
+    }
+    assert.equal(tree.path('__proto__'),null);
+  }
 });
 test('older 42-place saves gain unseen ground only after checksum verification, without consuming a live stream',()=>{
   const s=newGame(368);

@@ -1,9 +1,10 @@
 // No direct state edits here. Rivals and the optional headless player use the
 // public command validator. Target choice uses each actor's own surveyed map.
+import {workHere,standWatch,recoverStock} from './stewardship.mjs';
 import {REGIONS,ORIGINS,NODES,HOSTILES} from './canon_texas.mjs';
 import {U,knows,div} from './constants.mjs';
 import {roll,choose} from './rng.mjs';
-import {free,explored,townAt,townsOf,bandsOf,capital,log,pathTo,unity} from './world.mjs';
+import {free,explored,townAt,townsOf,bandsOf,capital,log,pathTo,routesFrom,unity} from './world.mjs';
 import {issue,explain} from './commands.mjs';
 import {defenses,power} from './combat.mjs';
 import {bestOf,surveyUtility,attackUtility,traditionUtility} from './utility.mjs';
@@ -15,7 +16,7 @@ function govern(s,f,bands,home,act){
     if(b.motivation<550&&home.stock.caps>U(40)&&s.day%7===0)act('Gift',{bandId:b.id});
   }
   if(!f.research&&home.stock.scrap>U(17)){
-    for(const id of ['convoys','irrigation','rationing','tooling','armor','doctrine','clinics','heavy']){
+    for(const id of ['convoys','irrigation','rationing','tooling','depots','armor','reclamation','doctrine','clinics','heavy']){
       if(f.ideas.some(i=>i.id===id&&i.unlocked&&!i.researched)&&act('Research',{idea:id}))break;
     }
   }
@@ -78,6 +79,7 @@ function expedition(s,b,f,act,home,auto){
       if(feasible&&go('Attack',target))return;
     }
   }
+  if(field&&loc.site&&workHere(s,b,home,act))return;
   if(field&&loc.ruin&&here.salvage&&b.since>0&&here.salvage>=2&&go('Scavenge',r))return;
   if(field&&HOSTILES.includes(r)&&!here.cleared&&power(s,b)>160&&go('Attack',r))return;
   const known=f.seen.filter(k=>NODES[k]&&townAt(s,k)?.owner!==f.id&&!f.charters[k]);
@@ -107,14 +109,16 @@ function expedition(s,b,f,act,home,auto){
     const river=f.seen.find(k=>REGIONS[k].river&&!townAt(s,k)&&pathTo(h,k,f).length<=2);
     if(river&&go('Migrate',river))return;
   }
+  if(!field&&s.day%3===0&&recoverStock(s,b,home,act))return;
   if(field&&here.salvage&&scarce===false&&roll(s,'ai',100)<25&&go('Scavenge',r))return;
   const adjacent=loc.links.filter(k=>!explored(f,k));
   if(adjacent.length&&(!field||pathTo(h,r,f).length<=2)){
     const target=bestOf(adjacent,k=>surveyUtility(s,b,k)+roll(s,'ai',46));if(go('Move',target))return;
   }
   if(field){go('Move',h);return}
-  const fringe=[...new Set(f.seen.flatMap(k=>REGIONS[k].links).filter(k=>!explored(f,k)))];
-  if(fringe.length&&go('Move',bestOf(fringe,k=>surveyUtility(s,b,k)+roll(s,'ai',46))))return;
+  const roads=routesFrom(r,f),fringe=new Set();
+  for(const site of f.seen)for(const next of REGIONS[site].links)if(!roads.known.has(next))fringe.add(next);
+  if(fringe.size&&go('Move',bestOf(fringe,k=>surveyUtility(s,b,k,roads)+roll(s,'ai',46))))return;
   if(here.salvage)go('Scavenge',r);
 }
 export function aiTurn(s,id,auto=false){
@@ -134,6 +138,7 @@ export function aiTurn(s,id,auto=false){
     if(i===1&&bands.length>=2){
       if(b.regionId!==f.capital)act('Move',{bandId:b.id,targetRegionId:f.capital});
       else if(s.regions[b.regionId].salvage&&s.day<25)act('Scavenge',{bandId:b.id});
+      else standWatch(s,b,home,act);
       continue;
     }
     if(expedition(s,b,f,act,home,auto)){
