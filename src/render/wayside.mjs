@@ -1,6 +1,7 @@
 // A patch of close ground built in world coordinates. The seed belongs to
 // the cell, so even a long moving shot keeps the same stones at a crossing.
 import * as T from '../../vendor/three.module.min.js';
+import {salvagePatch,rebuildSalvage} from './litter.mjs';
 import {isRoad} from './wilds.mjs';
 import {onLand,ground} from './geo.mjs';
 const {sin,cos,PI}=Math,TAU=2*PI;
@@ -85,7 +86,7 @@ export function wayside(scene,clock){
   const p=new T.Vector3(),tmp=new T.Object3D();
   pebbles.castShadow=pebbles.receiveShadow=true;
   pebbles.frustumCulled=false;root.add(pebbles);scene.add(root);
-  let prev='';
+  let prev='',scrap;
   const cells=new Map();
   function update(cam){
     root.visible=cam.distance<.504;
@@ -103,7 +104,7 @@ export function wayside(scene,clock){
       if(!cell){
         const local=[],tuft=patch(i,j,mat,local);
         if(tuft){tuft.castShadow=tuft.receiveShadow=true;root.add(tuft)}
-        cell={tuft,local};cells.set(key,cell);
+        cell={tuft,local,scrap:salvagePatch(i,j,unit)};cells.set(key,cell);
       }
       stones.push(...cell.local);active.add(key);
     }
@@ -111,6 +112,7 @@ export function wayside(scene,clock){
       if(tuft){tuft.removeFromParent();tuft.geometry.dispose()}
       cells.delete(key);
     }
+    scrap=rebuildSalvage(root,cells.values(),scrap);
     pebbles.count=stones.length;
     for(const [i,[x,y,z,w,h,d,a,color]] of stones.entries()){
       tmp.position.set(x,y,z);tmp.rotation.y=a;tmp.scale.set(w,h,d);tmp.updateMatrix();

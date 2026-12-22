@@ -302,3 +302,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Allow individual settlement chimneys, open fires and recent battles to share a wind-driven smoke pass. A region that saw a recorded battle burns for three days, smolders through day six, then keeps its damaged wreck until day fourteen. Rendering uses the public battle log, so loading and saving need no migration.
 - Both campaign record tests passed. Examined six city shots with fires, then four close-up shots of Houston at different intervals in Chrome for Testing. Checked all three damage states and the return to the original street.
 - The repeat full rehearsal passed the day 50 Republic verdict and image measurement. Other late positions are still being tested. The published build stays on the previously verified version during the revision.
+
+## Wasteland · R8j · ground detail and a compact recording pass
+
+- Batched discarded tires, broken concrete, metal roofing, cans and drums into the roadside scenery. Five close WebGL checks covered Eden, both Dallas bands, the Rose outfit and an active march. All compiled without browser or GL warnings, errors or external fetches.
+- scripts/capture-reel.mjs follows the camera and simulation in the offline game. Verified 80/80 frames in a 768 × 432 AVC cut of a Dallas water shipment to Waco. The final simulation hash is 9be26e8ccb31e96a. The capture advances renderer time at a fixed rate and records discrete moves between days.
+- R8h clean-file rehearsal reached the late Eden position and found a 7 px overlap between the third-band roster and radio dispatch. Keep the existing viewport gate, add a dedicated regression case and fix the HUD before the final run.
