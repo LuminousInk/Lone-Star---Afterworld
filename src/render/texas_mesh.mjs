@@ -10,7 +10,7 @@ import {terrainVertex,terrainFragment,sideFragment,tableFragment} from './shader
 import {waterVertex,waterFragment} from './shaders/water.glsl.mjs';
 import {fogVertex,fogFragment} from './shaders/fog.glsl.mjs';
 
-export {centers} from './geo.mjs';
+export {centers,onLand} from './geo.mjs';
 const distance=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
 export function nearest(x,z){
   let best=null,min=Infinity;
@@ -25,14 +25,7 @@ export function regionAt(x,z){
   const bend=(p,q)=>Math.sin(q*13.4+Math.sin(p*8.1))*.018+Math.sin(q*27.8+Math.sin(p*20.2))*.010+Math.sin(q*76.7+p*28.)*.0043;
   return nearest(x+bend(x,z),z+bend(z,x));
 }
-export function onLand(x,z){
-  let inside=false;
-  for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
-    const [a,b]=boundary[i],[c,d]=boundary[j];
-    if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside;
-  }
-  return inside;
-}
+
 // Clip the Census perimeter against each perpendicular bisector. These cells
 // are used for visual land control only. Roads use the authored Texas graph.
 function cell(id) {
@@ -223,8 +216,8 @@ export function makeMap(scene) {
   terrain.receiveShadow=true;
   scene.add(terrain);
   const sea=new T.Mesh(new T.PlaneGeometry(14,14).rotateX(-Math.PI/2).translate(8,0,7),new T.ShaderMaterial({
-    uniforms,vertexShader:waterVertex,fragmentShader:waterFragment,transparent:true,depthWrite:false}));
-  sea.position.y=.012;sea.renderOrder=-2;scene.add(sea);
+    uniforms,vertexShader:waterVertex,fragmentShader:waterFragment,transparent:true,depthWrite:true}));
+  sea.position.y=.0465;sea.renderOrder=-2;scene.add(sea);
   const table=new T.Mesh(new T.PlaneGeometry(70,70).rotateX(-Math.PI/2),new T.ShaderMaterial({
     uniforms,vertexShader:waterVertex,fragmentShader:tableFragment}));
   table.position.y=-.32;scene.add(table);

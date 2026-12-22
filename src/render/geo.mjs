@@ -23,13 +23,57 @@ export const centers=Object.fromEntries(REGION_IDS.map(id=>{
   const r=REGIONS[id],p=project([r.lon,r.lat]);
   return [id,p.map((v,i)=>v+(offsets[id]?.[i]||0))];
 }));
+export function onLand(x,z){
+  let inside=false;
+  for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
+    const [a,b]=boundary[i],[c,d]=boundary[j];
+    if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside;
+  }
+  return inside;
+}
+// Plan band camps before detailing the ground. A straight offset to the
+// south would place some parties inside another town or in the Gulf.
+const footprint=id=>REGIONS[id].site?.133:REGIONS[id].ruin?.157:.209;
+export const townScale={},berths={};
+const all=Object.entries(centers),claimed=[];
+for(const [id,[x,z]] of all){
+  const neighbors=all.filter(([key,p])=>key!==id&&Math.hypot(p[0]-x,p[1]-z)<1.19);
+  const span=Math.min(1,...neighbors.map(([key,p])=>Math.hypot(p[0]-x,p[1]-z)/(footprint(key)+footprint(id)+.033)));
+  townScale[id]=Math.max(.68,Math.min(span,REGIONS[id].site?.87:id==='dallas'?.89:1));
+}
+for(const [id,[x,z]] of all){
+  const neighbors=all.filter(([key,p])=>key!==id&&Math.hypot(p[0]-x,p[1]-z)<.94);
+  const chosen=berths[id]=[];
+  const prior=claimed.filter(([u,v])=>Math.abs(x-u)<.93&&Math.abs(z-v)<.93);
+  const center=footprint(id)*townScale[id],radius=center+.109;
+  for(let i=0;i<2;i++){
+    const preferred=(i===0?-1:1)*.51;
+    let best=Infinity,site=null;
+    for(const extra of [0,.044,.096,.158,.219])for(let j=0;j<=32;j++){
+      const a=preferred+(j%2?-1:1)*Math.ceil(j/2)*Math.PI/16;
+      let cost=(j*.25)**1.4+extra*92;
+      const u=x+(radius+extra)*Math.sin(a),v=z+(radius+extra)*Math.cos(a);
+      if(cost>best)continue;
+      const margin=Math.min(...neighbors.map(([key,[p,q]])=>Math.hypot(u-p,v-q)-footprint(key)*townScale[key]),
+        ...prior.map(([p,q])=>Math.hypot(u-p,v-q)-.095));
+      cost+=Math.max(0,.115-margin)*864;
+      if(margin<.099)cost+=9000+11000*(.1-margin);
+      cost+=19*Math.abs(height(u,v)-height(x,z));
+      if(cost>best)continue;
+      if(!onLand(u,v))cost+=64000;
+      for(const [m,n] of [[0,1],[1,0],[-1,0],[0,-1]])if(!onLand(u+m*.092,v+n*.092))cost+=74;
+      if(cost<best){best=cost;site=[u,v]}
+    }
+    chosen.push(site);prior.push(site);claimed.push(site);
+  }
+}
 // Flatten only the occupied pads. The smaller plateaus leave the fine
 // ridges between towns intact. Pre-bin them to keep startup inexpensive.
 const bucket=(x,z)=>Math.floor(x*2+14)+32*Math.floor(z*2+14);
 const pads=new Map();
 for(const [key,[x,z]] of Object.entries(centers)){
-  const minor=!!REGIONS[key].site, z0=minor?.225:.304;
-  for(const [a,b,r] of [[x,z,minor?.122:.183],[x-.135,z+z0,.102],[x+.135,z+z0,.102]]){
+  const apron=footprint(key)*townScale[key];
+  for(const [a,b,r] of [[x,z,apron],...berths[key].map(pos=>[...pos,.092])]){
     const local=height(a,b),seat=height(x,z);
     const pad=[a,b,Math.max(seat-.074,Math.min(seat+.074,local)),r];
     for(const u of [-.5,0,.5])for(const v of [-.5,0,.5]){
@@ -43,9 +87,12 @@ function footing(x,z){
   for(const [u,v,h,r] of pads.get(bucket(x,z))||[]){
     const dx=x-u,dz=z-v;
     if(Math.abs(dx)>r+.129||Math.abs(dz)>r+.129)continue;
-    const t=Math.min(1,Math.max(0,1-(Math.sqrt(dx*dx+dz*dz)-r)/.129));
+    const q=Math.sqrt(dx*dx+dz*dz);
+    if(q<r*.88)return h;
+    const t=Math.min(1,Math.max(0,1-(q-r*.88)/.098));
     const f=t*t*(3-2*t);
-    blend=Math.max(blend,f);y+=h*f;weight+=f;
+    const influence=f*f*f/(1-f+.0001);
+    blend=Math.max(blend,f);y+=h*influence;weight+=influence;
   }
   const base=height(x,z);
   const hill=base-(height(x-.13,z)+height(x+.13,z)+height(x,z-.13)+height(x,z+.13))*.25;

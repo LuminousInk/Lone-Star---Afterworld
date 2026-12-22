@@ -2,7 +2,7 @@
 // of campaign rolls. The road corridor stays clear even before it is explored.
 import * as T from '../../vendor/three.module.min.js';
 import {REGIONS} from '../sim/canon_texas.mjs';
-import {ground,boundary,mapCanvas,trace} from './geo.mjs';
+import {ground,boundary,mapCanvas,trace,townScale,berths} from './geo.mjs';
 import {centers,highways,dirtRoads} from './texas_mesh.mjs';
 const {sin,cos,PI}=Math,TAU=2*PI;
 function sequence(seed){return ()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)}
@@ -38,8 +38,8 @@ function landMask(){
   ctx.globalCompositeOperation='destination-out';
   for(const [key,[x,z]] of Object.entries(centers)){
     const back=!!REGIONS[key].site;
-    town(x,z,back?.121:.224);
-    for(const i of [-1,1])town(x+i*.135,z+(back?.225:.306),.081);
+    town(x,z,(back?.149:.238)*townScale[key]);
+    for(const [u,v] of berths[key])town(u,v,.119);
   }
   const map=ctx.getImageData(0,0,1024,1024).data;
   return (x,z)=>map[(Math.floor((x/11.4+.5)*1024)+Math.floor((z/11.4+.5)*1024)*1024)*4+3]===255;
@@ -56,15 +56,18 @@ function atlas(){
   const ctx=c.getContext('2d');
   const tone=v=>'rgb('+v+','+v+','+v+')';
   ctx.lineCap='round';
-  for(let i=0;i<90;i++){
-    const a=rand()*TAU,r=86*Math.sqrt(rand());
-    const x=128+r*cos(a),y=131+r*sin(a)*.81;
-    ctx.beginPath();ctx.moveTo(128,198);ctx.lineTo(x,y);ctx.strokeStyle='#5a4740';ctx.lineWidth=2.3;ctx.stroke();
-    const value=168+rand()*50-(y-117)*.37;
-    for(let j=0;j<45;j++){
-      const theta=rand()*TAU,len=rand()*23,px=x+len*sin(theta),py=y+len*cos(theta);
-      ctx.fillStyle=tone(Math.round(value+rand()*68-31));
-      ctx.beginPath();ctx.ellipse(px,py,2.3+rand()*4.8,5.3+rand()*7.6,theta*.9,0,TAU);ctx.fill();
+  // Fine outer branches cast individual leaf shadows. Concentrate the
+  // darker leaves on the stems so a live oak has gaps in its silhouette.
+  for(let i=0;i<32;i++){
+    const a=rand()*TAU,r=(i<17?44:89)*Math.sqrt(.34+.66*rand());
+    const x=128+r*cos(a),y=139+r*sin(a)*.93;
+    ctx.beginPath();ctx.moveTo(129,222);ctx.quadraticCurveTo(113+x*.1,y+41,x,y);
+    ctx.strokeStyle='#594a32';ctx.lineWidth=2.22;ctx.stroke();
+    const value=137+rand()*49-(y-112)*.42;
+    for(let j=0;j<29;j++){
+      const theta=rand()*TAU,len=Math.sqrt(rand())*27,px=x+len*sin(theta),py=y+len*cos(theta)*.79;
+      ctx.fillStyle=tone(Math.round(value+rand()*87-23));
+      ctx.beginPath();ctx.ellipse(px,py,1.85+rand()*3.54,4.8+rand()*5.3,theta,0,TAU);ctx.fill();
     }
   }
   for(let i=0;i<115;i++){
@@ -137,7 +140,10 @@ function liveOak(solid,leaves,x,y,z,h,rand,dry){
     if(dry&&rand()<.28)continue;
     for(let i=0;i<3;i++){
       const color=palette[Math.floor(rand()*palette.length)];
-      leaves.card(x+dx,y+top+h*.03*i,z+dz,a+2.08*i,-.32-.46*i,h*(.85+.3*rand()),h*(dry?.52:.69),color);
+      const pitch=-.24-.44*i,angle=a+2.08*i;
+      const width=h*(.81+.23*rand());
+      leaves.card(x+dx,y+top+h*.03*i,z+dz,angle,pitch,width,h*(dry?.49:.62),color);
+      leaves.card(x+dx*1.52,y+top+h*.102*(i-1),z+dz*1.43,angle-.49,pitch+.17,width*.58,h*(dry?.26:.39),palette[(i+1)%palette.length]);
     }
   }
 }
@@ -182,10 +188,19 @@ function pine(solid,leaves,x,y,z,h,rand){
 // A two-level plant canopy. Detailed branches and swaying seed heads draw
 // only in the tiles near the lens. Wide views retain matching silhouettes.
 function foliageMaterial(time){
-  const mat=new T.MeshLambertMaterial({map:atlas(),vertexColors:true,alphaTest:.42,side:T.DoubleSide,
-    emissive:0x0f1004});
+  const mat=new T.MeshLambertMaterial({map:atlas(),vertexColors:true,alphaTest:.316,side:T.DoubleSide,
+    emissive:0x141607});
   mat.onBeforeCompile=shader=>{
+    // Turn the leaf normals towards the sky to soften the seam where two
+    // sprays intersect. Keep their individual alpha-tested silhouettes.
     shader.uniforms.elapsed=time;
+    shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',`
+      #include <normal_fragment_begin>
+      vec3 leafUp=mat3(viewMatrix)*vec3(0.,1.,0.);
+      if(vMapUv.x<.5)normal=normalize(normal*.31+leafUp*.8);`);
+    shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
+      #include <color_fragment>
+      diffuseColor.rgb*=.86+.37*vMapUv.y;`);
     shader.vertexShader='uniform float elapsed;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       float wind=sin(position.x*16.+position.z*12.+elapsed*1.5)*.55+sin(51.*position.z+elapsed*2.6)*.44;
@@ -255,7 +270,7 @@ export function scatter(scene,time={value:0}){
     low.visible=far;
     for(const t of tiles.values()){
       const d=Math.hypot(t.x-aim.x,t.z-aim.z);
-      const draw=!far&&d<(distance<2.3?2.68:Math.max(1.34,3.76-.41*distance));
+      const draw=!far&&d<(distance<2.3?1.96:Math.max(1.39,3.39-.42*distance));
       if(t.low)t.low.visible=!far&&!draw;
       if(t.wood){t.wood.visible=draw;t.wood.castShadow=d<Math.min(1.95,1.1+distance*.56)}
       if(t.canopy){t.canopy.visible=draw;t.canopy.castShadow=d<Math.min(1.59,1.05+distance*.46)}

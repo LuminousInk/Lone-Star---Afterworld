@@ -1,11 +1,12 @@
 import {edenCanopy} from './foliage.mjs';
 import * as T from '../../vendor/three.module.min.js';
-import {REGIONS,HOSTILES} from '../sim/canon_texas.mjs';
+import {REGIONS} from '../sim/canon_texas.mjs';
 import {townAt,explored} from '../sim/world.mjs';
-import {ground} from './geo.mjs';
+import {ground,berths,townScale} from './geo.mjs';
 import {suspend} from './suspension.mjs';
 import {worldPoint,roadPoint} from './texas_mesh.mjs';
-import {buildings,ruin,squad,lit,surface,Kit} from './miniatures.mjs';
+import {squad,lit,surface,Kit} from './miniatures.mjs';
+import {place} from './places.mjs';
 import {survivor} from './figures/survivor.mjs';
 import {equipmentStyle} from './figures/kit.mjs';
 import {equipmentFinish} from './figures/finish.mjs';
@@ -53,7 +54,6 @@ export function makeEntities(scene,time){
   const objects=new Map(),traces=new T.Group(),alarms=new T.Group();scene.add(traces,alarms);
   const target=ring(0xffdf85);scene.add(target);
   let selected,alarmKey='',arcKey='',photo=false,justLoaded=true;
-  const fixed=new Set(['san_antonio','sam','dyess','abilene','dallas','worth','houston','space','galveston']);
   function set(key,type,build,load=''){
     let obj=objects.get(key);
     if(obj?.userData.type!==type||obj.userData.load!==load){
@@ -77,11 +77,12 @@ export function makeEntities(scene,time){
         const canopy=set('red-grove','garden-'+stage,()=>edenCanopy(stage,Kit));
         canopy.userData.region=id;canopy.position.copy(worldPoint(id));
       }
-      if(t||r.ruin||a.wreck||r.minor||a.wanderer){
-        const type=t?'city'+t.owner+t.buildings.join(''):(r.ruin||a.wreck?'ruin':'camp');
-        const obj=set('place-'+id,type,()=>t?buildings(id,t.owner,t.buildings):r.ruin||a.wreck?ruin(id):squad(null,true,0));
-        obj.userData.region=id;obj.position.copy(worldPoint(id,.005));
-        obj.rotation.y=t||r.ruin?-.28:id.length*.32;obj.scale.setScalar(fixed.has(id)?.83:1.07);
+      if(t||r.site||r.ruin||a.wreck||r.minor||a.wanderer){
+        const type=t?'city'+t.owner+t.buildings.join(''):r.site?'field-'+(a.field?.status||'intact'):
+          (r.ruin||a.wreck?'ruin':'camp');
+        const obj=set('place-'+id,type,()=>place(id,t,a,time));
+        obj.userData.region=id;
+        obj.scale.setScalar(townScale[id]);
       }
     }
     const counts={};
@@ -94,8 +95,9 @@ export function makeEntities(scene,time){
       obj.userData.survivor=!truck?b:null;
       const i=counts[b.regionId]||0;counts[b.regionId]=i+1;
       const to=worldPoint(b.regionId),start=to.clone();
-      const offset=(fixed.has(b.regionId)?.277:.34);
-      to.x+=(i%2?.135:-.135)*(1+Math.floor(i/2));to.z+=offset+.164*Math.floor(i/2);
+      const [px,pz]=berths[b.regionId][i%2];
+      to.x=px+(i%2?1:-1)*Math.floor(i/2)*.105;
+      to.z=pz+.158*Math.floor(i/2);
       if(moving){
         const end=worldPoint(o.route[0]);
         const progress=.11+.88*(1-o.daysLeft/o.legDays);
@@ -140,7 +142,8 @@ export function makeEntities(scene,time){
   function update(dt,distance,camera){
     const frustum=camera.getWorldDirection(new T.Vector3()).multiplyScalar(distance).add(camera.position);
     const now=time.value;
-    for(const [key,g] of objects){
+    for(const g of objects.values()){
+      if(g.userData.updatePlace){g.userData.updatePlace(now,frustum,distance);continue}
       const member=g.userData.survivor;
       if(member){
         const close=distance<2.83&&g.position.distanceTo(frustum)<Math.max(.84,distance*.59);
@@ -202,7 +205,7 @@ export function makeEntities(scene,time){
     const [x,z]=roadPoint(from,to,u);
     return Math.hypot(g.position.x-x,g.position.z-z);
   }
-  const metrics=()=>({vehicles:[...objects.values()].filter(g=>g.userData.type==='truck').map(g=>({
+  const metrics=()=>({sites:[...objects.values()].filter(g=>g.userData.place).map(g=>g.userData.place),vehicles:[...objects.values()].filter(g=>g.userData.type==='truck').map(g=>({
       load:g.userData.load,clearance:g.userData.clearance,laneOffset:laneOffset(g),axles:g.userData.axles.length,rotation:g.userData.axles[0].rotation.x})),objects:objects.size,arcs:traces.children.length,alarms:alarms.children.length,
     closeups:[...objects.values()].filter(g=>g.userData.detail?.visible).length,
     moving:[...objects.values()].filter(g=>g.userData.moving).length,

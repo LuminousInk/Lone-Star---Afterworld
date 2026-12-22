@@ -54,7 +54,7 @@ function flag(k,x,z,h,color,w=.085){
 }
 // Town silhouettes are built from the same small kit of meshes, so each
 // capital remains identifiable at a distance without a separate model file.
-function landmark(k,id){
+export function landmark(k,id){
   if(id==='dallas'){
     reunion(k);
   }else if(id==='austin'){
@@ -127,7 +127,7 @@ function landmark(k,id){
     }
   }
 }
-function windmill(){
+export function windmill(){
   const k=new Kit();
   for(let i=0;i<14;i++){
     const a=i*tau/14;
@@ -137,7 +137,7 @@ function windmill(){
   const rotor=k.finish();rotor.position.set(.083,.315,.084);rotor.userData.rotor=true;
   return rotor;
 }
-function wreckage(k,id){
+export function wreckage(k,id){
   if(id==='waco'){
     // Rail sleepers, two lengths of rusty rail and an overturned freight car.
     for(let i=-8;i<=8;i++)k.block(brick,i*.022,.016,.115,.011,.013,.094);
@@ -257,27 +257,6 @@ export function buildings(id,faction,built) {
   const g=k.finish();beacon(g,ax,.404,az);
   if(id==='abilene')g.add(windmill());
   return g;
-}
-export function ruin(id){
-  const k=new Kit();
-  for(let i=0;i<3;i++){
-    const x=(i-1)*.073,z=(i%2)*.056,h=.112+i*.046;
-    k.block(0x6e716a,x,h/2,z,.059,h,.056,[.07,.24,i%2?.13:-.16]);
-    for(let j=0;j<4;j++){
-      k.block(0x302d27,x+(j-1.5)*.005,.036+j*.03,z+.026,.038,.011,.01,[0,.24,-.08]);
-      k.cylinder(rust,x+(j-2)*.012,h+.009,z,.002,.052);
-    }
-  }
-  k.block(iron,-.084,.036,.044,.085,.088,.035);
-  k.cylinder(plate,-.084,.044,.065,.035,.015,[Math.PI/2,0,0]);
-  k.cylinder(rust,-.084,.044,.075,.015,.006,[Math.PI/2,0,0]);
-  k.beam(iron,[.025,0,-.06],[.025,.17,-.06],.01);
-  k.add(cone,sand,.02,.18,-.06,.066,.037,.066,[Math.PI-.35,.08,.59]);
-  k.beam(rust,[.019,.18,-.06],[.06,.239,-.041],.004);
-  wreckage(k,id);
-  const rand=random(id.length);
-  for(let i=0;i<22;i++)k.add(stone,i%2?plate:brick,rand()*.24-.12,.012,rand()*.18-.078,.025,.02,.026);
-  return k.finish();
 }
 export function squad(faction,convoy,variant,bird=false,cargo=null){
   let axles;
