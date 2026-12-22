@@ -119,7 +119,7 @@ export function createScene(canvas,container,hooks) {
   primeSurfaces();
   const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time,map.uniforms.scree);
   const roads=oldRoads(scene);
-  const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms.rough,software);
+  const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms,software);
   const entities=makeEntities(scene,map.uniforms),small=wayside(scene,map.uniforms.time);
   const events={...hooks,markers:container,pick:entities.pick,track:entities.track,hover(hit,e){
     const id=hit?.region,f=current?.factions[current.player];

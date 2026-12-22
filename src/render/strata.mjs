@@ -14,10 +14,11 @@ import playa from '../../vendor/terrain/playa.webp';
 import roadbed from '../../vendor/terrain/roadbed.webp';
 
 import swell from '../../vendor/terrain/swell.webp';
+import silt from '../../vendor/terrain/silt.webp';
 import sandstorm from '../../vendor/terrain/dust.webp';
 
 export function strata(){
-  const maps={basin,grass,gravel,gravelN,scree,texas,relief,playa,roadbed,swell,sandstorm},out={};
+  const maps={basin,grass,gravel,gravelN,scree,texas,relief,playa,roadbed,swell,sandstorm,silt},out={};
   for(const key in maps){
     const t=images.load(maps[key]);
     t.wrapS=t.wrapT=key==='texas'||key==='relief'?T.ClampToEdgeWrapping:T.RepeatWrapping;

@@ -338,3 +338,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Replace both block figures and stiff passerby pieces with a smaller bone rig using the hero grip solver and stride. Each biped has 16 pivots plus a seventeenth when carrying a weapon. Capture three walkers in a single skinned draw, with distinct local transforms, path headings and stride distance. The flock and five optional designs retain their own silhouettes and rigs.
 - Use a low metal plinth with a painted band and a chipped road surface. Return smoothly to the walking scale and bare ground as the camera approaches.
 - Passed 14 grip, weight, seam, motion, batching and contact tests. The 77 ordinary distant variants are below 1,800 triangles each. Chrome rendered six field studies and another four plinth checks including Shale, Dallas, the flock, Eden and Rose. No GL, shader, console or network errors in either set.
+
+## Wasteland · R11a · wind and visibility
+
+- Removed the floating fog sheet that cut through trees. Evaluate the shroud at the depth of the scene, using the terrain height grid to project the raised silhouettes along the view ray. Preserve the geographic exploration mask, animated discovery, storm weather and the near camera's clear view.
+- Baked a periodic 768 × 768 × 96 volume with upwind absorption and light scattering into a 48 KiB texture. Two moving layers use that texture in the offline WebGL pass. The build never runs a native binary. The asset source includes reproduction instructions.
+- Six Chrome field renders passed without requests, console, shader or GL errors. Inspected Dallas at two scales, the world outline, Eden and Stockton, and the rad-storm palette. The entire state remains covered wherever there is no survey.

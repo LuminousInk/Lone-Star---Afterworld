@@ -11,7 +11,6 @@ import {townAt} from '../sim/world.mjs';
 import {boundary,centers,project,mapCanvas,trace,SIDE,ground,SEGMENTS} from './geo.mjs';
 import {terrainVertex,terrainFragment,sideFragment,tableFragment} from './shaders/terrain.glsl.mjs';
 import {waterVertex,gulfVertex,waterFragment} from './shaders/water.glsl.mjs';
-import {fogVertex,fogFragment} from './shaders/fog.glsl.mjs';
 
 export {centers,onLand} from './geo.mjs';
 const distance=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
@@ -179,6 +178,16 @@ function elevationMesh(){
   }
   g.setIndex(tri);return g;
 }
+// A height reference for the dust pass. Reproject treetops and the tops
+// of rocks along the view ray so the same moving veil covers their bases.
+function terrainHeight(surface){
+  const p=surface.attributes.position,k=SEGMENTS+1,bytes=new Uint8Array(k*k);
+  for(let i=0;i<p.count;i++)bytes[i]=Math.min(255,Math.round(p.getY(i)*200));
+  const ref=new T.DataTexture(bytes,k,k,T.RedFormat);
+  ref.minFilter=ref.magFilter=T.LinearFilter;
+  ref.needsUpdate=true;
+  return ref;
+}
 function rim(scene) {
   const pts=[],positions=[],indices=[];
   for(let j=1;j<boundary.length;j++){
@@ -214,8 +223,8 @@ export function makeMap(scene) {
     blend:{value:1},dust:{value:0},weather:{value:0},selected:{value:0},hovered:{value:0},
     political:{value:0},accent:{value:new T.Vector3(1,.71,.24)},sun:{value:new T.Vector3(-.82,.64,-.53).normalize()}
   };
-  // The dust vertex shader lifts the shared surface by at most .126.
-  const surface=elevationMesh(),clip=clipGrid(surface,SEGMENTS,.13);
+  const surface=elevationMesh(),clip=clipGrid(surface,SEGMENTS,.01);
+  uniforms.dustFloor={value:terrainHeight(surface)};
   const terrain=new T.Mesh(surface,new T.ShaderMaterial({uniforms:{...T.UniformsUtils.clone(T.UniformsLib.lights),...uniforms},lights:true,vertexShader:terrainVertex,fragmentShader:terrainFragment}));
   terrain.receiveShadow=true;
   scene.add(terrain);
@@ -227,9 +236,6 @@ export function makeMap(scene) {
     uniforms,vertexShader:waterVertex,fragmentShader:tableFragment}));
   table.position.y=-.32;scene.add(table);
   const brass=rim(scene),background=outskirts(scene,uniforms);
-  const fog=new T.Mesh(surface,new T.ShaderMaterial({uniforms,vertexShader:fogVertex,fragmentShader:fogFragment,
-    transparent:true,depthWrite:false}));
-  fog.renderOrder=3;scene.add(fog);
   let seenKey='',lastState=null;
   function refresh(s,ui){
     const f=s.factions[s.player],key=f.seen.join(',');

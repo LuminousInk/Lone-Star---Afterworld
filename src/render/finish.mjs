@@ -3,6 +3,7 @@
 // Lighting, haze accumulation and contact occlusion all operate in linear space.
 import * as T from '../../vendor/three.module.min.js';
 
+import {airborneDust} from './shaders/fog.glsl.mjs';
 import {skyProjection} from './skies.mjs';
 
 const vertexShader=/* glsl */`
@@ -21,6 +22,7 @@ float worldZ(vec2 p){
 }
 float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 ${skyProjection}
+${airborneDust}
 float stars(vec3 ray){
   // Static celestial sphere. A three-axis lattice has no visible longitude seam.
   vec3 q=ray*158.;
@@ -127,6 +129,7 @@ void main(){
   float haze=nearMap*.098*(1.-exp(-path*.57))+close*(1.-exp(-path*.57))*.73;
   haze+=street*.103*(1.-exp(-6.61*path));
   haze+=close*.066*(1.-exp(-2.86*path))*smoothstep(-.19,.05,ray.y);
+  col=veil(col,ray,z);
   col=mix(col,tint,haze);
   float horizon=close*smoothstep(1.8+focus*.6,6.8+focus,z)*smoothstep(-.215,-.025,ray.y);
   if(horizon>.001)col=mix(col,sunset(ray,amber,scatter),horizon);
@@ -156,7 +159,8 @@ void main(){
   display*=1.-.088*dot(ndc,ndc);
   gl_FragColor=vec4(display,1.);
 }`;
-export function fieldLens(renderer,noiseField,software){
+export function fieldLens(renderer,map,software){
+  const {rough:noiseField,atlas,districts,oldVision,vision,blend,dust,selected,hovered,parched,silt,dustFloor}=map;
   const viewport=new T.Vector2();
   renderer.getDrawingBufferSize(viewport);
   const depth=new T.DepthTexture(viewport.x,viewport.y,T.UnsignedIntType);
@@ -164,6 +168,7 @@ export function fieldLens(renderer,noiseField,software){
     depthTexture:depth,colorSpace:T.SRGBColorSpace,samples:software||renderer.getPixelRatio()>1.25?0:Math.min(4,renderer.capabilities.maxSamples)
   });
   const uniforms={picture:{value:target.texture},depth:{value:depth},noiseField,
+    atlas,districts,oldVision,vision,blend,dust,selected,hovered,parched,silt,dustFloor,
     pixel:{value:new T.Vector2(1/viewport.x,1/viewport.y)},span:{value:new T.Vector2()},basis:{value:new T.Matrix3()},
     eye:{value:new T.Vector3()},glowDir:{value:new T.Vector3(-.81,.082,-.58).normalize()},
     focus:{value:5},nearClip:{value:.035},clock:{value:0},night:{value:0},evening:{value:.35},storm:{value:0}};
