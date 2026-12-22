@@ -1,3 +1,4 @@
+import {campaignText} from './endgame.mjs';
 import {looks,validLook} from '../sim/appearances.mjs';
 import {portraitIndex} from '../render/figures/kit.mjs';
 import {sites} from '../sim/canon_texas.mjs';
@@ -23,7 +24,7 @@ export const hint=(text)=>text?' data-tip="'+esc(text)+'"':'';
 export const iconBtn=(id,glyph,tip,extra='')=>'<button type="button" class="square" data-do="'+id+'" aria-label="'+esc(tip)+'"'+hint(tip)+' '+extra+'>'+icon(glyph)+'</button>';
 export const btn=(id,label,glyph='',cls='',tip='',disabled='')=>'<button type="button" data-do="'+id+'" class="btn '+cls+'" '+hint(disabled||tip)+(disabled?' disabled data-disabled-reason="'+esc(disabled)+'" aria-label="'+esc(label+' · '+disabled)+'"':'')+'>'+(glyph?icon(glyph):'')+label+'</button>';
 export function command(s,c,label,glyph='',cls='',tip='',spoken=''){
-  const reason=explain(s,c);
+  const reason=campaignText(s,explain(s,c));
   const disabled=reason?' disabled data-disabled-reason="'+esc(reason)+'"':'';
   const name=reason?(spoken||String(label).replace(/<[^>]*>/g,' '))+' · '+reason:spoken;
   const aria=name?' aria-label="'+esc(name)+'"':'';

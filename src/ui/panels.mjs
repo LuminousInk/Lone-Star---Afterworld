@@ -1,3 +1,4 @@
+import {showdown} from './endgame.mjs';
 import {laws,vote} from './statutes.mjs';
 import {firstSurvey} from './first-orders.mjs';
 import {tradeList,nodePanel} from './trade-node.mjs';
@@ -217,25 +218,25 @@ function crisis(s){
 }
 function goals(s,u){
   const f=s.factions[s.player],a=unity(s),d=s.dominion;
-  const coalition=s.player==='shale',rival=ORIGINS[d.id];
+  const coalition=s.player==='shale',war=showdown(s);
   const legacy=LEGACIES[f.legacy];
   return shell('The fate of Texas','','star',`
     ${legacy?'<div class="policy-summary"><strong>'+legacy[0]+'</strong><span>'+legacy[1]+'</span></div>':''}
     ${f.id==='eden'?'<button class="eden-link" data-do="eden">'+icon('wheat')+' Vault of Eden · '+EDEN_STAGES[f.eden]+' '+icon('next')+'</button>':''}
     <div class="split goals"><div>
       ${sub(coalition?'Control the trade nodes':'Provisional Republic of Texas')}
-      <p>Unite at least three trade nodes through charters or conquest. Keep average motivation at 60 or higher for 30 consecutive days without paying tribute.</p>
+      <p>Unite at least three trade nodes through charters or conquest. Keep average motivation at 60 or higher for 30 consecutive days without paying ${war.payment}.</p>
       ${line('Trade nodes',a.nodes.length+' / 3')}${line('Average motivation',pct(a.motivation)+' / 60')}${line('Consecutive days',a.days+' / 30')}${meter(Math.floor(a.days*1000/30))}
       ${sub('Alternative victories')}
-      <p>Defeat the Dominion by holding ${sites(rival.home)} after mobilization, or lead Texas at the close of Day 365.</p>
+      <p>${war.target} You can also win by leading Texas at the end of day 365.</p>
       <small>Leadership rewards trade nodes, towns, survivors, morale, exploration, research and renown. Losing all settlements or all bands ends your campaign.</small>
     </div><div>
       ${sub('Major trade nodes')}
       ${tradeList(s,u)}
       <p>Choose a market to plan a survey or a trade convoy. A charter needs 25 reputation, research and a delegation in town.</p>
-      ${sub('Dominion')}
-      <p>${!d.active?'Expect an ultimatum from '+rival.name+' between days 90 and 150.':d.tribute?'Paying tribute. The next 20 caps are due on day '+d.next+'. Renounce tribute before uniting the nodes.':'War with '+rival.name+'. Hold '+sites(rival.home)+' to prevail.'}</p>
-      ${d.tribute?command(s,{type:'Resist'},'Renounce tribute','flag','danger'):line('Your leadership',leaders(s).find(x=>x.id===s.player)?.score||0)}
+      ${sub(war.heading)}
+      <p>${war.status}</p>
+      ${d.tribute?command(s,{type:'Resist'},war.resist,'flag','danger'):line('Your leadership',leaders(s).find(x=>x.id===s.player)?.score||0)}
     </div></div>`,'big');
 }
 function eden(s){
@@ -250,17 +251,17 @@ function eden(s){
     <div class="bottom-row">${btn('route','Plan journey','map')}${btn('ideas','Open ideas','light-bulb','primary')}</div>`,'small-panel');
 }
 function ending(s){
-  const r=s.result,v=r.victory,f=s.factions[s.player],own=ORIGINS[s.player];
+  const r=s.result,v=r.victory,f=s.factions[s.player];
   const title=v?(r.cause==='year'?'Texas endures':s.player==='shale'?'Shale rules Texas':'Provisional Republic of Texas'):'The last transmission';
   const why={
     year:'The final count is in. '+factionName(r.winner)+' led Texas at the end of the year.',
-    dominion:own.name+' broke the Dominion at '+sites(ORIGINS[s.dominion.id].home)+'.',
+    dominion:showdown(s).victory,
     republic:factionName(r.winner)+' united three trade nodes for thirty days.',
     mutiny:'The government fell after an armed mutiny.',
     collapse:'Without both a settlement and a surviving band, the council could not hold.'
   }[r.cause];
   return shell(title,(v?'Victory':'Defeat')+' · Day '+r.day,'star',`
-    ${art(v?0:4,'panorama')}
+    ${art(!v?4:s.player==='shale'?5:s.player==='eden'?3:0,'panorama')}
     <div class="story-copy"><p>${esc(why)}</p>
     <div class="end-stats">${[['Regions',f.seen.length],['Customs',f.stats.customs],['Ideas',f.stats.ideas],['Crises',f.stats.crises],['Battles won',f.stats.victories]].map(([n,k])=>'<div><b>'+k+'</b><small>'+n+'</small></div>').join('')}</div>
     ${sub('Texas leadership')}
@@ -311,7 +312,7 @@ const manual=[
   ['Supply','Carry or cache','Scavenge ruins for equipment. Away from home the band carries its gear, while excess supplies wait in the field cache. Send a convoy from home to collect them. G opens equipment transfers.','Convoys and migration','C opens logistics. Dispatch caps to trade for gear. A convoy comes back, a migration stays. Settle empty surveyed land for 20 scrap. Mark it as your new capital to move your seat of government.','Fight with supplies','Rifles need ammunition. Armor needs fuel. Battles consume up to four ammo and two fuel, and bikes burn one fuel per leg. Manufacture gear at your workshop. Open J to review dispatches, decisions and battles.'],
   ['Routes','Read the forecast','Open Orders and choose a destination. The forecast shows how long the route takes, including the return for a convoy. Check pack space, bike fuel and the first day without supplies before confirming.','Work a site','Send a band to a rural site and open its field report. Restore equipment for a continuing benefit or strip it for a single haul. A depot can supply travelers. Bring a convoy to drop off goods or collect the cache.','Sign a charter','Open Campaign objectives and pick a market. Survey each unknown leg, then sell surplus or buy supplies to gain reputation. Research Chartered Brahmin Convoys and send a band to sign. Keep enough caps at your capital. Only one society can hold the charter.'],
   ['Camera','On a touchscreen','Open Map for all labels, borders, photo mode or zoom. Drag to pan. Pinch to zoom, twist to turn and slide two fingers up or down to tilt. Select a band and tap Follow to reach the ground. Drag with one finger to circle it.','Take a photograph','V enters photo mode. F finds your band. Choose noon, sunset or moonlight. H hides the controls. P takes a picture you can save as a JPG. Press V or Escape to return. In the model viewer, Art restores the illustrated pose.','Map resolution','Adaptive lowers resolution during movement on slower devices. Full keeps the same resolution in motion and smooths edges on displays up to two megapixels. Battery saver limits resolution and frame rate. All three use the same photograph settings.'],
-  ['Victory','Forge the Republic','Hold or charter three of five trade nodes. Stay independent with average motivation of at least 60 for 30 straight days. A foreign charter requires research, 25 reputation, a visit and a fee.','Break the Dominion','Between days 90 and 150, Shale and CALIX demand tribute. Shale faces Rusk instead. Refuse and take the enemy seat, or pay until you can renounce tribute in Campaign objectives.','Lead on day 365','If the war and the council remain undecided, the highest leadership score wins. Trade, survivors, victories, towns, knowledge and morale matter. All bands or all towns lost means defeat.']
+  ['Victory','Unite three nodes','Hold or charter three of five trade nodes. Stay independent with average motivation of at least 60 for 30 straight days. A foreign charter requires research, 25 reputation, a visit and a fee.','Take the enemy seat','Between days 90 and 150, Shale and CALIX demand tribute. Take Fort Stockton after mobilization. As Shale, face Rusk’s coalition and take Dallas instead. End payments in Goals to resume the war.','Lead on day 365','If the war and the council remain undecided, the highest leadership score wins. Trade, survivors, victories, towns, knowledge and morale matter. All bands or all towns lost means defeat.']
 ];
 function help(s,u){
   const item=manual[Number(u.tab)]||manual[0];

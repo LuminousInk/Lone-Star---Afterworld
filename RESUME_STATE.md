@@ -392,3 +392,10 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The sparse map names up to four adjacent unsurveyed locations by direction and keeps the first survey suggestion visible. Unnamed points remain interactive. Map → All labels brings back names, rivers and road shields. Incoming travel orders show the cost and time before dispatch.
 - Tested the suggested destination across all 39 nations and the local label rule across 126 map regions. Two-day Dallas and Eden trips reached the independently simulated hashes. The panel templates passed 790 desktop checks plus 1,113 screens at each of six touch sizes.
 - The isolated map check found 12 visible controls in Dallas, five secondary map points, and no console errors, warnings or external requests. It opened the equipment menu from the keyboard, recovered focus, read the daily inventory change, opened the capital workshop, restored full labels and selected a small pin. The initial and final campaign hashes matched.
+
+## Interface · R9h · Dallas and Fort Stockton
+
+- The paired endings exposed a perspective error. Shale's campaign now makes Rusk's coalition the opposing force from the briefing to the result. The coalition's demand is an indemnity, with its own deadline, dispatches and way to refuse the next payment. The other 38 starts still face Shale and CALIX at Fort Stockton.
+- Format the original dispatches when displaying them. The new wording leaves stored events and deterministic campaign hashes intact. Eden's victory features the vault and Shale's victory features his army.
+- Four focused tests passed. All 39 opening objectives identify the right capital. Both payment agreements handle payment, default and repudiation. Two full campaigns reproduced the existing military victory hashes `c3e95b0cf509bb9e` and `e7bd39df0222cfbf`.
+- The standalone build and the full browser trials are recorded separately below once checked.

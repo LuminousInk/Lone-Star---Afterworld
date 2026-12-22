@@ -1,3 +1,4 @@
+import {showdown,campaignText} from './endgame.mjs';
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
 import {supplyStrip} from './supply-strip.mjs';
 import {commandDock,drawerTitle} from './command-dock.mjs';
@@ -33,10 +34,9 @@ function bandRail(s,u){
   </section>`;
 }
 function mandate(s){
-  const f=s.factions[s.player],d=s.dominion,a=unity(s);
-  const goal=s.player==='shale'?'Texas dominion':'Provisional Republic';
+  const f=s.factions[s.player],a=unity(s);
+  const {mandate:goal,alert:urgent}=showdown(s);
   const summary=a.nodes.length>=3?'Hold for 30 days · '+a.days+'/30':a.nodes.length+'/3 trade nodes';
-  const urgent=d.active?(d.tribute?'Tribute due · Day '+d.next:'Dominion mobilized'):'';
   const perk=(key,glyph,name,info)=>`<button class="plate origin-perk" data-do="${key}" ${hint(info)}>
     ${icon(glyph)}<span><b>${esc(name)}</b><small>${esc(info)}</small></span>${icon('next')}
   </button>`;
@@ -163,7 +163,7 @@ export function hud(s,u){
       ${icon(u.tray==='nav'?'close':'more')}Manage${ideas+customs?'<i>'+(ideas+customs)+'</i>':''}
     </button>
     <nav id="campaign-menu" aria-label="Campaign" class="flyout ${u.tray==='nav'?'menu-open':''}">${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+(key?' · '+key:''))}>${icon(glyph)}${name}${key?'<kbd>'+key+'</kbd>':''}${n?'<i>'+n+'</i>':''}</button>`).join('')}
-      ${s.day>1&&s.log[0]?`<button class="latest-note" data-do="log">${icon('radio-tower')}<span>${esc(s.log[0].text)}</span></button>`:''}
+      ${s.day>1&&s.log[0]?`<button class="latest-note" data-do="log">${icon('radio-tower')}<span>${esc(campaignText(s,s.log[0].text))}</span></button>`:''}
     </nav>
     <div class="time-row">
       <div class="today"><b>Day ${s.day}</b><small>${u.speed?'Running':'Paused'}</small></div>

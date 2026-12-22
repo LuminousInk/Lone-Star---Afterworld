@@ -1,3 +1,4 @@
+import {campaignText} from './endgame.mjs';
 import {newGame,serialize} from '../sim/state.mjs';
 import {validLook} from '../sim/appearances.mjs';
 import {stateHash} from '../sim/hash.mjs';
@@ -217,7 +218,7 @@ function oneDay(){
 }
 function execute(cmd){
   const result=issue(s,cmd);
-  if(!result.ok){toast(result.reason);return result}
+  if(!result.ok){toast(campaignText(s,result.reason));return result}
   if(workOrder(cmd)||['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
     const b=bandById(s,cmd.bandId);
     u.modal='';u.tray='';modalHistory=[];audio('march');

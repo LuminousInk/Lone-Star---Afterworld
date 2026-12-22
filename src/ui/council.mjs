@@ -1,3 +1,4 @@
+import {campaignText} from './endgame.mjs';
 import {pledgeTerms,proposals,restedUntil} from '../sim/pledges.mjs';
 import {explored,free} from '../sim/world.mjs';
 import {fieldAt} from '../sim/field.mjs';
@@ -20,7 +21,7 @@ function compare(b,key){
 }
 function proposal(s,b,p){
   return `<article class="request">
-    <div class="request-title">${icon(p.icon)}<strong>${esc(p.name)}</strong><small>${esc(p.reason)}</small></div>
+    <div class="request-title">${icon(p.icon)}<strong>${esc(p.name)}</strong><small>${esc(campaignText(s,p.reason))}</small></div>
     <p class="petition">“${esc(p.request)}”</p>
     <p>${esc(instructions(b,p))}</p>
     <div class="terms"><span>By day ${p.due} · <b>+${p.reward} Pride</b></span>

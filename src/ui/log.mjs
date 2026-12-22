@@ -1,3 +1,4 @@
+import {campaignText} from './endgame.mjs';
 import {sites,factionName} from '../sim/canon_texas.mjs';
 import {EVENTS} from '../sim/crises.mjs';
 import {icon} from './icons.mjs';
@@ -6,9 +7,9 @@ import {shell,tabs} from './panel-parts.mjs';
 
 // The rolling radio feed is intentionally short. The council and battle
 // records have their own histories, including in a finished campaign.
-function report(e,locate){
+function report(e,locate,s){
   return `<div class="log-entry ${e.kind}">
-    <small>Day ${pad(e.day)}</small><span>${esc(e.text)}</span>${locate(e.regionId)}</div>`;
+    <small>Day ${pad(e.day)}</small><span>${esc(campaignText(s,e.text))}</span>${locate(e.regionId)}</div>`;
 }
 function decision(e){
   const event=EVENTS[e.id],option=event.choices[e.choice];
@@ -39,7 +40,7 @@ export function journal(s,u){
   return shell('Field log','Day '+s.day,'book-cover',`
     ${tabs([['radio','Dispatches'],['council','Decisions · '+s.history.length],['battles','Battles · '+s.battles.length]],tab)}
     ${tab==='battles'&&entries.length?'<p class="battle-key">Attack / defense · Strength at contact, before the battle roll</p>':''}
-    <div class="log-rows">${entries.slice(page*count,page*count+count).map(e=>row(e,locate)).join('')||'<p class="empty-report">'+empty+'</p>'}</div>
+    <div class="log-rows">${entries.slice(page*count,page*count+count).map(e=>row(e,locate,s)).join('')||'<p class="empty-report">'+empty+'</p>'}</div>
     <div class="bottom-row">${btn('newer','Newer','prev','', '',!page?'Most recent reports':'')}
       <span>Page ${page+1} / ${pages}</span>${btn('older','Older','next','','',page+1>=pages?'Oldest report reached':'')}</div>`,'log-panel');
 }
