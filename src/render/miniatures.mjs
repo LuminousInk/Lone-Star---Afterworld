@@ -1,9 +1,10 @@
 import {reunion,addDetails,localDetails} from './settlements.mjs';
+import {plinth} from './approach.mjs';
 import {truck} from './truck.mjs';
 import {banner} from './banners.mjs';
 import {weatheredMetal} from './oxide.mjs';
 import * as T from '../../vendor/three.module.min.js';
-import {ORIGINS,REGIONS,isMutant} from '../sim/canon_texas.mjs';
+import {ORIGINS,REGIONS} from '../sim/canon_texas.mjs';
 
 const box=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,12),
   cone=new T.CylinderGeometry(.045,1,1,10),stone=new T.DodecahedronGeometry(1,0),
@@ -259,61 +260,34 @@ export function buildings(id,faction,built) {
   if(id==='abilene')g.add(windmill());
   return g;
 }
-export function squad(faction,convoy,variant,bird=false,cargo=null){
+export function squad(faction,convoy,cargo=null){
   let axles;
-  const k=new Kit(),color=ORIGINS[faction]?.color||'#f5bc46',mutant=isMutant(faction);
+  const k=new Kit(),color=ORIGINS[faction]?.color||'#f5bc46';
   if(convoy){
     axles=truck(k,Kit,color,cargo);
     flag(k,.043,-.073,.188,faction,.059);
   }else{
-    k.add(disc,0x242523,0,-.004,0,.097,.049,.097);
-    k.add(disc,color,0,.022,0,.094,.008,.094);
-    k.add(disc,0x5c543e,0,.029,0,.084,.01,.084);
-    for(let i=0;i<13;i++){
-      const a=i*tau/13;
-      k.add(stone,i%2?plate:brick,.07*Math.sin(a),.034,.07*Math.cos(a),.007,.007,.009);
+    // Laminated steel, a thin strip of faction paint and a broken road
+    // shoulder. Keep the centre flat at the common foot contact height.
+    k.add(disc,0x242528,0,plinth-.029,0,.093,.044,.093);
+    k.add(disc,0x454844,0,plinth-.008,0,.095,.007,.095);
+    k.add(disc,color,0,plinth-.0042,0,.092,.004,.092);
+    k.add(disc,0x544b3d,0,plinth-.002,0,.086,.004,.086);
+    const rand=random(faction.length*371+faction.charCodeAt(0));
+    for(let i=0;i<48;i++){
+      const a=tau*rand(),r=.054+rand()*.027;
+      const size=.0025+.0062*rand()**3;
+      k.add(stone,[0x817c70,0x544b3d,brick,dark][i%4],r*Math.sin(a),plinth-.0004,r*Math.cos(a),
+        size*(1.+rand()),size*(.36+.65*rand()),size,[rand()*.3,a,rand()*.22]);
     }
-    flag(k,-.068,-.045,.222,faction,.065);
+    for(let i=0;i<8;i++){
+      const a=tau*(i+.5)/8;
+      k.add(stone,0x98a191,.089*Math.sin(a),plinth-.002,.089*Math.cos(a),.0026,.0019,.0026);
+    }
+    flag(k,-.064,-.046,.214,faction,.061);
   }
   const g=convoy?k.finish():new T.Group();
   if(!convoy){g.userData.base=k.finish();g.add(g.userData.base)}
   if(axles){g.userData.axles=axles;g.add(...axles)}
-  if(!convoy&&bird){
-    const body=new Kit();
-    for(let i=-6;i<=6;i++){
-      const a=i*.205,dx=Math.sin(a),dy=Math.cos(a);
-      body.add(ball,0x8d5e3c,.04*dx,.106+.04*dy,-.036,.012,.05,.007,[-.35,0,-a]);
-      body.add(ball,0xf6d592,.082*dx,.106+.082*dy,-.05,.01,.011,.006);
-    }
-    for(const i of [-1,1])body.beam(rust,[i*.012,.035,0],[i*.012,.105,0],.008);
-    body.add(ball,0x53453c,0,.117,.004,.038,.042,.047);
-    body.cylinder(0xb72c25,0,.158,.029,.012,.056);
-    body.add(ball,0xc1c3ac,0,.188,.029,.015,.015,.017);
-    body.add(cone,color,0,.188,.05,.008,.021,.008,[Math.PI/2,0,0]);
-    g.userData.pawn=body.finish();g.add(g.userData.pawn);
-  }else if(!convoy){
-    const body=new Kit(),suit=mutant?0x7a864f:variant?0x967453:0x78807c;
-    for(const j of [-1,1]){
-      const x=j*.016;
-      body.block(dark,x,.048,j*.008,.017,.031,.029);
-      body.cylinder(iron,x,.085,j*.008,.012,.065);
-      body.cylinder(suit,x,.063,j*.008,.0129,.035);
-      body.cylinder(plate,x,.091,j*.008,.012,.03);
-      body.add(ball,suit,j*.026,.148,0,.018,.016,.018);
-      body.beam(iron,[j*.026,.148,0],[j*.034,.109,.017],.019);
-      body.beam(suit,[j*.034,.109,.017],[j*.014,.124,.033],.016);
-    }
-    body.add(tube,suit,0,.123,0,.026,.056,.019);
-    body.cylinder(iron,0,.103,0,.025,.013);
-    body.block(rust,0,.129,-.021,.034,.042,.022);
-    body.cylinder(color,0,.158,0,.018,.012);
-    body.add(ball,mutant?0xa4ae68:variant?0xb38853:plate,0,.177,0,.017,.021,.018);
-    if(variant&&!mutant)body.cylinder(0x735038,0,.187,0,.024,.005);
-    body.block(dark,0,.179,.014,.029,.007,.011);
-    body.block(color,0,.179,.019,.021,.004,.004);
-    body.beam(iron,[-.049,.108,.029],[.055,.154,.033],.009);
-    body.beam(rust,[-.019,.12,.029],[.02,.137,.033],.016);
-    g.userData.pawn=body.finish();g.add(g.userData.pawn);
-  }
   return g;
 }

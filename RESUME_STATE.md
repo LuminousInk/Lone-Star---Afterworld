@@ -332,3 +332,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Export a matched pair of GLBs per selectable country. Keep these optional files outside the standalone game. Checksum the bytes and verify each archive before delivery. The 39 nation packs total 182,245,825 bytes.
 - Khronos Validator 2.0.0-dev.3.10 reported zero errors and warnings for all 78 exports. Blender 4.3.2 imported each armature and sampled nine poses apiece for all 156 actions. Every motion loop closed. The flock takes 1.025 seconds per stride, distinct from the 1.2 second biped stride. The longest observed seam error was below 1e-16.
 - Added the procedure in scripts/crew/README.md and per-band counts and hashes in artifacts/frontier/nation-exports.json. Browser-specific campaign decorations and dynamic lighting stay in the game. The separate five character designs passed both geometry and animation checks again.
+
+## Character animation · R10c · figures at map distance
+
+- Replace both block figures and stiff passerby pieces with a smaller bone rig using the hero grip solver and stride. Each biped has 16 pivots plus a seventeenth when carrying a weapon. Capture three walkers in a single skinned draw, with distinct local transforms, path headings and stride distance. The flock and five optional designs retain their own silhouettes and rigs.
+- Use a low metal plinth with a painted band and a chipped road surface. Return smoothly to the walking scale and bare ground as the camera approaches.
+- Passed 14 grip, weight, seam, motion, batching and contact tests. The 77 ordinary distant variants are below 1,800 triangles each. Chrome rendered six field studies and another four plinth checks including Shale, Dallas, the flock, Eden and Rose. No GL, shader, console or network errors in either set.

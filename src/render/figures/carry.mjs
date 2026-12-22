@@ -39,7 +39,6 @@ function chain(data,spine,bind){
 // The torso, sleeves, seal, gloves and weapon share a single draw call.
 // All indices are assigned from the sculpt's exact assembly boundaries.
 export function carry(mesh,articulation,kit,mount){
-  const {origin,sides,gun}=articulation;
   const g=mesh.geometry,n=g.attributes.position.count;
   const indices=new Uint16Array(n*4),weights=new Float32Array(n*4);
   for(let i=0;i<n;i++)weights[i*4]=1;
@@ -54,19 +53,27 @@ export function carry(mesh,articulation,kit,mount){
     return joint;
   };
   const spine=bind(shell,'Spine',new T.Vector3(0,100,0));
-  const limbs=sides.map(s=>chain(s,spine,bind));
-  mount(limbs[1].arm);
-  const pivot=v(origin);
-  const weapon=gun?bind(spine,'Weapon',pivot.clone().sub(spine.position),[gun]):null;
+  shell.userData.move=fitArms(articulation,kit,spine,bind,mount);
   g.setAttribute('skinIndex',new T.Uint16BufferAttribute(indices,4));
   g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
   shell.bind(new T.Skeleton(bones));
   g.computeBoundingSphere();shell.boundingSphere=g.boundingSphere.clone();
   shell.boundingSphere.radius+=31;
+  return shell;
+}
+
+// Field characters and distant markers share this solver, including
+// their two-handed grip, even though their mesh budgets differ greatly.
+export function fitArms(articulation,kit,spine,bind,mount){
+  const {origin,sides,gun}=articulation;
+  const limbs=sides.map(s=>chain(s,spine,bind));
+  mount?.(limbs[1].arm);
+  const pivot=v(origin),anchor=pivot.clone().sub(spine.position);
+  const weapon=gun?bind(spine,'Weapon',anchor,[gun]):null;
   const goal=new T.Vector3(),delta=new T.Vector3();
   const angle=new T.Euler(),orientation=new T.Quaternion(),wristQ=new T.Quaternion();
   const load=kit.heavy?.76:1;
-  shell.userData.move=(time,w)=>{
+  return (time,w)=>{
     const idle=time*PI/2,step=time*PI/0.6,still=1-w;
     const breath=still*sin(idle),survey=still*(1-cos(idle))*.5;
     const stride=w*sin(step),lift=w*sin(step*2-.4);
@@ -75,7 +82,7 @@ export function carry(mesh,articulation,kit,mount){
         .52*survey+1.47*w-.65*stride).multiplyScalar(load);
       orientation.setFromEuler(angle.set(.024*breath+.044*stride,
         load*(-.067*survey+.044*stride),load*(.019*breath+.057*survey-.039*lift+.024*w),'YXZ'));
-      weapon.position.copy(pivot).sub(spine.position).add(delta);
+      weapon.position.copy(anchor).add(delta);
       weapon.quaternion.copy(orientation);
       for(const limb of limbs){
         goal.subVectors(limb.end,pivot).applyQuaternion(orientation).add(pivot).add(delta);
@@ -94,5 +101,4 @@ export function carry(mesh,articulation,kit,mount){
       }
     }
   };
-  return shell;
 }

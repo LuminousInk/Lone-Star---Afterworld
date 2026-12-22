@@ -12,7 +12,8 @@ import {castContact} from './contact.mjs';
 import {aftermath} from './aftermath.mjs';
 import {place} from './places.mjs';
 import {supportTeam} from './formation.mjs';
-import {orient,fieldScale,baseHeight,chest} from './approach.mjs';
+import {orient,fieldScale,baseHeight,plinth,chest} from './approach.mjs';
+import {people} from './figures/crowd.mjs';
 import {survivor} from './figures/survivor.mjs';
 import {equipmentStyle} from './figures/kit.mjs';
 import {equipmentFinish} from './figures/finish.mjs';
@@ -103,7 +104,13 @@ export function makeEntities(scene,environment){
       if(!ours&&(!explored(f,b.regionId)||b.order.route?.length&&!explored(f,b.order.route[0])))continue;
       const o=b.order,moving=!!o.route?.length,truck=o.type==='Convoy'||o.type==='Migrate';
       const load=o.type==='Convoy'?(o.cargo.water?'water':o.cargo.ammo?'ammo':'supplies'):truck?'belongings':'';
-      const obj=set('band-'+b.id,truck?'truck':'band',()=>squad(b.factionId,truck,b.id.endsWith('2'),b.id==='feast-1',load),load);
+      const style=truck?null:equipmentStyle(b);
+      const obj=set('band-'+b.id,truck?'truck':'band',()=>squad(b.factionId,truck,load),truck?load:style.key);
+      if(style&&!obj.userData.pawn){
+        const pawn=style.look||style.bird?survivor(b,portraitMaterial,false,true,style):people([style]);
+        obj.userData.pawn=pawn;
+        obj.add(pawn);
+      }
       obj.userData.survivor=!truck?b:null;
       if(truck&&!obj.userData.wake)roadDust(obj,environment);
       const i=counts[b.regionId]||0;counts[b.regionId]=i+1;
@@ -180,17 +187,17 @@ export function makeEntities(scene,environment){
         const d=g.userData,range=g.position.distanceTo(frustum);
         const close=distance<2.84&&range<Math.max(.66,distance*.57);
         const fine=close&&distance<.53&&range<.17;
-        const size=fieldScale(distance),heel=baseHeight(distance),stand=heel/.034;
+        const size=fieldScale(distance),heel=baseHeight(distance),stand=heel/plinth;
         d.base.visible=stand>.02;
         if(d.base.visible){
           d.base.scale.set(size,stand,size);
           for(const part of d.base.children)if(part.userData.flagTime)part.userData.flagTime.value=now;
         }
         if(close){
-          const style=equipmentStyle(member);
+          const style=d.pawn.userData.style;
           if(d.detail?.userData.style.key!==style.key||fine!==d.fine){
             if(d.detail)remove(d.detail);
-            d.detail=survivor(member,portraitMaterial,fine,true);d.fine=fine;g.add(d.detail);
+            d.detail=survivor(member,portraitMaterial,fine,true,style);d.fine=fine;g.add(d.detail);
           }
           d.detail.scale.setScalar(.00102*size);d.detail.position.y=heel;
           d.detail.userData.pose(now,+d.moving);
@@ -211,7 +218,11 @@ export function makeEntities(scene,environment){
           if(d.band!==selected||range>1.6){remove(d.team);d.team=null}
         }
         d.pawn.visible=!close;
-        d.pawn.scale.setScalar(size);d.pawn.position.y=heel-.034*size;
+        if(!close){
+          d.pawn.scale.setScalar(.00102*size);d.pawn.position.y=heel;
+          d.pawn.rotation.y=-(d.pawn.userData.forwardYaw||0);
+          d.pawn.userData.pose(now,+d.moving);
+        }
         d.level=chest(distance);
         d.radius=.112*size;
       }
@@ -226,7 +237,7 @@ export function makeEntities(scene,environment){
     target.visible=!!unit&&!photo&&(unit.userData.axles||distance>1.06);
     traces.visible=distance>.76&&(!photo||distance>1.35);
     alarms.visible=!photo;
-    if(unit){target.position.copy(unit.position);target.position.y+=unit.userData.axles?.009:.023;
+    if(unit){target.position.copy(unit.position);target.position.y+=unit.userData.axles?.009:plinth+.002;
       if(unit.userData.axles)target.rotation.copy(unit.rotation);else target.rotation.set(0,0,0);
       target.scale.setScalar(Math.max(unit.userData.axles?.151:.116,distance*.009)*(.99+.034*Math.sin(now*3)))}
     for(const m of alarms.children){
