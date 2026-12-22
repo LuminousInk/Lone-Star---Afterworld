@@ -112,7 +112,7 @@ export function createScene(canvas,container,hooks) {
   renderer.setSize(innerWidth,innerHeight,false);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color(0x0f1919);
-  const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time);
+  const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time,map.uniforms.scree);
   const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms.rough,software);
   const entities=makeEntities(scene,map.uniforms.time),small=wayside(scene,map.uniforms.time);
   const events={...hooks,markers:container,pick:entities.pick,track:entities.track,hover(hit,e){

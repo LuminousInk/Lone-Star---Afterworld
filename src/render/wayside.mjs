@@ -6,8 +6,8 @@ import {onLand,ground} from './geo.mjs';
 const {sin,cos,PI}=Math,TAU=2*PI;
 const unit=.129;
 const dirt=new T.DodecahedronGeometry(1,0);
-const dry=[0x957042,0xa76d37,0x98794f,0xce9f5c,0xbd8145,0x614f3a];
-const fresh=[0x333826,0x5b643b,0x8c924a,0x76703d,0xae8d49,0x989352];
+const dry=[0x957042,0x9b7754,0xa78c67,0xc69f6c,0xb58e6b,0x614f3a];
+const fresh=[0x514333,0x8c7759,0x998756,0x766c44,0xae8d49,0x8e8452];
 
 function patch(u,v,material,stones){
   const x0=unit*u,z0=unit*v;

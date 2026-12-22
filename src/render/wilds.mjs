@@ -1,6 +1,7 @@
 // Small pieces of the Texas landscape. Vegetation is seeded once, independently
 // of campaign rolls. The road corridor stays clear even before it is explored.
 import * as T from '../../vendor/three.module.min.js';
+import chaparral from '../../vendor/terrain/chaparral.webp';
 import {REGIONS} from '../sim/canon_texas.mjs';
 import {ground,boundary,mapCanvas,trace,townScale,berths} from './geo.mjs';
 import {centers,highways,dirtRoads} from './texas_mesh.mjs';
@@ -52,38 +53,11 @@ export function openSpace(x,z,radius){
   available??=landMask();
   return available(x,z)&&!pavement(x,z,radius+.042)&&!trails(x,z,radius+.012);
 }
-// An atlas of flecked small leaves and a separate bunch of bent prairie
-// grass. The cutouts meet at different angles in a three-dimensional canopy.
+// The four quadrants contain a surviving mesquite, dry bunch grass,
+// bare twigs and pine needles. Each joins a physical branch or tussock.
 function atlas(){
-  const rand=sequence(57388),c=document.createElement('canvas');c.width=512;c.height=256;
-  const ctx=c.getContext('2d');
-  const tone=v=>'rgb('+v+','+v+','+v+')';
-  ctx.lineCap='round';
-  // Fine outer branches cast individual leaf shadows. Concentrate the
-  // darker leaves on the stems so a live oak has gaps in its silhouette.
-  for(let i=0;i<32;i++){
-    const a=rand()*TAU,r=(i<17?44:89)*Math.sqrt(.34+.66*rand());
-    const x=128+r*cos(a),y=139+r*sin(a)*.93;
-    ctx.beginPath();ctx.moveTo(129,222);ctx.quadraticCurveTo(113+x*.1,y+41,x,y);
-    ctx.strokeStyle='#594a32';ctx.lineWidth=2.22;ctx.stroke();
-    const value=137+rand()*49-(y-112)*.42;
-    for(let j=0;j<29;j++){
-      const theta=rand()*TAU,len=Math.sqrt(rand())*27,px=x+len*sin(theta),py=y+len*cos(theta)*.79;
-      ctx.fillStyle=tone(Math.round(value+rand()*87-23));
-      ctx.beginPath();ctx.ellipse(px,py,1.85+rand()*3.54,4.8+rand()*5.3,theta,0,TAU);ctx.fill();
-    }
-  }
-  for(let i=0;i<115;i++){
-    const x=384+(rand()-.5)*74,y=168*(1-rand())+23;
-    const tx=384+(rand()-.5)*212,cx=x*.43+tx*.57;
-    ctx.fillStyle=tone(Math.floor(104+151*rand()));
-    ctx.beginPath();ctx.moveTo(x-5,255);ctx.quadraticCurveTo(cx-4,y+4,tx,y);
-    ctx.quadraticCurveTo(cx+4,y+6,x+5,255);ctx.fill();
-    if(i%7===0){
-      ctx.beginPath();ctx.ellipse(tx,y,3.1,14,(tx-x)*.008,0,TAU);ctx.fill();
-    }
-  }
-  const tex=new T.CanvasTexture(c);tex.anisotropy=2;
+  const tex=new T.TextureLoader().load(chaparral);
+  tex.anisotropy=2;
   return tex;
 }
 // One vertex buffer for solid shapes and one for the leafy cutouts. No
@@ -93,13 +67,14 @@ class Batch{
   vertex(x,y,z,color,u=0,v=0){
     this.points.push(x,y,z);this.colors.push(color.r,color.g,color.b);this.uv.push(u,v);
   }
-  card(x,y,z,angle,pitch,w,h,color,grass=false){
+  card(x,y,z,angle,pitch,w,h,color,tile=0){
     const start=this.points.length/3,c=new T.Color(color);
     for(const b of [0,1])for(const a of [0,1]){
       const side=(a-.5)*w,up=(b-.5)*h;
       const off=up*sin(pitch);
       this.vertex(x+cos(angle)*side+sin(angle)*off,y+up*cos(pitch),z-sin(angle)*side+cos(angle)*off,
-        c.clone().multiplyScalar(b?1.19:.51),a*.48+(grass?.51:.01),b*.995);
+        c.clone().multiplyScalar(b?1.21:.58),
+        a*.494+(tile%2?.503:.003),b*.494+(tile>1?.003:.503));
     }
     this.faces.push(start,start+1,start+3,start,start+3,start+2);
   }
@@ -131,68 +106,88 @@ class Batch{
     scene.add(mesh);return mesh;
   }
 }
-function liveOak(solid,leaves,x,y,z,h,rand,dry){
-  const phase=TAU*rand(),bark=0x5e422c;
-  const palette=dry?[0xb17a37,0x857232,0xb39850]:[0x476841,0x8eac45,0x2e6342,0x5a7a3a];
-  solid.trunk(x,y,z,phase,4,[[0,-h*.19,0,h*.108],[0,h*.34,0,h*.061],
-    [h*.09,h*.77,-h*.059,h*.024]],bark);
-  for(let j=0;j<5;j++){
-    const a=phase+2.39*j,w=h*(.216+.13*rand()),dx=w*cos(a),dz=w*sin(a);
-    const top=h*(.63+rand()*.162+(j===0?.18:0));
-    solid.trunk(x,y,z,a,3,[[0,h*.23,0,h*.046],[dx,top,dz,h*.014]],bark);
-    if(dry&&rand()<.28)continue;
-    for(let i=0;i<3;i++){
-      const color=palette[Math.floor(rand()*palette.length)];
-      const pitch=-.24-.44*i,angle=a+2.08*i;
-      const width=h*(.81+.23*rand());
-      leaves.card(x+dx,y+top+h*.03*i,z+dz,angle,pitch,width,h*(dry?.49:.62),color);
-      leaves.card(x+dx*1.52,y+top+h*.102*(i-1),z+dz*1.43,angle-.49,pitch+.17,width*.58,h*(dry?.26:.39),palette[(i+1)%palette.length]);
+// Bent, tapered snags with exposed roots, a broken leader and small
+// asymmetric forks. A little foliage survives on the leeward branches.
+function mesquite(solid,leaves,x,y,z,h,rand,burned,alive){
+  const phase=TAU*rand(),extent=.1+.21*rand(),u=h*cos(phase)*extent,v=h*sin(phase)*extent;
+  const bark=burned?0x3f332b:alive?0x64503b:0x827261;
+  const palette=alive?[0x787a48,0x8b844b,0x5c6948,0x68704b]:[0x87724a,0x977c4e,0x9c865b];
+  const top=h*(.75+rand()*.30),fat=h*(.032+.012*rand());
+  const wood=burned?0x392c25:0x66523a;
+  solid.trunk(x,y,z,phase,5,[[0,-h*.16,0,fat*1.86],[0,h*.123,0,fat*1.08],
+    [u*.26,top*.369,v*.29,fat*.82],[u*.87,top*.608,v*.73,fat*.56],
+    [u*.79,top*.82,v*.79,fat*.32],[u*1.25,top,v*1.23,fat*.111]],bark);
+  for(let j=0;j<4;j++){
+    const a=phase+2.3999*j,dx=h*cos(a),dz=h*sin(a);
+    const s=.13+.183*j+rand()*.087,w=(.178+.244*rand())*(1.16-s*.56),sway=rand()-.4;
+    const tx=u*s+dx*w,tz=v*s+dz*w,ty=top*s+h*(.14+.288*rand());
+    const base=top*s;
+    solid.trunk(x,y,z,a,4,[[u*s,base,v*s,fat*(.58-.31*s)],
+      [tx*.62+dz*sway*.095,base+(ty-base)*.26,tz*.59-dx*sway*.124,fat*.29],
+      [tx,ty,tz,fat*.088]],bark);
+    const twig=a+.627+rand()*.93,tw=.07+.12*rand();
+    solid.trunk(x,y,z,twig,3,[[tx*.69,base+(ty-base)*.49,tz*.69,fat*.22],
+      [tx+h*tw*cos(twig),ty+.066*h,tz+h*tw*sin(twig),fat*.043]],wood);
+    if(burned&&rand()<.53)continue;
+    const live=alive&&rand()>.22,card=live?0:2;
+    const tint=live?palette[Math.floor(rand()*palette.length)]:burned?0x43362d:0x78634a;
+    const size=h*(live?.745:.473)*(.59+.54*rand());
+    // The lowest vertex of each cutting sits at the start of its last fork.
+    for(let i=0;i<(live?3:2);i++){
+      const theta=a+1.76*i,pitch=(live?.81:.31)*(.56+rand()*.71);
+      leaves.card(x+tx*.954,y+ty+.04*h,z+tz*.959,theta,pitch,size,size*(live?.83:.91),tint,card);
     }
+  }
+  if(!burned){
+    leaves.card(x+u,y+top,z+v,phase,.43,h*.56,h*.62,alive?palette[2]:0x8a755c,alive?0:2);
   }
 }
 function pricklyPear(solid,x,y,z,h,rand){
   const a=TAU*rand();
   const pad=(cx,cy,cz,w,dy,dx,dz)=>{
     solid.trunk(x+cx,y+cy,z+cz,a,6,[[0,0,0,w*.43,w*.27],[dx*.54,dy*.51,dz*.54,w,w*.54],
-      [dx,dy,dz,w*.43,w*.29]],rand()>.5?0x647635:0x72833e);
+      [dx,dy,dz,w*.43,w*.29]],rand()>.5?0x666542:0x808056);
   };
   pad(0,-.002,0,h*.16,h*.49,0,0);
   for(const i of [-1,1]){
     const dx=i*h*cos(a)*.18,dz=i*h*sin(a)*.18;
     pad(0,h*.26,0,h*.145,h*.39,dx,dz);
     pad(dx,h*.6,dz,h*.12,h*.33,dx*.34,dz*.34);
-    solid.trunk(x+dx*1.34,y+h*.922,z+dz*1.34,a,5,[[0,0,0,.043*h],[0,h*.082,0,h*.032]],0xcc4a31);
+    solid.trunk(x+dx*1.34,y+h*.922,z+dz*1.34,a,5,[[0,0,0,.043*h],[0,h*.082,0,h*.032]],0xa74328);
   }
 }
 function ledge(solid,x,y,z,h,rand){
   const a=rand()*TAU,red=x<-1.26||z>2.5;
-  const colors=red?[0x99492c,0xc17b4a,0xac6937]:[0x776850,0x9f875e,0x695842];
-  h*=.78;
+  const colors=red?[0x875436,0xb9855f,0x946548]:[0x776556,0x9a8466,0x665346];
+  h*=.57;
   const r=h*(.68+rand()*.64);
   solid.trunk(x,y,z,a,7,[[0,-h*1.32,0,h*.77,r],[0,-h*.04,0,h,r*.97],
     [-h*.095,h*.21,0,h*.79,r*.82],[h*.12,h*.46,h*.033,h*.61,r*.6],
     [h*.16,h*(.485+.18*rand()),-.061*h,h*.27,r*.37]],colors[Math.floor(rand()*3)]);
   solid.trunk(x+h*.78,y,z-h*.44,2*a,4,[[0,-h*.96,0,h*.43],[.001,h*.19,0,h*.33]],colors[2]);
 }
-function pine(solid,leaves,x,y,z,h,rand){
+function pine(solid,leaves,x,y,z,h,rand,alive){
   const angle=rand()*TAU;
-  solid.trunk(x,y,z,angle,5,[[0,-h*.21,0,h*.066],[0,h*.98,0,h*.013]],0x54352a);
-  const colors=[0x204439,0x2c5941,0x48704c,0x628253,0x537542];
-  for(let i=0;i<5;i++){
-    const w=h*(.255-.038*i),dy=h*(.35+.145*i);
-    const tint=colors[i];
-    solid.trunk(x,y+dy,z,angle+i,7,[[0,-h*.127,0,w*.67],[0,-h*.073,0,w],[0,h*.198,0,w*.055]],tint);
+  const bark=alive?0x624635:0x483a31;
+  const u=h*.061*cos(angle),v=h*.054*sin(angle);
+  solid.trunk(x,y,z,angle,5,[[0,-h*.21,0,h*.047],[u*.22,h*.54,v*.22,h*.022],[u,h*1.024,v,h*.0036]],bark);
+  const colors=[0x414c31,0x555736,0x5c6145,0x727355,0x727650];
+  for(let i=0;i<6;i++){
+    const w=h*(.242-.028*i),dy=h*(.292+.125*i);
     for(let j=0;j<3;j++){
-      const phi=angle+2.33*j+i*.6,r=w*.68;
-      leaves.card(x+r*sin(phi),y+dy-.005,z+r*cos(phi),phi,-.71,w*1.43,w*1.5,tint);
+      const phi=angle+2.16*j+i*.73,r=w*(.62+.44*rand());
+      const rx=r*sin(phi),rz=r*cos(phi);
+      solid.trunk(x,y,z,phi,3,[[u*i*.112,dy,v*i*.112,h*(.01-.0008*i)],
+        [u*i*.112+rx,dy+w*.036,rz+v*i*.112,h*.0018]],bark);
+      if(alive&&i>0)leaves.card(x+rx*.81,y+dy,z+rz*.81,phi,1.03,w*1.46,w*1.88,colors[i-1],3);
     }
   }
 }
 // A two-level plant canopy. Detailed branches and swaying seed heads draw
 // only in the tiles near the lens. Wide views retain matching silhouettes.
 function foliageMaterial(time){
-  const mat=new T.MeshLambertMaterial({map:atlas(),vertexColors:true,alphaTest:.316,side:T.DoubleSide,
-    emissive:0x141607});
+  const mat=new T.MeshLambertMaterial({map:atlas(),vertexColors:true,alphaTest:.239,side:T.DoubleSide,
+    emissive:0x0c0905});
   mat.onBeforeCompile=shader=>{
     // Turn the leaf normals towards the sky to soften the seam where two
     // sprays intersect. Keep their individual alpha-tested silhouettes.
@@ -200,30 +195,32 @@ function foliageMaterial(time){
     shader.fragmentShader=shader.fragmentShader.replace('#include <normal_fragment_begin>',`
       #include <normal_fragment_begin>
       vec3 leafUp=mat3(viewMatrix)*vec3(0.,1.,0.);
-      if(vMapUv.x<.5)normal=normalize(normal*.31+leafUp*.8);`);
+      normal=normalize(normal*.46+leafUp*.741);`);
     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
-      diffuseColor.rgb*=.86+.37*vMapUv.y;`);
+      diffuseColor.rgb*=.86+.57*fract(vMapUv.y*2.);`);
     shader.vertexShader='uniform float elapsed;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       float wind=sin(position.x*16.+position.z*12.+elapsed*1.5)*.55+sin(51.*position.z+elapsed*2.6)*.44;
-      transformed.x+=.003*wind*uv.y;
-      transformed.z+=.002*wind*uv.y; `);
+      transformed.x+=.00116*wind*fract(uv.y*2.);
+      transformed.z+=.00087*wind*fract(uv.y*2.); `);
   };
   mat.customProgramCacheKey=()=>'PrairieWind';
   return mat;
 }
-export function scatter(scene,time={value:0}){
+export function scatter(scene,time={value:0},rock){
   const rand=sequence(43573),tiles=new Map(),small=new Batch();
-  const counts={oaks:0,pines:0,cacti:0,outcrops:0,grasses:0};
+  const counts={oaks:0,pines:0,cacti:0,outcrops:0,grasses:0,snags:0};
   const surface=new T.MeshStandardMaterial({roughness:.9,metalness:.016,vertexColors:true,flatShading:true});
   surface.onBeforeCompile=shader=>{
+    shader.uniforms.striations=rock;
     shader.vertexShader='varying vec3 worldRock;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nworldRock=position;');
-    shader.fragmentShader='varying vec3 worldRock;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+    shader.fragmentShader='uniform sampler2D striations; varying vec3 worldRock;\n'+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
     vec3 u=worldRock;
     float grain=fract(sin(dot(floor(u*381.),vec3(9.21,7.35,26.515)))*7399.);
     float stripe=sin(u.y*514.+u.x*61.+1.4*sin(58.*u.z));
-    diffuseColor.rgb*=.94+.14*stripe+.315*(grain-.5);`);
+    vec3 local=texture2D(striations,vec2(u.x+u.z*.543,u.y+.31*u.z)*8.1).rgb;
+    diffuseColor.rgb*=.904+.079*stripe+.214*(grain-.5)+1.77*(local.g-.182);`);
   };
   const leaves=foliageMaterial(time);
   function batches(x,z){
@@ -238,33 +235,40 @@ export function scatter(scene,time={value:0}){
     const tree=wet>1.39?n<.53+stand*.24:wet>-.94?n<.18+stand*.125:n<.042;
     const cactus=!tree&&wet<.88&&n>.77;
     const conifer=tree&&x>3.37&&rand()<.66;
-    const h=tree?(.04+rand()**1.4*.081)*(conifer?1.32:1):cactus?.026+.046*rand():.013+rand()**2*.066;
+    const h=tree?(.033+rand()**1.4*.072)*(conifer?1.42:1):cactus?.026+.046*rand():.013+rand()**2*.066;
     if(!openSpace(x,z,h*.39))continue;
     const y=ground(x,z),slope=Math.max(Math.abs(ground(x+.026,z)-y),Math.abs(ground(x,z+.026)-y));
     const {solid,leaves:cutouts,small:proxy}=batches(x,z);
     if(tree&&slope<.023){
-      if(conifer){pine(solid,cutouts,x,y,z,h,rand);counts.pines++}
-      else {liveOak(solid,cutouts,x,y,z,h,rand,wet<.6);counts.oaks++}
-      const tint=conifer?0x36523a:wet<.6?0x90723c:0x537238;
-      const shape=[[0,-.013,0,h*.27],[0,h*.59,0,h*(conifer?.26:.54)],[0,h,0,h*(conifer?.034:.22)]],tilt=rand()*TAU;
-      proxy.trunk(x,y,z,tilt,5,shape,tint);small.trunk(x,y,z,tilt,5,shape,tint);
+      const twigs=sequence(i*711181+928454);
+      const oasis=sin(x*6.3+sin(z*21.)*.46)+cos(z*7.9+x*8.47);
+      const alive=twigs()<Math.max(.018,Math.min(.65,.094+.051*wet+.22*oasis));
+      const burned=!alive&&twigs()<.58-.24*oasis;
+      if(!alive)counts.snags++;
+      if(conifer){pine(solid,cutouts,x,y,z,h,twigs,alive);counts.pines++}
+      else {mesquite(solid,cutouts,x,y,z,h,twigs,burned,alive);counts.oaks++}
+      const tint=alive?(conifer?0x4b503e:0x716d4a):burned?0x473b32:0x775d41;
+      // Retain the ragged outline in the distance. No faceted placeholder crowns.
+      const tile=alive?(conifer?3:0):2,tilt=rand()*TAU;
+      for(const batch of [proxy,small])for(let j=0;j<2;j++)
+        batch.card(x,y+h*.54,z,tilt+j*1.54,.21+.36*j,h*(conifer?.672:1.02),h*1.23,tint,tile);
     }else if(cactus&&slope<.021){pricklyPear(solid,x,y,z,h,rand);counts.cacti++}
     else if(n<.56||slope>.019){ledge(solid,x,y,z,h,rand);counts.outcrops++}
     const num=Math.floor(rand()*5)+2;
     for(let j=0;j<num;j++){
-      const a=rand()*TAU,w=.016+rand()*.04;
+      const a=rand()*TAU,w=.011+rand()*.028;
       const dx=x+.074*cos(a),dz=z+.074*sin(a);
       if(!openSpace(dx,dz,.002))continue;
-      const tint=rand()<.27?0xac762f:wet>1.18?(j%2?0x778d47:0x9ba549):0xd0a252;
+      const tint=rand()<.27?0x967445:wet>1.18?(j%2?0x86734d:0xaaa068):0xc9a774;
       const py=ground(dx,dz)+.25*w;
-      for(let k=0;k<2;k++)cutouts.card(dx,py,dz,a+k*1.59,.27,w,w*.74,tint,true);
+      for(let k=0;k<2;k++)cutouts.card(dx,py,dz,a+k*1.59,.198,w,w*.74,tint,1);
       counts.grasses++;
     }
   }
-  const low=small.finish(scene,surface,false);
+  const low=small.finish(scene,leaves,false);
   for(const t of tiles.values()){
     t.wood=t.solid.finish(scene,surface);t.canopy=t.leaves.finish(scene,leaves);
-    t.low=t.small.finish(scene,surface,false);delete t.small;delete t.solid;delete t.leaves;
+    t.low=t.small.finish(scene,leaves,false);delete t.small;delete t.solid;delete t.leaves;
   }
   const aim=new T.Vector3();
   function update(cam){

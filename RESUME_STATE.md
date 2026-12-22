@@ -256,3 +256,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The owner withdrew the proposed overhaul. Its code never entered this branch or the playable site. The pre-change build matched the owner's live copy byte for byte at SHA-256 370d85ab5960c65db1476f473df1c39a8b949d2633a015247fc90f397e49effc. The trial map and interface were discarded. This phase starts from the existing 3D campaign.
 - Derived a second relief layer from 400 zoom 9 Terrarium tiles and registered a NASA Blue Marble mosaic to the existing topography. At eye level the soil and roads now show cracked clays, exposed aggregate and eroded road paint. Three photographic skies, directional lighting and distance-dependent scattering replace the procedural cloud bands.
 - Compared lighting using 4 views and then tested 7 ground views including the Dallas convoy, Eden, Fort Stockton and the full map on local WebGL2. No console, shader or GL errors or network requests. Additional surface, road, ruins and vegetation work precedes the final offline regression and site update.
+
+## Wasteland · R8b · drought-stressed vegetation
+
+- Replaced dense rounded tree stands with crooked trunks, partially burned crowns, broken pines and sparse mesquite. Different angles of the same cuts form the close and distant foliage. Eroded ledges use a scanned rock surface. Brush color, density and size vary with region. Eden's separate vault conditions remain visible.
+- Inspected another seven local WebGL2 views on the same seed and lenses as R8a. All seven were error-free, including the six-wheel truck and a ground-level survivor band.
