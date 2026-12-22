@@ -28,9 +28,9 @@ import {read,store,decodeCampaign,saveLocal,loadLocal,exportCampaign,importCampa
 const $=id=>document.getElementById(id);
 const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers');
 document.body.insertAdjacentHTML('afterbegin',sprite());
-const u={origin:'tex_bos',seed:2077,theme:'amber',detail:'auto',muted:false,crt:true,pauseOrder:true,political:false,
-  modal:'',tray:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
-let s=null,scene=null,studio=null,shed=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
+const u={origin:'tex_bos',seed:2077,theme:'amber',detail:'auto',muted:false,crt:false,pauseOrder:true,political:false,
+  modal:'',tray:'',tools:false,intel:'',speed:0,pace:1,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
+let s=null,scene=null,studio=null,shed=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0;
 const preferences=['theme','detail','muted','crt','pauseOrder'];
 try{
   const opt=JSON.parse(read('settings')||'{}');
@@ -58,7 +58,7 @@ function autosave(){
   }
 }
 function setSpeed(n){
-  if(n)lastSpeed=n;
+  if(n)u.pace=n;
   u.speed=n;lastTick=performance.now();
 }
 function close(force=false){
@@ -92,6 +92,9 @@ function render(){
   document.body.classList.toggle('playing',!!s);
   document.body.classList.toggle('diorama',!!u.photo);
   if(!s||u.photo||u.review||!compactDisplay())u.tray='';
+  if(u.tray==='nav'&&!matchMedia('(max-width:750px) and (min-height:511px)').matches)u.tray='';
+  if(!s||u.modal||u.tray||u.review||u.photo)u.tools=false;
+  if(u.region!==u.intel)u.intel='';
   if(!s)main.innerHTML=titleScreen(u,recent);
   else{
     if(!bandById(s,u.band))u.band=bandsOf(s)[0]?.id||'';
@@ -121,6 +124,7 @@ function select(hit){
   if(!s||u.modal)return;
   if(hit.band&&bandById(s,hit.band)?.factionId===s.player)u.band=hit.band;
   if(hit.region)u.region=hit.region;
+  u.tools=false;
   if(u.photo){if(u.clean){u.clean=false;render()}else if(hit.band){scene.focusBand(u.band);render()}return}
   if(u.review){scene.cam.center(u.region,3.1);return}
   if(compactDisplay()){setSpeed(0);u.tray=hit.band?'bands':'orders'}
@@ -139,7 +143,7 @@ function start(state,brief=true,inMoment=false){
   setSpeed(0);
   Object.assign(u,{inMoment,origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
     region:state.factions[state.player].capital||ORIGINS[state.player].home,
-    modal:brief?'briefing':'',tray:'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
+    modal:brief?'briefing':'',tray:'',tools:false,intel:'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
   modalHistory=[];
   if(!scene){
     try{
@@ -225,6 +229,7 @@ function change(field,v){
 }
 function act(id,initial=''){
   if(!id)return;
+  if(u.tray==='nav'&&!id.startsWith('tray:'))u.tray='';
   if(id==='outfits'){
     const b=s&&chosen(s,u);
     setSpeed(0);studio?.hide();hideTip();
@@ -244,6 +249,13 @@ function act(id,initial=''){
   if(id==='roll'){u.seed=crypto.getRandomValues(new Uint32Array(1))[0];render();return}
   if(id==='audio'||id==='crt'||id==='pauseOrder'){
     const k=id==='audio'?'muted':id;u[k]=!u[k];applyPrefs();render();if(id==='audio')audio();return;
+  }
+  if(id.startsWith('scout:')&&u.modal==='briefing'){
+    const target=id.slice(6);
+    if(!frontier(s.factions[s.player],target))return;
+    u.region=target;u.tray=compactDisplay()?'orders':'';
+    scene.cam.center(target,4.2);
+    close();return;
   }
   if(id==='close'||id==='dismiss'){close();return}
   if(id==='menu'){goMenu();return}
@@ -277,6 +289,15 @@ function act(id,initial=''){
   if(!s)return;
   if(id.startsWith('node:')){u.node=id.slice(5);open('node',true);return}
   if(id.startsWith('plan:')){planNode(id.slice(5),s,u,open);return}
+  if(id==='tools'){
+    u.tray='';u.tools=!u.tools;render();return;
+  }
+  if(id==='intel'){u.intel=u.intel===u.region?'':u.region;render();return}
+  if(id==='pace'){
+    u.pace=u.pace===4?1:u.pace*2;
+    if(u.speed)setSpeed(u.pace);
+    render();return;
+  }
   if(id==='fold'||id.startsWith('tray:')){
     const next=id.slice(5);u.tray=u.tray===next?'':next;setSpeed(0);render();return;
   }
@@ -292,6 +313,7 @@ function act(id,initial=''){
   if(id==='fileNext'||id==='filePrev')return;
   if(id==='day'){setSpeed(0);oneDay();return}
   if(id==='north'){scene.cam.north();return}
+  if(id==='overview'||id==='home')u.tools=false;
   if(id==='photo'){setSpeed(0);u.photo=!u.photo;u.clean=false;render();return}
   if(u.photo&&photoAction(id,s,u,scene,render))return;
   if(id==='home'){
@@ -348,7 +370,7 @@ $('upload').addEventListener('change',async e=>{
   catch(err){toast('Import failed. '+err.message,5500)}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.tray)act('fold');else if(u.review)act('verdict');else open('settings');return}
+  if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.intel)act('intel');else if(u.tray)act('fold');else if(u.tools)act('tools');else if(u.review)act('verdict');else open('settings');return}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&s){e.preventDefault();act('saveLocal');return}
   if(e.ctrlKey||e.altKey||e.metaKey||u.modal||e.repeat)return;
@@ -364,7 +386,7 @@ document.addEventListener('keydown',e=>{
     const a=({KeyM:'overview',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
     if(a)act(a);return;
   }
-  if(e.code==='Space'){e.preventDefault();setSpeed(u.speed?0:lastSpeed);render();return}
+  if(e.code==='Space'){e.preventDefault();setSpeed(u.speed?0:u.pace);render();return}
   if(e.code==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();act('day');return}
   if(['1','2','4'].includes(e.key)){setSpeed(Number(e.key));render();return}
   const action=({KeyB:'band',KeyR:'council',KeyF:'focusBand',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];

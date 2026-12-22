@@ -18,12 +18,12 @@ for(const [i,origin] of FACTIONS.entries()){
     modal.dataset.modal='nations';modal.innerHTML=panel(null,u);modal.classList.add('visible');
   });
 }
-for(const origin of ['tex_bos','eden'])for(const page of ['map','bands','orders','settings','help','credits','load','save','equipment','model','ideas','laws','briefing','workshop','goals','band','route','convoy','council','log','eden']){
+for(const origin of ['tex_bos','eden'])for(const page of ['map','bands','orders','nav','tools','intel','settings','help','credits','load','save','equipment','model','ideas','laws','briefing','workshop','goals','band','route','convoy','council','log','eden']){
   if(page==='eden'&&origin!=='eden')continue;
   list.set(page+'-'+origin,()=>{
-    const s=newGame(2077,origin),b=bandsOf(s)[0],panelName=['map','bands','orders'].includes(page)?'':page;
+    const s=newGame(2077,origin),b=bandsOf(s)[0],panelName=['map','bands','orders','nav','tools','intel'].includes(page)?'':page;
     const u={origin,band:b.id,modal:panelName,region:s.factions[origin].capital,seed:s.seed,
-      tray:page,tab:'',speed:0,theme:'amber',page:0,dest:'',cargo:'water',amount:10};
+      tray:page==='intel'?'orders':page,tools:page==='tools',intel:page==='intel'?s.factions[origin].capital:'',tab:'',speed:0,theme:'amber',page:0,dest:'',cargo:'water',amount:10};
     if(page==='orders')u.region=origin==='tex_bos'?'greenville':'austin';
     main.innerHTML=hud(s,u);
     if(panelName){modal.dataset.modal=panelName;modal.innerHTML=panel(s,u);modal.classList.add('visible')}

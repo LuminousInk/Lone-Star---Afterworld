@@ -308,3 +308,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Batched discarded tires, broken concrete, metal roofing, cans and drums into the roadside scenery. Five close WebGL checks covered Eden, both Dallas bands, the Rose outfit and an active march. All compiled without browser or GL warnings, errors or external fetches.
 - scripts/capture-reel.mjs follows the camera and simulation in the offline game. Verified 80/80 frames in a 768 × 432 AVC cut of a Dallas water shipment to Waco. The final simulation hash is 9be26e8ccb31e96a. The capture advances renderer time at a fixed rate and records discrete moves between days.
 - R8h clean-file rehearsal reached the late Eden position and found a 7 px overlap between the third-band roster and radio dispatch. Keep the existing viewport gate, add a dedicated regression case and fix the HUD before the final run.
+
+## Command screen · R9a · less chrome in the way of orders
+
+- Reduce the persistent roster to portrait, band name and activity. Open the band for morale, numbers and Needs. Keep threats, discoveries, cache status and urgent events visible. Expand the region line to inspect salvage and lore. Move navigation tools into Map and small-screen campaign tabs into Manage. Leave the camera, Play/Pause, speed and Next day at hand. Preserve keys and make raster lines opt-in for new profiles.
+- The campaign briefing has a destination shortcut based on a legal Move preview. It leaves the order to the player. Extended the browser routes to check a no-cost Waco preview, cycle time speeds while paused, expand and close region info, and use the phone menu.
+- Passed all 778 desktop fixtures at 1366 × 768 including the late Eden case and 306 touch checks at six dimensions. Verified the opening screen of the rebuilt offline application visually. Full interactive replay and mobile gestures will run after the remaining UI changes.

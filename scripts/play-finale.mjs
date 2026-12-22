@@ -93,7 +93,7 @@ export async function finale(page,dir,report){
     (report.gl??=[]).push({name:screen,...assertRenderer(await stats())});
     await act('review');await check(screen+' review');
     if(id==='eden'){
-      await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});
+      await act('tools');await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});
       await picture('eden-year-overview');
     }
     await act('verdict');await act('menu');

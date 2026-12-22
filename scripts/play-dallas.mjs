@@ -127,13 +127,29 @@ export async function dallas(page,dir,report){
   assert.ok(initial>0&&muted===initial&&sounds.length>muted&&sounds.every(n=>n.samples>100&&n.rate===44100));
   report.audio={initial,muted,resumed:sounds.length,rate:sounds[0].rate};
   await page.locator('[data-do="begin"]').click();await wait(()=>__OWB_3D__.ui().modal==='briefing');
-  await check('briefing');await act('dismiss');await match('begin');
+  await check('briefing');
+  const previewHash=await hash();
+  await act('scout:waco');
+  assert.equal(await page.evaluate(()=>__OWB_3D__.ui().region),'waco');
+  assert.equal(await hash(),previewHash,'Previewing a trip spends no supplies or time');
+  await check('Waco preview');await act('home');await match('begin');
+  for(const pace of [2,4,1]){
+    await act('pace');
+    const ui=await page.evaluate(()=>__OWB_3D__.ui());
+    assert.equal(ui.speed,0);assert.equal(ui.pace,pace);
+  }
+  await act('intel');await check('Dallas details');
+  assert.ok(await page.locator('#region-details [data-do="archive"]').isVisible());
+  await page.keyboard.press('Escape');
+  assert.ok(!await page.locator('#region-details').isVisible());
+  assert.equal(await hash(),previewHash);
   await wait(()=>__OWB_3D__.stats().frames>=2);
   await gl('dallas');
   assert.equal(await page.locator('.map-pin.known').count(),1);
   assert.equal(await page.locator('.roster-row').count(),2);
   assert.equal(await page.locator('.resource[data-tip*="Daily production"][data-tip*="Demand"]').count(),4);
   await picture('dallas');
+  await act('tools');await check('Map controls');
   await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});
   await picture('01-shrouded-texas-3d');
   await gl('overview');await act('home');

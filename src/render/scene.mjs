@@ -12,6 +12,7 @@ import {wayside} from './wayside.mjs';
 import {makeEntities} from './entities3d.mjs';
 import {tabletop} from './camera.mjs';
 import {ground} from './geo.mjs';
+import {icon} from '../ui/icons.mjs';
 import {REGIONS,ORIGINS,REGION_IDS,HOSTILES,factionName} from '../sim/canon_texas.mjs';
 import {bandById,townAt,frontier,explored} from '../sim/world.mjs';
 
@@ -19,7 +20,7 @@ function labels(container,cam,hooks){
   let stamps=[],key='',location,band,player=null,exclusion=[],compass;
   function measure(){
     compass=document.getElementById('north-needle');
-    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.map-tools,.journal-ticker,.review-bar,.command-dock,.hud-bottom,.hud-top')].filter(el=>el.offsetWidth).map(el=>{
+    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.map-tools,#camera-options,.hud-bottom nav,.journal-ticker,.review-bar,.command-dock,.hud-bottom,.hud-top')].filter(el=>el.offsetWidth).map(el=>{
       const {x,y,width,height}=el.getBoundingClientRect();
       return {x:x+width/2,y:y+height/2,w:width/2+3,h:height/2+3};
     });
@@ -43,10 +44,10 @@ function labels(container,cam,hooks){
       el.className='map-pin'+(known?' known':' unknown')+(selected?' selected':'')+(t?' city':'')+(enemy?' hostile':'')+(own?' friendly':'');
       el.style.setProperty('--owner',ORIGINS[t?.owner]?.color||'#f7d293');
       const ruin=known&&(r.ruin||s.regions[id].wreck);
-      const mark=capital?'★':!known?'?':enemy?'!':t?'◆':ruin?'✦':'•';
+      const mark=!known?'':icon(capital?'star':enemy?'warn':t?'home':ruin?'gear-hammer':'pin');
       const title=(!known?'Unsurveyed · ':t?factionName(t.owner)+' · ':'')+r.name;
       el.setAttribute('aria-label',title);
-      el.innerHTML='<i>'+mark+'</i><span>'+r.name+'</span>';
+      el.innerHTML='<i aria-hidden="true">'+mark+'</i><span>'+r.name+'</span>';
       el.addEventListener('click',()=>hooks.select({region:id}));
       el.addEventListener('dblclick',()=>cam.center(id,2.7));
       el.addEventListener('mouseenter',e=>hooks.hover({region:id},e));

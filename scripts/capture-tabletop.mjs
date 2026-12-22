@@ -88,7 +88,7 @@ try{
   });
   await act('settings');await click('[data-detail="full"]');await act('close');
   await act('begin');await warm(3);
-  await act('dismiss');await act('overview');await warm();
+  await act('dismiss');await act('tools');await act('overview');await warm();
   await scene('Texas');await shoot(16,38);
   await act('home');await shoot(30,14);
   await scene('Dallas');await page.keyboard.press('f');await shoot(43,15);

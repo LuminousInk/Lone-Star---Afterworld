@@ -64,6 +64,14 @@ try{
   assert.ok(initial.webgl2&&initial.programsOK&&!initial.glError);
   assert.equal((await state()).player,'eden');
   await shot('junction');
+  const planning=await hash();
+  await tap('tray:nav');await shot('manage');
+  await tap('ideas','#campaign-menu');assert.equal((await ui()).modal,'ideas');
+  await tap('close','#overlay');assert.equal((await ui()).tray,'');
+  await tap('tray:orders');await tap('intel','.drawn');await shot('region-info');
+  await tap('intel','.drawn');await tap('fold','.drawn');
+  await tap('pace');assert.equal((await ui()).pace,2);assert.equal((await ui()).speed,0);
+  assert.equal(await hash(),planning);
   await tap('tray:bands');await shot('bands');
   await tap('eden','.drawn');await shot('garden');await tap('close','#overlay');
   await tap('fold','.drawn');await frames(2);
@@ -86,11 +94,11 @@ try{
   assert.ok(report.pinch.distance<initial.camera.distance*.72&&report.pinch.yaw>.22&&report.pinch.pitch<initial.camera.pitch);
   assert.equal((await ui()).tray,'');assert.equal(neutral,await hash());
   await shot('pinch');
-  await tap('overview','.map-tools');await frames(6);
+  await tap('tools','.map-tools');await tap('overview','.map-tools');await frames(6);
   report.overview=(await stats()).camera;
   assert.ok(report.overview.distance>36);
   await shot('texas');
-  await tap('home','.map-tools');await frames(7);
+  await tap('tools','.map-tools');await tap('home','.map-tools');await frames(7);
   const pick=await page.evaluate(()=>{
     const pins=[...document.querySelectorAll('.map-pin.unknown')];
     const visible=pins.filter(el=>{

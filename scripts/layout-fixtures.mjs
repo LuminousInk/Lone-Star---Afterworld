@@ -118,6 +118,15 @@ for(const id of FACTIONS)for(const slot of [0,1]){
     draw(s,'council',{band:b.id});
   });
 }
+// A third Eden band, a late-stage G.E.C.K. and a fresh dispatch once
+// overlapped at exactly 1366 × 768. Exercise the whole screen together.
+add('Eden dispatch at year end',()=>{
+  const s=newGame(6191,'eden'),f=s.factions.eden;
+  createBand(s,'eden-new',s.player,f.capital,['Frontier Couriers','Frontier Mercantile','Convoy Runners',24,'Caravaneer',[14,1,0,3,12,6,4]]);
+  f.eden=4;s.day=365;s.dominion.active=true;
+  s.log.unshift({day:365,text:'A new trade caravan from Dallas reached Junction with fuel and medicine.',kind:'trade'});
+  draw(s,'',{tools:true,intel:f.capital});
+});
 for(const id of FACTIONS)add('Full roster '+id,()=>{
   const s=newGame(2077,id),f=s.factions[id];
   for(const [i,r] of Object.values(s.regions).filter(x=>x.wanderer).entries()){
@@ -126,7 +135,8 @@ for(const id of FACTIONS)add('Full roster '+id,()=>{
   if(!['tex_bos','alamo','austin','shale','lon_star'].includes(id))f.legacy='pumps';
   s.day=300;s.dominion.active=true;s.dominion.tribute=true;s.dominion.next=326;
   for(const key of ['water','rations','scrap','caps'])capital(s).stock[key]=12345;
-  draw(s);
+  s.log[0].day=s.day;
+  draw(s,'',{intel:f.capital,tools:true});
 });
 for(const theme of ['amber','green','contrast'])for(const dialog of ['band','ideas','laws','goals','convoy','ending','attack','equipment','workshop','log','route']){
   add(theme+' '+dialog,()=>{
