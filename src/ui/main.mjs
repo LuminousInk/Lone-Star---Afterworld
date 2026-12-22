@@ -6,6 +6,7 @@ import {issue,explain} from '../sim/commands.mjs';
 import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
 import {reports} from './reports.mjs';
 import {revealNation,filterNations} from './catalog.mjs';
+import {linkedMoment,enterMoment} from './moments.mjs';
 import {chooseModel} from './wardrobe.mjs';
 import {planNode} from './trade-node.mjs';
 import {inspection} from '../render/inspection.mjs';
@@ -52,7 +53,7 @@ function saved(){
 }
 function autosave(){
   if(!s)return;
-  if(!saveLocal(s,'auto')&&!u.storageWarn){
+  if(!saveLocal(s,u.inMoment?'moment':'auto')&&!u.storageWarn){
     u.storageWarn=true;toast('Browser storage blocked. Use Export save to keep this campaign.',6000);
   }
 }
@@ -134,9 +135,9 @@ function hover(hit,e){
   if(e?.target===canvas)canvas.style.cursor='pointer';
   showTip(txt,e);
 }
-function start(state,brief=true){
+function start(state,brief=true,inMoment=false){
   setSpeed(0);
-  Object.assign(u,{origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
+  Object.assign(u,{inMoment,origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
     region:state.factions[state.player].capital||ORIGINS[state.player].home,
     modal:brief?'briefing':'',tray:'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
   modalHistory=[];
@@ -226,6 +227,10 @@ function act(id,initial=''){
     const b=s&&chosen(s,u);
     setSpeed(0);studio?.hide();hideTip();
     chooseModel(b,initial,{execute,render,toast,locked:!!s?.result,setup:s?null:u});return;
+  }
+  if(!s&&id==='moments'){open('moments',true);return}
+  if(!s&&(id==='resumeMoment'||id.startsWith('play:'))){
+    enterMoment(id==='resumeMoment'?'':id.slice(5),{start,open,toast,selectBand,render});return;
   }
   if(id==='begin'){
     if(started)return;
@@ -381,9 +386,11 @@ window.__OWB_3D__=Object.freeze({
   explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&oneDay()
 });
 applyPrefs();saved();render();
-function openModelLink(){
-  const look=location.hash.slice(1);
-  if(!s&&!u.modal&&validLook(look))act('outfits',look);
+function openTitleLink(){
+  if(s||u.modal)return;
+  const key=location.hash.slice(1),moment=linkedMoment(key);
+  if(moment)open('moments',false,moment);
+  else if(validLook(key))act('outfits',key);
 }
-window.addEventListener('hashchange',openModelLink);
-openModelLink();
+window.addEventListener('hashchange',openTitleLink);
+openTitleLink();

@@ -10,6 +10,7 @@ import {hud} from '../src/ui/hud.mjs';
 const main=document.querySelector('#main'),modal=document.querySelector('#overlay');
 const list=new Map();
 for(const [i,key] of window.layout.names.entries())list.set(key,()=>window.layout.load(i));
+list.set('Moment title',()=>{main.innerHTML=titleScreen({origin:'eden',seed:4294967295})});
 for(const [i,origin] of FACTIONS.entries()){
   const u={origin,seed:4294967295,preview:origin,page:Math.floor(i/PAGE),query:'',group:'all',modal:'nations'};
   list.set('Title '+origin,()=>{main.innerHTML=titleScreen(u,{day:245})});

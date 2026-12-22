@@ -1,0 +1,434 @@
+{
+  "sha256": "370d85ab5960c65db1476f473df1c39a8b949d2633a015247fc90f397e49effc",
+  "opening": {
+    "locations": 126,
+    "roads": 332,
+    "seats": 42,
+    "rural": 84,
+    "origins": 39,
+    "bands": 78
+  },
+  "moments": [
+    {
+      "id": "waco",
+      "origin": "tex_bos",
+      "day": 7,
+      "seed": 2077,
+      "hash": "87b32c87b4d04919",
+      "result": {
+        "day": 9,
+        "offers": [
+          {
+            "custom": "scout",
+            "name": "Trail Finders",
+            "hash": "d2a8a6ec5ed2ed55"
+          },
+          {
+            "custom": "scav",
+            "name": "Rad-Hardened Scavengers",
+            "hash": "003d3bdbc0edff83"
+          },
+          {
+            "custom": "sentinel",
+            "name": "Crossing Watch",
+            "hash": "a10b5798c7bff775"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ambush",
+      "origin": "lon_star",
+      "day": 7,
+      "seed": 2077,
+      "hash": "5c23ccc21dc611de",
+      "result": {
+        "choices": [
+          {
+            "name": "Send an armed escort",
+            "delta": {
+              "ammo": -8
+            },
+            "bands": [
+              {
+                "name": "I-20 Caravan Guild",
+                "trust": 98.1,
+                "pride": 29
+              },
+              {
+                "name": "Lone Star Lawmen",
+                "trust": 83.2,
+                "pride": 29
+              }
+            ],
+            "wars": [],
+            "tribute": false,
+            "next": 0,
+            "follow": [],
+            "hash": "fe1dadea0cb9c674",
+            "tomorrow": "110b2dcddd75c43d"
+          },
+          {
+            "name": "Buy safe passage",
+            "delta": {
+              "water": 16,
+              "caps": -16
+            },
+            "bands": [
+              {
+                "name": "I-20 Caravan Guild",
+                "trust": 100,
+                "pride": 9
+              },
+              {
+                "name": "Lone Star Lawmen",
+                "trust": 73.2,
+                "pride": 9
+              }
+            ],
+            "wars": [],
+            "tribute": false,
+            "next": 0,
+            "follow": [
+              {
+                "due": 22,
+                "type": "toll"
+              }
+            ],
+            "hash": "02b7011a6accba0f",
+            "tomorrow": "81deb662581fcb93"
+          }
+        ]
+      }
+    },
+    {
+      "id": "crusher",
+      "origin": "austin",
+      "day": 7,
+      "seed": 2077,
+      "hash": "d0fbc75792956c29",
+      "result": {
+        "choices": [
+          {
+            "name": "Stand with Mayor Keats",
+            "delta": {
+              "ammo": -10
+            },
+            "bands": [
+              {
+                "name": "Austin Civic Mutants",
+                "trust": 100,
+                "pride": 12
+              },
+              {
+                "name": "Nightkin Peacekeepers",
+                "trust": 56.7,
+                "pride": 12
+              }
+            ],
+            "wars": [
+              "shale"
+            ],
+            "tribute": false,
+            "next": 0,
+            "follow": [
+              {
+                "due": 22,
+                "type": "assembly"
+              }
+            ],
+            "hash": "9c907780056e26d1",
+            "tomorrow": "07e23a6ed44b0df3"
+          },
+          {
+            "name": "Give Crusher a hearing",
+            "delta": {
+              "fuel": 10
+            },
+            "bands": [
+              {
+                "name": "Austin Civic Mutants",
+                "trust": 86,
+                "pride": 12
+              },
+              {
+                "name": "Nightkin Peacekeepers",
+                "trust": 93.7,
+                "pride": 12
+              }
+            ],
+            "wars": [],
+            "tribute": false,
+            "next": 0,
+            "follow": [],
+            "hash": "fd8c85c9163d2b60",
+            "tomorrow": "f1e11a924685f00a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "signal",
+      "origin": "alamo",
+      "day": 10,
+      "seed": 2077,
+      "hash": "8780ac1d097470e5",
+      "result": {
+        "choices": [
+          {
+            "name": "Share the uplink",
+            "delta": {
+              "scrap": -12
+            },
+            "bands": [
+              {
+                "name": "Alamo Knights",
+                "trust": 100,
+                "pride": 100
+              },
+              {
+                "name": "Fort Sam Salvage Scribes",
+                "trust": 67.8,
+                "pride": 12
+              }
+            ],
+            "wars": [],
+            "tribute": false,
+            "next": 0,
+            "follow": [],
+            "hash": "0ecabb2e3d990536",
+            "tomorrow": "396749582165d2f2"
+          },
+          {
+            "name": "Give Törni priority",
+            "delta": {
+              "laserRifles": 4
+            },
+            "bands": [
+              {
+                "name": "Alamo Knights",
+                "trust": 92,
+                "pride": 100
+              },
+              {
+                "name": "Fort Sam Salvage Scribes",
+                "trust": 49.8,
+                "pride": 12
+              }
+            ],
+            "wars": [],
+            "tribute": false,
+            "next": 0,
+            "follow": [],
+            "hash": "1fdc1a79752ed06e",
+            "tomorrow": "82b1cbd7e80785ca"
+          }
+        ]
+      }
+    },
+    {
+      "id": "houston",
+      "origin": "tex_bos",
+      "day": 16,
+      "seed": 2077,
+      "hash": "57248b348d2c2f79",
+      "result": {
+        "cost": {
+          "people": 1,
+          "ammo": 4,
+          "fuel": 2
+        },
+        "attack": "8611012a1338a81b",
+        "hold": "7135c6e3e008223b"
+      }
+    },
+    {
+      "id": "eden",
+      "origin": "eden",
+      "day": 38,
+      "seed": 2077,
+      "hash": "3180f3d85e7dd062",
+      "result": {
+        "stage": 4,
+        "day": 39,
+        "hash": "65b7fd9bb89318e6"
+      }
+    },
+    {
+      "id": "calix",
+      "origin": "tex_bos",
+      "day": 143,
+      "seed": 2082,
+      "hash": "05a021ee1304d11b",
+      "result": {
+        "choices": [
+          {
+            "name": "Refuse Shale",
+            "delta": {},
+            "bands": [
+              {
+                "name": "Paladin Patrol \"Iron Spur\"",
+                "trust": 100,
+                "pride": 18
+              },
+              {
+                "name": "Dallas Tech-Scribes",
+                "trust": 67.7,
+                "pride": 42
+              }
+            ],
+            "wars": [
+              "shale"
+            ],
+            "tribute": false,
+            "next": 155,
+            "follow": [],
+            "hash": "b55594ae9c5db707",
+            "tomorrow": "467aa332bc3562bd"
+          },
+          {
+            "name": "Accept the tribute",
+            "delta": {},
+            "bands": [
+              {
+                "name": "Paladin Patrol \"Iron Spur\"",
+                "trust": 88,
+                "pride": 0
+              },
+              {
+                "name": "Dallas Tech-Scribes",
+                "trust": 55.7,
+                "pride": 24
+              }
+            ],
+            "wars": [],
+            "tribute": true,
+            "next": 173,
+            "follow": [],
+            "hash": "41ebb4d419809461",
+            "tomorrow": "02e560e91b0f6f60"
+          }
+        ]
+      }
+    },
+    {
+      "id": "shale",
+      "origin": "shale",
+      "day": 96,
+      "seed": 2106,
+      "hash": "4468d0d49ac09ed9",
+      "result": {
+        "choices": [
+          {
+            "name": "March on Dallas",
+            "delta": {},
+            "bands": [
+              {
+                "name": "Attis Warband Veterans",
+                "trust": 92.7,
+                "pride": 18
+              },
+              {
+                "name": "Stockton Vats Overseers",
+                "trust": 64.2,
+                "pride": 99
+              },
+              {
+                "name": "Brazos Brahmin Herders",
+                "trust": 59.8,
+                "pride": 100
+              }
+            ],
+            "wars": [
+              "ironmongers",
+              "tex_bos"
+            ],
+            "tribute": false,
+            "next": 108,
+            "follow": [],
+            "hash": "759c245a2ccfc068",
+            "tomorrow": "a37bce00c6808b4f"
+          },
+          {
+            "name": "Pay the indemnity",
+            "delta": {},
+            "bands": [
+              {
+                "name": "Attis Warband Veterans",
+                "trust": 80.7,
+                "pride": 0
+              },
+              {
+                "name": "Stockton Vats Overseers",
+                "trust": 52.2,
+                "pride": 81
+              },
+              {
+                "name": "Brazos Brahmin Herders",
+                "trust": 47.8,
+                "pride": 100
+              }
+            ],
+            "wars": [
+              "ironmongers"
+            ],
+            "tribute": true,
+            "next": 126,
+            "follow": [],
+            "hash": "36be1c0e7e0991ff",
+            "tomorrow": "1d143b526f7225c4"
+          }
+        ]
+      }
+    },
+    {
+      "id": "needs",
+      "origin": "tex_bos",
+      "day": 21,
+      "seed": 2081,
+      "hash": "e2232f1362c6a838",
+      "result": {
+        "raid": "houston",
+        "weights": {
+          "nutrition": 2,
+          "hydration": 4,
+          "shelter": 1,
+          "trust": 2,
+          "standing": 1,
+          "security": 2,
+          "medicine": 1
+        },
+        "before": "Inspired",
+        "after": "Dominated",
+        "hash": "9780f3cbe48f36af"
+      }
+    },
+    {
+      "id": "vault",
+      "origin": "shale",
+      "day": 3,
+      "seed": 2077,
+      "hash": "32ac7af8111f495c",
+      "result": {
+        "plans": [
+          {
+            "plan": "refuge",
+            "ammo": 0,
+            "fuel": -4,
+            "medStims": 0,
+            "trust": 65,
+            "hash": "5efce4c730203cd7"
+          },
+          {
+            "plan": "emptied",
+            "ammo": 14,
+            "fuel": 7,
+            "medStims": 5,
+            "trust": 75,
+            "hash": "33d5cd23ffef5af0"
+          }
+        ]
+      }
+    }
+  ]
+}

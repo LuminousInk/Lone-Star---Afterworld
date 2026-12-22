@@ -3,6 +3,8 @@
 import {newGame} from '../src/sim/state.mjs';
 import {GEAR_KEYS,CUSTOMS,NEEDS,inventory} from '../src/sim/constants.mjs';
 import {proposals} from '../src/sim/pledges.mjs';
+import {MOMENTS} from '../src/sim/moments.mjs';
+import {store} from '../src/ui/storage.mjs';
 import {vaultAt} from '../src/sim/vault.mjs';
 import {FIELD} from '../src/sim/field.mjs';
 import {fieldDesign} from '../src/sim/ideas.mjs';
@@ -26,6 +28,11 @@ function draw(s,dialog='',params={}){
   modal.dataset.modal=dialog;
   modal.innerHTML=dialog?panel(s,u):'';
 }
+for(const {id} of MOMENTS)for(const resume of [false,true])add('Moment '+id+(resume?' resume':''),()=>{
+  store('moment',resume?JSON.stringify({state:{player:'tex_bos',day:365}}):'');
+  draw(null,'moments',{tab:id});
+});
+add('Moment files',()=>draw(null,'load'));
 for(const situation of ['near','away','low','remote','town'])for(const tab of ['','refuge','emptied','open','stripped','map']){
   add('Vault '+situation+' '+(tab||'sealed'),()=>{
     const s=newGame(2077,'shale'),[b]=bandsOf(s);

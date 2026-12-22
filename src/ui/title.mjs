@@ -34,7 +34,7 @@ export function titleScreen(u,recent){
       <label>World seed <input id="seed" aria-label="World seed" inputmode="numeric" maxlength="10" value="${u.seed}" spellcheck="false"></label>
       ${iconBtn('roll','dice','Randomize world seed')}
       <span class="rule"></span>
-      ${recent?'<button class="continue" data-do="continue">Continue · Day '+pad(recent.day,3)+icon('next')+'</button>':'<span>Single player</span>'}
+      ${recent?'<button class="continue" data-do="continue">Continue · Day '+pad(recent.day,3)+icon('next')+'</button>':'<button class="continue" data-do="moments">Try a moment '+icon('next')+'</button>'}
     </div>
   </div>
   <div class="title-dossier" aria-live="polite">

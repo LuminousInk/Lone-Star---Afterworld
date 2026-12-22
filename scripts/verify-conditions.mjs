@@ -1,4 +1,4 @@
-// Replay the unmodified early Dallas campaign in Node, then open its
+// Replay the day 21 drought in Node on the same route as our storm, then open the
 // portable save in an isolated copy of the single-file release.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -9,20 +9,21 @@ import {tmpdir} from 'node:os';
 import {openBrowser,nonblank} from './browser.mjs';
 import {inspectViewport,assertViewport,assertRenderer} from './measure.mjs';
 import {NEEDS,fmt} from '../src/sim/constants.mjs';
-import {newGame,serialize,deserialize} from '../src/sim/state.mjs';
+import {playMoment} from '../src/sim/moments.mjs';
+import {serialize,deserialize} from '../src/sim/state.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 import {bandsOf,capital} from '../src/sim/world.mjs';
 import {motivationTerms,reportedRaid,needWeights} from '../src/sim/bands.mjs';
 import {issue} from '../src/sim/commands.mjs';
-import {tick} from '../src/sim/tick.mjs';
 
 export async function checkNeeds(page,s,picture){
   const [,b]=bandsOf(s);
   const w=needWeights(s,b),m=motivationTerms(b,w);
   assert.equal(b.regionId,'austin');assert.equal(b.inCombat,0);
   assert.equal(reportedRaid(s,b),'houston');
-  assert.equal(s.weather.type,'Drought');
-  assert.equal(w.security,2);assert.equal(w.hydration,4);
+  const drought=s.seed===2081;
+  assert.equal(s.weather.type,drought?'Drought':'Rad-storm');
+  assert.equal(w.security,2);assert.equal(w.hydration,drought?4:2);assert.equal(w.shelter,drought?1:5);
   const h=stateHash(s);
   const q=sel=>page.locator('#overlay '+sel);
   await page.locator('#main [data-inspect="'+b.id+'"]').click();
@@ -41,24 +42,18 @@ export async function checkNeeds(page,s,picture){
     assert.equal(await q('.need-pick[aria-pressed=true] b').innerText(),fmt(b.needs[k]));
     assert.deepEqual((await q('.outlook-math b').allTextContents()).map(Number),expected);
     assert.equal(await page.evaluate(()=>__OWB_3D__.hash()),h);
-    if(k==='hydration'){
-      assert.match(await q('.need-detail').innerText(),/Drought/);
-      await picture('drought-hydration');
+    if(k===(drought?'hydration':'shelter')){
+      assert.match(await q('.need-detail').innerText(),drought?/Drought/:/rad-storm/i);
+      await picture(drought?'drought-hydration':'storm-shelter');
     }
   }
-  return {id:b.id,day:s.day,site:b.regionId,alert:reportedRaid(s,b),weather:s.weather.type,
+  return {id:b.id,day:s.day,seed:s.seed,site:b.regionId,alert:reportedRaid(s,b),weather:s.weather.type,
     weights:w,terms:m,hash:h};
 }
 
 async function main(){
   const [out='.work/conditions',html='dist/owb-texas-3d.html']=process.argv.slice(2);
-  const game=JSON.parse(await readFile('artifacts/gate3/report.json','utf8'));
-  const s=newGame(2077,'tex_bos');
-  for(const {day,...cmd} of game.commands){
-    if(day>21||cmd.type==='Charter')break;
-    while(s.day<day)assert.ok(tick(s),'Unexpected pause before day '+day);
-    const result=issue(s,cmd);assert.ok(result.ok,result.reason);
-  }
+  const s=playMoment('needs');
   const dir=await mkdtemp(join(tmpdir(),'texas-pressure-')),file=join(dir,'texas.html');
   await mkdir(out,{recursive:true});await copyFile(html,file);
   const {page,browser,errors,warnings,requests}=await openBrowser(file);

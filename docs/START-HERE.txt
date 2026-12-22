@@ -1,5 +1,12 @@
 AFTERWORLD × OWB TEXAS
-Eight moments you can play
+Ten playable moments and eight optional saves
+
+Open play/owb-texas-3d.html in a WebGL2 browser. Choose Try a moment
+and Take command. These ten positions are inside the game, so they work
+offline. They use their own autosave. Choose Resume moment to pick up
+the latest one. Continue returns to your main campaign.
+
+The first eight moments also come as portable files in saves/.
 
 These are optional saves for owb-texas-3d.html. Each one starts a live,
 paused campaign. You can take it in any direction. The game works without
@@ -15,7 +22,8 @@ council decision, press Escape and select Return to title.
 
 01   WATER TO WACO                         Texan Brotherhood · Day 7
      Select Dallas Tech-Scribes. Press F to follow the water tanker
-     and V to hide the controls. Shift-drag to orbit. Press V again,
+     and V for the camera. H hides the controls. Shift-drag to orbit.
+     Press V again to return to the map,
      then Next day twice. Open Bands to choose Iron Spur’s first Custom.
 
 02   BLOOD ON I-20                         Lone Star · Day 7
@@ -46,9 +54,23 @@ council decision, press Escape and select Return to title.
      Play the other side of the conflict. Dallas leads the coalition.
      Can you keep your three bands together long enough to take it?
 
+09   A WARNING FROM HOUSTON               Texan Brotherhood · Day 21
+     Built in. Compare Security and Hydration in Austin. Select Standing
+     to offer a gift, or open Bands to check the effect of coercion.
+
+10   BELOW BIG BEND                        Shale’s Army · Day 3
+     Built in. Preview the hidden vault before you choose. Spend fuel to
+     make a refuge, or take the contents of the lockers and seal it.
+
+3D   MODELS AND PHOTOGRAPHS
+     At the title, open 3D models, select Rose, choose Art and Use at
+     start. Choose a new campaign. Press F to follow your first band.
+     V opens photo mode, H hides controls and P saves a picture.
+     On touchscreens, drag to pan, pinch to zoom and twist to rotate.
+
 A council reports the evening that triggered it. The day shown here
 is the morning on which you can respond. Each file is an independent
-campaign snapshot. The last two use different world seeds.
+campaign snapshot. Files 07 and 08 use different world seeds.
 
 Each save comes from regular campaign orders. The two late positions
 were played up to their council by the game's automated strategy player.

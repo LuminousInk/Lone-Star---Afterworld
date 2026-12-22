@@ -1,5 +1,6 @@
 import {tradeList,nodePanel} from './trade-node.mjs';
 import {stormVault} from './vault.mjs';
+import {moments} from './moments.mjs';
 import {condition} from './condition.mjs';
 import {council} from './council.mjs';
 import {field} from './field.mjs';
@@ -271,15 +272,16 @@ function ending(s){
     <div class="button-row">${btn('menu','New campaign','flag','primary')}${btn('export','Export record','download')}${btn('review','Review map','map')}</div></div>`,'story result','',true);
 }
 function savePanel(s,u){
-  return shell('Campaign files','Private &nbsp; / &nbsp; Offline','save',`
+  return shell('Campaign files',s&&u.inMoment?'Moment &nbsp; / &nbsp; Separate autosave':'Private &nbsp; / &nbsp; Offline','save',`
     ${s?`<div class="save-current">${crest(s.player)}<span><h3>${ORIGINS[s.player].name}</h3><small>Day ${s.day} · Seed ${s.seed} · ${s.factions[s.player].seen.length} surveyed</small></span></div>
     <div class="button-row">${btn('saveLocal','Quick save','save')}${btn('export','Export save','download','primary')}</div>`:''}
+    ${!s?'<div class="button-row">'+btn('moments','Play a campaign moment','book-cover','primary')+'</div>':''}
     ${sub(memoryOnly()?'Session only':'Local campaigns')}
     ${memoryOnly()?'<small class="bad">Browser storage is blocked. Export or copy a save before closing this tab.</small>':''}
     ${['auto','manual'].map(k=>{
       let data;try{data=JSON.parse(read(k))?.state}catch{}
       const label=data&&ORIGINS[data.player]?ORIGINS[data.player].name+' · Day '+data.day:'Empty';
-      return '<div class="file-row"><span><b>'+(k==='auto'?'Autosave':'Quick save')+'</b><small>'+esc(label)+'</small></span>'+btn('load:'+k,'Load','load','','',!data?'This slot is empty.':'')+'</div>';
+      return '<div class="file-row"><span><b>'+(k==='auto'?'Main autosave':'Quick save')+'</b><small>'+esc(label)+'</small></span>'+btn('load:'+k,'Load','load','','',!data?'This slot is empty.':'')+'</div>';
     }).join('')}
     ${sub('Portable save')}
     <p>Export a <strong>.owb-save.json</strong> file to keep your campaign when moving the game. Some browsers restrict storage for local files.</p>
@@ -329,7 +331,7 @@ function credits(){
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){
-  const pages={eden,node:nodePanel,council,condition,stormVault,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
+  const pages={moments,eden,node:nodePanel,council,condition,stormVault,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
     attack:battle,goals,log:journal,crisis,ending,settings,save:savePanel,load:savePanel,help,credits};
   return pages[u.modal]?.(s,u)||'';
 }
