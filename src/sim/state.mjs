@@ -2,6 +2,7 @@ import {ORIGINS,FACTIONS,REGION_IDS,REGIONS} from './canon_texas.mjs';
 import {NEEDS,GEAR_KEYS,STOCK,makeSlot,inventory} from './constants.mjs';
 import {makeRng,roll,choose,STREAMS} from './rng.mjs';
 import {stateHash} from './hash.mjs';
+import {openingNeeds} from './bands.mjs';
 import {ideaTree} from './ideas.mjs';
 import {createBand,addTown,log} from './world.mjs';
 export const VERSION='owb-3d.save.v1';
@@ -29,7 +30,7 @@ export function newGame(seed=2077,player='tex_bos'){
       charters:{},relations:{tex_bos:rich?35:0,lon_star:id==='tex_bos'?35:0},
       wars:[],stats:{customs:0,ideas:0,crises:0,trades:0,victories:0,defeats:0,scavenges:0,migrations:0,mutinies:0,intercepts:0}};
     addTown(s,id,o.home,inventory([104,122,48,rich?174:68],[12,2,1,3,26,20,9]));
-    o.bands.forEach((b,i)=>createBand(s,id+'-'+(i+1),id,o.home,b));
+    o.bands.forEach((b,i)=>openingNeeds(s,createBand(s,id+'-'+(i+1),id,o.home,b)));
   }
   addTown(s,'houston','houston',inventory([60,70,32,95],[14,4,0,2,35,16,5])).guard=115;
   log(s,player,ORIGINS[player].leader+' took command in '+REGIONS[ORIGINS[player].home].name+'.','report',ORIGINS[player].home);

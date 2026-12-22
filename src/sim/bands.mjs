@@ -44,6 +44,27 @@ export function socialTargets(f,b,town){
     standing:clamp(480+div(opinion,2)+merit+(council?160:0)+(friend?100:0)+b.privilege-div(ostracism,2)-(b.isDominated?180:0))
   };
 }
+// Seed needs from the actual camp, existing council and carried kit. No extra
+// random draws are needed, so the first scouting order stays reproducible.
+export function openingNeeds(s,b) {
+  const t=townAt(s,b.regionId),r=s.regions[b.regionId],f=s.factions[b.factionId];
+  const camp=t?.owner===f.id;
+  b.needs={
+    nutrition:clamp(500+3*r.richness),hydration:clamp(550+2*r.water),
+    shelter:camp?830:555,...socialTargets(f,b,camp?t:null),
+    security:clamp((camp?840:670)+(b.gear.ammo?35:-125)-r.threat*5),
+    medicine:clamp(440+50*b.gear.medStims+(camp&&t.stock.medStims?100:0))
+  };
+}
+export function luxury(b){
+  const [norm]=b.coreNorms;
+  const standard={name:'a shared meal',standing:160,loyalty:60};
+  if(/Orthodoxy|Relic|Fortress/.test(norm))return {name:'restored insignia',standing:210,loyalty:50};
+  if(/Civic|Solidarity|Lawkeepers/.test(norm))return {name:'a community feast',standing:120,loyalty:100};
+  if(/Mercantile|Convoy|Pragmatists/.test(norm))return {name:'a share of caravan profits',standing:190,loyalty:70};
+  if(/Attis|Raider/.test(norm))return {name:'a place of honor at the council',standing:220,loyalty:40};
+  return standard;
+}
 export function needWeights(s,b) {
   const r=s.regions[b.regionId];
   return {nutrition:b.hunger?5:2,hydration:s.weather.type==='Drought'?6:2,shelter:s.weather.type==='Rad-storm'?5:1,
@@ -126,7 +147,7 @@ export function sustain(s,b) {
   else b.resentment=Math.max(0,b.resentment-14);
   if(b.resentment>=1000||(b.resentment>=700&&roll(s,'events',100)<7)){revolt(s,b,t);return}
   if(b.resentment>=520&&b.resentment<550)log(s,f.id,b.name+' is close to armed revolt.','danger',loc);
-  b.loyalty=approach(b.loyalty,0,1); b.privilege=Math.max(0,b.privilege-3);
+  b.loyalty=approach(b.loyalty,0,1); b.privilege=approach(b.privilege,0,3);
   b.inCombat=Math.max(0,b.inCombat-1);b.rest=Math.max(0,b.rest-1);
   if(free(b)&&(atHome||r.river)&&s.day%2===0)pride(s,b,r.river?4:3,'guard');
   b.since++;

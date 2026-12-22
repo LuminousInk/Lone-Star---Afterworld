@@ -182,3 +182,18 @@ test('the war, year, starvation and total mutiny endings have independent verdic
   const riot=setup();for(const b of bandsOf(riot.s)){b.isDominated=true;b.resentment=999}
   tick(riot.s);assert.equal(riot.s.result.cause,'mutiny');assert.equal(riot.s.result.victory,false);
 });
+
+test('starting needs reflect the seed, equipment and seat. Luxury effects follow norms and decay gradually',()=>{
+  const {s,b,b2,f,t,act}=setup();
+  assert.ok(new Set(Object.values(b.needs)).size>4);
+  assert.notEqual(b.needs.medicine,b2.needs.medicine);
+  assert.equal(b.needs.standing,socialTargets(f,b,t).standing);
+  assert.equal(b.needs.trust,socialTargets(f,b,t).trust);
+  const caps=t.stock.caps;
+  act('Gift');act('Gift',{bandId:b2.id});
+  assert.equal(t.stock.caps,caps-U(20));
+  assert.ok(b.loyalty>0&&b.privilege>0);
+  const unity=setup('austin');unity.act('Gift');
+  assert.ok(unity.b.loyalty>b.loyalty&&unity.b.privilege<b.privilege);
+  b.privilege=-95;sustain(s,b);assert.equal(b.privilege,-92);
+});

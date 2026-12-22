@@ -4,7 +4,7 @@ import {NODES,HOSTILES,REGION_IDS,sites,isMutant} from './canon_texas.mjs';
 import {U,div,law,knows,clamp,GEAR,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
 import {log,free,createBand,bandById,bandsOf,townAt,capital,explored,pathTo,isEnemy,declareWar,assetsAt} from './world.mjs';
 import {dispatch} from './orders.mjs';
-import {legalOpinion,adopt,pride} from './bands.mjs';
+import {legalOpinion,adopt,pride,openingNeeds,luxury} from './bands.mjs';
 import {crisisReason,resolveCrisis} from './crises.mjs';
 import {price,goodsMove} from './economy.mjs';
 import {researchReason} from './ideas.mjs';
@@ -149,8 +149,12 @@ export function issue(s,c,id=s.player){
       b.isDominated=!b.isDominated;b.needs.trust=clamp(b.needs.trust+(b.isDominated?-130:60));
       log(s,id,b.name+(b.isDominated?' placed under martial law.':' released from coercion.'),'law');break;
     case 'Seat':f.council=b.id;log(s,id,b.name+' now holds the council seat.','law');break;
-    case 'Gift':home.stock.caps-=U(10);b.privilege=clamp(b.privilege+160,-300,400);
-      b.loyalty=clamp(b.loyalty+60,-450,450);b.resentment=Math.max(0,b.resentment-130);break;
+    case 'Gift':{
+      const gift=luxury(b);home.stock.caps-=U(10);
+      b.privilege=clamp(b.privilege+gift.standing,-300,400);
+      b.loyalty=clamp(b.loyalty+gift.loyalty,-450,450);b.resentment=Math.max(0,b.resentment-130);
+      log(s,id,b.name+' received '+gift.name+'.','law',b.regionId);break;
+    }
     case 'Equip':{
       const store=assetsAt(s,b.regionId,id);store[c.item]-=c.amount;b.gear[c.item]+=c.amount;break;
     }
@@ -162,8 +166,8 @@ export function issue(s,c,id=s.player){
       const area=s.regions[b.regionId],name=area.wanderer;area.wanderer=null;
       home.stock.caps-=U(35);
       const mutant=name.includes('Attis');
-      createBand(s,id+'-new-'+s.counter++,id,b.regionId,[name,mutant?'Attis Remnants':'Frontier Mercantile',
-        mutant?'Mutant Solidarity':'Convoy Runners',24,mutant?'Scout':'Caravaneer',[14,1,0,3,12,6,4]]);
+      openingNeeds(s,createBand(s,id+'-new-'+s.counter++,id,b.regionId,[name,mutant?'Attis Remnants':'Frontier Mercantile',
+        mutant?'Mutant Solidarity':'Convoy Runners',24,mutant?'Scout':'Caravaneer',[14,1,0,3,12,6,4]]));
       log(s,id,name+' joined the council.','custom',b.regionId);break;
     }
     case 'Charter':{
