@@ -32,6 +32,44 @@ The second browser profile denies storage and exposes no clipboard API. It teste
 
 Run `node scripts/check-release.mjs` in the extracted source to compare checksums and replay the recorded campaigns without browser dependencies. Run `npm ci`, `npm run build`, `npm test` and `npm run verify` for a fresh browser run. Set `CHROMIUM` to a local Chromium executable with WebGL2 and file access. The renderer results are functional checks on software graphics. They do not measure hardware frame rates.
 
+## Annual timing and repeatability
+
+Both the [P6 benchmark](../../sim-sweep-50.json) and the [isolated P7 rerun](annual.json) finished all 50 years within the 300 ms budget per campaign. The P7 run averaged 55.633 ms with a maximum of 116.239 ms. It observed 18,250 daily updates. Every first verdict and year-end state hash agreed between the runs. The read-only check also compares all other recorded campaign fields except elapsed milliseconds.
+
+A separate run shared the four-CPU allowance with Chrome's software renderer during the clean-file test. Seed 2078 took 550.072 ms and seed 2096 took 310.379 ms, exceeding the timing budget. All 50 outcomes, statistics and state hashes still agreed with the two standalone measurements. Run the simulation benchmark with the renderer closed for a comparable timing result. These numbers measure simulation time only.
+
 ## Tabletop recording
 
 The separate silent MP4 is a sequence of 419 actual WebGL frames captured at 1280 × 720. The recording uses a controlled animation clock to turn the camera, advance a scouting order, reveal Waco and track a convoy. The final shot switches campaigns to the day 39 Eden restoration. The [recording log](flight.json) identifies the HTML, shot boundaries, camera and rendering statistics, state hashes and movie checksum. The HD export is H.264, BT.709 and 24 frames per second. Decoding it produced 419 distinct thumbnail frames. The game runs independently of the recording.
+
+## Miniatures, roads and sample saves
+
+The [field roster](models/report.json) is an isolated test of the same Three.js meshes and materials used by the inspector. Its digest covers the instrumented fixture. The four JPEG sheets contain two 400 × 400 WebGL renders per government and a second pair from a day 143 campaign. The checks include distinct pixel hashes for the 78 starting images, coverage, triangle count, shader status, the faction crest where applicable and the count of Custom ribbons. The figures share rigging and base heads. The 11 additional headgear designs include the Houston pressure visor, the Ironmongers' welding mask and the Assassin City roller helmets.
+
+[First ten starts](models/roster-1.jpg) · [Starts 11–20](models/roster-2.jpg) · [Starts 21–30](models/roster-3.jpg) · [Starts 31–39 and day 143](models/roster-4.jpg)
+
+The [tanker](engine/water-tanker.png) and [return vehicle](engine/supply-return.png) follow the mapped lane. The rendering test measures axle rotation, clearance at all six wheels and transverse offset from the route. A separate geometry test measures ground contact at 240 truck positions with two scales and changing headings. The travel time and cargo come from the campaign.
+
+The [example trials](examples.json) start with eight paused campaigns under the ordinary save format. They are generated from orders via `scripts/examples.mjs`. The browser imports each using **Load** and **Import file**. Five start at a council, so those files are loaded twice, testing each response against an independent simulation. The other three check the first Custom with a water convoy underway, an assault on Houston and the final day of the Eden restoration. The [guide](../../../docs/START-HERE.txt) lists each position.
+
+## Repeating the extended checks
+
+Run these commands from the project root in a working copy with `npm ci` complete and Chromium available. They write fresh reports under `.work/recheck/` except for the HTML and the main `npm run verify` report under `artifacts/gate3/`. Run the browser tests one at a time when using software graphics. The simulation benchmark is sensitive to other CPU work.
+
+```sh
+npm run build
+npm test
+mkdir -p .work/recheck
+npm run sweep -- --out .work/recheck/annual.json
+npm run verify
+node scripts/verify-layout.mjs .work/recheck/
+node scripts/verify-engine.mjs .work/recheck/engine/
+node scripts/verify-origins.mjs .work/recheck/origins/
+node scripts/verify-eden.mjs dist/owb-texas-3d.html .work/recheck/origins/
+node scripts/verify-figures.mjs .work/recheck/models/
+node scripts/verify-portability.mjs .work/recheck/
+node scripts/examples.mjs
+node scripts/verify-examples.mjs .work/recheck/
+```
+
+The examples depend on the committed restoration report and the matching HTML digest. For a recording, run `node scripts/capture-tabletop.mjs .work/recheck/film` once with an empty output directory and FFmpeg installed. The recording is optional. No player-facing file needs to be changed to run a campaign.

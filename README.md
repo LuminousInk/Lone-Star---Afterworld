@@ -16,7 +16,11 @@ The desktop layout targets 1366 × 768 at 100% browser zoom. If a work or school
 
 Select a band and press **F** to follow it. Press **V** to hide the interface. Shift-drag to turn and tilt the camera around the miniature. Try this on a water convoy to watch the tanker's wheels move along the road. Press **V** again and **Home** to return to your capital. For a closer look at a band’s field kit, press **B** and select **Inspect miniature**. Drag to rotate or choose **Full**, **Kit** or **Head**.
 
-[See the full state](artifacts/gate3/01-shrouded-texas-3d.png) · [Inspect a miniature](artifacts/gate3/armor-turntable.png) · [Follow a convoy](artifacts/gate3/convoy-on-the-road.png) · [Compare Eden before](artifacts/phases/p5/eden-base.png) and [after restoration](artifacts/phases/p5/paradise.png)
+[See the full state](artifacts/gate3/01-shrouded-texas-3d.png) · [Inspect a miniature](artifacts/gate3/armor-turntable.png) · [Follow a convoy](artifacts/gate3/convoy-on-the-road.png) · [Compare Eden before](artifacts/phases/p7/origins/eden-base.png) and [after restoration](artifacts/phases/p7/origins/paradise.png)
+
+On the rotating miniature, look for your government's insignia on the shoulder. Each colored ribbon represents a Custom and its brass marks show the level. Power armor, weapons and supplies change as the band's inventory changes. The convoy's tank gives way to a covered bed after the water is unloaded.
+
+The [first roster sheet](artifacts/phases/p7/models/roster-1.jpg) includes the five core campaigns, Eden and the Houston Rockets. [Sheet two](artifacts/phases/p7/models/roster-2.jpg) and [sheet three](artifacts/phases/p7/models/roster-3.jpg) show the remaining regional starts and most expeditions. [Sheet four](artifacts/phases/p7/models/roster-4.jpg) pairs the last nine starts with the Texan Brotherhood on day 143. All 80 images use the game's 3D figures. They share base meshes, with variations in clothing, gear, colors and badges.
 
 ## Choosing a campaign
 
@@ -74,6 +78,12 @@ Press **J** to read the field log. **Dispatches** shows the latest reports. **De
 
 Open the disk icon and choose **Export save**. The resulting `.owb-save.json` can be loaded through **Import file** on another computer. Keep a copy before starting a new campaign, moving the HTML or clearing site data. There is one local autosave slot and one manual slot. If a browser denies local storage, both slots work in memory until you close or reload the tab. Use **Save codes** to copy or paste a portable Base64 text version. Export a file before closing. Portable save files are local JSON with a version and a checksum. Keep them private. This version requires the 42-region campaign format.
 
+## Eight playable examples
+
+The optional [save guide](docs/START-HERE.txt) covers eight campaign positions, from Iron Spur's first Custom to both sides of the Dominion ultimatum. To try a position from the example pack, export your current campaign first. Choose **Load**, then **Import file** and select a numbered file in the extracted `saves` folder. For a short look at Eden, open **06** and press **Next day** once.
+
+The source includes the example generator. After building the same release, run `node scripts/examples.mjs` from the project root. The script follows legal game orders to create eight portable files under `.work/councils/saves/`. Personal save files stay out of version control.
+
 ## Project and verification
 
 Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium executable. In a checkout, run `npm ci`, then `npm run build`. The build embeds all scripts, shaders, geography, fonts, illustrations, sounds and notices. Set `CHROMIUM` to an executable that permits local files if needed.
@@ -81,11 +91,13 @@ Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium e
 - `npm run gate0` builds and tests the small prototype.
 - `npm test` runs deterministic simulation tests and the file-based browser contract suite.
 - `node scripts/verify-engine.mjs` checks unlabeled picking, fog reveal, tracking and 3D supply columns.
+- `node scripts/verify-figures.mjs` renders both founding bands of every nation and two late-game uniforms, then checks all four roster sheets.
 - `node scripts/verify-origins.mjs` plays through all 39 opening decisions in Chromium and compares them with Node.
 - `node scripts/verify-eden.mjs` earns all five restoration stages with regular game controls.
 - `npm run sweep` runs 50 seeded campaigns for a 365-day horizon.
 - `npm run verify` tests a standalone copy of the finished HTML, saving reports and screenshots.
 - `node scripts/verify-portability.mjs` compares a continuous campaign with one exported and restored daily for each of the 39 starts.
+- `node scripts/verify-examples.mjs` tests the eight generated positions through the file picker and compares both responses to each of the five open councils.
 - `node scripts/check-release.mjs` uses Node alone to check the released HTML and PNG checksums. It replays the recorded browser orders, late-game saves and all 50 simulated years without rewriting the reports.
 - `node scripts/capture-tabletop.mjs` is an optional way to record a silent 3D tour. It needs a desktop Chromium executable and FFmpeg with libx264. The script steps the animation clock, captures the game's WebGL canvas and encodes the frames at 24 fps in `.work/tabletop/`. It does not measure real-time performance.
 
