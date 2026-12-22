@@ -1,8 +1,9 @@
 // No direct state edits here. Rivals and the optional headless player use the
 // public command validator. Target choice uses each actor's own surveyed map.
+import {marketOrder,extendSurvey} from './market-order.mjs';
 import {workHere,standWatch,recoverStock} from './stewardship.mjs';
 import {REGIONS,ORIGINS,NODES,HOSTILES} from './canon_texas.mjs';
-import {U,knows,div} from './constants.mjs';
+import {U,knows,div,law} from './constants.mjs';
 import {roll,choose} from './rng.mjs';
 import {free,explored,townAt,townsOf,bandsOf,capital,log,pathTo,routesFrom,unity} from './world.mjs';
 import {issue,explain} from './commands.mjs';
@@ -10,6 +11,12 @@ import {defenses,power} from './combat.mjs';
 import {bestOf,surveyUtility,attackUtility,traditionUtility} from './utility.mjs';
 
 function govern(s,f,bands,home,act){
+  // A small outpost without a trade node can finance a distant charter
+  // by electing mayors. Ambitious warlords keep their attack bonus.
+  if(s.day>24&&s.day%11===0&&home.stock.caps<U(75)&&!NODES[home.regionId]&&
+      law(f,'elders')&&bands.some(b=>b.coreNorms.includes('Civic Builders')||b.coreNorms.includes('Convoy Runners'))){
+    act('Law',{slot:1,choice:1});
+  }
   for(const b of bands){
     if(b.offers.length)act('Custom',{bandId:b.id,custom:bestOf(b.offers,id=>traditionUtility(b,id))});
     if(b.isDominated&&b.resentment>410)act('Coerce',{bandId:b.id});
@@ -41,7 +48,7 @@ function govern(s,f,bands,home,act){
 function replenish(s,b,act){
   const t=townAt(s,b.regionId);
   if(t?.owner!==b.factionId)return;
-  if(b.pack.water<110||b.pack.rations<90)act('Supply',{bandId:b.id});
+  if(b.pack.water<110||b.pack.rations<90||t.stock.water>U(60)&&t.stock.rations>U(60)&&(b.pack.water<180||b.pack.rations<180))act('Supply',{bandId:b.id});
   for(const [item,n] of Object.entries({ammo:24,fuel:14,powerArmor:14,laserRifles:18,scrapRifles:15,medStims:5})){
     const amount=Math.min(n-b.gear[item],t.stock[item]);
     if(amount>0)act('Equip',{bandId:b.id,item,amount});
@@ -79,21 +86,13 @@ function expedition(s,b,f,act,home,auto){
       if(feasible&&go('Attack',target))return;
     }
   }
+  if(field&&extendSurvey(s,b,f,auto,go))return;
   if(field&&loc.site&&workHere(s,b,home,act))return;
   if(field&&loc.ruin&&here.salvage&&b.since>0&&here.salvage>=2&&go('Scavenge',r))return;
   if(field&&HOSTILES.includes(r)&&!here.cleared&&power(s,b)>160&&go('Attack',r))return;
   const known=f.seen.filter(k=>NODES[k]&&townAt(s,k)?.owner!==f.id&&!f.charters[k]);
   if(!field&&b.health<800)return;
-  if(!field&&s.day>=14&&known.length){
-    const peace=known.find(k=>!f.wars.includes(townAt(s,k).owner)&&(f.relations[townAt(s,k).owner]||0)<25);
-    if(peace&&home.stock.caps>U(40)){
-      const market=townAt(s,peace).market;
-      const purchase=['laserRifles','powerArmor','medStims','fuel'].find(k=>market[k]);
-      if(go('Convoy',peace,{item:'caps',amount:24,purchase}))return;
-    }
-    const ready=known.find(k=>(f.relations[townAt(s,k).owner]||0)>=25&&!f.wars.includes(townAt(s,k).owner));
-    if(willing&&ready&&knows(f,'convoys')&&home.stock.caps>U(60)&&go('Move',ready))return;
-  }
+  if(!field&&s.day>=14&&marketOrder(s,f,home,auto,willing,go))return;
   if(s.day>(auto?112:s.dominion.day+15)&&b.health>730&&b.gear.ammo>=4&&known.length&&roll(s,'ai',100)<(auto?40:13)){
     const weak=known.filter(k=>{
       const rival=townAt(s,k).owner;
@@ -151,7 +150,12 @@ export function playBot(s){
   if(s.crisis){
     const legal=s.crisis.choices.map((_,choice)=>({type:'CrisisChoice',choice})).filter(c=>!explain(s,c));
     if(!legal.length)throw Error('No legal response to '+s.crisis.id);
-    issue(s,choose(s,'ai',legal));
+    // A weak garrison cannot intercept a Dominion army while the other
+    // band is weeks away. Buy time, then reconsider when the union is ready.
+    const offer=legal.find(c=>s.crisis.choices[c.choice].effects.submit);
+    const seat=s.factions[s.player].capital;
+    const needTime=offer&&townsOf(s).length===1&&defenses(s,seat,s.dominion.id).value<540;
+    issue(s,needTime?offer:choose(s,'ai',legal));
   }
   aiTurn(s,s.player,true);
 }

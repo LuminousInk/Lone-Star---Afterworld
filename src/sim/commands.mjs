@@ -7,16 +7,15 @@ import {pledgeReason,promise,closePledge} from './pledges.mjs';
 import {workOrder,workReason} from './field.mjs';
 import {startWork} from './repair.mjs';
 import {dispatch} from './orders.mjs';
+import {charterHolder,charterCost} from './markets.mjs';
 import {validLook} from './appearances.mjs';
 import {legalOpinion,adopt,pride,openingNeeds,luxury} from './bands.mjs';
 import {crisisReason,resolveCrisis} from './crises.mjs';
 import {price,goodsMove} from './economy.mjs';
 import {researchReason,trigger} from './ideas.mjs';
+export {charterCost};
 const TRAVEL=['Move','Attack','Convoy','Migrate'];
 export const productionItem=k=>Object.hasOwn(GEAR,k)?GEAR[k]:Object.hasOwn(BUILDINGS,k)?BUILDINGS[k]:null;
-export function charterCost(f,owner){
-  return U((isMutant(owner)&&knows(f,'integration')?26:52)+(law(f,'citizens')?0:8));
-}
 export function routeFor(s,b,c){
   const f=s.factions[b.factionId],d=s.dominion;
   // A mobilized hegemon knows the road to the rival capital from the ultimatum.
@@ -98,7 +97,7 @@ export function explain(s,c,id=s.player){
   if(c.type==='Charter'){
     if(!NODES[r]||!t||t.owner===id)return 'Visit a trade node held by another faction.';
     if(f.charters[r])return 'Charter already signed.';
-    if(Object.values(s.factions).some(other=>other.alive&&other.charters[r]))return 'This node has a rival charter. Capture the node to break it.';
+    if(charterHolder(s,r))return 'This node has a rival charter. Capture the node to break it.';
     if(f.wars.includes(t.owner))return 'The local garrison is hostile.';
     if(!knows(f,'convoys'))return 'Research Chartered Brahmin Convoys first.';
     if((f.relations[t.owner]||0)<25)return 'Build 25 reputation with a trade convoy.';

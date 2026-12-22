@@ -1,0 +1,208 @@
+{
+  "purpose": "Diagnostic comparison of 20 trials per origin. Timing was affected by concurrent rendering. Both sample batches exceeded 300 ms in some observations and skip the normal replay. See market-core.json and market-holdout.json for the independently timed release tests with normal replays.",
+  "command": "node scripts/run-sim-sweep.mjs --seeds 780 --days 365 --first 3000 --roster all --sample",
+  "previous": "Let rival bands restore, raid and supply rural sites using their own survey routes",
+  "before": {
+    "first": 3000,
+    "seeds": 780,
+    "playerWins": 190,
+    "largestShare": 30.128,
+    "slow": 2,
+    "timings": {
+      "min": 65.72,
+      "mean": 126.083,
+      "median": 118.344,
+      "p95": 185.156,
+      "max": 332.013
+    },
+    "minimum": {
+      "customs": 8,
+      "discoveries": 5,
+      "crises": 4
+    },
+    "winless": [
+      "eden",
+      "desperados",
+      "rose",
+      "feast"
+    ]
+  },
+  "after": {
+    "first": 3000,
+    "seeds": 780,
+    "playerWins": 270,
+    "largestShare": 23.974,
+    "slow": 223,
+    "timings": {
+      "min": 60.179,
+      "mean": 224.589,
+      "median": 172.998,
+      "p95": 454.66,
+      "max": 887.947
+    },
+    "minimum": {
+      "customs": 11,
+      "discoveries": 6,
+      "crises": 4
+    },
+    "winless": []
+  },
+  "wins": {
+    "tex_bos": {
+      "before": 5,
+      "after": 8
+    },
+    "lon_star": {
+      "before": 14,
+      "after": 16
+    },
+    "alamo": {
+      "before": 9,
+      "after": 14
+    },
+    "austin": {
+      "before": 11,
+      "after": 10
+    },
+    "shale": {
+      "before": 12,
+      "after": 12
+    },
+    "eden": {
+      "before": 0,
+      "after": 7
+    },
+    "houston": {
+      "before": 12,
+      "after": 9
+    },
+    "ironmongers": {
+      "before": 3,
+      "after": 5
+    },
+    "taa": {
+      "before": 4,
+      "after": 7
+    },
+    "assassin": {
+      "before": 4,
+      "after": 6
+    },
+    "carbon": {
+      "before": 6,
+      "after": 9
+    },
+    "cypher": {
+      "before": 1,
+      "after": 5
+    },
+    "los": {
+      "before": 4,
+      "after": 3
+    },
+    "lubbock": {
+      "before": 2,
+      "after": 5
+    },
+    "pecos": {
+      "before": 2,
+      "after": 9
+    },
+    "carthage": {
+      "before": 3,
+      "after": 6
+    },
+    "lodge": {
+      "before": 2,
+      "after": 7
+    },
+    "pursuant": {
+      "before": 4,
+      "after": 3
+    },
+    "tubeheads": {
+      "before": 5,
+      "after": 6
+    },
+    "choir": {
+      "before": 3,
+      "after": 4
+    },
+    "coalition": {
+      "before": 12,
+      "after": 14
+    },
+    "executives": {
+      "before": 2,
+      "after": 8
+    },
+    "lastpatrol": {
+      "before": 3,
+      "after": 4
+    },
+    "patrolmen": {
+      "before": 5,
+      "after": 6
+    },
+    "maws": {
+      "before": 7,
+      "after": 8
+    },
+    "bayou": {
+      "before": 8,
+      "after": 7
+    },
+    "cherokee": {
+      "before": 1,
+      "after": 4
+    },
+    "choctaw": {
+      "before": 2,
+      "after": 1
+    },
+    "desperados": {
+      "before": 0,
+      "after": 2
+    },
+    "rose": {
+      "before": 0,
+      "after": 3
+    },
+    "lanius": {
+      "before": 1,
+      "after": 2
+    },
+    "baggers": {
+      "before": 1,
+      "after": 3
+    },
+    "hand": {
+      "before": 15,
+      "after": 14
+    },
+    "crusher": {
+      "before": 16,
+      "after": 12
+    },
+    "painted": {
+      "before": 2,
+      "after": 4
+    },
+    "soviet": {
+      "before": 3,
+      "after": 3
+    },
+    "territories": {
+      "before": 3,
+      "after": 7
+    },
+    "enclave": {
+      "before": 3,
+      "after": 7
+    },
+    "feast": {
+      "before": 0,
+      "after": 10
+    }
+  }
+}
