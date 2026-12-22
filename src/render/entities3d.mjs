@@ -7,6 +7,7 @@ import {ground,berths,townScale} from './geo.mjs';
 import {suspend} from './suspension.mjs';
 import {worldPoint,roadPoint} from './texas_mesh.mjs';
 import {squad,lit,surface,Kit} from './miniatures.mjs';
+import {roadDust} from './road-dust.mjs';
 import {place} from './places.mjs';
 import {supportTeam} from './formation.mjs';
 import {orient,fieldScale,baseHeight,chest} from './approach.mjs';
@@ -56,7 +57,8 @@ function routeArc(a,b,color,time,high){
   }
   return group;
 }
-export function makeEntities(scene,time){
+export function makeEntities(scene,environment){
+  const time=environment.time;
   const objects=new Map(),traces=new T.Group(),alarms=new T.Group();scene.add(traces,alarms);
   const target=ring(0xffdf85);scene.add(target);
   let selected,alarmKey='',arcKey='',photo=false,justLoaded=true;
@@ -100,6 +102,7 @@ export function makeEntities(scene,time){
       const load=o.type==='Convoy'?(o.cargo.water?'water':o.cargo.ammo?'ammo':'supplies'):truck?'belongings':'';
       const obj=set('band-'+b.id,truck?'truck':'band',()=>squad(b.factionId,truck,b.id.endsWith('2'),b.id==='feast-1',load),load);
       obj.userData.survivor=!truck?b:null;
+      if(truck&&!obj.userData.wake)roadDust(obj,environment);
       const i=counts[b.regionId]||0;counts[b.regionId]=i+1;
       const to=worldPoint(b.regionId),start=to.clone();
       const [px,pz]=berths[b.regionId][i%2];
@@ -168,6 +171,7 @@ export function makeEntities(scene,time){
     const now=time.value;
     for(const g of objects.values()){
       if(g.userData.updatePlace){g.userData.updatePlace(now,frustum,distance);continue}
+      if(g.userData.wake)g.userData.wake.visible=!!g.userData.moving&&distance<3.;
       const member=g.userData.survivor;
       if(member){
         const d=g.userData,range=g.position.distanceTo(frustum);

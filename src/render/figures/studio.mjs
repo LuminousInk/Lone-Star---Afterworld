@@ -14,6 +14,7 @@ export function studioLights(scene){
   return {key,rim,fill};
 }
 
+import {reflections} from '../probes.mjs';
 import {equipmentStyle} from './kit.mjs';
 import {survivor} from './survivor.mjs';
 import {equipmentFinish} from './finish.mjs';
@@ -30,6 +31,8 @@ export function portraitStudio(){
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.4,1000);
   const {key}=studioLights(scene);
+  const probe=reflections(scene,()=>redraw());
+  probe.use('sunset',.86);
   key.castShadow=true;key.position.set(-126,248,104);key.target.position.set(0,104,0);scene.add(key.target);
   Object.assign(key.shadow.camera,{top:95,bottom:-110,left:-109,right:109,near:2,far:450});
   key.shadow.camera.updateProjectionMatrix();
@@ -133,5 +136,5 @@ export function portraitStudio(){
     triangles:renderer.info.render.triangles,draws:renderer.info.render.calls,shaders:renderer.info.programs.length,
     programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),
     width:canvas.width,height:canvas.height,glError:gl.getError()});
-  return {attach,hide,control,stats,dispose(){hide();clean();mat.dispose();key.shadow.dispose();renderer.dispose()}};
+  return {attach,hide,control,stats,dispose(){hide();clean();probe.dispose();mat.dispose();key.shadow.dispose();renderer.dispose()}};
 }

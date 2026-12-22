@@ -261,3 +261,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replaced dense rounded tree stands with crooked trunks, partially burned crowns, broken pines and sparse mesquite. Different angles of the same cuts form the close and distant foliage. Eroded ledges use a scanned rock surface. Brush color, density and size vary with region. Eden's separate vault conditions remain visible.
 - Inspected another seven local WebGL2 views on the same seed and lenses as R8a. All seven were error-free, including the six-wheel truck and a ground-level survivor band.
+
+## Wasteland · R8c · glass, paint and moving vehicles
+
+- Three prefiltered sky probes now light the materials. Glass, concrete, tires, painted metal and hardware use different reflection, roughness, pitting and corrosion. The Metal finish shares this lighting with the campaign. The illustrated linework remains available.
+- The six-wheel truck has curved body stampings, lathed tread profiles, a guarded winch, split windshields, steps, lights, roof hardware, antenna, water emblem and tank fittings. Exhaust and dust move behind active convoys without changing raycasting or consuming campaign RNG.
+- Rendered six lighting and material studies and two successive three-light tests of the moving water truck from Dallas. Both truck runs passed offline, with zero console, shader, network and GL errors. Next are the damaged city fabric, road shoulders and environmental effects.

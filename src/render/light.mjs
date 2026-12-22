@@ -1,6 +1,7 @@
 // Only the diorama changes the light. Returning to command always restores
 // the campaign palette. This viewer never advances a clock or consumes a roll.
 import * as T from '../../vendor/three.module.min.js';
+import {reflections} from './probes.mjs';
 import {openSkies} from './skies.mjs';
 const tones={
   noon:{sky:0xdbefff,land:0xa08a70,hemi:1.81,key:0xfff4db,power:3.16,side:0xd3e5ff,
@@ -11,7 +12,7 @@ const tones={
     direction:[4.32,5.36,-7],disc:[.525,.164,-.85],fill:.23,reach:.412,evening:1,night:1}
 };
 export function lightRig(scene,u){
-  const skies=openSkies(u);
+  const skies=openSkies(u),lightMap=reflections(scene);
   const ambient=new T.HemisphereLight();
   const sun=new T.DirectionalLight();
   sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
@@ -27,8 +28,9 @@ export function lightRig(scene,u){
     const key=Object.hasOwn(tones,name)?name:'sunset';
     if(current===key)return;
     current=key;skies.use(key);
+    lightMap.use(key,key==='moon'?1.46:key==='sunset'?.94:.72);
     const p=tones[key];
-    ambient.color.set(p.sky);ambient.groundColor.set(p.land);ambient.intensity=p.hemi;
+    ambient.color.set(p.sky);ambient.groundColor.set(p.land);ambient.intensity=p.hemi*(p.night?.91:.71);
     sun.color.set(p.key);sun.intensity=p.power;fill.color.set(p.side);
     direction.fromArray(p.direction);disc.fromArray(p.disc).normalize();
     u.sun.value.copy(direction).normalize();
@@ -65,5 +67,5 @@ export function lightRig(scene,u){
     u.torch.value.set(lamp.position.x,lamp.position.y,lamp.position.z,lamp.intensity);
   }
   select('sunset');
-  return {select,update,disc,get name(){return current},dispose(){skies.dispose();sun.shadow.dispose()}};
+  return {select,update,disc,get name(){return current},dispose(){lightMap.dispose();skies.dispose();sun.shadow.dispose()}};
 }

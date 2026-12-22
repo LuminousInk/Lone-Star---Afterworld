@@ -46,28 +46,3 @@ export function banner(group,x,h,z,width,faction){
   flag.position.set(x,h-.005,z);flag.scale.set(width,width*.625,width);
   flag.userData.flagTime=time;group.add(flag);
 }
-export function weatheredMetal(){
-  const mat=new T.MeshStandardMaterial({roughness:.77,metalness:.13,flatShading:true});
-  mat.onBeforeCompile=shader=>{
-    shader.vertexShader='varying vec3 pos;\n'+shader.vertexShader.replace(
-      '#include <begin_vertex>', '#include <begin_vertex>\n pos=(instanceMatrix*vec4(position,1.)).xyz;');
-    shader.fragmentShader=`varying vec3 pos;
-      float flecks(vec3 p){
-        vec3 g=fract(p*.1099);
-        g+=dot(g,g.yzx+23.83);
-        return fract((g.x+g.y)*g.z);
-      }\n`+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-        float weathered=flecks(floor(pos*535.));
-        float fine=flecks(floor(pos*2640.));
-        float rust=smoothstep(.66,.94,.6*weathered+.4*fine);
-        float gradient=flecks(floor(pos*172.+vec3(0.,0.,.014)));
-        float bands=flecks(floor(pos*vec3(485.,63.,369.)));
-        float sharp=1.-smoothstep(.004,.02,length(fwidth(pos)));
-        diffuseColor.rgb*=.76+.093*gradient+.104*bands+.14*weathered+.106*fine;
-        diffuseColor.rgb+=vec3(.056,.027,.011)*smoothstep(.81,.98,bands)*sharp;
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.184,.082,.034),rust*.43);
-        diffuseColor.rgb*=.73+.27*smoothstep(.0,.11,pos.y);
-      `);
-  };
-  return mat;
-}

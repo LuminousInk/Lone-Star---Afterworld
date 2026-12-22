@@ -1,6 +1,7 @@
 import {reunion,addDetails,localDetails} from './settlements.mjs';
 import {truck} from './truck.mjs';
-import {banner,weatheredMetal} from './banners.mjs';
+import {banner} from './banners.mjs';
+import {weatheredMetal} from './oxide.mjs';
 import * as T from '../../vendor/three.module.min.js';
 import {ORIGINS,REGIONS,isMutant} from '../sim/canon_texas.mjs';
 
