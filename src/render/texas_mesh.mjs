@@ -1,0 +1,220 @@
+import * as T from '../../vendor/three.module.min.js';
+import polylabel from '../../vendor/polylabel.mjs';
+import rivers from '../../vendor/rivers.json';
+import {ORIGINS,REGION_IDS,REGIONS,HIGHWAYS} from '../sim/canon_texas.mjs';
+import {townAt} from '../sim/world.mjs';
+import {boundary,project,mapCanvas,trace,SIDE,height} from './geo.mjs';
+import {terrainVertex,terrainFragment,sideFragment,tableFragment} from './shaders/terrain.glsl.mjs';
+import {waterVertex,waterFragment} from './shaders/water.glsl.mjs';
+import {fogVertex,fogFragment} from './shaders/fog.glsl.mjs';
+
+// Separate tightly grouped map pins by a few kilometers at tabletop scale.
+// Geographic coordinates in the simulation remain unmodified.
+const offsets={sam:[.161,-.117],san_antonio:[-.092,.068],dyess:[-.144,.04],abilene:[.06,-.054],
+  worth:[-.077,.018],dallas:[.035,-.017],galveston:[.032,-.025],space:[0,-.042],el_paso:[.088,-.02],texarkana:[-.07,.006]};
+export const centers=Object.fromEntries(REGION_IDS.map(id=>{
+  const r=REGIONS[id],p=project([r.lon,r.lat]);
+  return [id,p.map((v,i)=>v+(offsets[id]?.[i]||0))];
+}));
+const distance=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
+export function nearest(x,z){
+  let best=null,min=Infinity;
+  for(const id of REGION_IDS){
+    const d=distance([x,z],centers[id]);
+    if(d<min){min=d;best=id}
+  }
+  return best;
+}
+export const indexOf=id=>id?REGION_IDS.indexOf(id)+1:0;
+export function onLand(x,z){
+  let inside=false;
+  for(let i=0,j=boundary.length-1;i<boundary.length;j=i++){
+    const [a,b]=boundary[i],[c,d]=boundary[j];
+    if((b>z)!==(d>z)&&x<(c-a)*(z-b)/(d-b)+a)inside=!inside;
+  }
+  return inside;
+}
+// Clip the Census perimeter against each perpendicular bisector. These cells
+// are used for visual land control only. Roads use the authored Texas graph.
+function cell(id) {
+  const c=centers[id];
+  let poly=boundary.slice(0,-1);
+  for(const other of REGION_IDS){
+    if(other===id)continue;
+    const q=centers[other],out=[];
+    for(let i=0;i<poly.length;i++){
+      const a=poly[i],b=poly[(i+1)%poly.length];
+      const da=distance(a,c)-distance(a,q),db=distance(b,c)-distance(b,q);
+      if(da<=0)out.push(a);
+      if((da<=0)!==(db<=0)){
+        const t=da/(da-db);out.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]);
+      }
+    }
+    poly=out;
+  }
+  return poly;
+}
+export const cells=Object.fromEntries(REGION_IDS.map(id=>[id,cell(id)]));
+export const anchors=Object.fromEntries(REGION_IDS.map(id=>[id,polylabel([cells[id]],.006)]));
+export const worldPoint=(id,offset=0)=>{
+  const [x,z]=centers[id];return new T.Vector3(x,height(x,z)+offset,z);
+};
+function canvasTexture(ctx,nearest=false) {
+  const tex=new T.CanvasTexture(ctx.canvas);tex.flipY=false;
+  if(nearest){tex.minFilter=tex.magFilter=T.NearestFilter;tex.generateMipmaps=false}
+  return tex;
+}
+function atlasTexture(){
+  const ctx=mapCanvas(2048);
+  trace(ctx,boundary);ctx.fillStyle='black';ctx.fill();ctx.clip();
+  ctx.lineJoin=ctx.lineCap='round';ctx.globalCompositeOperation='lighter';
+  for(const river of Object.values(rivers))for(const line of river){
+    trace(ctx,line.map(project),false);
+    ctx.lineWidth=.038;ctx.shadowBlur=26;ctx.shadowColor='#00fb00';ctx.strokeStyle='#006500';ctx.stroke();
+    ctx.shadowBlur=0;ctx.lineWidth=.0175;ctx.strokeStyle='#0000ff';ctx.stroke();
+  }
+  for(const route of Object.values(HIGHWAYS)){
+    const points=route.split(' ').map(k=>centers[k]);
+    trace(ctx,points,false);
+    ctx.lineWidth=.046;ctx.strokeStyle='#480000';ctx.stroke();
+    ctx.lineWidth=.033;ctx.strokeStyle='#320000';ctx.stroke();
+    ctx.setLineDash([.041,.031]);ctx.lineWidth=.007;ctx.strokeStyle='#850000';ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  return canvasTexture(ctx);
+}
+function districtTexture(){
+  const size=1536,ctx=mapCanvas(size),edge=mapCanvas(size);
+  for(const [i,id] of REGION_IDS.entries()){
+    trace(ctx,cells[id]);ctx.fillStyle='rgb('+((i+1)*4)+',0,0)';ctx.fill();
+    trace(edge,cells[id]);edge.shadowBlur=14;edge.shadowColor='#00ff00';edge.lineWidth=.014;edge.strokeStyle='#0045ff';edge.stroke();
+  }
+  // Keep IDs exact even at shared antialiased borders and encode the inner
+  // bevel independently so it cannot change the owner of a pixel.
+  const field=ctx.getImageData(0,0,size,size),glow=edge.getImageData(0,0,size,size);
+  for(let i=0;i<field.data.length;i+=4){
+    const a=glow.data[i+3]/255;
+    if(field.data[i+3]&&field.data[i+3]<255||field.data[i]%4){
+      const pixel=i>>>2,x=((pixel%size+.5)/size-.5)*SIDE,z=((Math.floor(pixel/size)+.5)/size-.5)*SIDE;
+      field.data[i]=indexOf(nearest(x,z))*4;
+    }
+    field.data[i+1]=Math.min(255,glow.data[i+1]*a*2.6);
+    field.data[i+2]=glow.data[i+2]*a;
+    field.data[i+3]=255;
+  }
+  ctx.putImageData(field,0,0);
+  return canvasTexture(ctx);
+}
+function noiseMap(){
+  const n=512,raw=new Uint8Array(n*n*4);
+  let k=213771;
+  const rand=()=>{k=Math.imul(1664525,k)+1013904223|0;return (k>>>0)/4294967296};
+  for(let i=0;i<raw.length;i+=4){raw[i]=rand()*255;raw[i+3]=255}
+  const channels=[new Float32Array(n*n),new Float32Array(n*n)];
+  for(let step=64;step>=1;step/=2){
+    const m=n/step,samples=Float32Array.from({length:m*m},rand);
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      const i=Math.floor(x/step),j=Math.floor(y/step),a=(i+1)%m,b=(j+1)%m,u=(x%step)/step,v=(y%step)/step;
+      const value=(samples[j*m+i]*(1-u)+samples[j*m+a]*u)*(1-v)+(samples[b*m+i]*(1-u)+samples[b*m+a]*u)*v;
+      channels[0][y*n+x]+=(value-.5)*(.2+step/215);
+      channels[1][y*n+x]+=(value-.5)*.22;
+    }
+  }
+  for(let i=0;i<n*n;i++)for(let c=0;c<2;c++)raw[i*4+c+1]=Math.min(255,Math.max(0,128+channels[c][i]*227));
+  const t=new T.DataTexture(raw,n,n);
+  t.wrapT=t.wrapS=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;
+  t.generateMipmaps=true;t.needsUpdate=true;return t;
+}
+function elevationMesh(){
+  const g=new T.PlaneGeometry(SIDE,SIDE,176,176).rotateX(-Math.PI/2);
+  const p=g.attributes.position;
+  for(let i=0;i<p.count;i++)p.setY(i,height(p.getX(i),p.getZ(i)));
+  g.computeVertexNormals();
+  // Cull rectangular ocean and table faces before handing them to WebGL.
+  const mask=mapCanvas(512);trace(mask,boundary);mask.fill();mask.lineWidth=.23;mask.stroke();
+  const pixels=mask.getImageData(0,0,512,512).data;
+  const old=g.index.array,tri=[];
+  for(let i=0;i<old.length;i+=3){
+    const j=old[i],u=Math.floor((p.getX(j)/SIDE+.5)*511),v=Math.floor((p.getZ(j)/SIDE+.5)*511);
+    if(pixels[(v*512+u)*4+3])tri.push(old[i],old[i+1],old[i+2]);
+  }
+  g.setIndex(tri);return g;
+}
+function rim(scene) {
+  const pts=[],positions=[],indices=[];
+  for(let j=1;j<boundary.length;j++){
+    const a=boundary[j-1],b=boundary[j],steps=Math.ceil(Math.sqrt(distance(a,b))/.021);
+    for(let i=0;i<steps;i++){
+      const x=T.MathUtils.lerp(a[0],b[0],i/steps),z=T.MathUtils.lerp(a[1],b[1],i/steps);
+      const h=height(x,z);
+      pts.push(new T.Vector3(x,h+.005,z));positions.push(x,h,z,x,-.315,z);
+    }
+  }
+  for(let i=0;i<pts.length;i++){
+    const j=i*2,k=(i+1)%pts.length*2;indices.push(j,k,j+1,k,k+1,j+1);
+  }
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(indices);
+  scene.add(new T.Mesh(g,new T.ShaderMaterial({vertexShader:waterVertex,fragmentShader:sideFragment,side:T.DoubleSide})));
+  scene.add(new T.LineLoop(new T.BufferGeometry().setFromPoints(pts),new T.LineBasicMaterial({color:0xedb064})));
+  const outline=mapCanvas(1024);trace(outline,boundary);outline.shadowBlur=22;outline.shadowColor='black';
+  outline.shadowOffsetY=13;outline.fillStyle='#000';outline.fill();
+  const shadow=new T.Mesh(new T.PlaneGeometry(SIDE,SIDE).rotateX(-Math.PI/2),new T.MeshBasicMaterial({
+    map:canvasTexture(outline),transparent:true,opacity:.9,depthWrite:false
+  }));
+  shadow.material.map.flipY=true;shadow.position.y=-.316;shadow.renderOrder=-3;scene.add(shadow);
+}
+export function makeMap(scene) {
+  const atlas=atlasTexture(),districts=districtTexture(),rough=noiseMap();
+  const previous=mapCanvas(768),current=mapCanvas(768);
+  const ownership=new T.DataTexture(new Uint8Array(64*4),64,1);
+  const uniforms={
+    time:{value:0},atlas:{value:atlas},rough:{value:rough},districts:{value:districts},
+    oldVision:{value:canvasTexture(previous)},vision:{value:canvasTexture(current)},ownership:{value:ownership},
+    blend:{value:1},dust:{value:0},weather:{value:0},selected:{value:0},hovered:{value:0},
+    political:{value:0},accent:{value:new T.Vector3(1,.71,.24)},sun:{value:new T.Vector3(-.84,.59,-.46).normalize()}
+  };
+  const surface=elevationMesh();
+  const terrain=new T.Mesh(surface,new T.ShaderMaterial({uniforms:{...T.UniformsUtils.clone(T.UniformsLib.lights),...uniforms},lights:true,vertexShader:terrainVertex,fragmentShader:terrainFragment}));
+  terrain.receiveShadow=true;
+  scene.add(terrain);
+  const sea=new T.Mesh(new T.PlaneGeometry(8,8).rotateX(-Math.PI/2).translate(5.5,0,4),new T.ShaderMaterial({
+    uniforms,vertexShader:waterVertex,fragmentShader:waterFragment,transparent:true,depthWrite:false}));
+  sea.position.y=-.06;sea.renderOrder=-2;scene.add(sea);
+  const table=new T.Mesh(new T.PlaneGeometry(70,70).rotateX(-Math.PI/2),new T.ShaderMaterial({
+    uniforms,vertexShader:waterVertex,fragmentShader:tableFragment}));
+  table.position.y=-.32;scene.add(table);
+  rim(scene);
+  const fog=new T.Mesh(surface,new T.ShaderMaterial({uniforms,vertexShader:fogVertex,fragmentShader:fogFragment,
+    transparent:true,depthWrite:false}));
+  fog.renderOrder=3;scene.add(fog);
+  let seenKey='',lastState=null;
+  function refresh(s,ui){
+    const f=s.factions[s.player],key=f.seen.join(',');
+    const first=lastState!==s;
+    if(first||key!==seenKey){
+      if(!first)previous.putImageData(current.getImageData(0,0,768,768),0,0);
+      current.fillStyle='black';current.fillRect(-6,-6,12,12);
+      current.shadowBlur=26;current.shadowColor='#fff';current.fillStyle='#fff';
+      for(const id of f.seen){
+        trace(current,cells[id]);current.fill();
+        const [x,z]=centers[id];
+        current.beginPath();current.arc(x,z,.23,0,Math.PI*2);current.fill();
+      }
+      current.shadowBlur=0;
+      uniforms.vision.value.needsUpdate=uniforms.oldVision.value.needsUpdate=true;
+      uniforms.blend.value=first?1:0;seenKey=key;lastState=s;
+    }
+    uniforms.dust.value=(s.seed%193)*.31;
+    uniforms.weather.value=+(s.weather.type==='Rad-storm');
+    uniforms.selected.value=indexOf(ui.region);uniforms.political.value=+ui.political;
+    uniforms.accent.value.set(...(ui.theme==='green'?[.12,1,.28]:ui.theme==='contrast'?[1,.94,.44]:[1,.71,.24]));
+    const data=ownership.image.data;data.fill(0);
+    for(const id of f.seen){
+      const t=townAt(s,id);if(!t)continue;
+      const color=parseInt((ORIGINS[t.owner]?.color||'#b9d6c2').slice(1),16),off=indexOf(id)*4;
+      data[off]=color>>16;data[off+1]=(color>>8)&255;data[off+2]=color&255;data[off+3]=255;
+    }
+    ownership.needsUpdate=true;
+  }
+  return {terrain,uniforms,refresh,update(dt){uniforms.time.value+=dt;uniforms.blend.value=Math.min(1,uniforms.blend.value+dt*1.27)}};
+}

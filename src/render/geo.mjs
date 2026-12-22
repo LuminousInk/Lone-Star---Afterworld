@@ -11,11 +11,11 @@ export function elevation(x,z){
   const i=Math.floor(a)+512*Math.floor(b), u=a%1,v=b%1;
   return (dem[i]*(1-u)+dem[i+1]*u)*(1-v)+(dem[i+512]*(1-u)+dem[i+513]*u)*v;
 }
-export function height(x,z) { return .06+elevation(x,z)*.004; }
+export function height(x,z) { return .06+elevation(x,z)*.005; }
 export function mapCanvas(size=1024){
   const c=document.createElement('canvas');
   c.width=c.height=size;
-  const ctx=c.getContext('2d');
+  const ctx=c.getContext('2d',{willReadFrequently:true});
   ctx.setTransform(size/SIDE,0,0,size/SIDE,size/2,size/2);
   return ctx;
 }
