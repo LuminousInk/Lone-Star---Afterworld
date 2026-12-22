@@ -4,24 +4,28 @@ Use Node 24 and run one sweep at a time. The annual simulation uses all 10 game 
 
 | Campaigns | Seeds | Starts | Days observed | Mean per year | Slowest | Largest winner share |
 | ---: | --- | --- | ---: | ---: | ---: | ---: |
-| 50 | 2077–2126 | Five main, 10 each | 18,250 | 55.37 ms | 109.98 ms | 32% |
-| 25 | 2077–2101 | Five main, 5 each | 9,125 | 62.36 ms | 114.76 ms | 32% |
-| 78 | 6100–6177 | All 39, twice each | 28,470 | 68.64 ms | 178.62 ms | 29.49% |
-| 250 | 85000–85249 | Five main, 50 each | 91,250 | 49.27 ms | 202.89 ms | 34.4% |
+| 50 | 2077–2126 | Five main, 10 each | 18,250 | 108.658 ms | 241.288 ms | 36% |
+| 25 | 2077–2101 | Five main, 5 each | 9,125 | 113.644 ms | 177.461 ms | 32% |
+| 78 | 6100–6177 | All 39, twice each | 28,470 | 117.183 ms | 264.835 ms | 23.08% |
+| 250 | 85000–85249 | Five main, 50 each | 91,250 | 86.906 ms | 203.978 ms | 29.2% |
 
-The 25-seed gate repeats the first half of the 50-seed test. The 250-campaign check uses a separate set reserved until tuning was complete.
+The 25-seed gate repeats the first half of the 50-seed test. The 250-campaign check repeats a different set from the original release. Its seeds do not overlap the main sweep.
 
 ## Main sweep
 
 | Government | Wins out of 50 | Share | Wins when player-controlled out of 10 |
 | --- | ---: | ---: | ---: |
-| Texan Brotherhood | 13 | 26% | 5 |
-| Lone Star | 9 | 18% | 7 |
-| Alamo Chapter | 5 | 10% | 5 |
-| Unity of Austin | 16 | 32% | 8 |
-| Shale’s Army | 7 | 14% | 4 |
+| Texan Brotherhood | 6 | 12% | 6 |
+| Lone Star | 18 | 36% | 9 |
+| Alamo Chapter | 8 | 16% | 7 |
+| Unity of Austin | 11 | 22% | 7 |
+| Shale’s Army | 7 | 14% | 6 |
 
-There were 34 trade-node victories, 8 victories at the opposing seat and 8 government collapses. The other-seat wins split evenly between taking Dallas and taking Fort Stockton. The ultimatum occurred in all 50 campaigns. By the first verdict, the active player earned at least 12 Customs, unlocked at least 6 Ideas, finished at least 5 research projects and saw at least 6 crises. Four of the 78 extended-roster games reached the final leadership count on day 365.
+There were 35 trade-node victories, 13 victories at the opposing seat, one collapse and one year-end verdict. Three of the opposing-seat wins went to Shale. The Dominion mobilized in all 50 campaigns. By the first verdict, the automated player had earned at least 16 Customs, unlocked at least seven Ideas, completed at least six research projects and faced at least four crises.
+
+The [second pass](../p7/annual.json) matched all 50 first-verdict hashes and all 50 end-of-year hashes. A 365-day observation averaged 100.964 ms in the second process and took at most 211.853 ms. These timings measure the headless simulation. Rendering and browser interaction cost additional time.
+
+These 50 seeds give each origin only ten turns as the automated player. Lone Star performed best here and in the 250-seed set. The evidence supports the requested ceiling on any one faction’s share. Results vary with the starting council, seed and strategy.
 
 ## How to read the results
 

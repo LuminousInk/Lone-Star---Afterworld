@@ -16,7 +16,7 @@ export function log(s,id,text,kind='report',regionId=null){
 }
 export function createBand(s,id,origin,loc,[name,norm1,norm2,pop,trait,kit,leader]){
   const b={id,name,factionId:origin,regionId:loc,pop,prominentLeader:{name:leader||ORIGINS[origin].leader,trait,portraitGlyph:ORIGINS[origin].glyph},
-    coreNorms:[norm1,norm2],customs:[],traumas:[],pride:0,health:U(93),motivation:U(70),
+    coreNorms:[norm1,norm2],customs:[],traumas:[],pride:0,health:U(85),motivation:U(70),
     isDominated:false,needs:Object.fromEntries(NEEDS.map(k=>[k,U(76)])),gear:gear(kit),order:idle(),
     pack:{rations:U(13),water:U(15)},recent:{explore:0,battle:0,trade:0,salvage:0,recover:0,guard:0},
     offers:[],privilege:0,loyalty:0,resentment:0,hunger:0,inCombat:0,rest:0,since:0,missing:0};

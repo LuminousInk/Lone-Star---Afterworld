@@ -20,6 +20,11 @@ test('the Texas scenario, regional registry and breakaways are playable from uni
   for(const id of FACTIONS){
     const o=ORIGINS[id],s=newGame(14,id);
     assert.ok(o.leader&&o.capital&&o.page&&o.rev&&REGIONS[o.home]);
+    for(const b of bandsOf(s)){
+      assert.equal(b.health,850,id+' health');assert.equal(b.motivation,700,id+' motivation');
+      assert.equal(b.pride,0,id+' pride');assert.equal(new Set(b.coreNorms).size,2,id+' norms');
+      assert.ok(b.prominentLeader.name&&b.prominentLeader.trait,id+' leader');
+    }
     assert.equal(townsOf(s).length,1);assert.equal(bandsOf(s).length,2);assert.equal(capital(s).regionId,o.home);
     assert.equal(new Set(s.towns.map(t=>t.regionId)).size,s.towns.length);
     assert.deepEqual(s.factions[id].seen,[o.home]);assert.equal(s.factions[id].stats.ideas,0);
