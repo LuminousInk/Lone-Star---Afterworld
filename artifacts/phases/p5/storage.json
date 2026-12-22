@@ -1,0 +1,62 @@
+{
+  "browser": "141.0.7390.54",
+  "blocked": true,
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "screens": [
+    {
+      "name": "storage denied",
+      "modal": "save",
+      "theme": "amber",
+      "controls": 45,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "save code",
+      "modal": "code",
+      "theme": "amber",
+      "controls": 42,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "empty slots on reload",
+      "modal": "load",
+      "theme": "amber",
+      "controls": 18,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "restored from JSON",
+      "modal": "",
+      "theme": "amber",
+      "controls": 38,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "hashes": {
+    "original": "1a1e716c0c1ba5bd",
+    "exported": "1a1e716c0c1ba5bd",
+    "memory": "1a1e716c0c1ba5bd",
+    "text": "1a1e716c0c1ba5bd",
+    "json": "1a1e716c0c1ba5bd"
+  },
+  "sessionAutosave": "e56ad63f4c25bb46",
+  "rejectedDamagedSave": true
+}
