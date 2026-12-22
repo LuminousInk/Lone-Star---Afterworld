@@ -1,0 +1,165 @@
+import {ORIGINS} from './canon_texas.mjs';
+import {U,clamp,law,makeSlot} from './constants.mjs';
+import {bandsOf,capital,log,remember,declareWar} from './world.mjs';
+import {roll} from './rng.mjs';
+import {pride} from './bands.mjs';
+import {trigger} from './ideas.mjs';
+
+const option=(label,detail,effects,bandTrustDeltas={},spawnBandOrWar=null)=>({label,detail,effects,bandTrustDeltas,spawnBandOrWar});
+const event=(id,title,canonContext,triggerCondition,...choices)=>({id,title,canonContext,triggerCondition,choices});
+export const EVENTS={
+  orthodoxy:event('orthodoxy','The price of purity',
+    'Kathrine Törni demands that the Brotherhood seal its stores against outsiders. Rusk’s scribes say one open workshop could equip half the road to Abilene.',
+    'Brotherhood leadership dispute',
+    option('Seal the armory','Gain 3 suits. Scribes lose 12 trust. Törni gains influence.',{powerArmor:3,alamo:20,follow:'inspection'},{'Brotherhood Orthodoxy':18,'Relic Preservers':-12}),
+    option('Back Rusk’s compact','Spend 12 scrap. Civic bands gain 18 trust. The purists will return.',{scrap:-12,tex_bos:20,follow:'petition'},{'Civic Builders':18,'Brotherhood Orthodoxy':-14})),
+  inspection:event('inspection','The sealed stores',
+    'The Alamo Chapter asks for the serials from every recovered suit. Complying will delay the next patrol. Refusal will strain the chapter’s loyalty.',
+    'The armory was sealed',
+    option('Share the records','Gain 20 reputation with the Alamo and 6 trust.',{alamo:20,loyalty:6}),
+    option('Keep local control','Receive 16 ammo. Orthodox bands lose 15 trust.',{ammo:16},{'Brotherhood Orthodoxy':-15})),
+  petition:event('petition','A vote on the compact',
+    'Scribes and sentries have put their names to Rusk’s plan. They want an elected mayor at the head of the council. Törni has asked for a veto.',
+    'Rusk’s compact was endorsed',
+    option('Call an election','Adopt Elected Mayors. Gain 12 caps and 15 standing.',{council:1,caps:12,standing:15}),
+    option('Honor the veto','Traditionalists gain 15 trust. Civic bands lose 10.',{alamo:20},{'Brotherhood Orthodoxy':15,'Civic Builders':-10})),
+  crusher:event('crusher','Crusher’s ultimatum',
+    'In Austin, Lieutenant Crusher has put the Nightkin on alert. He wants Mayor Keats to open the city to Shale. The next order may split the Unity.',
+    'Discontent among super mutants',
+    option('Stand with Mayor Keats','Spend 10 ammo. Civic bands gain 18 trust. Shale becomes hostile.',{ammo:-10,austin:25,follow:'assembly'},{'Civic Builders':18,'Attis Remnants':-15},'shale'),
+    option('Give Crusher a hearing','Receive 10 fuel. Attis veterans gain trust. Keats loses standing.',{fuel:10,shale:25,standing:-10},{'Attis Remnants':22,'Civic Builders':-14})),
+  assembly:event('assembly','The Austin assembly',
+    'Keats asks whether the vote that checked Crusher also protects ghouls and mutants on your side of the river.',
+    'Keats kept the council',
+    option('Write it into law','Adopt Full Citizens. Add 8 trust and 20 Austin reputation.',{status:0,loyalty:8,austin:20}),
+    option('Leave it to the bands','Keep current laws. Gain 20 scrap. Lose 10 trust.',{scrap:20,loyalty:-10})),
+  ambush:event('ambush','Blood on I-20',
+    'A broken transmission from Lone Star places the Hand Gang at Sweetwater. Cho Bang can pay their toll, but the next caravan will face the same guns.',
+    'A trade road is under threat',
+    option('Send an armed escort','Spend 8 ammo. Clear Sweetwater and gain 20 Pride per band.',{ammo:-8,clear:'sweetwater',pride:20,lon_star:25},{'Lawkeepers':10,'Civic Defenders':10}),
+    option('Buy safe passage','Spend 16 caps. Gain 16 water. The Hand Gang may ask again.',{caps:-16,water:16,follow:'toll'},{'Frontier Mercantile':15,'Lawkeepers':-10})),
+  toll:event('toll','A second toll',
+    'The Hand Gang took the caps and put another barricade on I-20. Lone Star’s lawmen want the road back.',
+    'The convoy paid for passage',
+    option('Break the barricade','Spend 10 ammo. Clear Sweetwater. Gain 15 Pride.',{ammo:-10,clear:'sweetwater',pride:15}),
+    option('Turn back','Lose 12 standing. Save the supplies.',{standing:-12})),
+  vault:event('vault','A sealed FEV cache',
+    'Behind the blast door at DFW Vault-Tec Regional HQ, the band has found a sealed cache marked FEV. The council has one chance to decide its fate.',
+    'Vault scavenged',
+    option('Destroy the cache','Gain 12 trust and 18 standing. Nothing goes to the vats.',{loyalty:12,standing:18},{'Relic Preservers':-14}),
+    option('Claim it for the arsenal','Gain 32 ammo and 4 suits. Lose 18 trust. Expect fallout.',{ammo:32,powerArmor:4,loyalty:-18,follow:'quarantine'},{'Raider Brutality':28})),
+  quarantine:event('quarantine','A locked infirmary',
+    'The band that opened the vault wants its wounded moved away from the recovered stores. The medics need supplies.',
+    'The cache was retained',
+    option('Release the Med-Stims','Spend 5 Med-Stims. Each band heals 18 health.',{medStims:-5,health:18}),
+    option('Keep the quarantine','Bands lose 10 health and remember the exposure.',{health:-10,memory:'Rad-Scarred'})),
+  calix:event('calix','CALIX requests access',
+    'At Fort Stockton, the Shop-Tec terminal CALIX offers Shale a list of routes into Austin. The Vats Overseers would rather have its help with dwindling reserves.',
+    'Shale’s opening council',
+    option('Open the eastern road','Gain 24 fuel. Austin becomes hostile.',{fuel:24,pride:14},{'Raider Brutality':14},'austin'),
+    option('Restore the reserves','Gain 45 water and 20 rations. The veterans lose 10 trust.',{water:45,rations:20},{'Attis Supremacy':-10})),
+  dissent:event('dissent','An empty council seat',
+    'A band refuses its orders. Its survivors point to the council seat and ask what a promise of equal standing is worth without a vote.',
+    'A band is losing trust',
+    option('Seat the dissenters','Transfer the council seat to the least loyal. End their coercion.',{seat:true,loyalty:12}),
+    option('Enforce martial discipline','Dominate the least loyal band. Receive 12 ammo and risk mutiny.',{dominate:true,ammo:12})),
+  drought:event('drought','The last full cistern',
+    'The pump is drawing grit. A convoy is waiting at the gates with enough water to keep the camps working, at a price.',
+    'Drought',
+    option('Buy the water','Spend 18 caps. Gain 60 water.',{caps:-18,water:60}),
+    option('Share the reserve','Gain 12 trust and 15 Pride. Lose 8 water.',{water:-8,loyalty:12,pride:15})),
+  storm:event('storm','Under a copper sky',
+    'A rad-storm has cut the road. A salvage crew is still outside the walls. The watch can lead them home or close the gates.',
+    'Rad-storm',
+    option('Send out the watch','Spend 4 Med-Stims. Gain 22 scrap and 18 Pride.',{medStims:-4,scrap:22,pride:18}),
+    option('Seal the gates','Gain 8 water. Lose 8 trust.',{water:8,loyalty:-8})),
+  dominion:event('dominion','The price of submission',
+    'Shale’s Army is moving east. From the Shop-Tec terminal at Fort Stockton, CALIX broadcasts a demand to every trade node. Submit to Shale and pay tribute, or prepare for war.',
+    'Dominion mobilization',
+    option('Refuse Shale','Declare war. Gain 18 Pride. Take Fort Stockton to break the Dominion.',{resist:true,pride:18},{},'shale'),
+    option('Accept the tribute','Owe 20 caps every 30 days. Gain a reprieve. Lose 12 trust.',{submit:true,loyalty:-12})),
+  coalition:event('coalition','Rusk’s last offer',
+    'The Texan Brotherhood has rallied a coalition around Dallas. Edward J. Rusk demands that Shale yield the roads. CALIX is waiting for an answer.',
+    'The Brotherhood mobilizes',
+    option('March on Dallas','Declare war. Gain 18 Pride. Capture Dallas to scatter the coalition.',{resist:true,pride:18},{},'tex_bos'),
+    option('Pay the indemnity','Send 20 caps every 30 days. Lose 12 trust.',{submit:true,loyalty:-12}))
+};
+export function crisisReason(s,choice){
+  if(!choice)return 'Select a listed response.';
+  const t=capital(s);if(!t)return 'The capital is lost.';
+  for(const [k,v] of Object.entries(choice.effects)){
+    if(v<0&&Object.hasOwn(t.stock,k)&&t.stock[k]<(k==='scrap'||k==='water'||k==='rations'||k==='caps'?U(-v):-v))return 'Needs '+(-v)+' '+k+' in the capital.';
+  }
+  return '';
+}
+function launch(s,id){
+  const e=EVENTS[id];if(!e||s.crisis||s.history.some(x=>x.id===id))return false;
+  s.crisis=structuredClone(e);
+  if(e.choices.every(c=>crisisReason(s,c))){
+    s.crisis.choices.push(option('Endure the shortage','The stores cannot cover either plan. Lose 10 health and 15 trust.',{health:-10,loyalty:-15}));
+  }
+  s.factions[s.player].stats.crises++;
+  log(s,s.player,e.title+'.','crisis');return true;
+}
+export function resolveCrisis(s,index){
+  const e=s.crisis,c=e.choices[index],x=c.effects,f=s.factions[s.player],t=capital(s);
+  const bands=bandsOf(s).sort((a,b)=>a.needs.trust-b.needs.trust);
+  for(const [k,v] of Object.entries(x)){
+    if(Object.hasOwn(t.stock,k))t.stock[k]+=(['caps','rations','water','scrap'].includes(k)?U(v):v);
+    if(ORIGINS[k])f.relations[k]=(f.relations[k]||0)+v;
+  }
+  if(x.council!=null)f.laws[1]=makeSlot(1,x.council);
+  if(x.status!=null)f.laws[2]=makeSlot(2,x.status);
+  if(x.clear){s.regions[x.clear].cleared=true;s.regions[x.clear].threat=0}
+  if(x.follow)s.effects.push({due:s.day+14+roll(s,'events',7),type:x.follow});
+  if(x.submit){s.dominion.tribute=true;s.dominion.next=s.day+30}
+  if(x.resist){s.dominion.tribute=false;s.dominion.next=s.day+12}
+  if(x.seat){f.council=bands[0].id;bands[0].isDominated=false;bands[0].resentment=0}
+  if(x.dominate)bands[0].isDominated=true;
+  if(c.spawnBandOrWar&&c.spawnBandOrWar!==s.player)declareWar(s,s.player,c.spawnBandOrWar);
+  for(const b of bands){
+    const change=U((x.loyalty||0)+b.coreNorms.reduce((n,k)=>n+(c.bandTrustDeltas[k]||0),0));
+    b.loyalty=clamp(b.loyalty+change,-450,450);b.needs.trust=clamp(b.needs.trust+change);
+    b.health=clamp(b.health+U(x.health||0));b.privilege=clamp(b.privilege+U(x.standing||0),-300,400);
+    if(x.pride)pride(s,b,x.pride,'guard');
+    if(x.memory)remember(b,x.memory);
+  }
+  log(s,s.player,e.title+' · '+c.label+'.','crisis');
+  s.history.push({id:e.id,day:s.day,choice:index,label:c.label});s.crisis=null;
+}
+export function climate(s){
+  const w=s.weather;
+  if(w.left>0&&--w.left===0){
+    for(const f of Object.values(s.factions))if(f.alive)trigger(s,f.id,'weather',w.type);
+    log(s,s.player,w.type+' passed. Normal conditions restored.','weather');
+    w.type='Clear';w.next=s.day+27+roll(s,'events',22);
+  }
+  if(s.day===w.next){
+    w.type=roll(s,'events',2)?'Drought':'Rad-storm';w.left=7+roll(s,'events',6);
+    log(s,s.player,w.type+' forecast for '+w.left+' days.','weather');
+  }
+}
+export function events(s){
+  const d=s.dominion,player=s.player,f=s.factions[player];
+  if(!d.active&&s.day>=d.day){
+    d.active=true;d.next=s.day+12;
+    if(s.factions[d.id].alive){
+      const t=capital(s,d.id);t.stock.ammo+=50;t.stock.fuel+=32;t.guard+=55;
+      return launch(s,player==='shale'?'coalition':'dominion');
+    }
+  }
+  if(d.active&&d.tribute&&s.day>=d.next){
+    const t=capital(s);d.next=s.day+30;
+    if(t.stock.caps>=U(20)){t.stock.caps-=U(20);log(s,player,'Tribute paid · 20 caps.','trade')}
+    else {d.tribute=false;d.next=s.day+6;declareWar(s,player,d.id);log(s,player,'Tribute default. The Dominion is marching.','danger')}
+  }
+  if(s.day>=6&&launch(s,({tex_bos:'orthodoxy',lon_star:'ambush',alamo:'orthodoxy',austin:'crusher',shale:'calix'})[player]))return;
+  while(s.effects.some(x=>x.due<=s.day)){
+    const item=s.effects.splice(s.effects.findIndex(e=>e.due<=s.day),1)[0];
+    if(launch(s,item.type))return;
+  }
+  if(bandsOf(s).some(b=>b.needs.trust<300||b.motivation<420)&&launch(s,'dissent'))return;
+  if(s.weather.type!=='Clear'&&launch(s,s.weather.type==='Drought'?'drought':'storm'))return;
+  if(f.seen.includes('austin')&&player!=='shale'&&launch(s,'crusher'))return;
+  if(f.seen.includes('sweetwater')||s.day>=47&&f.seen.includes('abilene'))launch(s,'ambush');
+}

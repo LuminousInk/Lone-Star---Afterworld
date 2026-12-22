@@ -1,0 +1,79 @@
+import {ORIGINS,FACTIONS} from './canon_texas.mjs';
+import {} from './constants.mjs';
+import {bandsOf,townsOf,townAt,capital,unity,leaders,log,resettle,severCharters} from './world.mjs';
+import {sustain} from './bands.mjs';
+import {advanceOrder} from './orders.mjs';
+import {produce} from './economy.mjs';
+import {think} from './ideas.mjs';
+import {events,climate} from './crises.mjs';
+import {aiTurn} from './ai.mjs';
+
+export const PHASES=['climate','rival orders','production','travel','sustenance','research','collapse','events','union','verdict'];
+function collapse(s){
+  s.bands=s.bands.filter(b=>b.pop>=10);
+  for(const f of Object.values(s.factions))if(f.alive){
+    resettle(s,f.id);
+    const bands=bandsOf(s,f.id);
+    if(!f.capital||!bands.length){
+      f.alive=false;
+      for(const t of townsOf(s,f.id)){
+        severCharters(s,t.regionId);
+        t.owner='independent';t.queue=null;t.guard=35;
+      }
+      f.capital=null;
+      s.bands=s.bands.filter(b=>b.factionId!==f.id);
+      log(s,'all',ORIGINS[f.id].name+' has collapsed.','danger');
+    }else if(!bands.some(b=>b.id===f.council))f.council=bands[0].id;
+  }
+}
+function checkUnion(s){
+  for(const f of Object.values(s.factions))if(f.alive){
+    const u=unity(s,f.id);
+    const eligible=u.nodes.length>=3&&u.trust>=650&&u.motivation>=700&&!(f.id===s.player&&s.dominion.tribute);
+    if(eligible&&!f.unionDays)log(s,f.id,'Three nodes united. Hold for 30 consecutive days.','custom');
+    if(!eligible&&f.unionDays)log(s,f.id,'Charter broken. Restore three nodes, 65 trust and 70 motivation.','danger');
+    f.unionDays=eligible?f.unionDays+1:0;
+  }
+}
+function verdict(s){
+  const player=s.factions[s.player],d=s.dominion,rank=leaders(s);
+  const outcome=(winner,cause)=>({winner,cause,day:s.day,victory:winner===s.player,ranking:rank});
+  if(!player.alive)return outcome(rank[0]?.id||null,player.stats.mutinies?'mutiny':'collapse');
+  if(d.active&&townAt(s,ORIGINS[d.id].home)?.owner===s.player)return outcome(s.player,'dominion');
+  const united=rank.find(r=>s.factions[r.id].unionDays>=30);
+  if(united)return outcome(united.id,'republic');
+  if(s.day===365)return outcome(rank[0]?.id||null,'year');
+  return null;
+}
+export function tick(s){
+  if(s.crisis||s.result)return false;
+  // 1. Weather and transient map markers
+  climate(s);
+  for(const r of Object.values(s.regions))if(r.raid)r.raid--;
+  // 2. The four rivals use the same command API as the player.
+  for(const id of FACTIONS)if(id!==s.player)aiTurn(s,id);
+  // 3. Production, repairs and finite workshop queues
+  for(const t of s.towns)produce(s,t);
+  // 4. Orders in deterministic band creation order, including interception and combat
+  for(const b of s.bands)if(b.pop)advanceOrder(s,b);
+  // 5. Needs, equipment consumption, Pride and mutinies
+  for(const b of s.bands)if(b.pop)sustain(s,b);
+  // 6. Research
+  for(const f of Object.values(s.factions))if(f.alive)think(s,f);
+  // 7. Remove lost governments and settle seats
+  collapse(s);
+  // 8. Crises only interrupt at day boundaries
+  if(s.factions[s.player].alive)events(s);
+  // 9. Consecutive society mandate
+  checkUnion(s);
+  // 10. Terminal verdict or next dawn
+  s.result=verdict(s);
+  if(s.result)s.crisis=null;
+  else s.day++;
+  return true;
+}
+export function advance(s,days=1){
+  let elapsed=0;
+  while(elapsed<days&&tick(s))elapsed++;
+  return elapsed;
+}

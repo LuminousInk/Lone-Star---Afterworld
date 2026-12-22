@@ -1,0 +1,124 @@
+// No direct state edits here. Rivals and the optional headless player use the
+// public command validator. Target choice uses each actor's own surveyed map.
+import {REGIONS,ORIGINS,NODES,HOSTILES} from './canon_texas.mjs';
+import {U,knows,div} from './constants.mjs';
+import {roll,choose} from './rng.mjs';
+import {free,explored,townAt,townsOf,bandsOf,capital,log,pathTo} from './world.mjs';
+import {issue,explain} from './commands.mjs';
+import {defenses,power} from './combat.mjs';
+
+function govern(s,f,bands,home,act){
+  for(const b of bands){
+    if(b.offers.length)act('Custom',{bandId:b.id,custom:b.offers[0]});
+    if(b.isDominated&&b.resentment>410)act('Coerce',{bandId:b.id});
+    if(b.motivation<550&&home.stock.caps>U(40)&&s.day%7===0)act('Gift',{bandId:b.id});
+  }
+  if(!f.research&&home.stock.scrap>U(17)){
+    for(const id of ['convoys','irrigation','rationing','tooling','armor','doctrine','clinics','heavy']){
+      if(f.ideas.some(i=>i.id===id&&i.unlocked&&!i.researched)&&act('Research',{idea:id}))break;
+    }
+  }
+  for(const t of townsOf(s,f.id)){
+    if(t.queue)continue;
+    const start=item=>act('Build',{regionId:t.regionId,item});
+    const make=item=>act('Manufacture',{regionId:t.regionId,item});
+    if(!t.buildings.includes('cistern')&&(t.stock.water<U(85)||f.id==='shale')&&start('cistern'))continue;
+    if(!t.buildings.includes('farm')&&start('farm'))continue;
+    if(!t.buildings.includes('workshop')&&start('workshop'))continue;
+    if(t.stock.ammo<10&&make('ammo'))continue;
+    if(t.stock.fuel<8&&make('fuel'))continue;
+    if(!t.buildings.includes('walls')&&s.day>52&&start('walls'))continue;
+    if(t.stock.scrap>U(38)){
+      if(t.stock.medStims<5&&make('medStims'))continue;
+      if(t.stock.powerArmor<12&&make('powerArmor'))continue;
+      if(t.stock.laserRifles<22&&make('laserRifles'))continue;
+      if(t.stock.scrapRifles<25)make('scrapRifles');
+    }
+  }
+}
+function replenish(s,b,act){
+  const t=townAt(s,b.regionId);
+  if(t?.owner!==b.factionId)return;
+  if(b.pack.water<110||b.pack.rations<90)act('Supply',{bandId:b.id});
+  for(const [item,n] of Object.entries({ammo:24,fuel:14,powerArmor:14,laserRifles:18,scrapRifles:15,medStims:5})){
+    const amount=Math.min(n-b.gear[item],t.stock[item]);
+    if(amount>0)act('Equip',{bandId:b.id,item,amount});
+  }
+}
+function expedition(s,b,f,act,home,auto){
+  const h=home.regionId,r=b.regionId,here=s.regions[r],loc=REGIONS[r],t=townAt(s,r);
+  const diplomatic=auto?((s.seed%3===0)?195:55):s.dominion.day+30+(f.id==='shale'?45:0);
+  const willing=s.day>=diplomatic;
+  const go=(type,targetRegionId,other={})=>act(type,{bandId:b.id,targetRegionId,...other});
+  const field=r!==h,scarce=b.pack.water<35||b.pack.rations<30;
+  if(here.wanderer&&home.stock.caps>=U(65))act('Enlist',{bandId:b.id});
+  if(s.dominion.active&&f.id===s.dominion.id&&!s.dominion.tribute&&s.day>=s.dominion.next&&b.health>600){
+    const target=s.factions[s.player].capital;
+    if(target&&go('Attack',target))return true;
+  }
+  if(willing&&t&&t.owner!==f.id&&loc.node&&go('Charter',r))return;
+  if(field&&(b.health<530||scarce)&&go('Move',h))return;
+  if(field&&loc.ruin&&here.salvage&&b.since>0&&here.salvage>=2&&go('Scavenge',r))return;
+  if(field&&HOSTILES.includes(r)&&!here.cleared&&power(s,b)>160&&go('Attack',r))return;
+  const known=f.seen.filter(k=>NODES[k]&&townAt(s,k)?.owner!==f.id&&!f.charters[k]);
+  if(!field&&b.health<800)return;
+  if(!field&&s.day>=14&&known.length){
+    const peace=known.find(k=>!f.wars.includes(townAt(s,k).owner)&&(f.relations[townAt(s,k).owner]||0)<25);
+    if(peace&&home.stock.caps>U(40)&&go('Convoy',peace,{item:'caps',amount:24,purchase:'laserRifles'}))return;
+    const ready=known.find(k=>(f.relations[townAt(s,k).owner]||0)>=25&&!f.wars.includes(townAt(s,k).owner));
+    if(willing&&ready&&knows(f,'convoys')&&home.stock.caps>U(60)&&go('Move',ready))return;
+  }
+  if(s.day>(auto?65:s.dominion.day+15)&&b.health>730&&b.gear.ammo>=4&&known.length&&roll(s,'ai',100)<(auto?40:13)){
+    const weak=known.filter(k=>{
+      const rival=townAt(s,k).owner;
+      if(!auto&&rival===s.player&&!f.wars.includes(rival)&&s.day<170)return false;
+      if(!auto&&rival===s.dominion.id&&!s.dominion.active)return false;
+      return power(s,b,false,rival)>div(defenses(s,k,f.id).value*108,100);
+    });
+    if(weak.length&&go('Attack',choose(s,'ai',weak)))return;
+  }
+  if(field&&t&&t.owner!==f.id&&go('Move',h))return;
+  if(field&&loc.river&&!t&&s.day>58&&s.day%4===0&&townsOf(s,f.id).length===1&&go('Move',h))return;
+  if(!field&&s.day>60&&home.stock.scrap>=U(42)&&townsOf(s,f.id).length===1){
+    const river=f.seen.find(k=>REGIONS[k].river&&!townAt(s,k)&&pathTo(h,k,f).length<=2);
+    if(river&&go('Migrate',river))return;
+  }
+  if(field&&here.salvage&&scarce===false&&roll(s,'ai',100)<25&&go('Scavenge',r))return;
+  const adjacent=loc.links.filter(k=>!explored(f,k));
+  if(adjacent.length&&(!field||pathTo(h,r,f).length<=2)){
+    const target=choose(s,'ai',adjacent);if(go('Move',target))return;
+  }
+  if(field){go('Move',h);return}
+  const fringe=[...new Set(f.seen.flatMap(k=>REGIONS[k].links).filter(k=>!explored(f,k)))];
+  if(fringe.length&&go('Move',choose(s,'ai',fringe)))return;
+  if(here.salvage)go('Scavenge',r);
+}
+export function aiTurn(s,id,auto=false){
+  const f=s.factions[id],home=capital(s,id);
+  if(!f.alive||!home)return;
+  const act=(type,params={})=>issue(s,{type,...params},id).ok;
+  const bands=bandsOf(s,id);if(!bands.length)return;
+  govern(s,f,bands,home,act);
+  const d=s.dominion;
+  for(const [i,b] of bands.entries()){
+    if(!free(b))continue;
+    replenish(s,b,act);
+    if(i===1&&bands.length>=2){
+      if(b.regionId!==f.capital)act('Move',{bandId:b.id,targetRegionId:f.capital});
+      else if(s.regions[b.regionId].salvage&&s.day<25)act('Scavenge',{bandId:b.id});
+      continue;
+    }
+    if(expedition(s,b,f,act,home,auto)){
+      d.attacks++;d.next=s.day+25+roll(s,'ai',21);
+      log(s,s.player,ORIGINS[id].name+' is marching on '+REGIONS[s.factions[s.player].capital].name+'.','danger',s.factions[s.player].capital);
+    }
+  }
+}
+export function playBot(s){
+  if(s.crisis){
+    const legal=s.crisis.choices.map((_,choice)=>({type:'CrisisChoice',choice})).filter(c=>!explain(s,c));
+    if(!legal.length)throw Error('No legal response to '+s.crisis.id);
+    issue(s,choose(s,'ai',legal));
+  }
+  aiTurn(s,s.player,true);
+}

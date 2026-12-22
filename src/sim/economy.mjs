@@ -1,0 +1,148 @@
+import {REGIONS,MILITARY,HOSTILES,MINORS,sites} from './canon_texas.mjs';
+import {U,RES,STOCK,GEAR,div,percentage,knows,law,level,inventory,clamp} from './constants.mjs';
+import {townAt,assetsAt,capital,log,bandsOf,remember,addTown} from './world.mjs';
+import {pride,demand} from './bands.mjs';
+import {trigger} from './ideas.mjs';
+import {roll} from './rng.mjs';
+
+export const quantity=(k,n)=>RES.includes(k)?U(n):n;
+export function goodsMove(from,to,k,amount) {
+  const units=Math.max(0,Math.min(from[k],amount));
+  from[k]-=units;to[k]+=units;
+  return units;
+}
+export function deposit(from,to){
+  for(const k of STOCK)goodsMove(from,to,k,from[k]);
+}
+export function production(s,t){
+  const f=s.factions[t.owner],r=s.regions[t.regionId],river=REGIONS[t.regionId].river;
+  if(!f)return {rations:0,water:0,scrap:0,caps:0};
+  const count=bandsOf(s,t.owner).filter(b=>b.regionId===t.regionId&&!b.order.route).length;
+  const irrigation=river&&knows(f,'irrigation'),home=f.capital===t.regionId;
+  const built=k=>t.buildings.includes(k);
+  const baseWater=percentage(27,r.water);
+  const result={
+    rations:percentage(20,r.richness)+count*3+(built('farm')?30:0)+(irrigation?20:0),
+    water:(s.weather.type==='Drought'?div(baseWater,4):baseWater)+(built('cistern')?40:0)+(irrigation?30:0),
+    scrap:7+(count?4:0)+(built('workshop')?18:0)+(knows(f,'tooling')?10:0)+(home&&law(f,'segregate')?10:0),
+    caps:(REGIONS[t.regionId].node?12:5)+(home&&law(f,'mayors')?10:0)
+  };
+  if(t.damage)for(const k in result)result[k]=div(result[k],2);
+  return result;
+}
+export function forecast(s,t){
+  const gain=production(s,t),use={rations:0,water:0,caps:0,scrap:0};
+  for(const b of bandsOf(s,t.owner))if(b.regionId===t.regionId&&!b.order.route){
+    const d=demand(s.factions[t.owner],b);
+    use.rations+=d.rations;use.water+=d.water;
+  }
+  return {gain,use};
+}
+export function produce(s,t){
+  if(!s.factions[t.owner])return;
+  const gain=production(s,t);
+  for(const k of RES)t.stock[k]+=gain[k];
+  if(t.damage)t.damage--;
+  if(t.guard<65&&s.day%3===0)t.guard++;
+  if(t.queue&&--t.queue.daysLeft<=0){
+    const {item}=t.queue;
+    if(GEAR[item])t.stock[item]+=GEAR[item].amount;
+    else t.buildings.push(item);
+    log(s,t.owner,sites(t.regionId)+' completed '+(GEAR[item]?.name||item)+'.','industry',t.regionId);
+    t.queue=null;
+  }
+}
+export function scavenge(s,b){
+  const id=b.factionId,f=s.factions[id],loc=b.regionId;
+  const area=s.regions[loc],r=REGIONS[loc];
+  if(area.salvage<=0){log(s,id,'Nothing remained at '+sites(loc)+'.');return}
+  area.salvage--;
+  const large=!!r.ruin,bonus=100+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
+  const gear=[2+roll(s,'world',6),large?1+roll(s,'world',4):0,0,roll(s,'world',4),6+roll(s,'world',9),5+roll(s,'world',7),1+roll(s,'world',3)];
+  if(MILITARY.includes(loc)){gear[2]=2+roll(s,'world',6);trigger(s,id,'military',r.ruin)}
+  if(loc==='sam')gear[6]+=10;
+  if(loc==='galveston')gear[5]+=19;
+  if(loc==='space')gear[1]+=6;
+  const loot=inventory([14,15,large?26:11,large?17:6],gear);
+  for(const k of STOCK)loot[k]=percentage(loot[k],bonus);
+  if(law(f,'tribe'))loot.scrap+=U(2);
+  const message=[Math.floor(loot.scrap/10)+' scrap',loot.ammo+' ammo',loot.powerArmor?loot.powerArmor+' suits':loot.medStims+' stims'].join(', ');
+  const home=townAt(s,loc)?.owner===id;
+  if(!home){
+    for(const k of ['rations','water'])goodsMove(loot,b.pack,k,Math.max(0,210-b.pack[k]));
+    for(const k of Object.keys(b.gear))goodsMove(loot,b.gear,k,loot[k]);
+  }
+  // Salvage belongs to this site until it is carried or collected.
+  deposit(loot,assetsAt(s,loc,id));
+  f.stats.scavenges++;
+  pride(s,b,(large?55:32)+(law(f,'keepers')?12:0),'salvage');
+  log(s,id,(r.ruin||sites(loc))+' · '+message+(home?' in stores.':'. Loose supplies cached on site.'),'salvage',loc);
+  if(loc==='worth'&&!s.history.some(c=>c.id==='vault')&&id===s.player)s.effects.push({type:'vault',due:s.day});
+}
+export function settle(s,b,o){
+  const id=b.factionId,loc=b.regionId,f=s.factions[id];
+  let t=townAt(s,loc);
+  if(!t){
+    t=addTown(s,id,loc,inventory());
+    deposit(s.regions[loc].cache,t.stock);
+  }
+  if(t.owner!==id){
+    deposit(o.cargo,s.regions[loc].cache);
+    log(s,id,'Migration halted by a new garrison. Supplies cached.','danger',loc);return;
+  }
+  deposit(o.cargo,t.stock);
+  if(o.makeCapital)f.capital=loc;
+  f.stats.migrations++;pride(s,b,45,'explore');
+  log(s,id,b.name+' resettled in '+sites(loc)+(o.makeCapital?', now the capital.':'.'),'survey',loc);
+}
+export const ambushRisk=(s,b,loc)=>{
+  const r=s.regions[loc];
+  return clamp((HOSTILES.includes(loc)&&!r.cleared?68:div(r.threat,2))+
+    (r.raid?24:0)-level(b,'guard')*9-(b.prominentLeader.trait==='Caravaneer'?5:0),0,95);
+};
+export function intercept(s,b,o){
+  const loc=b.regionId,area=s.regions[loc],f=s.factions[b.factionId];
+  if(roll(s,'battle',100)>=ambushRisk(s,b,loc))return;
+  const defended=b.gear.ammo>=2&&b.gear.scrapRifles+b.gear.laserRifles>8;
+  const loss=defended?25:62;
+  b.gear.ammo=Math.max(0,b.gear.ammo-3);b.health=clamp(b.health-(defended?55:180));
+  b.inCombat=5;area.raid=6;f.stats.intercepts++;remember(b,'Ambushed');
+  for(const k of STOCK)o.cargo[k]-=Math.ceil(o.cargo[k]*loss/100);
+  const foe=MINORS[loc]||'Highway raiders';
+  log(s,f.id,foe+' intercepted '+b.name+' · '+loss+'% of cargo lost.','danger',loc);
+  if(loc==='sweetwater'&&f.id===s.player)s.effects.push({type:'ambush',due:s.day});
+  pride(s,b,24,'trade');
+}
+export function price(f,k){
+  return U(Math.ceil(GEAR[k].price*(law(f,'market')?.8:1)));
+}
+export function unload(s,b,o){
+  const loc=b.regionId,f=s.factions[b.factionId],t=townAt(s,loc);
+  if(o.returning){
+    const dest=assetsAt(s,loc,f.id);
+    deposit(o.cargo,dest);
+    log(s,f.id,b.name+' returned to '+sites(loc)+' with the convoy.','trade',loc);
+    pride(s,b,27,'trade');return;
+  }
+  if(t&&t.owner!==f.id&&REGIONS[loc].node&&!f.wars.includes(t.owner)){
+    const amount=o.purchase?div(o.cargo.caps,price(f,o.purchase)):0;
+    if(amount){
+      const cost=amount*price(f,o.purchase);o.cargo.caps-=cost;t.stock.caps+=cost;
+      o.cargo[o.purchase]+=amount;
+    }
+    const value=o.cargo.rations+o.cargo.water+o.cargo.ammo*20;
+    for(const k of ['rations','water','ammo'])goodsMove(o.cargo,t.stock,k,o.cargo[k]);
+    const revenue=U(14+(knows(f,'convoys')?12:0)+(law(f,'market')?8:0))+div(value,2);
+    o.cargo.caps+=revenue;
+    f.relations[t.owner]=Math.min(100,(f.relations[t.owner]||0)+25);
+    f.stats.trades++;f.renown+=4;
+    log(s,f.id,sites(loc)+' traded '+div(revenue,10)+' caps'+(amount?' and '+amount+' '+GEAR[o.purchase].name:'')+'. Returning home.','trade',loc);
+  }else{
+    const store=assetsAt(s,loc,f.id);
+    // Collect cached equipment and scrap before dropping outbound supplies.
+    if(!t||t.owner!==f.id)deposit(store,o.backhaul);
+    deposit(o.cargo,store);deposit(o.backhaul,o.cargo);
+    log(s,f.id,'Supplies delivered at '+sites(loc)+'.','trade',loc);
+  }
+  pride(s,b,38,'trade');
+}
