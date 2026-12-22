@@ -28,8 +28,8 @@ export const centers=Object.fromEntries(REGION_IDS.map(id=>{
 // continuous where the compact DFW, Houston or San Antonio pins overlap.
 const pads=Object.values(centers).flatMap(([x,z])=>{
   const h=height(x,z);
-  return [[x,z,h,.208],[x-.135,z+.26,height(x-.135,z+.26),.109],
-    [x+.135,z+.26,height(x+.135,z+.26),.109]];
+  return [[x,z,h,.208],[x-.135,z+.307,height(x-.135,z+.307),.109],
+    [x+.135,z+.307,height(x+.135,z+.307),.109]];
 });
 function footing(x,z){
   let y=0,weight=0,blend=0;

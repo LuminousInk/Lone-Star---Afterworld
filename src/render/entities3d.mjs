@@ -94,8 +94,8 @@ export function makeEntities(scene,time){
       obj.userData.survivor=!truck?b:null;
       const i=counts[b.regionId]||0;counts[b.regionId]=i+1;
       const to=worldPoint(b.regionId),start=to.clone();
-      const offset=(fixed.has(b.regionId)?.232:.285);
-      to.x+=(i%2?.135:-.135)*(1+Math.floor(i/2));to.z+=offset+.13*Math.floor(i/2);
+      const offset=(fixed.has(b.regionId)?.277:.34);
+      to.x+=(i%2?.135:-.135)*(1+Math.floor(i/2));to.z+=offset+.164*Math.floor(i/2);
       if(moving){
         const end=worldPoint(o.route[0]);
         const progress=.11+.88*(1-o.daysLeft/o.legDays);

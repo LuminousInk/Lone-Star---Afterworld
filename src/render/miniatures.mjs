@@ -1,3 +1,4 @@
+import {reunion,addDetails,localDetails} from './settlements.mjs';
 import {truck} from './truck.mjs';
 import {banner,weatheredMetal} from './banners.mjs';
 import * as T from '../../vendor/three.module.min.js';
@@ -55,15 +56,7 @@ function flag(k,x,z,h,color,w=.085){
 // capital remains identifiable at a distance without a separate model file.
 function landmark(k,id){
   if(id==='dallas'){
-    // Reunion Tower
-    k.cylinder(sand,.043,.18,-.062,.014,.32);
-    k.add(ball,0xc88c46,.043,.33,-.062,.05,.052,.05);
-    k.cylinder(iron,.043,.33,-.062,.051,.014);
-    for(let i=0;i<9;i++){
-      const a=tau*i/9;
-      k.add(box,0xffdd93,.043+.05*Math.sin(a),.33,-.062+.05*Math.cos(a),.009,.006,.004,[0,a,0],true);
-      k.beam(sand,[.043+.05*Math.sin(a),.343,-.062+.05*Math.cos(a)],[.043,.384,-.062],.003);
-    }
+    reunion(k);
   }else if(id==='austin'){
     // Rose granite dome and portico
     const stone=0xbd7354;
@@ -209,7 +202,8 @@ export function buildings(id,faction,built) {
   k.block(iron,0,.098,radius*.91,.095,.01,.022);
   const n=capital?13:6;
   for(let i=0;i<n;i++){
-    if(id==='junction'&&(i<5||i>10))continue;
+    if(['junction','austin','san_antonio','stockton'].includes(id)&&(i<5||i>10))continue;
+    if(i===0||i===n-1)continue;
     const angle=tau*i/n,rad=radius*(.32+rng()*.42);
     const x=rad*Math.sin(angle),z=rad*Math.cos(angle),w=.032+rng()*.046,d=.038+rng()*.045;
     const h=.033+rng()*(z>0?.045:.118);
@@ -222,11 +216,14 @@ export function buildings(id,faction,built) {
     }
   }
   // Gabled workshop and chimney.
-  k.block(sand,-.072,.065,.067,.094,.086,.082);
-  for(const j of [-1,1])k.block(rust,-.072+j*.027,.112,.067,.061,.008,.095,[0,0,-j*.37]);
-  k.block(dark,-.073,.052,.109,.042,.049,.003);
-  k.cylinder(iron,-.096,.122,.044,.009,.105);
-  k.cylinder(bone,-.096,.17,.044,.011,.009);
+  const depotOpen=!['junction','austin','san_antonio'].includes(id);
+  if(depotOpen){
+    k.block(sand,-.072,.065,.067,.094,.086,.082);
+    for(const j of [-1,1])k.block(rust,-.072+j*.027,.112,.067,.061,.008,.095,[0,0,-j*.37]);
+    k.block(dark,-.073,.052,.109,.042,.049,.003);
+    k.cylinder(iron,-.096,.122,.044,.009,.105);
+    k.cylinder(bone,-.096,.17,.044,.011,.009);
+  }
   // Stilted water tower with a striped steel tank, braces and conical roof.
   const tx=.099,tz=.057;
   for(const j of [-1,1])for(const l of [-1,1]){
@@ -248,6 +245,8 @@ export function buildings(id,faction,built) {
   k.block(bone,ax,.317,az,.072,.005,.005);
   k.cylinder(rust,ax,.356,az,.004,.087);
   landmark(k,id);
+  addDetails(k,radius,built.includes('walls'),depotOpen);
+  localDetails(k,id);
   if(built.includes('workshop')){
     k.cylinder(iron,-.137,.111,.082,.012,.17);
     for(let j=0;j<3;j++)k.cylinder(rust,-.137,.139+j*.021,.012+.07,.013,.009);
