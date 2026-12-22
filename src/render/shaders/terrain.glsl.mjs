@@ -132,7 +132,7 @@ void main() {
     color=mix(color,tint*(.48+.86*earth)+.16*tiny.r,forest*.81);
   }
   float river=smoothstep(.11,.87,tex.b);
-  vec3 water=stream(p,time,1.);
+  vec3 water=stream(p,time,tex.b);
   color=mix(color,vec3(.212,.232,.163),smoothstep(.0,.3,tex.b)*.64);
   color=mix(color,water,river);
   float road=tex.r;

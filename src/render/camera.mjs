@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
 import {boardGestures} from './gestures.mjs';
-import {ground} from './geo.mjs';
+import {ground,berths} from './geo.mjs';
 import {chest,cameraRange} from './approach.mjs';
 import {regionAt,onLand,worldPoint,centers} from './texas_mesh.mjs';
 
@@ -38,11 +38,35 @@ export function tabletop(canvas,terrain,handlers){
     dest.set(0,0,.67);zoom=chartDistance();tilt=64;
     clamp();if(immediate){yaw=azimuth=0;focus.copy(dest);pitch=tilt;distance=zoom;update(0)}
   }
+  function arrivalTilt(id,pitch){
+    if(zoom<.65||zoom>3.88||pitch>=42)return pitch;
+    const si=Math.sin(azimuth),co=Math.cos(azimuth);
+    // A cliff just in front of a band can hide the entire base while a
+    // centre-line ray still reaches the settlement. Check the bases at
+    // framing time only, leaving free orbit and tracking under user control.
+    for(let phi=pitch;phi<43;phi+=2){
+      const horizontal=zoom*Math.cos(phi*Math.PI/180),h=dest.y+zoom*Math.sin(phi*Math.PI/180);
+      const x=dest.x+horizontal*si,z=dest.z+horizontal*co;
+      let hidden=false;
+      for(const [a,b] of berths[id].slice(0,2)){
+        const y=ground(a,b)+.016;
+        for(let k=1;k<21&&!hidden;k++){
+          const t=k/21;
+          for(const side of [-.059,0,.059]){
+            const px=(a+co*side)*(1-t)+x*t,pz=(b-si*side)*(1-t)+z*t;
+            if(ground(px,pz)+Math.min(.06,.103*t)>y*(1-t)+h*t){hidden=true;break}
+          }
+        }
+      }
+      if(!hidden)return phi;
+    }
+    return 43;
+  }
   function center(id,d=4.7,immediate=false){
     tracking=null;atOverview=false;
     if(!centers[id])return;
     dest.copy(worldPoint(id));zoom=d;tilt=d<2?21:d<3.9?35:d<8?47:58;
-    dest.x+=d*.01;dest.z+=d*.023;clamp();
+    dest.x+=d*.01;dest.z+=d*.023;clamp();tilt=arrivalTilt(id,tilt);
     if(immediate){yaw=azimuth=0;focus.copy(dest);distance=zoom;pitch=tilt;update(0)}
   }
   function follow(obj,immediate=false){
@@ -95,9 +119,22 @@ export function tabletop(canvas,terrain,handlers){
     // high desert. A focus point on the far side of a ridge stays visible.
     if(distance<4.1&&pitch<37){
       const eye=camera.position,dx=eye.x-focus.x,dz=eye.z-focus.z;
-      for(let i=3;i<=18;i++){
-        const k=i/18;
-        const y=ground(focus.x+dx*k,focus.z+dz*k)+Math.min(.055,distance*.107)*k*k;
+      // The marker at the centre is narrower than the town behind it.
+      // Check both sides of an approaching city as well as the central ray.
+      // Tracking a band retains its low sightline down the road.
+      const span=tracking?0:.26*T.MathUtils.smoothstep(distance,.31,.89);
+      const ux=Math.cos(yaw)*span,uz=-Math.sin(yaw)*span;
+      for(let i=2;i<=24;i++){
+        const k=i/24,px=focus.x+dx*k,pz=focus.z+dz*k;
+        let surface=ground(px,pz);
+        if(span>0){
+          const q=1.-k;
+          for(const s of [-1,-.55,.55,1]){
+            const h=ground(px+ux*q*s,pz+uz*q*s);
+            surface=Math.max(surface,Math.min(h+.026*k,focus.y+distance*k*.81));
+          }
+        }
+        const y=surface+Math.min(.064,distance*.107)*k*k;
         eye.y=Math.max(eye.y,focus.y+(y-focus.y)/k);
       }
     }

@@ -1,5 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
 import {clipGrid} from './patches.mjs';
+import {gulfShore} from './tideline.mjs';
 import {outskirts} from './horizon.mjs';
 import {strata} from './strata.mjs';
 import polylabel from '../../vendor/polylabel.mjs';
@@ -8,7 +9,7 @@ import {ORIGINS,REGION_IDS,REGIONS,HIGHWAYS} from '../sim/canon_texas.mjs';
 import {townAt} from '../sim/world.mjs';
 import {boundary,centers,project,mapCanvas,trace,SIDE,ground,SEGMENTS} from './geo.mjs';
 import {terrainVertex,terrainFragment,sideFragment,tableFragment} from './shaders/terrain.glsl.mjs';
-import {waterVertex,waterFragment} from './shaders/water.glsl.mjs';
+import {waterVertex,gulfVertex,waterFragment} from './shaders/water.glsl.mjs';
 import {fogVertex,fogFragment} from './shaders/fog.glsl.mjs';
 
 export {centers,onLand} from './geo.mjs';
@@ -217,9 +218,10 @@ export function makeMap(scene) {
   const terrain=new T.Mesh(surface,new T.ShaderMaterial({uniforms:{...T.UniformsUtils.clone(T.UniformsLib.lights),...uniforms},lights:true,vertexShader:terrainVertex,fragmentShader:terrainFragment}));
   terrain.receiveShadow=true;
   scene.add(terrain);
-  const sea=new T.Mesh(new T.PlaneGeometry(14,14).rotateX(-Math.PI/2).translate(8,0,7),new T.ShaderMaterial({
-    uniforms,vertexShader:waterVertex,fragmentShader:waterFragment,transparent:true,depthWrite:true}));
+  const sea=new T.Mesh(new T.PlaneGeometry(14,14,174,174).rotateX(-Math.PI/2).translate(8,0,7),new T.ShaderMaterial({
+    uniforms,vertexShader:gulfVertex,fragmentShader:waterFragment,transparent:true,depthWrite:true}));
   sea.position.y=.0465;sea.renderOrder=-2;scene.add(sea);
+  const waves=clipGrid(sea.geometry,174,.005),bank=gulfShore(scene,uniforms);
   const table=new T.Mesh(new T.PlaneGeometry(70,70).rotateX(-Math.PI/2),new T.ShaderMaterial({
     uniforms,vertexShader:waterVertex,fragmentShader:tableFragment}));
   table.position.y=-.32;scene.add(table);
@@ -260,6 +262,8 @@ export function makeMap(scene) {
   }
   return {terrain,uniforms,refresh,update(dt,camera){
     clip(camera);
+    waves(camera,.044);
+    bank(uniforms.range.value,camera);
     background(uniforms.range.value,camera);
     brass.material.opacity=T.MathUtils.smoothstep(uniforms.range.value,1.55,4.96);
     uniforms.time.value+=dt;uniforms.blend.value=Math.min(1,uniforms.blend.value+dt*1.27)}};

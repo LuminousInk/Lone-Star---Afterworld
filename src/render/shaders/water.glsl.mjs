@@ -1,31 +1,24 @@
-// Blended long waves with shorter, wind-driven ripples. The filter width
-// limits the specular lobe at chart scale so pinpoints don't crawl on pan.
+import {skyProjection} from '../skies.mjs';
+// Small waterways sit on the actual terrain. The shimmering reflection
+// fades with footprint so it never strobes into dots at command scale.
 export const flow=/* glsl */`
-float waveHash(vec2 p){
-  vec3 a=fract(p.xyx*vec3(.137,.173,.113));a+=dot(a,a.yzx+16.59);
-  return fract((a.x+a.y)*a.z);
-}
-float waveNoise(vec2 p){
-  vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-  return mix(mix(waveHash(i),waveHash(i+vec2(1,0)),f.x),
-             mix(waveHash(i+vec2(0,1)),waveHash(i+vec2(1)),f.x),f.y);
-}
-vec3 stream(vec2 p,float time,float river) {
+vec3 stream(vec2 p,float clock,float bank) {
+  vec2 drift=p*vec2(.81,2.09)-clock*vec2(.052,.064);
+  float wave=texture2D(rough,drift).g;
+  float curl=texture2D(rough,drift*vec2(2.13,1.67)+vec2(-wave*.11,.038*clock)).b;
   float size=fwidth(p.y);
-  vec2 drift=p*vec2(10.,48.)-time*vec2(.36,.94);
-  float wave=waveNoise(drift);
-  float curl=waveNoise(drift*vec2(2.71,1.83)+vec2(-3.*wave,.62*time));
-  float ripple=sin(p.y*561.+wave*8.+p.x*72.-time*1.7);
-  float facets=.61*wave+.39*curl+.069*ripple*(1.-smoothstep(.002,.008,size));
-  float glint=smoothstep(.68,.956,facets);
-  float crest=smoothstep(.4,.95,facets);
-  float beam=1.-smoothstep(.13,1.81,abs(p.x-3.67+.37*p.y+.24*sin(p.y*1.76)));
-  vec3 sea=mix(vec3(.026,.157,.226),vec3(.115,.382,.422),crest*.91);
-  sea+=vec3(1.,.68,.32)*glint*(.28+.84*beam);
-  sea+=vec3(.35,.218,.135)*beam*crest;
-  vec3 fresh=mix(vec3(.082,.283,.274),vec3(.193,.515,.51),facets);
-  fresh+=vec3(.49,.436,.281)*glint;
-  return mix(sea,fresh,river);
+  float ripple=sin(p.y*633.+wave*9.+p.x*82.-clock*1.7);
+  float facets=.57*wave+.43*curl+.091*ripple*(1.-smoothstep(.002,.008,size));
+  vec3 view=normalize(cameraPosition-w);
+  float grazing=pow(1.-max(.0,view.y),3.);
+  float glint=smoothstep(.598,.886,facets);
+  float crest=smoothstep(.19,.819,facets);
+  vec3 creek=mix(vec3(.113,.164,.147),vec3(.263,.385,.362),crest);
+  vec3 clay=vec3(.313,.292,.206);
+  creek=mix(clay,creek,smoothstep(.36,.849,bank));
+  vec3 gleam=mix(vec3(.48,.566,.56),vec3(.892,.624,.354),step(.12,evening));
+  creek+=gleam*(glint*.407+.44*grazing)*(.47+.53*bank);
+  return creek;
 }
 `;
 export const waterVertex=/* glsl */`
@@ -34,11 +27,21 @@ void main(){
   w=position;
   gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
 }`;
+export const gulfVertex=/* glsl */`
+varying vec3 w;
+uniform float time;
+void main(){
+  vec3 p=position;
+  p.y+=.00154*sin(p.z*34.+p.x*8.+time*.78)+.0008*sin(p.x*37.-p.z*21.-time*.98);
+  w=p;
+  gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);
+}`;
 export const waterFragment=/* glsl */`
 varying vec3 w;
-uniform float time,range,night;
-uniform sampler2D shoreline,rough;
-${flow}
+uniform float time,range,night,evening,weather;
+uniform vec3 sun;
+uniform sampler2D shoreline,rough,swell;
+${skyProjection}
 void main(){
   vec2 uv=w.xz/11.4+.5;
   float d=distance((w.xz-vec2(4.85,3.54))*vec2(.79,.92),vec2(0));
@@ -46,17 +49,40 @@ void main(){
   float clipEdge=smoothstep(.02,.69,w.z)*smoothstep(1.72,2.22,w.x);
   float matte=1.-smoothstep(4.18,5.46,range);
   float edge=mix(shelf*clipEdge,smoothstep(.15,.48,w.z)*smoothstep(1.39,1.87,w.x),matte);
-  vec3 col=stream(w.xz,time,0.);
   if(edge<.005)discard;
   vec3 waterline=texture2D(shoreline,uv).rgb;
   waterline*=1.-smoothstep(.487,.5,max(abs(uv.x-.5),abs(uv.y-.5)));
   float coast=waterline.r;
-  float gust=texture2D(rough,w.xz*1.8-time*.031).b;
-  float shoal=waterline.g*.88+coast*.47;
-  float breaker=sin(coast*52.+gust*4.-time*1.69);
-  float foam=smoothstep(.76,1.,breaker)*smoothstep(.053,.34,coast)*(.64*gust+.21);
-  col+=vec3(.047,.355,.256)*shoal;
-  col=mix(col,vec3(.947,.958,.806),min(.88,foam+smoothstep(.36,.62,coast)*.49));
-  col=mix(col,col*vec3(.31,.49,.61)+vec3(.009,.025,.062),night);
-  gl_FragColor=sRGBTransferEOTF(vec4(col,edge*.98));
+  float shoal=clamp(waterline.g*1.53+coast*.56,0.,1.);
+  vec3 eye=normalize(cameraPosition-w);
+  // Counter-propagating wave trains. Small capillary ripples ride the
+  // leading faces and fade smoothly as the camera pulls away.
+  vec2 flow=w.xz*vec2(.68,1.16);
+  mat2 rotate=mat2(.82,.572,-.572,.82);
+  vec3 a=texture2D(swell,flow+time*vec2(.009,.026)).rgb-.5;
+  vec3 b=texture2D(swell,rotate*flow*2.11+time*vec2(-.013,.042)).rgb-.5;
+  vec3 cap=texture2D(swell,flow*7.8+time*vec2(.021,.071)).rgb-.5;
+  float nearWater=1.-smoothstep(1.8,7.,range);
+  vec2 slope=(a.xy*.72+b.xy*.49+cap.xy*.34*nearWater)*(.66+weather*.3);
+  vec3 norm=normalize(vec3(-slope.x,1.,-slope.y));
+  vec3 mirrored=reflect(-eye,norm);
+  vec3 sky=dome(mirrored,sun,1.53);
+  float shine=pow(1.-max(0.,dot(eye,norm)),4.74);
+  float grain=texture2D(rough,w.xz*1.8-time*.031).b;
+  vec3 bed=mix(vec3(.006,.028,.038),vec3(.041,.067,.056),shoal);
+  bed*=1.+.46*a.z+.38*b.z+.196*(grain-.49);
+  bed*=mix(vec3(1.),vec3(.064,.136,.199),night);
+  vec3 water=mix(bed,sky,min(.87,.094+.76*shine));
+  vec3 key=normalize(vec3(sun.x,mix(sun.y,.142,step(.12,evening)),sun.z));
+  float alignment=clamp(dot(mirrored,key),.0,1.);
+  float glint=pow(alignment,mix(83.,259.,nearWater));
+  vec3 flame=mix(vec3(1.,.713,.423),vec3(.37,.52,.794),night);
+  water+=flame*(glint*1.24+.094*pow(alignment,18.))*(1.-night*.58);
+  float breaker=sin(coast*30.+a.z*11.+b.z*8.+grain*8.-time*1.69);
+  float wash=smoothstep(.331,.811,.62*grain+.49*cap.z+.14*breaker);
+  float foam=smoothstep(.06,.46,coast)*(wash*.94+smoothstep(.42,.81,coast)*.21);
+  vec3 surf=vec3(.518,.523,.448)*(.59+.51*grain)*(1.-night*.84);
+  water=mix(water,surf,clamp(foam,0.,.9));
+  water=mix(water,water*vec3(.71,.989,.52),weather*.58);
+  gl_FragColor=vec4(water,edge*.993);
 }`;
