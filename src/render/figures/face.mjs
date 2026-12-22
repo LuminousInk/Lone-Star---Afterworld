@@ -4,6 +4,9 @@ import {PI,sin,cos,abs,scaleColor,skin,metal,copper,leather,hair,cloth,rubber,pa
 import {iron,coal,brass,boot,wax,oxide,ivory,steel,edge,amber} from './kit.mjs';
 import {hat,goggles,respirator,combatHelmet} from './helmets.mjs';
 
+import {instrument} from './instruments.mjs';
+import {openCover} from './headgear.mjs';
+
 let heads;
 function baseHead(index){
   if(!heads){
@@ -147,6 +150,15 @@ function hood(k,s){
 }
 export function portrait(k,s){
   if(s.id===0||s.id===4){combatHelmet(k,s);return}
+  if(s.cover){
+    if(['pressure','welding','broadcast'].includes(s.cover)){instrument(k,s);return}
+    if(k.fine)face(k,{...s,night:false,cowboy:false});
+    else k.oval(s.skinTone,skin,[0,0,0],[9.8,11.54,10.45]);
+    if(!s.mutant)cap(k,{...s,cowboy:true,id:s.id===1?7:s.id});
+    if(s.cover==='receiver')instrument(k,s);
+    else openCover(k,s);
+    return;
+  }
   if(!k.fine){
     k.oval(s.skinTone,skin,[0,0,0],[9.8,11.54,10.45]);
     k.box(coal,glass,[0,0,9.2],[13.66,2.82,2.23]);

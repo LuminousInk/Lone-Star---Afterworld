@@ -18,6 +18,20 @@ function tint(rgb,dye,fraction,shade){
   const channel=s=>Math.min(255,Math.round(((rgb>>s)&255)*(1-fraction)+((dye>>s)&255)*fraction*shade));
   return (channel(16)<<16)+(channel(8)<<8)+channel(0);
 }
+// A role can share a body pattern with another without inheriting its hat.
+// Slots refer to the two founding bands, never to subsequent recruits.
+const covers={
+  houston:['cap','pressure'],ironmongers:['hardhat','welding'],taa:[null,'guard'],
+  assassin:['derby','cage'],carbon:['hardhat','cap'],cypher:['welding','wrap'],
+  lubbock:['guard','cap'],pecos:[null,'wrap'],carthage:['guard','hardhat'],
+  lodge:['beret',null],pursuant:['wrap',null],tubeheads:['receiver','broadcast'],
+  choir:['wrap',null],coalition:['cap','guard'],executives:[null,'pressure'],
+  lastpatrol:['guard','beret'],patrolmen:['beret','cap'],maws:['wrap','cap'],
+  bayou:['hardhat','cap'],cherokee:['receiver',null],choctaw:[null,'cap'],
+  desperados:[null,'wrap'],rose:[null,'receiver'],lanius:[null,'wrap'],
+  baggers:['receiver','guard'],hand:[null,'wrap'],crusher:['guard',null],
+  painted:['wrap',null],soviet:['beret','guard'],territories:['guard','cap']
+};
 export function equipmentStyle(b){
   const id=portraitIndex(b),g=b.gear,faction=b.factionId;
   const bird=b.id==='feast-1';
@@ -50,7 +64,8 @@ export function equipmentStyle(b){
     kit.paintwork=tint(kit.paintwork,dye,reverse?.48:.29,.63);
     kit.scarf=tint(kit.scarf,dye,reverse?.37:.75,reverse?.39:.72);
   }
+  kit.cover=b.id.includes('-new-')?null:covers[faction]?.[+reverse]??null;
   kit.ribbons=bird?[]:b.customs.map(c=>({id:c.id,level:c.level}));
-  kit.key=[faction,id,+reverse,+gear,+armed,+laser,+kit.powered,+kit.loaded,+kit.medic,+kit.boots,...kit.ribbons.map(c=>c.id+c.level)].join('/');
+  kit.key=[faction,id,kit.cover,+reverse,+gear,+armed,+laser,+kit.powered,+kit.loaded,+kit.medic,+kit.boots,...kit.ribbons.map(c=>c.id+c.level)].join('/');
   return kit;
 }
