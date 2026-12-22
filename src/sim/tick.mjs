@@ -49,8 +49,7 @@ function verdict(s){
   if(s.day===365)return outcome(rank[0]?.id||null,'year');
   return null;
 }
-export function tick(s){
-  if(s.crisis||s.result)return false;
+function daysWork(s){
   // 1. Weather and transient map markers
   climate(s);
   for(const r of Object.values(s.regions))if(r.raid)r.raid--;
@@ -71,8 +70,12 @@ export function tick(s){
   if(s.factions[s.player].alive)events(s);
   // 9. Consecutive society mandate
   checkUnion(s);
-  // 10. Terminal verdict or next dawn
-  s.result=verdict(s);
+  // 10. Evaluate the world before the next dawn.
+  return verdict(s);
+}
+export function tick(s){
+  if(s.crisis||s.result)return false;
+  s.result=daysWork(s);
   if(s.result)s.crisis=null;
   else s.day++;
   return true;
@@ -81,4 +84,15 @@ export function advance(s,days=1){
   let elapsed=0;
   while(elapsed<days&&tick(s))elapsed++;
   return elapsed;
+}
+
+// Headless observation uses the same ten phases. Report the normal verdict
+// on its original day, but keep observing the world through the full year.
+// This function is never called by the game or included in the HTML.
+export function observeDay(s){
+  if(s.crisis||s.result)throw Error('Resolve pending choices before observing a day.');
+  const outcome=daysWork(s);
+  if(s.day===365){s.result=outcome;s.crisis=null}
+  else s.day++;
+  return outcome;
 }
