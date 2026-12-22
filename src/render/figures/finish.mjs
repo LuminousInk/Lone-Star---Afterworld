@@ -32,15 +32,17 @@ function patina(){
   return tex;
 }
 let wear=null;
-export function equipmentFinish(){
+export function equipmentFinish(illustrated=false){
   const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.68,metalness:.23});
+  mat.userData.occlude=!illustrated;
   wear??=patina();
   mat.onBeforeCompile=shader=>{
     shader.uniforms.patina={value:wear};
-    const varying='varying vec4 vFinish;varying vec3 vLocal;varying vec3 vAxis;\n';
-    shader.vertexShader='attribute vec4 finish;\n'+varying+shader.vertexShader.replace(
+    const varying='varying float vRecess;varying vec4 vFinish;varying vec3 vLocal;varying vec3 vAxis;\n';
+    const fields=illustrated?'':'attribute float cavity;\n';
+    shader.vertexShader=fields+'attribute vec4 finish;\n'+varying+shader.vertexShader.replace(
       '#include <begin_vertex>',`#include <begin_vertex>
-      vLocal=position;vAxis=normal;vFinish=finish;`);
+      vLocal=position;vAxis=normal;vFinish=finish;vRecess=${illustrated?'0.':'cavity'};`);
     shader.fragmentShader='uniform sampler2D patina;\n'+varying+shader.fragmentShader.replace(
       '#include <color_fragment>',`#include <color_fragment>
       vec3 blend=pow(abs(vAxis),vec3(4.));
@@ -56,16 +58,37 @@ export function equipmentFinish(){
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.087,.036,.014),.46*strength*dirt*vFinish.y);
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.58,.48,.33),exposed*vFinish.y*.8);
       diffuseColor.rgb*=.88+.12*max(vAxis.y,0.);
+      // Occluded seams accumulate dark sediment, while exposed ridges
+      // pick up wind-blown mineral dust. Keep glass and lamps clear.
+      float cavity=vRecess*(1.-smoothstep(.01,.15,vFinish.w));
+      float soil=cavity*cavity*strength;
+      diffuseColor.rgb*=1.-.23*cavity-.116*soil;
+      vec3 sand=vec3(.31,.221,.129);
+      float coat=pow(max(vAxis.y,0.),2.)*strength*(1.-cavity)*smoothstep(.45,.73,grit.r);
+      diffuseColor.rgb=mix(diffuseColor.rgb,sand,coat*.165);
       totalEmissiveRadiance+=vColor.rgb*vFinish.w;`)
-      .replace('#include <roughnessmap_fragment>',`float roughnessFactor=clamp(vFinish.x+strength*(.5-grit.g)*.29-exposed*.18,.115,.99);`)
-      .replace('#include <metalnessmap_fragment>',`float metalnessFactor=clamp(vFinish.y+.18*exposed,0.,.95);`)
+      .replace('#include <roughnessmap_fragment>',`float roughnessFactor=clamp(vFinish.x+strength*(.5-grit.g)*.29-exposed*.18+.14*soil+.088*coat,.115,.99);`)
+      .replace('#include <metalnessmap_fragment>',`float metalnessFactor=clamp(vFinish.y+.18*exposed-.12*soil-.075*coat,0.,.95);`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
-        normal=normalize(normal+strength*vec3(grit.g-.5,grit.b-.5,grit.r-.5)*.152);`)
+        // The derivative of height follows the tilted surface in camera
+        // space. Convert back to centimetres before differentiating so
+        // the effect stays stable between portrait and map scales.
+        vec3 sx=-dFdx(vViewPosition),sy=-dFdy(vViewPosition);
+        float ratio=(length(dFdx(vLocal))+length(dFdy(vLocal)))/max(length(sx)+length(sy),.00000001);
+        sx*=ratio;sy*=ratio;
+        vec3 cx=cross(sy,normal),cy=cross(normal,sx);
+        float det=dot(sx,cx);
+        float bump=(grit.g*.133+grit.b*.042-grit.a*.047+grit.r*.11)*strength;
+        vec3 slope=sign(det)*(dFdx(bump)*cx+dFdy(bump)*cy)/max(abs(det),.000001);
+        normal=normalize(normal-slope*min(1.,.255/max(.00001,length(slope))));`)
+      .replace('#include <aomap_fragment>',`#include <aomap_fragment>
+        reflectedLight.indirectDiffuse*=1.-.75*cavity;
+        reflectedLight.indirectSpecular*=1.-.81*cavity;`)
       .replace('#include <opaque_fragment>',`
         float rim=pow(1.-max(0.,dot(normal,normalize(vViewPosition))),3.);
         outgoingLight+=vec3(.21,.174,.128)*rim*(.21+vFinish.y);
         #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey=()=> 'TexasEquipment1';
+  mat.customProgramCacheKey=()=> 'TexasEquipment2'+(illustrated?'Ink':'Metal');
   return mat;
 }

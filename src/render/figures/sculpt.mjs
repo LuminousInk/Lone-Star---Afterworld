@@ -143,6 +143,7 @@ export class Sculpt{
       g.setAttribute(attr,new T.Float32BufferAttribute(values,n));
     }
     g.setIndex(this.tri);g.computeBoundingSphere();g.computeBoundingBox();
+    if(mat?.userData.occlude)g.setAttribute('cavity',new T.BufferAttribute(new Uint8Array(this.p.length/3),1,true));
     const mesh=new T.Mesh(g,mat);mesh.castShadow=true;mesh.receiveShadow=true;mesh.name=name;
     mesh.userData.owned=true;
     return mesh;

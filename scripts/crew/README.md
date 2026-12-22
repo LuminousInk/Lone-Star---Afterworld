@@ -27,3 +27,9 @@ node --test tests/render.grips.test.mjs
 ```
 
 The first script checks the campaign figures. The second covers the five optional designs at both resolutions. The third checks the independent elbow and hand solvers. View and step the poses inside the game from the band's portrait. Playback is independent of the campaign clock.
+
+### Cast shadows under buckles, bindings and armour plates
+
+Run `node scripts/crew/prepare-shadows.mjs` after changing the geometry of a fixed design, then run `npm run build`. The game embeds these small ambient occlusion maps. Each mesh gets a normalized byte attribute sampled from twelve directions around the assembled figure. Runtime gear combinations get their own fit, cached for the twelve most recently seen outfits. Geometry changes invalidate the stored samples.
+
+Use `node scripts/crew/prepare-shadows.mjs --check` to check the binary exactly and `node --test tests/render.occlusion.test.mjs` to check the rasterizer, decoding, matching and cache. The PBR material uses this channel in the game. GLB editors retain their own lighting.

@@ -1,3 +1,4 @@
+import {applyVisibility} from './visibility.mjs';
 import {carry} from './carry.mjs';
 import {walker} from './trudge.mjs';
 import {illustratedFinish,strokes} from './atelier/ink.mjs';
@@ -14,8 +15,9 @@ import {arms} from './arms.mjs';
 import {portrait as buildHead} from './face.mjs';
 
 export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
+  const finish=body=>fine&&mat?.userData.occlude?applyVisibility(body,kit):body;
   if(kit.look){
-    if(!kit.ink)return makeLook(kit.look,mat,fine,kit);
+    if(!kit.ink)return finish(makeLook(kit.look,mat,fine,kit));
     const rose=kit.look==='rose';
     const figure=makeLook(kit.look,rose?illustration():illustratedFinish(),fine,kit);
     // At map scale the stroke overwhelms tiny weapons. Bring it back
@@ -23,7 +25,7 @@ export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
     if(fine)strokes(figure,(rose?.609:.88)*(onRoad?.82:1));
     return figure;
   }
-  if(kit.bird)return flock(kit,mat,fine);
+  if(kit.bird)return finish(flock(kit,mat,fine));
   const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine||kit.escort);
   lowerBody(legs,kit);torso(chest,kit);
   const grip=arms(chest,kit);
@@ -60,5 +62,5 @@ export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
       .038+breath*.012*Math.sin(idle)-w*.013*Math.sin(phase));
   };
   body.userData.pose();
-  return body;
+  return finish(body);
 }

@@ -4,7 +4,7 @@ import {equipmentFinish} from '../finish.mjs';
 // Keep the actual scene shadows. Re-map the lit diffuse values to a cool
 // shadow family, a warm penumbra and a flat light, with small glossy accents.
 export function illustratedFinish(){
-  const mat=equipmentFinish(),physical=mat.onBeforeCompile;
+  const mat=equipmentFinish(true),physical=mat.onBeforeCompile;
   mat.onBeforeCompile=(shader,renderer)=>{
     physical(shader,renderer);
     shader.fragmentShader=shader.fragmentShader

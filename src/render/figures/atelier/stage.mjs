@@ -2,6 +2,7 @@ import {T,PI} from './forge.mjs';
 import {makeLook,looks} from './index.mjs';
 import {illustratedFinish,strokes} from './ink.mjs';
 import {illustration,reference} from './rose/illustration.mjs';
+import {applyVisibility} from '../visibility.mjs';
 import {equipmentFinish} from '../finish.mjs';
 import {studioLights} from '../studio.mjs';
 
@@ -53,7 +54,7 @@ export function stage(canvas,onChange){
   }
   function select(id){
     if(!(id in looks))return;
-    clear();figure=makeLook(id,paints[state.material],true);scene.add(figure);
+    clear();figure=applyVisibility(makeLook(id,paints[state.material],true),{look:id});scene.add(figure);
     triangles=0;joints=0;
     figure.traverse(o=>{if(o.isMesh)triangles+=o.geometry.index.count/3;if(o.userData.pivot)joints++});
     state.id=id;state.clock=0;state.frame=0;

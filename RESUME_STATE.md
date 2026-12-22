@@ -360,3 +360,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - In close view, tracking stays with the selected band as its last leg finishes. Hold the arrival position through the turn and let an escort fade as it crosses the sight line. A strategic view can still recenter on the destination.
 - Three approach tests passed. Captured all 95 frames of the 768 × 432 road shot. On departure, arrival and finish the target stayed at (384, 216), GL returned 0, and the arrival and finish hashes matched at 4a786b4bd0b8631a. The whole MP4 decoded successfully.
+
+## Materials · R11c · contact shade on fitted gear
+
+- Build a directional visibility map of each assembled high-resolution figure. Soften indirect light in stitched seams and behind close armour, with local variations in roughness and normal detail under the light.
+- Bake the five fixed designs in the art tools. Their combined 1,279,260 vertices use 575,105 embedded bytes. A clean rebuild matched the binary exactly. All five reported baked at runtime, and the maximum sample error was bounded by 8/255. Cache the last twelve fitted field kits and skip distant figures.
+- Six tests passed for blocker distance, geometry, compressed runs, invalidation and eviction. Chrome displayed the custom and standard designs without shader errors. The offline Watch, March, frame step, equipment zoom and reduced-motion controls preserved 98981acb5588d1e8. See scripts/crew/README.md for reproduction.
