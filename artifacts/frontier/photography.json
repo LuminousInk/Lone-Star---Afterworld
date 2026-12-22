@@ -1,0 +1,119 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "step": "HUD",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "Camera",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "sunset print",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "moon print",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "noon print",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "Touch camera",
+      "width": 390,
+      "height": 844,
+      "problems": []
+    },
+    {
+      "step": "Touch camera",
+      "width": 320,
+      "height": 568,
+      "problems": []
+    },
+    {
+      "step": "Touch camera",
+      "width": 844,
+      "height": 390,
+      "problems": []
+    },
+    {
+      "step": "Restored",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    }
+  ],
+  "pictures": [
+    {
+      "mode": "sunset",
+      "width": 1600,
+      "height": 900,
+      "luminance": 95.52000000000032,
+      "colors": 7752,
+      "bytes": 327656,
+      "sha256": "3eef24e196d70652c7477b796a3ea288efb86cee1e4223994e7af41a582aa992"
+    },
+    {
+      "mode": "moon",
+      "width": 1600,
+      "height": 900,
+      "luminance": 61.28271759259174,
+      "colors": 6714,
+      "bytes": 249762,
+      "sha256": "626be0c7c72e5155d394053ce6fdf56f784faaec7b4e20ede519f83e712d7904"
+    },
+    {
+      "mode": "noon",
+      "width": 1600,
+      "height": 900,
+      "luminance": 124.6828518518528,
+      "colors": 7862,
+      "bytes": 331295,
+      "sha256": "ad1c0ad4f681ae0a4b41f724827f8efc3715ad1f9ee4176eb6492b91d131ac48"
+    }
+  ],
+  "thumbnails": [
+    {
+      "look": "scout",
+      "offset": "0% center",
+      "atlas": true
+    },
+    {
+      "look": "mohawk",
+      "offset": "25% center",
+      "atlas": true
+    },
+    {
+      "look": "rose",
+      "offset": "50% center",
+      "atlas": true
+    },
+    {
+      "look": "halo",
+      "offset": "75% center",
+      "atlas": true
+    },
+    {
+      "look": "oracle",
+      "offset": "100% center",
+      "atlas": true
+    }
+  ],
+  "hash": "6fbc3a7c922b209a"
+}

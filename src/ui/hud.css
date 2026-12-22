@@ -203,6 +203,7 @@ kbd{font:500 12px var(--mono);background:#0005;border:1px solid var(--strong);pa
 .roster-row>button:first-child{display:flex;align-items:center;gap:11px;flex:1;min-width:0;padding:12px 0}
 .roster-row:hover{background-color:rgba(var(--accent-rgb),.1)}
 .portrait{display:block;flex-shrink:0;width:61px;aspect-ratio:1;background-image:var(--bands);background-size:500% 200%;box-shadow:0 0 0 1px var(--strong),inset 0 0 9px #0006}
+.portrait.outfit{background-image:var(--outfits);background-size:500% 100%}
 .roster-row.selected .portrait{box-shadow:0 0 0 1px var(--accent)}
 .roster-copy{display:grid;min-width:0;gap:5px}
 .roster-copy>strong{font-size:18px;line-height:1.09;letter-spacing:.012em}
@@ -251,8 +252,6 @@ kbd{font:500 12px var(--mono);background:#0005;border:1px solid var(--strong);pa
 .map-tools .north svg{width:26px;height:26px}
 .map-tools [data-do=zoomIn]{margin-left:4px}
 body.diorama #markers,body.diorama .raster,body.diorama .vignette,body.diorama #toasts{display:none}
-.leave-photo{position:absolute;right:18px;bottom:18px;padding:7px 11px;color:var(--paper);font:500 12px var(--mono);border:1px solid var(--strong);background:var(--base);opacity:.55}
-.leave-photo:hover{opacity:1}
 .journal-ticker{position:absolute;left:var(--gutter);bottom:85px;height:41px;max-width:min(640px,60vw);padding:8px 13px;display:flex;align-items:center;gap:12px;
  background:#0c120feb;border:1px solid var(--rule)}
 .journal-ticker:hover{border-color:var(--accent)}

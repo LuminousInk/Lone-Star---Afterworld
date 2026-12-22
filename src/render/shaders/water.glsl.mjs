@@ -36,7 +36,7 @@ void main(){
 }`;
 export const waterFragment=/* glsl */`
 varying vec3 w;
-uniform float time,range;
+uniform float time,range,night;
 uniform sampler2D shoreline,rough;
 ${flow}
 void main(){
@@ -57,5 +57,6 @@ void main(){
   float foam=smoothstep(.76,1.,breaker)*smoothstep(.053,.34,coast)*(.64*gust+.21);
   col+=vec3(.047,.355,.256)*shoal;
   col=mix(col,vec3(.947,.958,.806),min(.88,foam+smoothstep(.36,.62,coast)*.49));
+  col=mix(col,col*vec3(.31,.49,.61)+vec3(.009,.025,.062),night);
   gl_FragColor=sRGBTransferEOTF(vec4(col,edge*.98));
 }`;

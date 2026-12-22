@@ -9,6 +9,7 @@ import {portraitStudio} from '../render/figures/studio.mjs';
 import {capital,bandsOf,bandById,explored,frontier,free} from '../sim/world.mjs';
 import {createScene} from '../render/scene.mjs';
 import {titleScreen,PAGE} from './title.mjs';
+import {photoBar,photoAction} from './photography.mjs';
 import {hud} from './hud.mjs';
 import {panel,destinations} from './panels.mjs';
 import {sprite} from './icons.mjs';
@@ -20,7 +21,7 @@ const $=id=>document.getElementById(id);
 const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers'),tip=$('tip');
 document.body.insertAdjacentHTML('afterbegin',sprite());
 const u={origin:'tex_bos',seed:2077,theme:'amber',muted:false,crt:true,pauseOrder:true,political:false,
-  modal:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false};
+  modal:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
 let s=null,scene=null,studio=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
 const preferences=['theme','muted','crt','pauseOrder'];
 try{
@@ -110,7 +111,7 @@ function render(){
     if(s.result&&!u.review)u.modal='ending';
     if(u.modal)setSpeed(0);
     if(u.photo){
-      main.innerHTML='<button data-do="photo" class="leave-photo">Return to command · V</button>';
+      main.innerHTML=photoBar(s,u);
     }else if(u.review){
       main.innerHTML='<div class="review-bar">'+btn('verdict','Campaign result','star','primary')+btn('overview','Overview','map')+btn('log','Field log','book-cover')+btn('export','Export save','save')+'</div>';
     }else main.innerHTML=hud(s,u);
@@ -128,7 +129,8 @@ function select(hit){
   if(!s||u.modal)return;
   if(hit.band&&bandById(s,hit.band)?.factionId===s.player)u.band=hit.band;
   if(hit.region)u.region=hit.region;
-  if(u.review||u.photo){scene.cam.center(u.region,3.1);return}
+  if(u.photo){if(u.clean){u.clean=false;render()}else if(hit.band){scene.focusBand(u.band);render()}return}
+  if(u.review){scene.cam.center(u.region,3.1);return}
   audio('select');render();
 }
 function hover(hit,e){
@@ -284,7 +286,8 @@ function act(id){
   if(id==='fileNext'||id==='filePrev')return;
   if(id==='day'){setSpeed(0);oneDay();return}
   if(id==='north'){scene.cam.north();return}
-  if(id==='photo'){setSpeed(0);u.photo=!u.photo;render();return}
+  if(id==='photo'){setSpeed(0);u.photo=!u.photo;u.clean=false;render();return}
+  if(u.photo&&photoAction(id,s,u,scene,render))return;
   if(id==='home'){
     scene.cam.north();
     u.region=s.factions[s.player].capital;scene.cam.center(u.region,4.6);render();return
@@ -294,7 +297,7 @@ function act(id){
   if(id==='political'){u.political=!u.political;render();return}
   if(id==='locate'||id.startsWith('loc:')||id==='focusBand'){
     if(id.startsWith('loc:'))u.region=id.slice(4);
-    if(id==='focusBand'){u.region=chosen(s,u).regionId;scene.focusBand(u.band);close(true);return}
+    if(id==='focusBand'){if(!chosen(s,u))return;u.region=chosen(s,u).regionId;scene.focusBand(u.band);close(true);return}
     scene.cam.center(u.region,2.4);close(true);return;
   }
   open(id);
@@ -353,6 +356,7 @@ document.addEventListener('keydown',e=>{
     if(e.code==='Enter'&&e.target.tagName!=='BUTTON')act('begin');return;
   }
   if(e.code==='KeyV'){e.preventDefault();act('photo');return}
+  if(u.photo&&['KeyF','KeyP','KeyH'].includes(e.code)){act(({KeyF:'focusBand',KeyP:'picture',KeyH:'shutter'})[e.code]);return}
   if(u.photo||u.review){
     const a=({KeyM:'overview',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
     if(a)act(a);return;

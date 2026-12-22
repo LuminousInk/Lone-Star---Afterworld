@@ -19,7 +19,7 @@ uniform float blend;
 uniform float time;
 uniform float dust;
 uniform float weather;
-uniform float range;
+uniform float range,night;
 uniform float selected;
 uniform float hovered;
 uniform vec3 accent;
@@ -64,5 +64,6 @@ void main(){
   float idx=floor(borders.r*127.5+.5);
   float highlight=1.-step(.25,min(abs(idx-selected),abs(idx-hovered)));
   alpha*=(1.-highlight*.54)*(.26+.74*smoothstep(.81,3.7,range));
+  col*=mix(vec3(1.),vec3(.29,.45,.61),night);
   gl_FragColor=sRGBTransferEOTF(vec4(col,clamp(alpha,0.,.84)));
 }`;

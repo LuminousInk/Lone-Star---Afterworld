@@ -23,7 +23,7 @@ export function salt(s){
 export class Yard{
   constructor(id){
     this.id=id;this.size=townScale[id];this.k=new Kit();this.extra=[];this.stacks=[];
-    this.moves=[];this.fires=[];this.traffic=[];
+    this.moves=[];this.fires=[];this.lamps=[];this.traffic=[];
     let seed=salt(id);
     this.rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
     [this.x,this.z]=centers[id];this.y=ground(this.x,this.z);
@@ -43,7 +43,7 @@ export class Yard{
       p[1]-=4*bow*t*(1-t);this.bar(c,q,p,d);q=p;
     }
   }
-  lamp(x,y,z,w=6,c=amber){this.box(c,x,y,z,w,w*.73,w*.73,undefined,true)}
+  lamp(x,y,z,w=6,c=amber){this.lamps.push([x,y,z]);this.box(c,x,y,z,w,w*.73,w*.73,undefined,true)}
   exhaust(x,y,z,r=1){this.stacks.push([x,y,z,r])}
   fire(x,y,z,r=1){this.fires.push([x,y,z,r]);this.exhaust(x,y,z,.6*r)}
   moving(x,y,z,draw,motion){

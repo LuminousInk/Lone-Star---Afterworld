@@ -1,4 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
+import {photograph} from './print.mjs';
+import {lightRig} from './light.mjs';
 import {fieldLens} from './finish.mjs';
 import {makeMap,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
 import {scatter} from './wilds.mjs';
@@ -109,15 +111,8 @@ export function createScene(canvas,container,hooks) {
   renderer.setSize(innerWidth,innerHeight,false);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color(0x0f1919);
-  const ambient=new T.HemisphereLight(0xfcebd6,0x926b57,1.51);
-  const sun=new T.DirectionalLight(0xffd599,3.77);
-  sun.position.set(-6,6,-3);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
-  sun.shadow.camera.near=.1;sun.shadow.camera.far=28;
-  sun.shadow.bias=-.00032;sun.shadow.normalBias=.005;
-  const fill=new T.DirectionalLight(0xc9e3ff,1.14);fill.position.set(4,3,3);
-  scene.add(ambient,sun,sun.target,fill);
   const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time);
-  const lens=fieldLens(renderer,map.uniforms.rough,software);
+  const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms.rough,software);
   const entities=makeEntities(scene,map.uniforms.time),small=wayside(scene,map.uniforms.time);
   const events={...hooks,pick:entities.pick,track:entities.track,hover(hit,e){
     const id=hit?.region,f=current?.factions[current.player];
@@ -132,8 +127,10 @@ export function createScene(canvas,container,hooks) {
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   function sync(s,choice){
     if(s!==current){entities.reset();dirty=2}current=s;ui=choice;
+    lights.select(ui.photo?ui.lighting:null);
     map.refresh(s,ui);entities.refresh(s,ui);pins.refresh(s,ui);pins.layout();
   }
+  const draw=()=>lens.render(scene,cam,map.uniforms,lights.disc);
   function frame(now){
     // Freeze the diorama behind dialogs. The browser compositor can repaint
     // text and animated controls without paying for a hidden WebGL frame.
@@ -142,29 +139,26 @@ export function createScene(canvas,container,hooks) {
     if(dirty)dirty--;
     const dt=Math.min(.16,Math.max(.001,(now-last)/1000));last=now;
     entities.advance(dt,cam.distance);cam.update(dt);wilds.update(cam);small.update(cam);map.uniforms.range.value=cam.distance;map.update(reduce.matches?dt*.18:dt);entities.update(dt,cam.distance,cam.camera);
-    fill.intensity=1.14+Math.max(0,2.75-cam.distance)*.78;
-    const half=Math.max(.125,cam.distance*.65);
-    sun.shadow.normalBias=Math.min(.005,.0016*half);
-    sun.shadow.bias=-Math.min(.00032,.000067*half);
-    const dir=cam.camera.getWorldDirection(new T.Vector3());
-    sun.target.position.copy(cam.camera.position).addScaledVector(dir,cam.distance);
-    sun.position.copy(sun.target.position).add(new T.Vector3(-7,4.75,-5));
-    Object.assign(sun.shadow.camera,{left:-half,right:half,top:half,bottom:-half});sun.shadow.camera.updateProjectionMatrix();
+    lights.update(cam,entities.objects);
     pins.layout();
-    lens.render(scene,cam,map.uniforms.time.value,map.uniforms.weather.value,.52);frames++;
+    draw();frames++;
     if(frames<=2)glError=glError||gl.getError();
   }
   renderer.setAnimationLoop(frame);
-  const stats=()=>({frames,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
+  const stats=()=>({frames,lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
     calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
     textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
     programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
-  return {sync,cam,stats,focusBand:(id,instant=false)=>cam.follow(entities.track(id),instant),
+  function picture(){
+    lights.update(cam,entities.objects);
+    return photograph(renderer,lens,draw);
+  }
+  return {sync,cam,stats,picture,focusBand:(id,instant=false)=>cam.follow(entities.track(id),instant),
     unitScreen:id=>{const unit=entities.track(id);if(!unit)return null;const p=unit.position.clone();p.y+=unit.userData.level??.108;return cam.screen(p)},
     active(v){active=v;if(v)dirty=2},dim(v){slow=v},
     screen:id=>cam.screen(worldPoint(id,.005)),reveal:id=>cam.center(id),
     dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose()});
       for(const u of Object.values(map.uniforms))if(u.value?.isTexture)u.value.dispose();
-      wilds.dispose();lens.dispose();sun.shadow.dispose();renderer.dispose()}};
+      wilds.dispose();lens.dispose();lights.dispose();renderer.dispose()}};
 }

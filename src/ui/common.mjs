@@ -1,3 +1,4 @@
+import {looks,validLook} from '../sim/appearances.mjs';
 import {portraitIndex} from '../render/figures/kit.mjs';
 import {sites} from '../sim/canon_texas.mjs';
 import {GEAR,RES,fmt,div} from '../sim/constants.mjs';
@@ -29,6 +30,10 @@ export function meter(n,cls=''){
   return '<span class="meter '+cls+'" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,pct(n))+'"><i style="width:'+Math.max(0,Math.min(100,n/10))+'%"></i></span>';
 }
 export function portrait(b,cls=''){
+  if(validLook(b.look)){
+    const i=Object.keys(looks).indexOf(b.look);
+    return '<span aria-hidden="true" class="portrait outfit '+cls+'" style="background-position:'+i*25+'% center"></span>';
+  }
   if(b.id==='feast-1')return '<span aria-hidden="true" class="portrait bird '+cls+'"></span>';
   const x=portraitIndex(b);
   return '<span aria-hidden="true" class="portrait '+cls+'" style="background-position:'+(x%5*25)+'% '+(x>=5?100:0)+'%"></span>';

@@ -21,7 +21,8 @@ varying vec3 n;
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
 uniform sampler2D basin,grass,gravel,gravelN,scree;
-uniform float range,parched,evening,weather;
+uniform float range,parched,evening,weather,night;
+uniform vec4 torch;
 uniform sampler2D atlas;
 uniform sampler2D districts;
 uniform sampler2D ownership;
@@ -151,13 +152,23 @@ void main() {
     weathered=mix(weathered,color+fine*.35,smoothstep(.55,.95,road));
     color=mix(color,weathered,boots*(1.-river));
   }
+  if(night>.01){
+    vec3 albedo=color;
+    float shade=dot(albedo,vec3(.33,.59,.08));
+    color=mix(shade*vec3(.34,.48,.72),albedo*.44,.31);
+    color+=vec3(.03,.061,.133)*(.67+.39*max(light,0.));
+    float r=distance(w,torch.xyz);
+    float pool=torch.w*(1.-smoothstep(.05,.295,r))/(.014+r*r);
+    color+=max(.0,pool)*vec3(1.,.53,.16)*(.146+.24*albedo);
+    color=mix(color,water*vec3(.31,.49,.62),river*.55);
+  }
   float picked=step(.5,idx)*(1.-step(.25,abs(idx-selected)));
   float hover=step(.5,idx)*(1.-step(.25,abs(idx-hovered)));
   vec4 flag=texture2D(ownership,vec2((idx+.5)/128.,.5));
   float owned=flag.a;
   color*=mix(vec3(.595,.66,.755),vec3(1.02,1.,.972),vis);
   color=mix(color,flag.rgb*.72+color*.34,(.065+political*.52)*owned*vis);
-  color+=accent*(picked*.035+hover*.10);
+  color+=accent*(picked*.035+hover*.10)*smoothstep(.47,1.72,range);
   float bevel=id.g;
   float outline=id.b;
   vec3 edge=mix(flag.rgb,accent,clamp(picked+hover,0.,1.));

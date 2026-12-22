@@ -36,6 +36,11 @@ export function place(id,t,a,clock){
   const proxy=y.k.finish(false);g.add(proxy);
   let near,move;
   const street=()=>{const yard=new Yard(id);build(yard,false);const mesh=yard.finish();mesh.position.set(0,0,0);
+    const lamp=yard.fires[0]||yard.lamps[0];
+    if(lamp){
+      const [x,y,z]=lamp;
+      g.userData.lantern=new T.Vector3(x,y+28,z).multiplyScalar(yard.size*.001).add(g.position);
+    }
     move=life(yard,mesh,clock);g.add(mesh);return mesh};
   g.userData.place={id,site:site||null,condition:condition||'intact',kind:t?'settlement':site?'field':ruin?'ruin':'camp'};
   g.userData.updatePlace=(time,focus,d)=>{

@@ -29,14 +29,14 @@ export async function checkEmbedded(html){
       if(mime)files.push([dir+'/'+name,'data:'+mime+';base64,']);
     }
   }
-  assert.equal(files.length,15);
+  assert.equal(files.length,16);
   files.push(['vendor/survivor-heads.bin','']);
   const payload=html.toString('utf8');
   for(const [file,prefix] of files){
     const body=await readFile(file);
     assert.ok(body.length>0&&payload.includes(prefix+body.toString('base64')),'Missing or altered '+file);
   }
-  console.log('Matched all ten art and terrain images, five fonts and 3D head geometry inside the HTML.');
+  console.log('Matched all eleven art and terrain images, five fonts and 3D head geometry inside the HTML.');
 }
 
 export async function checkArt(report,origins,eden){

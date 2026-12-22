@@ -19,7 +19,7 @@ varying vec3 n;
 varying vec3 w;
 uniform vec3 sun;
 uniform sampler2D rough,basin,grass,shoreline,atlas;
-uniform float evening;
+uniform float evening,night;
 void main(){
   vec2 p=w.xz;
   vec2 uv=p/11.4+.5;
@@ -36,6 +36,7 @@ void main(){
   stone*=shade*(1.-.23*evening);
   stone=mix(stone,vec3(.31,.308,.271),.36+min(.22,length(p-cameraPosition.xz)*.028));
   stone+=vec3(.068,.061,.022)*coast;
+  stone*=mix(vec3(1.),vec3(.25,.412,.59),night);
   gl_FragColor=sRGBTransferEOTF(vec4(stone,1.));
 }`;
 

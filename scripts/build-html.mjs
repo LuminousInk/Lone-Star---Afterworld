@@ -7,9 +7,9 @@ for(const file of (await readdir('vendor/fonts')).sort()){
   const [_,family,weight]=file.match(/(.+)-(\d+)\.woff2/);
   fonts+=`@font-face{font-family:${family};font-style:normal;font-weight:${weight};font-display:swap;src:url(${await data('vendor/fonts/'+file,'font/woff2')}) format('woff2')}`;
 }
-const art=await Promise.all(['texas','bands','dispatches','flock'].map(async n=>'--'+n+':url('+await data('src/ui/art/'+n+'.webp','image/webp')+')'));
+const art=await Promise.all(['texas','bands','dispatches','flock','outfits'].map(async n=>'--'+n+':url('+await data('src/ui/art/'+n+'.webp','image/webp')+')'));
 const wear='--wear:url('+await data('src/ui/art/wear.png','image/png')+')';
-const css=(await Promise.all(['hud','panels','campaign','wardrobe'].map(file=>readFile('src/ui/'+file+'.css','utf8')))).join('\n');
+const css=(await Promise.all(['hud','panels','campaign','wardrobe','photography'].map(file=>readFile('src/ui/'+file+'.css','utf8')))).join('\n');
 let notices=await readFile('THIRD_PARTY_NOTICES.md','utf8')+'\n'+await readFile('SOURCES.md','utf8');
 for(const file of (await readdir('vendor/licenses')).sort())notices+='\n\n'+file+'\n'+await readFile('vendor/licenses/'+file,'utf8');
 notices+='\n\nGame-icons.net glyphs, credited by artist\n'+(await readdir('vendor/icons')).sort().join('\n');

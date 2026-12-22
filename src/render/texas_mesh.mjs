@@ -205,7 +205,7 @@ export function makeMap(scene) {
   const previous=mapCanvas(768),current=mapCanvas(768);
   const ownership=new T.DataTexture(new Uint8Array(128*4),128,1);
   const uniforms={
-    ...strata(),shoreline:{value:shoreline()},time:{value:0},range:{value:5},parched:{value:0},evening:{value:.54},atlas:{value:atlas},rough:{value:rough},districts:{value:districts},
+    ...strata(),shoreline:{value:shoreline()},time:{value:0},range:{value:5},parched:{value:0},evening:{value:.54},night:{value:0},torch:{value:new T.Vector4(0,0,0,0)},atlas:{value:atlas},rough:{value:rough},districts:{value:districts},
     oldVision:{value:canvasTexture(previous)},vision:{value:canvasTexture(current)},ownership:{value:ownership},
     garden:{value:new T.Vector4(...centers.junction,-1,indexOf('junction'))},
     blend:{value:1},dust:{value:0},weather:{value:0},selected:{value:0},hovered:{value:0},
