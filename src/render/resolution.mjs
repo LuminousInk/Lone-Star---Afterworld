@@ -1,3 +1,13 @@
+// Samples belong to the color and depth attachments and multiply their
+// memory footprint. At high pixel density, prefer the native resolution.
+// Use a stable input ratio to avoid reallocating while the camera moves.
+export function surfaceSamples({width,height,native,mode,software,limit}){
+  if(!limit||mode==='battery')return 0;
+  if(mode!=='full'&&(software||native>1.25))return 0;
+  if(width*height*native*native>2100000)return 0;
+  return Math.min(4,limit);
+}
+
 // Fit movement to the device while retaining the full geometry and full
 // resolution for still frames. Ignore long pauses and never interpret
 // reduced-motion or battery frame limits as a slow GPU.

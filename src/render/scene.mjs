@@ -168,7 +168,7 @@ export function createScene(canvas,container,hooks) {
     lights.select(ui.photo?ui.lighting:null);
     map.refresh(s,ui);entities.refresh(s,ui);pins.refresh(s,ui);frameOrders();pins.layout();
   }
-  const draw=()=>lens.render(scene,cam,map.uniforms,lights.disc);
+  const draw=()=>lens.render(scene,cam,map.uniforms,lights.disc,mode);
   function frame(now){
     // Freeze the diorama behind dialogs. The browser compositor can repaint
     // text and animated controls without paying for a hidden WebGL frame.
@@ -194,7 +194,7 @@ export function createScene(canvas,container,hooks) {
     if(frames<=2)glError=glError||gl.getError();
   }
   renderer.setAnimationLoop(frame);
-  const stats=()=>({frames,detail:mode,pixelRatio:renderer.getPixelRatio(),lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
+  const stats=()=>({frames,detail:mode,samples:lens.samples,pixelRatio:renderer.getPixelRatio(),lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
     calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
     textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
     programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,roads:roads.stats,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
@@ -209,5 +209,5 @@ export function createScene(canvas,container,hooks) {
     dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose()});
       for(const u of Object.values(map.uniforms))if(u.value?.isTexture)u.value.dispose();
-      entities.dispose();wilds.dispose();lens.dispose();lights.dispose();renderer.dispose()}};
+      small.dispose();entities.dispose();wilds.dispose();lens.dispose();lights.dispose();renderer.dispose()}};
 }

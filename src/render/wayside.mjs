@@ -14,30 +14,46 @@ function patch(u,v,material,stones){
   const x0=unit*u,z0=unit*v;
   let seed=31001^Math.imul(u,147839)^Math.imul(v,982327);
   const rnd=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-  const data=[],tints=[],tri=[];
-  function point(p,q,r,tint,strength){
+  const data=[],tints=[],tri=[],flex=[];
+  function point(p,q,r,tint,strength,bend){
+    flex.push(bend);
     data.push(p,q,r);tints.push(tint.r*strength,tint.g*strength,tint.b*strength);
   }
   function tuft(x,y,z,w,tint,count=9){
-    const shade=.48+rnd()*.36;
+    const shade=.66+rnd()*.48;
+    // New leaves rise near the centre. Dead outer blades curl low and
+    // split in the wind, with a few stiff panicles rising above the clump.
     for(let i=0;i<count;i++){
       const phi=TAU*(i*.382+rnd()*.16),a=cos(phi),b=sin(phi);
-      const h=w*(.61+.72*rnd()),r=w*(.18+rnd()*.35),lean=rnd()*.62;
-      const width=w*(.019+.02*rnd()),o=data.length/3;
-      for(let j=0;j<3;j++){
-        const t=.5*j,c=1.03-t,l=r+h*lean*t*t;
-        const q=y+h*t-w*.151;
-        point(x+l*a+width*b*c,q,z+l*b-width*a*c,tint,shade*(.53+.91*t));
-        point(x+l*a-width*b*c,q,z+l*b+width*a*c,tint,shade*(.53+.91*t));
+      const h=w*(.61+.72*rnd()),r=w*(.024+rnd()*.11),age=rnd();
+      const width=w*(.031+.029*rnd()),o=data.length/3;
+      const flowering=i%7===1&&rnd()>.61;
+      const lean=flowering?.21:.28+age*.64;
+      const droop=flowering?0:age*age*.64;
+      let tx,tz,ty;
+      for(let j=0;j<4;j++){
+        const t=j/3,t2=t*t,c=flowering?.49-.29*t:1.15-1.06*t2;
+        const l=r+h*lean*(.52*t+.51*t2);
+        tx=x+l*a+h*.17*t2;tz=z+l*b;
+        ty=y+h*(t-droop*t2*t)-w*.146;
+        const twist=phi+.61*t,dx=width*sin(twist)*c,dz=width*cos(twist)*c;
+        const value=shade*(.31+1.23*t),bend=h*t2*(.21+.23*age);
+        point(tx+dx,ty,tz-dz,tint,value,bend);
+        point(tx-dx,ty,tz+dz,tint,value,bend);
         const n=o+j*2;
         if(j)tri.push(n-2,n-1,n,n,n-1,n+1);
       }
-      if(i%7===1&&rnd()>.61){
-        const e=data.length/3,tx=x+(r+lean*h)*a,tz=z+(r+lean*h)*b;
-        point(tx+1.29*width*b,y+h*.83,tz-1.29*width*a,tint,.97);
-        point(tx-1.29*width*b,y+h*.83,tz+1.29*width*a,tint,1.15);
-        point(tx+.17*h*a,y+h*1.22,tz+.17*h*b,tint,1.66);
-        tri.push(e,e+1,e+2);
+      if(flowering){
+        const flex=h*(.21+.23*age);
+        for(let j=0;j<4;j++){
+          const e=data.length/3,d=j*1.96+phi,dy=j*h*.045;
+          const u=tx+dy*.19,v=tz+dy*.2;
+          const side=cos(d)*width,rise=sin(d)*width;
+          point(u+side*.75,ty+dy,v-rise*.75,tint,1.06,flex);
+          point(u-side*.75,ty+dy,v+rise*.75,tint,1.23,flex);
+          point(u+(.027+sin(d)*.084)*h,ty+dy+.16*h,v+cos(d)*.091*h,tint,1.83,flex);
+          tri.push(e,e+1,e+2);
+        }
       }
     }
   }
@@ -69,17 +85,30 @@ function patch(u,v,material,stones){
   if(!data.length)return;
   const g=new T.BufferGeometry();
   g.setAttribute('position',new T.Float32BufferAttribute(data,3));g.setAttribute('color',new T.Float32BufferAttribute(tints,3));
+  g.setAttribute('flexure',new T.Float32BufferAttribute(flex,1));
   g.setIndex(tri);g.computeVertexNormals();
   return new T.Mesh(g,material);
 }
 export function wayside(scene,clock){
-  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide,emissive:0x181305});
-  mat.onBeforeCompile=s=>{
+  const mat=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});
+  const depth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide});
+  function breeze(s){
     s.uniforms.clock=clock;
-    s.vertexShader='uniform float clock;\n'+s.vertexShader.replace('#include <begin_vertex>',`
+    s.vertexShader='uniform float clock;attribute float flexure;\n'+s.vertexShader.replace('#include <begin_vertex>',`
       #include <begin_vertex>
       float sweep=sin(position.x*59.+position.z*42.-clock*1.7)*.42+sin(116.*position.z+clock*3.1)*.56;
-      transformed.x+=.00076*sweep*max(color.r,color.g);`);
+      transformed.xz+=vec2(1.,.27)*sweep*flexure;`);
+  }
+  depth.onBeforeCompile=breeze;
+  mat.onBeforeCompile=s=>{
+    breeze(s);
+    // Paper-thin leaves pass some light through on the shaded side.
+    s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>',`
+      #include <normal_fragment_begin>
+      vec3 up=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;
+      normal=normalize(normal+.64*up);`).replace('#include <lights_fragment_end>',`
+      #include <lights_fragment_end>
+      reflectedLight.indirectDiffuse+=diffuseColor.rgb*.21;`);
   };
   const gravel=new T.MeshLambertMaterial({flatShading:true});
   const root=new T.Group(),pebbles=new T.InstancedMesh(dirt,gravel,47*25);
@@ -103,7 +132,7 @@ export function wayside(scene,clock){
       let cell=cells.get(key);
       if(!cell){
         const local=[],tuft=patch(i,j,mat,local);
-        if(tuft){tuft.castShadow=tuft.receiveShadow=true;root.add(tuft)}
+        if(tuft){tuft.customDepthMaterial=depth;tuft.castShadow=tuft.receiveShadow=true;root.add(tuft)}
         cell={tuft,local,scrap:salvagePatch(i,j,unit)};cells.set(key,cell);
       }
       stones.push(...cell.local);active.add(key);
@@ -121,5 +150,5 @@ export function wayside(scene,clock){
     pebbles.instanceMatrix.needsUpdate=true;
     if(pebbles.instanceColor)pebbles.instanceColor.needsUpdate=true;
   }
-  return {update};
+  return {update,dispose(){depth.dispose()}};
 }

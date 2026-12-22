@@ -3,6 +3,7 @@
 // Lighting, haze accumulation and contact occlusion all operate in linear space.
 import * as T from '../../vendor/three.module.min.js';
 
+import {surfaceSamples} from './resolution.mjs';
 import {airborneDust} from './shaders/fog.glsl.mjs';
 import {skyProjection} from './skies.mjs';
 
@@ -16,6 +17,7 @@ uniform vec2 pixel,span;
 uniform vec3 eye,glowDir;
 uniform mat3 basis;
 uniform float focus,clock,storm,evening,nearClip,night;
+uniform bool smoothEdges;
 float worldZ(vec2 p){
   float z=texture2D(depth,p).r;
   return nearClip*80./(80.-z*(80.-nearClip));
@@ -97,6 +99,26 @@ void main(){
   float contrast=abs(luma(av-src));
   float aa=.08+.3*smoothstep(.013,.27,contrast);
   vec3 col=mix(src,av,max(aa,blur*.71));
+  if(smoothEdges&&blur<.36&&contrast>.006){
+    // The tangent is perpendicular to the brightness gradient. Follow it
+    // across a step in the silhouette without smearing a nearby parallel edge.
+    float l=luma(src),ln=luma(n),ls=luma(s),le=luma(e),lw=luma(w);
+    float darkest=min(l,min(min(ln,ls),min(le,lw)));
+    float lightest=max(l,max(max(ln,ls),max(le,lw)));
+    float spread=lightest-darkest;
+    vec2 axis=vec2(ls-ln,le-lw);
+    float major=max(abs(axis.x),abs(axis.y));
+    if(spread>.016+lightest*.12&&major>.009){
+      vec2 d=axis*pixel/major;
+      vec3 inner=.5*(texture2D(picture,tex-d*.56).rgb+texture2D(picture,tex+d*.56).rgb);
+      vec3 outer=.5*(texture2D(picture,tex-d*1.27).rgb+texture2D(picture,tex+d*1.27).rgb);
+      float farLight=luma(outer);
+      float weight=smoothstep(.07,.36,contrast/spread);
+      if(farLight<darkest||farLight>lightest)weight=0.;
+      vec3 smoothStep=mix(inner,outer,weight*.41);
+      col=mix(col,mix(smoothStep,av,.18),(.48+.27*weight)*(1.-blur));
+    }
+  }
   if(street>.001&&blur>.12){
     // Short depth-aware taps preserve the silhouette of the foreground
     // figure, especially the feather tips and exposed wiring.
@@ -164,19 +186,26 @@ export function fieldLens(renderer,map,software){
   const viewport=new T.Vector2();
   renderer.getDrawingBufferSize(viewport);
   const depth=new T.DepthTexture(viewport.x,viewport.y,T.UnsignedIntType);
+  const samples=mode=>surfaceSamples({width:innerWidth,height:innerHeight,
+    native:software?1:Math.min(devicePixelRatio,1.6),mode,software,limit:renderer.capabilities.maxSamples});
   const target=new T.WebGLRenderTarget(viewport.x,viewport.y,{
-    depthTexture:depth,colorSpace:T.SRGBColorSpace,samples:software||renderer.getPixelRatio()>1.25?0:Math.min(4,renderer.capabilities.maxSamples)
+    depthTexture:depth,colorSpace:T.SRGBColorSpace,samples:samples('auto')
   });
   const uniforms={picture:{value:target.texture},depth:{value:depth},noiseField,
     atlas,districts,oldVision,vision,blend,dust,selected,hovered,parched,silt,dustFloor,
-    pixel:{value:new T.Vector2(1/viewport.x,1/viewport.y)},span:{value:new T.Vector2()},basis:{value:new T.Matrix3()},
+    smoothEdges:{value:false},pixel:{value:new T.Vector2(1/viewport.x,1/viewport.y)},span:{value:new T.Vector2()},basis:{value:new T.Matrix3()},
     eye:{value:new T.Vector3()},glowDir:{value:new T.Vector3(-.81,.082,-.58).normalize()},
     focus:{value:5},nearClip:{value:.035},clock:{value:0},night:{value:0},evening:{value:.35},storm:{value:0}};
   const post=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,depthTest:false,depthWrite:false});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),mat);quad.frustumCulled=false;post.add(quad);
   renderer.info.autoReset=false;
-  function render(scene,cam,u,disc){
+  function render(scene,cam,u,disc,mode){
+    const next=samples(mode);
+    if(target.samples!==next){
+      target.dispose();target.samples=next;
+    }
+    uniforms.smoothEdges.value=!next&&mode!=='battery';
     const c=cam.camera,h=Math.tan(c.fov*Math.PI/360);
     uniforms.span.value.set(h*c.aspect,h);uniforms.basis.value.setFromMatrix4(c.matrixWorld);
     uniforms.focus.value=cam.distance;uniforms.nearClip.value=c.near;uniforms.eye.value.copy(c.position);
@@ -191,5 +220,5 @@ export function fieldLens(renderer,map,software){
     renderer.getDrawingBufferSize(viewport);target.setSize(viewport.x,viewport.y);
     uniforms.pixel.value.set(1/viewport.x,1/viewport.y);
   }
-  return {render,resize,dispose(){target.dispose();depth.dispose();mat.dispose();quad.geometry.dispose()}};
+  return {render,resize,get samples(){return target.samples},dispose(){target.dispose();depth.dispose();mat.dispose();quad.geometry.dispose()}};
 }

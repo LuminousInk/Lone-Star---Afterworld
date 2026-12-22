@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {resolution} from '../src/render/resolution.mjs';
+import {resolution,surfaceSamples} from '../src/render/resolution.mjs';
 const defaults={width:1366,height:768,ratio:2,elapsed:50,mode:'auto',moving:false,measure:true};
 test('Slow hardware scales during movement and immediately restores the native view',()=>{
   const scale=resolution(false);
@@ -32,4 +32,16 @@ test('Battery saver limits fill and software adapters retain full size at rest',
   assert.equal(scale({...defaults,moving:true}),.5);
   assert.equal(scale({...defaults,moving:true,mode:'full'}),1);
   assert.equal(scale({...defaults,width:390,height:844,moving:true}),.7);
+});
+
+test('sample count follows the hardware limit, screen budget and player preference',()=>{
+  const a={width:1366,height:768,native:1,mode:'auto',limit:4,software:true};
+  assert.equal(surfaceSamples(a),0);
+  assert.equal(surfaceSamples({...a,mode:'full'}),4);
+  assert.equal(surfaceSamples({...a,software:false}),4);
+  assert.equal(surfaceSamples({...a,mode:'full',limit:2}),2);
+  assert.equal(surfaceSamples({...a,mode:'full',limit:0}),0);
+  assert.equal(surfaceSamples({...a,mode:'full',native:1.6}),0);
+  assert.equal(surfaceSamples({...a,mode:'full',width:1920,height:1080}),4);
+  assert.equal(surfaceSamples({...a,mode:'battery',software:false}),0);
 });
