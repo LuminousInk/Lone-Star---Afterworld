@@ -1,4 +1,5 @@
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
+import {commandDock,drawerTitle} from './command-dock.mjs';
 import {progress} from './council.mjs';
 import {fieldDetails} from './field.mjs';
 import {reports} from './reports.mjs';
@@ -117,15 +118,16 @@ export function hud(s,u){
   const actions=[['band','Bands','three-friends',customs,'B'],['equipment','Equipment','rifle',0,'G'],
     ['convoy','Convoys','truck',0,'C'],['ideas','Ideas','light-bulb',ideas,'I'],['laws','Laws','scales',0,'L'],['log','Log','book-cover',0,'J']];
   return `<header class="hud-top">
-    <button class="identity" data-do="home" ${hint('Center capital · Home')}>${crest(s.player)}<span><b>${esc(o.name.length>22?o.short:o.name)}</b><small>${esc(o.leader.replace('Adjutant General ','Gen. '))}</small></span></button>
+    <button class="identity" aria-label="Center ${esc(o.name)}" data-do="home" ${hint('Center capital · Home')}>${crest(s.player)}<span><b>${esc(o.name.length>22?o.short:o.name)}</b><small>${esc(o.leader.replace('Adjutant General ','Gen. '))}</small></span></button>
     <div class="resources">${resources(s,t)}</div>
     <button class="weather" data-do="log" ${hint('Conditions across Texas. '+(s.weather.type==='Clear'?'Normal production.':s.weather.type==='Drought'?'Aquifers at one quarter yield.':'Shelter the bands or risk radiation damage.'))}>
       ${icon(s.weather.type==='Clear'?'sun':s.weather.type==='Drought'?'water-drop':'radioactive')}<span>${s.weather.type}<small>${s.weather.left?s.weather.left+' days left':'Texas'}</small></span>
     </button>
     <div class="top-tools">${iconBtn('audio',u.muted?'mute':'sound',u.muted?'Enable sound':'Mute sound')}${iconBtn('save','save','Save and load')}${iconBtn('settings','settings','Game menu')}</div>
   </header>
-  <aside class="hud-left">${bandRail(s,u)}${mandate(s,u)}</aside>
-  <aside class="hud-right">${sector(s,u,b)}</aside>
+  <aside id="bands-drawer" class="hud-left ${u.tray==='bands'?'drawn':''}">${drawerTitle('Campaign')}${bandRail(s,u)}${mandate(s,u)}</aside>
+  <aside id="orders-drawer" class="hud-right ${u.tray==='orders'?'drawn':''}">${drawerTitle('Orders')}${sector(s,u,b)}</aside>
+  ${commandDock(s,u,b)}
   <div class="map-tools">
     <button class="square north" data-do="north" aria-label="Reset north" ${hint('Reset north · Shift-drag to orbit · V for diorama view')}>
       <svg viewBox="0 0 32 32" aria-hidden="true">
@@ -137,7 +139,7 @@ export function hud(s,u){
   </div>
   <button class="journal-ticker" data-do="log">${icon('radio-tower')}<span>Day ${s.log[0]?.day||1}</span><b>${esc(s.log[0]?.text)}</b>${icon('next')}</button>
   <footer class="hud-bottom">
-    <nav>${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" ${hint(name+' · '+key)}>${icon(glyph)}${name}${n?'<i>'+n+'</i>':''}</button>`).join('')}</nav>
+    <nav>${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+' · '+key)}>${icon(glyph)}${name}${n?'<i>'+n+'</i>':''}</button>`).join('')}</nav>
     <div class="time-row">
       <div class="today"><b>Day ${pad(s.day,3)}</b><small>${u.speed?'Running ×'+u.speed:'Paused'}</small></div>
       ${[0,1,2,4].map((v,i)=>`<button aria-label="${v?'Play at '+v+' times speed':'Pause'}" data-speed="${v}" class="${u.speed===v?'on':''}" ${hint(v?'Play ×'+v:'Pause · Space')}>${i===3?icon('fast')+icon('play'):icon(['pause','play','fast'][i])}</button>`).join('')}

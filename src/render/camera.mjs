@@ -1,4 +1,5 @@
 import * as T from '../../vendor/three.module.min.js';
+import {boardGestures} from './gestures.mjs';
 import {ground} from './geo.mjs';
 import {chest,cameraRange} from './approach.mjs';
 import {regionAt,onLand,worldPoint,centers} from './texas_mesh.mjs';
@@ -7,13 +8,22 @@ export function tabletop(canvas,terrain,handlers){
   const camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.035,80);
   const focus=new T.Vector3(),dest=new T.Vector3(),lock=new T.Vector3();
   let tracking=null;
-  let distance=18.8,zoom=18.8,pitch=62,tilt=62,yaw=0,azimuth=0,drag=null;
+  let distance=18.8,zoom=18.8,pitch=62,tilt=62,yaw=0,azimuth=0,atOverview=false,multi=null;
   const held=new Set(),ray=new T.Raycaster(),pointer=new T.Vector2();
-  function resize(){camera.aspect=(canvas.clientWidth||innerWidth)/(canvas.clientHeight||innerHeight);camera.updateProjectionMatrix()}
+  function resize(){
+    camera.aspect=(canvas.clientWidth||innerWidth)/(canvas.clientHeight||innerHeight);
+    camera.updateProjectionMatrix();
+    if(atOverview)overview();
+  }
+  function chartDistance(){
+    const width=18.75/camera.aspect+.65;
+    const short=innerHeight<510?15.9*innerHeight/Math.max(165,innerHeight-144):0;
+    return Math.min(52,Math.max(19.8,Math.min(23,30/camera.aspect),width,short));
+  }
   function clamp(){
     dest.x=T.MathUtils.clamp(dest.x,-5.68,5.68);dest.z=T.MathUtils.clamp(dest.z,-5.55,5.55);
     if(tracking&&!tracking.parent)tracking=tracking.userData.band?handlers.track(tracking.userData.band):null;
-    zoom=T.MathUtils.clamp(zoom,tracking?.userData.axles?.4:.064,23);
+    zoom=T.MathUtils.clamp(zoom,tracking?.userData.axles?.4:.064,Math.max(23,chartDistance()));
     if(tracking){
       dest.copy(tracking.position);dest.y+=tracking.userData.axles?.087:chest(zoom);
     }else dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom)+.016*(1-T.MathUtils.smoothstep(zoom,.12,.55));
@@ -24,12 +34,12 @@ export function tabletop(canvas,terrain,handlers){
     azimuth=Math.round(yaw/(Math.PI*2))*Math.PI*2;
   }
   function overview(immediate=false){
-    tracking=null;north();
-    dest.set(0,0,.67);zoom=Math.min(23,Math.max(19.8,30/camera.aspect));tilt=64;
+    tracking=null;atOverview=true;north();
+    dest.set(0,0,.67);zoom=chartDistance();tilt=64;
     clamp();if(immediate){yaw=azimuth=0;focus.copy(dest);pitch=tilt;distance=zoom;update(0)}
   }
   function center(id,d=4.7,immediate=false){
-    tracking=null;
+    tracking=null;atOverview=false;
     if(!centers[id])return;
     dest.copy(worldPoint(id));zoom=d;tilt=d<2?21:d<3.9?35:d<8?47:58;
     dest.x+=d*.01;dest.z+=d*.023;clamp();
@@ -37,18 +47,18 @@ export function tabletop(canvas,terrain,handlers){
   }
   function follow(obj,immediate=false){
     if(!obj)return;
-    tracking=obj;lock.copy(obj.position);zoom=cameraRange(obj,camera.aspect);tilt=obj.userData.axles?9.2:4.2;
+    atOverview=false;tracking=obj;lock.copy(obj.position);zoom=cameraRange(obj,camera.aspect);tilt=obj.userData.axles?9.2:4.2;
     const angle=obj.userData.axles?.63:obj.userData.angle;
     azimuth=angle+Math.round((yaw-angle)/(Math.PI*2))*Math.PI*2;
     clamp();
     if(immediate){focus.copy(dest);distance=zoom;pitch=tilt;yaw=azimuth;update(0)}
   }
-  function changeZoom(delta){zoom*=delta;if(zoom>3.5)tracking=null;tilt+=Math.log(delta)*10.5;clamp()}
+  function changeZoom(delta){atOverview=false;zoom*=delta;if(zoom>3.5)tracking=null;tilt+=Math.log(delta)*10.5;clamp()}
   function update(dt){
     if(handlers.enabled()){
       const speed=dt*zoom*.45;
       const dx=(held.has('KeyD')-held.has('KeyA'))*speed,dz=(held.has('KeyS')-held.has('KeyW'))*speed;
-      if(dx||dz)tracking=null;
+      if(dx||dz){tracking=null;atOverview=false}
       dest.x+=Math.cos(yaw)*dx+Math.sin(yaw)*dz;
       dest.z+=Math.cos(yaw)*dz-Math.sin(yaw)*dx;
       if(held.has('KeyZ'))azimuth-=dt*1.45;
@@ -105,37 +115,51 @@ export function tabletop(canvas,terrain,handlers){
     if(point&&!tracking)dest.lerp(point,1-zoom/before);
     if(zoom>17)dest.lerp(new T.Vector3(0,0,.73),.26);
   },{passive:false});
-  canvas.addEventListener('pointerdown',e=>{
-    if(!handlers.enabled())return;
-    canvas.setPointerCapture(e.pointerId);
-    drag={x:e.clientX,y:e.clientY,origin:dest.clone(),moved:false,button:e.button,orbit:e.shiftKey,azimuth,tilt,yaw};
-  });
-  canvas.addEventListener('pointermove',e=>{
-    if(!handlers.enabled())return;
-    if(!drag){handlers.hover(cast(e,false),e);return}
-    const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
-    if(Math.hypot(dx,dy)>4)drag.moved=true;
-    if(drag.moved){
+  // Invert the perspective projection onto a plane through the focus.
+  // Lock the original two-finger midpoint as zoom or heading changes.
+  function anchor(at){
+    const scale=2*Math.tan(T.MathUtils.degToRad(camera.fov/2))/canvas.clientHeight;
+    const dy=(at.y-canvas.clientHeight/2)*scale,dx=(at.x-canvas.clientWidth/2)*scale;
+    const r=T.MathUtils.degToRad(tilt);
+    const k=zoom/Math.max(.33,Math.sin(r)+dy*Math.cos(r));
+    const x=k*dx*Math.sin(r),z=k*dy;
+    return new T.Vector3(x*Math.cos(azimuth)+z*Math.sin(azimuth),0,z*Math.cos(azimuth)-x*Math.sin(azimuth));
+  }
+  const interacting=boardGestures(canvas,handlers.markers,{
+    enabled:handlers.enabled,clearHover:()=>handlers.hover(null),hover:e=>handlers.hover(cast(e,false),e),
+    tap(e,pin){
+      const hit=pin?{region:pin}:cast(e,true);
+      if(hit)handlers.select(hit);
+    },
+    startDrag:(shift,touch)=>({orbit:shift||touch&&!!tracking,origin:dest.clone(),azimuth,tilt,yaw}),
+    move(drag,dx,dy){
+      atOverview=false;
       if(drag.orbit){
         azimuth=drag.azimuth-dx*.007;tilt=drag.tilt+dy*.14;
       }else{
-        tracking=null;const d=zoom*.65/canvas.clientHeight,orthogonal=dy/Math.sin(pitch*Math.PI/180);
+        tracking=null;const d=zoom*.65/canvas.clientHeight,orthogonal=dy/Math.max(.15,Math.sin(pitch*Math.PI/180));
         dest.x=drag.origin.x-(dx*Math.cos(drag.yaw)+orthogonal*Math.sin(drag.yaw))*d;
         dest.z=drag.origin.z-(orthogonal*Math.cos(drag.yaw)-dx*Math.sin(drag.yaw))*d;
       }
-      canvas.style.cursor='grabbing';
+    },
+    startPinch(p){
+      multi={p,zoom,tilt,lock:tracking||tilt<16?null:dest.clone().add(anchor(p))};
+    },
+    pinch(p,da){
+      atOverview=false;
+      const ratio=multi.p.span/p.span;
+      zoom=multi.zoom*ratio;
+      if(zoom>3.5)tracking=null;
+      tilt=multi.tilt+(p.y-multi.p.y)*.135+Math.log(ratio)*10.5;
+      azimuth+=da;clamp();
+      if(!tracking&&multi.lock){
+        dest.copy(multi.lock).sub(anchor({x:p.x,y:multi.p.y}));
+        if(zoom>17)dest.lerp(new T.Vector3(0,0,.67),T.MathUtils.smoothstep(zoom,17,chartDistance()));
+        clamp();
+      }
     }
   });
-  canvas.addEventListener('pointerup',e=>{
-    if(!drag)return;
-    if(!drag.moved&&drag.button===0&&handlers.enabled()){
-      const hit=cast(e,true);if(hit)handlers.select(hit);
-    }
-    drag=null;canvas.style.cursor='';
-  });
-  canvas.addEventListener('pointercancel',()=>drag=null);
-  canvas.addEventListener('pointerleave',()=>handlers.hover(null));
-  canvas.addEventListener('dblclick',e=>{const hit=cast(e,true);if(hit&&handlers.enabled()){if(hit.band)follow(handlers.track(hit.band));else center(hit.region,2.14)}});
+  canvas.addEventListener('dblclick',e=>{if(e.sourceCapabilities?.firesTouchEvents)return;const hit=cast(e,true);if(hit&&handlers.enabled()){if(hit.band)follow(handlers.track(hit.band));else center(hit.region,2.14)}});
   addEventListener('keydown',e=>{
     if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
     if(handlers.enabled())held.add(e.code);
@@ -143,5 +167,5 @@ export function tabletop(canvas,terrain,handlers){
   addEventListener('keyup',e=>held.delete(e.code));
   addEventListener('blur',()=>held.clear());
   resize();overview(true);
-  return {camera,update,screen,resize,center,follow,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
+  return {camera,update,screen,resize,interacting,center,follow,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
 }

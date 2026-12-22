@@ -15,7 +15,7 @@ function labels(container,cam,hooks){
   let stamps=[],key='',location,band,player=null,exclusion=[],compass;
   function measure(){
     compass=document.getElementById('north-needle');
-    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.map-tools,.journal-ticker,.review-bar')].map(el=>{
+    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.map-tools,.journal-ticker,.review-bar,.command-dock,.hud-bottom,.hud-top')].filter(el=>el.offsetWidth).map(el=>{
       const {x,y,width,height}=el.getBoundingClientRect();
       return {x:x+width/2,y:y+height/2,w:width/2+3,h:height/2+3};
     });
@@ -114,7 +114,7 @@ export function createScene(canvas,container,hooks) {
   const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time);
   const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms.rough,software);
   const entities=makeEntities(scene,map.uniforms.time),small=wayside(scene,map.uniforms.time);
-  const events={...hooks,pick:entities.pick,track:entities.track,hover(hit,e){
+  const events={...hooks,markers:container,pick:entities.pick,track:entities.track,hover(hit,e){
     const id=hit?.region,f=current?.factions[current.player];
     map.uniforms.hovered.value=indexOf(id&&f&&(explored(f,id)||frontier(f,id))?id:null);
     if(!hit)canvas.style.cursor='';

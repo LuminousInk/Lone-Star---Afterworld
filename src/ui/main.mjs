@@ -5,6 +5,7 @@ import {tick} from '../sim/tick.mjs';
 import {issue,explain} from '../sim/commands.mjs';
 import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
 import {reports} from './reports.mjs';
+import {revealNation,filterNations} from './catalog.mjs';
 import {wardrobe} from './wardrobe.mjs';
 import {inspection} from '../render/inspection.mjs';
 import {workOrder} from '../sim/field.mjs';
@@ -14,6 +15,7 @@ import {createScene} from '../render/scene.mjs';
 import {titleScreen,PAGE} from './title.mjs';
 import {photoBar,photoAction} from './photography.mjs';
 import {hideTip,showTip} from './tooltips.mjs';
+import {compactDisplay} from './command-dock.mjs';
 import {hud} from './hud.mjs';
 import {panel,destinations} from './panels.mjs';
 import {sprite} from './icons.mjs';
@@ -25,7 +27,7 @@ const $=id=>document.getElementById(id);
 const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers');
 document.body.insertAdjacentHTML('afterbegin',sprite());
 const u={origin:'tex_bos',seed:2077,theme:'amber',muted:false,crt:true,pauseOrder:true,political:false,
-  modal:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
+  modal:'',tray:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
 let s=null,scene=null,studio=null,shed=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
 const preferences=['theme','muted','crt','pauseOrder'];
 try{
@@ -86,6 +88,7 @@ function render(){
   main.inert=markers.inert=!!u.modal;
   document.body.classList.toggle('playing',!!s);
   document.body.classList.toggle('diorama',!!u.photo);
+  if(!s||u.photo||u.review||!compactDisplay())u.tray='';
   if(!s)main.innerHTML=titleScreen(u,recent);
   else{
     if(!bandById(s,u.band))u.band=bandsOf(s)[0]?.id||'';
@@ -117,6 +120,7 @@ function select(hit){
   if(hit.region)u.region=hit.region;
   if(u.photo){if(u.clean){u.clean=false;render()}else if(hit.band){scene.focusBand(u.band);render()}return}
   if(u.review){scene.cam.center(u.region,3.1);return}
+  if(compactDisplay()){setSpeed(0);u.tray=hit.band?'bands':'orders'}
   audio('select');render();
 }
 function hover(hit,e){
@@ -132,7 +136,7 @@ function start(state,brief=true){
   setSpeed(0);
   Object.assign(u,{origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
     region:state.factions[state.player].capital||ORIGINS[state.player].home,
-    modal:brief?'briefing':'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
+    modal:brief?'briefing':'',tray:'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
   modalHistory=[];
   if(!scene){
     try{
@@ -191,7 +195,7 @@ function execute(cmd){
   if(!result.ok){toast(result.reason);return result}
   if(workOrder(cmd)||['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
     const b=bandById(s,cmd.bandId);
-    u.modal='';modalHistory=[];audio('march');
+    u.modal='';u.tray='';modalHistory=[];audio('march');
     if(b){u.region=b.order.targetRegionId;toast(cmd.type+' ordered. Press Space to run time or choose Next day.')}
   }else if(cmd.type==='CrisisChoice'){
     u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
@@ -267,11 +271,16 @@ function act(id,initial=''){
     open(id,!!u.modal);return;
   }
   if(id==='nations'){open(id);return}
+  if(id==='nationList'){revealNation(modal,true);return}
   if(id.startsWith('select:')&&!s){
     u.origin=id.slice(7);close(true);return;
   }
   if(id==='older'||id==='newer'){u.page+=id==='older'?1:-1;render();return}
   if(!s)return;
+  if(id==='fold'||id.startsWith('tray:')){
+    const next=id.slice(5);u.tray=u.tray===next?'':next;setSpeed(0);render();return;
+  }
+  if(['focusBand','locate','home','overview','day','photo'].includes(id)||id.startsWith('loc:'))u.tray='';
   if(id==='model'||id==='council'){open(id,true);return}
   if(id==='fieldHere'){u.region=chosen(s,u).regionId;open('field',true);return}
   if(id.startsWith('rotateSite:')){shed?.turn(id.endsWith('left')?.48:-.48);return}
@@ -287,7 +296,7 @@ function act(id,initial=''){
     scene.cam.north();
     u.region=s.factions[s.player].capital;scene.cam.center(u.region,4.6);render();return
   }
-  if(id==='overview'){scene.cam.overview();return}
+  if(id==='overview'){scene.cam.overview();render();return}
   if(id==='zoomIn'||id==='zoomOut'){scene.cam.changeZoom(id==='zoomIn'?.72:1.38);return}
   if(id==='political'){u.political=!u.political;render();return}
   if(id==='locate'||id.startsWith('loc:')||id==='focusBand'){
@@ -309,22 +318,18 @@ document.addEventListener('click',e=>{
   if(a.do!=='audio'&&!a.region)audio('click');
   if(a.cmd)execute(JSON.parse(a.cmd));
   else if(a.do)act(a.do);
-  else if(a.band){selectBand(a.band);render()}
+  else if(a.band){u.tray='';selectBand(a.band);render()}
   else if(a.inspect){selectBand(a.inspect,false);open('band')}
   else if(a.group){u.group=a.group;u.page=0;u.preview='';u.query='';render()}
-  else if(a.preview){u.preview=a.preview;render()}
+  else if(a.preview){u.preview=a.preview;render();revealNation(modal)}
   else if(a.origin){u.origin=a.origin;render()}
   else if(a.idea){u.idea=a.idea;render()}
   else if(a.tab!=null){u.tab=a.tab;u.page=0;render()}
   else if(a.theme){u.theme=a.theme;applyPrefs();render()}
-  else if(a.speed!=null){setSpeed(Number(a.speed));render()}
+  else if(a.speed!=null){u.tray='';setSpeed(Number(a.speed));render()}
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='nation-search'){
-    u.query=e.target.value;u.page=0;u.preview='';
-    const caret=e.target.selectionStart;
-    modal.innerHTML=panel(s,u);$('nation-search').focus();$('nation-search').setSelectionRange(caret,caret);
-  }
+  if(e.target.id==='nation-search')filterNations(s,u,modal,e.target.value);
   if(e.target.id==='seed'){
     e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);
     u.seed=Math.min(4294967295,Number(e.target.value));if(Number(e.target.value)>u.seed)e.target.value=u.seed;
@@ -340,7 +345,7 @@ $('upload').addEventListener('change',async e=>{
   catch(err){toast('Import failed. '+err.message,5500)}
 });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.review)act('verdict');else open('settings');return}
+  if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.tray)act('fold');else if(u.review)act('verdict');else open('settings');return}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&s){e.preventDefault();act('saveLocal');return}
   if(e.ctrlKey||e.altKey||e.metaKey||u.modal||e.repeat)return;

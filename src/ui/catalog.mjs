@@ -28,6 +28,7 @@ export function catalog(s,u){
       ${btn('older','Next','next','tiny','',matches.length<=(page+1)*PAGE?'Last page':'')}</div>
     </div>
     ${o?`<div class="nation-preview">
+      <button class="back-to-list" data-do="nationList">${icon('next')} Browse nations</button>
       ${art(storyArt(o),'roster-art')}
       <div class="nation-info">
         <span class="kicker">${o.tag} &nbsp; / &nbsp; ${GROUPS[o.group]}</span><h3>${esc(o.name)}</h3>
@@ -39,6 +40,29 @@ export function catalog(s,u){
       ${btn('select:'+id,'Choose '+esc(o.short),'arrow','primary full')}
     </div>`:'<div class="nation-preview blank">'+icon('map')+'</div>'}
     </div>`,'catalog');
+}
+
+// On a phone the index and the dossier form one column. A selection
+// should reveal the nation and its confirmation even on the final page.
+export function revealNation(modal,list=false){
+  if(!matchMedia('(max-width:985px)').matches)return;
+  const frame=modal.querySelector('.catalog');
+  if(!frame)return;
+  const section=frame.querySelector(list?'.catalog-filters':'.nation-preview');
+  if(!section)return;
+  if(list)frame.scrollTop=0;
+  else{
+    frame.scrollTop+=section.getBoundingClientRect().top-frame.querySelector('.panel-head').getBoundingClientRect().bottom-5;
+    section.querySelector('[data-do^="select:"]')?.focus({preventScroll:true});
+  }
+}
+export function filterNations(s,u,modal,query){
+  u.query=query;u.page=0;u.preview='';
+  // Keep the real input in place so virtual keyboards and composition
+  // do not reset with each keystroke.
+  const template=document.createElement('template');
+  template.innerHTML=catalog(s,u);
+  modal.querySelector('.nation-columns').replaceWith(template.content.querySelector('.nation-columns'));
 }
 
 export function archive(s,u){

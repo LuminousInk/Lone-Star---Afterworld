@@ -1,0 +1,224 @@
+{
+  "browser": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "photos": [
+    {
+      "id": "cover",
+      "width": 390,
+      "height": 844,
+      "colors": 10986,
+      "bad": []
+    },
+    {
+      "id": "eden",
+      "width": 390,
+      "height": 844,
+      "colors": 1534,
+      "bad": []
+    },
+    {
+      "id": "junction",
+      "width": 390,
+      "height": 844,
+      "colors": 11321,
+      "bad": []
+    },
+    {
+      "id": "bands",
+      "width": 390,
+      "height": 844,
+      "colors": 5116,
+      "bad": []
+    },
+    {
+      "id": "garden",
+      "width": 390,
+      "height": 844,
+      "colors": 1805,
+      "bad": []
+    },
+    {
+      "id": "pinch",
+      "width": 390,
+      "height": 844,
+      "colors": 11646,
+      "bad": []
+    },
+    {
+      "id": "texas",
+      "width": 390,
+      "height": 844,
+      "colors": 5445,
+      "bad": []
+    },
+    {
+      "id": "orders",
+      "width": 390,
+      "height": 844,
+      "colors": 6633,
+      "bad": []
+    },
+    {
+      "id": "landscape",
+      "width": 844,
+      "height": 390,
+      "colors": 11453,
+      "bad": []
+    },
+    {
+      "id": "landscape-orders",
+      "width": 844,
+      "height": 390,
+      "colors": 7219,
+      "bad": []
+    },
+    {
+      "id": "camera",
+      "width": 844,
+      "height": 390,
+      "colors": 14542,
+      "bad": []
+    }
+  ],
+  "initial": {
+    "frames": 7,
+    "lighting": "sunset",
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 101,
+    "triangles": 517783,
+    "geometries": 46,
+    "textures": 21,
+    "camera": {
+      "distance": 5.35,
+      "pitch": 47,
+      "yaw": 0
+    },
+    "shaders": 25,
+    "programsOK": true,
+    "flora": {
+      "oaks": 845,
+      "pines": 203,
+      "cacti": 585,
+      "outcrops": 1557,
+      "grasses": 14147
+    },
+    "pieces": 4,
+    "models": {
+      "sites": [
+        {
+          "id": "junction",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 4,
+      "arcs": 0,
+      "alarms": 0,
+      "details": [],
+      "closeups": 0,
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": 0
+  },
+  "pan": {
+    "beforeDrag": {
+      "x": 182,
+      "y": 400,
+      "visible": true
+    },
+    "afterDrag": {
+      "x": 242,
+      "y": 466,
+      "visible": true
+    }
+  },
+  "pinch": {
+    "distance": 1.9850311964443028,
+    "pitch": 40.63910671730902,
+    "yaw": 0.4888322665141838
+  },
+  "overview": {
+    "distance": 41.22545271948398,
+    "pitch": 63.99912467196941,
+    "yaw": 0.000018316747200013402
+  },
+  "destination": "brady",
+  "saved": "91ee9d9cdcdd4c16",
+  "reloaded": "91ee9d9cdcdd4c16",
+  "final": {
+    "frames": 46,
+    "lighting": "sunset",
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 113,
+    "triangles": 848135,
+    "geometries": 133,
+    "textures": 28,
+    "camera": {
+      "distance": 0.09600036950546414,
+      "pitch": 4.200003010055932,
+      "yaw": -0.13999999015402256
+    },
+    "shaders": 33,
+    "programsOK": true,
+    "flora": {
+      "oaks": 845,
+      "pines": 203,
+      "cacti": 585,
+      "outcrops": 1557,
+      "grasses": 14147
+    },
+    "pieces": 5,
+    "models": {
+      "sites": [
+        {
+          "id": "junction",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        },
+        {
+          "id": "brady",
+          "site": "range",
+          "condition": "intact",
+          "kind": "field",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 5,
+      "arcs": 0,
+      "alarms": 0,
+      "details": [
+        {
+          "id": "eden-1",
+          "look": "",
+          "fine": true,
+          "stand": false,
+          "escorts": 2,
+          "scale": 0.00022236,
+          "offset": 0.00008999999999997899
+        }
+      ],
+      "closeups": 1,
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": 0
+  },
+  "pass": true
+}
