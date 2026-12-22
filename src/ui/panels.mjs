@@ -1,3 +1,4 @@
+import {laws,vote} from './statutes.mjs';
 import {firstSurvey} from './first-orders.mjs';
 import {tradeList,nodePanel} from './trade-node.mjs';
 import {stormVault} from './vault.mjs';
@@ -15,9 +16,9 @@ import {shell,tabs,line,cargoList,focusBand,townSwitch} from './panel-parts.mjs'
 import {inspect,model} from './inspector.mjs';
 import {icon,crest} from './icons.mjs';
 import {ORIGINS,REGIONS,REGION_IDS,sites,factionName} from '../sim/canon_texas.mjs';
-import {inventory,STOCK,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,RES,level,law,fmt,div,makeSlot} from '../sim/constants.mjs';
+import {inventory,STOCK,GEAR,BUILDINGS,GEAR_KEYS,RES,level,fmt,div} from '../sim/constants.mjs';
 import {capital,explored,townAt,bandsOf,assetsAt,routesFrom,unity,leaders} from '../sim/world.mjs';
-import {legalOpinion,demand} from '../sim/bands.mjs';
+import {demand} from '../sim/bands.mjs';
 import {production,forecast,price,marketQuote} from '../sim/economy.mjs';
 import {power,defenses,shortages} from '../sim/combat.mjs';
 import {TRIGGERS} from '../sim/ideas.mjs';
@@ -41,19 +42,30 @@ function briefing(s,u){
 }
 function equipment(s,u){
   const b=chosen(s,u),stock=assetsAt(s,b.regionId,s.player),t=townAt(s,b.regionId);
-  const swap=(k,amount)=>command(s,{type:'Equip',bandId:b.id,item:k,amount},(amount>0?'+':'−')+Math.abs(amount),'','tiny','Transfer '+Math.abs(amount)+' '+GEAR[k].name+(amount>0?' to band':' to stores'));
+  const lot=u.lot===5?5:1;
+  const swap=(k,amount)=>{
+    const count=Math.abs(amount),name=GEAR[k].name;
+    const help=(amount>0?'Give band ':'Return to stock · ')+count+' '+name;
+    return command(s,{type:'Equip',bandId:b.id,item:k,amount},(amount>0?'+':'−')+count,'','tiny',help,help);
+  };
   return shell('Equipment',sites(b.regionId),'rifle',`
-  <div class="info-strip"><span>${icon('rifle')} Strength <b>${power(s,b)}</b></span><span>${icon('flag')} ${esc(bname(b))}</span><span>${icon('pin')}${t?.owner===s.player?'Settlement stores':'Field cache'}</span></div>
+  <div class="supply-line">
+    <span>${icon('rifle')} Strength <b>${power(s,b)}</b></span>
+    <small>${t?.owner===s.player?'Settlement stores':'Field cache'}</small>
+    <div class="lot" role="group" aria-label="Transfer amount">
+      <small>Move</small>${[1,5].map(n=>`<button data-do="lot:${n}" aria-label="Transfer ${n} at a time" aria-pressed="${n===lot}">${n}</button>`).join('')}
+    </div>
+  </div>
   <div class="gear-table">
-   <div class="gear-row head"><span>Equipment</span><span>Stock</span><span>Band</span><span>Transfer to band</span><span>Use</span></div>
+   <div class="gear-row head"><span>Equipment</span><span>Stock</span><span>Band</span><span>Transfer</span><span>Use</span></div>
    ${GEAR_KEYS.map(k=>`<div class="gear-row">
     <strong>${icon(GEAR[k].icon)}${GEAR[k].name}</strong><b>${stock[k]}</b><b class="${b.gear[k]?'accent':'bad'}">${b.gear[k]}</b>
-    <div>${swap(k,-5)}${swap(k,-1)}${swap(k,1)}${swap(k,5)}</div><small>${GEAR[k].detail}</small></div>`).join('')}
+    <div>${swap(k,-lot)}${swap(k,lot)}</div><small>${GEAR[k].detail}</small></div>`).join('')}
   </div>
   <div class="bottom-row"><div>${sub('Field pack')}${cargoList(b.pack,['rations','water'])}</div>
     ${command(s,{type:'Supply',bandId:b.id},'Refill pack','wheat','','Draw up to 21 water and 21 rations from local stores.')}
     ${btn('workshop','Workshop','factory')}${btn('convoy','Trade convoy','truck','primary')}
-  </div>`,'big',focusBand(s,u));
+  </div>`,'big equipment-panel',focusBand(s,u));
 }
 function workshop(s,u){
   const t=townAt(s,u.town)?.owner===s.player?townAt(s,u.town):capital(s);
@@ -107,21 +119,6 @@ function ideas(s,u){
       </div>
     </div>
     <div class="bottom-row"><span class="muted">${f.research?'In progress · '+f.ideas.find(i=>i.id===f.research.id).name+' · '+f.research.daysLeft+'d':'No active project'}</span>${cargoList(store,['scrap','caps'])}</div>`,'big ideas-panel');
-}
-function laws(s,u){
-  const f=s.factions[s.player],bands=bandsOf(s);
-  return shell('Society laws','','scales',`
-    <p class="panel-intro">Your bands judge each law by both Core Norms. Hover over a proposal to preview its effect on trust.</p>
-    <div class="laws">${LAW_DEFS.map(([id,name,options],slot)=>`
-      <div class="law-row">
-        <h4>${icon(['wheat','scales','three-friends','gear-hammer'][slot])}${name}</h4>
-        ${options.map(([key,label,detail],index)=>{
-          const active=law(f,key);
-          const change=bands.map(b=>bname(b)+' · '+signed(fmt(legalOpinion(b,[makeSlot(slot,index)])[0]-legalOpinion(b,[f.laws[slot]])[0]))+' trust').join('\n');
-          return command(s,{type:'Law',slot,choice:index},'<span><strong>'+label+(active?icon('check'):'')+'</strong><small>'+detail+'</small></span>','','proposal'+(active?' current':''),change);
-        }).join('')}
-      </div>`).join('')}</div>
-    <div class="bottom-row"><small>${s.day<f.policyDay?'Next vote on day '+f.policyDay:'Council ready · One change every 5 days'}</small>${btn('band','Review band needs','three-friends','link')}</div>`,'big laws-panel');
 }
 export function destinations(s,u,explore=false){
   const f=s.factions[s.player],b=chosen(s,u);
@@ -330,7 +327,7 @@ function credits(){
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){
-  const pages={moments,eden,node:nodePanel,council,condition,stormVault,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
+  const pages={moments,eden,node:nodePanel,council,condition,stormVault,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,vote,convoy:journey,route:(s,u)=>journey(s,u,true),
     attack:battle,goals,log:journal,crisis,ending,settings,save:savePanel,load:savePanel,help,credits};
   return pages[u.modal]?.(s,u)||'';
 }

@@ -138,6 +138,13 @@ for(const id of FACTIONS)add('Full roster '+id,()=>{
   s.log[0].day=s.day;
   draw(s,'',{intel:f.capital,tools:true});
 });
+for(const slot of [0,1,2,3])for(const choice of [0,1,2]){
+  add('Ballot '+slot+' '+choice,()=>{
+    const s=newGame(2077,'tex_bos');
+    createBand(s,'third',s.player,'dallas',['Frontier Couriers','Frontier Mercantile','Convoy Runners',24,'Caravaneer',[14,1,0,3,12,6,4]]);
+    draw(s,'vote',{tab:slot+':'+choice});
+  });
+}
 for(const theme of ['amber','green','contrast'])for(const dialog of ['band','ideas','laws','goals','convoy','ending','attack','equipment','workshop','log','route']){
   add(theme+' '+dialog,()=>{
     const s=newGame(2077,'eden'),f=s.factions.eden,b=bandsOf(s)[0];

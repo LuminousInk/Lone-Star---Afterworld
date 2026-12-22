@@ -39,7 +39,8 @@ try{
   await cmd('arm');await shot('oath');
   await click('equipment');
   const rifles=page.locator('.gear-row').filter({hasText:'Scrap Rifles'});
-  await rifles.getByRole('button',{name:'+5',exact:true}).click();
+  await click('lot:5');
+  await rifles.getByRole('button',{name:'Give band 5 Scrap Rifles',exact:true}).click();
   await click('close');await click('day');await click('day');
   assert.equal((await state()).bands[0].pledge.count,2);
   report.before=await hash();

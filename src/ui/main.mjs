@@ -76,6 +76,7 @@ function open(name,remember=false,tab=''){
   if(remember&&u.modal)modalHistory.push({modal:u.modal,tab:u.tab,page:u.page});
   else modalHistory=[];
   setSpeed(0);u.modal=name;u.tab=tab;u.page=0;
+  if(name==='equipment')u.lot=1;
   if(name==='workshop')u.town=currentTown(s,u)?.regionId;
   if(name==='archive')u.file='';
   if(name==='nations'){
@@ -229,7 +230,10 @@ function execute(cmd){
   else if(cmd.type==='Custom'){audio('chime');toast(s.log[0]?.text||'Custom adopted.')}
   else if(cmd.type==='Pledge'){audio('chime');toast(s.log[0]?.text,4000)}
   else if(cmd.type==='Parley'){audio('chime');toast('The council accepted your water. Reputation +15.')}
-  else if(cmd.type==='Law'){audio('select');toast('Law enacted. Trust and standing have changed.')}
+  else if(cmd.type==='Law'){
+    if(u.modal==='vote'){Object.assign(u,modalHistory.pop()||{modal:'laws'});u.tab=String(cmd.slot)}
+    audio('select');toast(s.log[0]?.text||'Law enacted.');
+  }
   else if(cmd.type==='Manufacture'||cmd.type==='Build')toast('Production started at '+sites(cmd.regionId)+'.');
   else if(cmd.type==='Equip'||cmd.type==='Gift')audio('caps');
   autosave();render();return result;
@@ -317,6 +321,8 @@ function act(id,initial=''){
     const next=id.slice(5);u.tray=u.tray===next?'':next;setSpeed(0);render();return;
   }
   if(['focusBand','locate','home','overview','day','photo'].includes(id)||id.startsWith('loc:'))u.tray='';
+  if(id==='lot:1'||id==='lot:5'){u.lot=Number(id.slice(4));render();return}
+  if(id.startsWith('consider:')){open('vote',true,id.slice(9));return}
   if(id.startsWith('need:')||id.startsWith('improve:')){open('condition',true,id.split(':')[1]);return}
   if(id.startsWith('advice:')){u.region=chosen(s,u).regionId;open(id.slice(7),true);return}
   if(id==='model'||id==='council'){open(id,true);return}

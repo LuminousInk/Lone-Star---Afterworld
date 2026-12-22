@@ -14,6 +14,13 @@ for(const [i,key] of window.layout.names.entries())list.set(key,()=>window.layou
 list.set('Moment title',()=>{main.innerHTML=titleScreen({origin:'eden',seed:4294967295})});
 for(const [i,origin] of FACTIONS.entries()){
   const u={origin,seed:4294967295,preview:origin,page:Math.floor(i/PAGE),query:'',group:'all',modal:'nations'};
+  for(const tab of ['0:2','1:1','2:2','3:1']){
+    list.set('Vote '+origin+' '+tab,()=>{
+      const s=newGame(2077,origin),b=bandsOf(s)[0];
+      modal.dataset.modal='vote';modal.innerHTML=panel(s,{origin,band:b.id,tab,modal:'vote'});
+      modal.classList.add('visible');
+    });
+  }
   list.set('Survey '+origin,()=>{
     const s=newGame(2077,origin),b=bandsOf(s)[0];
     main.innerHTML=hud(s,{origin,band:b.id,region:firstSurvey(s,b),tray:'orders',speed:0,pace:1});

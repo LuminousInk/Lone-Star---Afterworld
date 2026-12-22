@@ -22,9 +22,12 @@ export const bname=b=>b.name.replace('Paladin Patrol "Iron Spur"','Iron Spur').r
 export const hint=(text)=>text?' data-tip="'+esc(text)+'"':'';
 export const iconBtn=(id,glyph,tip,extra='')=>'<button type="button" class="square" data-do="'+id+'" aria-label="'+esc(tip)+'"'+hint(tip)+' '+extra+'>'+icon(glyph)+'</button>';
 export const btn=(id,label,glyph='',cls='',tip='',disabled='')=>'<button type="button" data-do="'+id+'" class="btn '+cls+'" '+hint(disabled||tip)+(disabled?' disabled data-disabled-reason="'+esc(disabled)+'" aria-label="'+esc(label+' · '+disabled)+'"':'')+'>'+(glyph?icon(glyph):'')+label+'</button>';
-export function command(s,c,label,glyph='',cls='',tip=''){
+export function command(s,c,label,glyph='',cls='',tip='',spoken=''){
   const reason=explain(s,c);
-  return '<button type="button" data-cmd="'+esc(JSON.stringify(c))+'" class="btn '+cls+'"'+hint(reason||tip)+(reason?' disabled data-disabled-reason="'+esc(reason)+'" aria-label="'+esc(label+' · '+reason)+'"':'')+'>'+(glyph?icon(glyph):'')+label+'</button>';
+  const disabled=reason?' disabled data-disabled-reason="'+esc(reason)+'"':'';
+  const name=reason?(spoken||String(label).replace(/<[^>]*>/g,' '))+' · '+reason:spoken;
+  const aria=name?' aria-label="'+esc(name)+'"':'';
+  return '<button type="button" data-cmd="'+esc(JSON.stringify(c))+'" class="btn '+cls+'"'+hint(reason||tip)+disabled+aria+'>'+(glyph?icon(glyph):'')+label+'</button>';
 }
 export function meter(n,cls=''){
   return '<span class="meter '+cls+'" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,pct(n))+'"><i style="width:'+Math.max(0,Math.min(100,n/10))+'%"></i></span>';

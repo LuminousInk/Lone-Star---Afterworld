@@ -203,7 +203,7 @@ export async function dallas(page,dir,report){
   await picture('03-dynamic-ideas-tree');
   await send(order('Research',{idea:'convoys'}));await act('close');
   await act('settings');await click('[data-theme="green"]');await act('close');
-  await act('laws');await send(order('Law',{slot:1,choice:1}));await picture('laws-green');await act('close');
+  await act('laws');await act('consider:1:1');await check('law response');await send(order('Law',{slot:1,choice:1}));await picture('laws-green');await act('close');
   await act('settings');await click('[data-theme="amber"]');await act('close');
   await convoy('austin');await send(route(a,'houston'));await days(2);
   const ammo=paladin.gear.ammo,fuel=paladin.gear.fuel;

@@ -1,7 +1,7 @@
 // Both the renderer and the AI ask explain() about a command before issuing it.
 // No validation path advances a random stream or mutates state.
 import {NODES,HOSTILES,REGION_IDS,sites,isMutant} from './canon_texas.mjs';
-import {U,div,law,knows,clamp,GEAR,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
+import {U,law,knows,clamp,GEAR,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
 import {log,free,createBand,bandById,bandsOf,townAt,capital,explored,pathTo,isEnemy,declareWar,assetsAt} from './world.mjs';
 import {pledgeReason,promise,closePledge} from './pledges.mjs';
 import {workOrder,workReason} from './field.mjs';
@@ -10,7 +10,7 @@ import {startWork} from './repair.mjs';
 import {dispatch} from './orders.mjs';
 import {charterHolder,charterCost} from './markets.mjs';
 import {validLook} from './appearances.mjs';
-import {legalOpinion,adopt,pride,openingNeeds,luxury} from './bands.mjs';
+import {afterVote,adopt,pride,openingNeeds,luxury} from './bands.mjs';
 import {crisisReason,resolveCrisis} from './crises.mjs';
 import {price,goodsMove} from './economy.mjs';
 import {researchReason,trigger} from './ideas.mjs';
@@ -162,8 +162,7 @@ export function issue(s,c,id=s.player){
     case 'Law':{
       const slot=makeSlot(c.slot,c.choice);
       for(const band of bandsOf(s,id)){
-        const prev=legalOpinion(band,[f.laws[c.slot]])[0],delta=legalOpinion(band,[slot])[0]-prev;
-        band.needs.trust=clamp(band.needs.trust+delta);band.needs.standing=clamp(band.needs.standing+div(delta,2));
+        Object.assign(band.needs,afterVote(band,f.laws[c.slot],slot));
       }
       f.laws[c.slot]=slot;f.policyDay=s.day+5;log(s,id,LAW_DEFS[c.slot][2][c.choice][1]+' enacted.','law');break;
     }

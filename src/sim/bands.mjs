@@ -41,6 +41,12 @@ export function adopt(s,b,id){
 export function legalOpinion(b,laws) {
   return laws.map(slot=>b.coreNorms.reduce((sum,n,i)=>sum+percentage(slot.bandTrustModifiers[n]||0,i?85:115),0));
 }
+// Immediate response to replacing a single law. This function also
+// drives the vote preview, including the limits at either end of a bar.
+export function afterVote(b,before,after){
+  const [prev,next]=legalOpinion(b,[before,after]),delta=next-prev;
+  return {trust:clamp(b.needs.trust+delta),standing:clamp(b.needs.standing+div(delta,2))};
+}
 export function socialTargets(f,b,town){
   const opinion=legalOpinion(b,f.laws).reduce((a,n)=>a+n,0);
   const friend=town?.owner===f.id,council=f.council===b.id;

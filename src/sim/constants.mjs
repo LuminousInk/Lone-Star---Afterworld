@@ -39,21 +39,21 @@ export const CUSTOMS={
 export const level=(b,id)=>b.customs.find(c=>c.id===id)?.level||0;
 export const LAW_DEFS=[
   ['ration','Rationing',[
-    ['equal','Equal Shares','All mouths draw equal portions.'],
-    ['merit','Merit-First','Workers receive better standing. Guards eat last.'],
-    ['seize','Martial Seizure','Rations stretch 20% further. Dissent spreads.']]],
+    ['equal','Equal Shares','Everyone draws standard rations.'],
+    ['merit','Merit-First','Higher Standing on assignment, lower on guard.'],
+    ['seize','Martial Seizure','Bands use 20% fewer rations before rounding.']]],
   ['council','Governance',[
-    ['elders','Elder Council','Elders protect traditional authority.'],
-    ['mayors','Elected Mayors','Civic bands gain standing. +1 cap daily in the capital.'],
-    ['warlord','Warlord Command','+12% attack. Increases mutiny risk.']]],
+    ['elders','Elder Council','Traditionalist bands favor the elders.'],
+    ['mayors','Elected Mayors','+1 cap per day in the capital.'],
+    ['warlord','Warlord Command','+12% attack. Dominated bands gain resentment.']]],
   ['status','Mutant & Ghoul Status',[
-    ['citizens','Full Citizens','Mutant bands serve as equals. Easier diplomacy.'],
-    ['segregate','Segregated Labor','+1 scrap a day in the capital. Hurts mutant trust.'],
-    ['purge','Purge','Mutant bands lose standing. Blocks integration.']]],
+    ['citizens','Full Citizens','No penalty for mutants. Charters cost 8 caps less.'],
+    ['segregate','Segregated Labor','+1 scrap per day. Mutant Trust and Standing fall.'],
+    ['purge','Purge','Blocks integration. Mutant Trust and Standing fall.']]],
   ['salvage','Salvage Rights',[
     ['tribe','Tribe-Owned','+2 scrap from each scavenge.'],
     ['keepers','Band Keepers','Salvagers earn 12 extra Pride.'],
-    ['market','Free Market','+8 caps per trade. Cheaper market purchases.']]]
+    ['market','Free Market','+8 caps per trade. Lower equipment prices.']]]
 ];
 // Each entry indexes the norm's preference in the four slots above.
 export const PREFERENCES={
