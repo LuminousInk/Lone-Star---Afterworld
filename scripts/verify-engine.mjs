@@ -70,7 +70,10 @@ try{
     const wheel=convoy.models.vehicles[0].rotation;
     await page.evaluate(()=>{board.day();board.ctrl.focusBand('tex_bos-2')});
     await wait(()=>board.stats().camera.distance<.614);
+    await wait(()=>board.stats().models.vehicles[0]?.laneOffset<.001);
     const road=await frame('water-tanker',true);
+    assert.ok(road.models.vehicles[0].clearance<.00004,'All six tires should touch the terrain');
+    assert.ok(road.models.vehicles[0].laneOffset<.001,'The tanker should be centered on the mapped I-35E lane');
     assert.ok(Math.abs(road.models.vehicles[0].rotation-wheel)>1,'The tires must turn as the convoy travels');
     // The return journey has discharged the water and uses the dry bed.
     await page.evaluate(()=>{board.day();board.day()});
@@ -79,7 +82,9 @@ try{
       const {x,y}=board.position('tex_bos-2');
       return Math.abs(x-683)<26&&Math.abs(y-384)<100;
     });
-    await frame('supply-return',true);
+    await wait(()=>board.stats().models.vehicles[0]?.laneOffset<.001);
+    const back=await frame('supply-return',true);
+    assert.ok(back.models.vehicles[0].clearance<.00004);
     await page.evaluate(()=>board.init('eden',2.35));
     await wait(()=>board.stats().eden===0&&board.stats().models.closeups>=2);
     await frame('vault-of-eden',true);

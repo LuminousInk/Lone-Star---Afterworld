@@ -38,6 +38,12 @@ ${flow}
 float lineAt(float d,float thickness){
   return 1.-smoothstep(0.,thickness*max(fwidth(d),.0001),abs(fract(d+.5)-.5));
 }
+vec4 highlightAt(ivec2 pixel){
+  float region=floor(texelFetch(districts,pixel,0).r*63.75+.5);
+  vec4 team=texelFetch(ownership,ivec2(int(region),0),0);
+  float focus=step(.5,region)*(1.-step(.25,min(abs(region-selected),abs(region-hovered))));
+  return vec4(mix(team.rgb,accent,focus),1.)*max(focus,team.a*.85);
+}
 void main() {
   vec2 uv=w.xz/11.4+.5;
   vec4 tex=texture2D(atlas,uv);
@@ -75,11 +81,26 @@ void main() {
   }
   float river=smoothstep(.09,.86,tex.b);
   if(tex.b>.085)color=mix(color,stream(p,time,1.),river);
-  float road=tex.r;
-  color=mix(color,vec3(.82,.62,.335),smoothstep(.05,.26,road)*.89);
-  color=mix(color,vec3(.145,.109,.094),smoothstep(.255,.46,road)*.93);
-  color=mix(color,vec3(1.,.813,.47),smoothstep(.53,.91,road)*.96);
   float vis=mix(texture2D(oldVision,uv).r,texture2D(vision,uv).r,blend);
+  float closeView=1.-smoothstep(.98,4.25,length(cameraPosition-w));
+  float road=tex.r;
+  if(road>.008){
+    float fleck=texture2D(rough,p*6.8).b;
+    float coarse=texture2D(rough,p*1.8).r;
+    float dust=.65*coarse+.35*fleck;
+    float chipped=road+(dust-.5)*.067*closeView;
+    float track=.63*closeView+.21;
+    color=mix(color,vec3(.53,.368,.20)*(.62+dust*.62),track*vis*smoothstep(.027,.101,chipped));
+    color=mix(color,vec3(.73,.564,.311)*(.70+dust*.71),closeView*vis*smoothstep(.107,.14,chipped));
+    float shoulder=mix(.381,.224,closeView);
+    color=mix(color,vec3(.754,.566,.342)*(.64+dust*.63),smoothstep(shoulder-.066,shoulder,chipped));
+    vec3 asphalt=mix(vec3(.196,.145,.107),vec3(.184,.162,.136),closeView);
+    asphalt+=closeView*((fleck-.5)*.087+(coarse-.5)*.179);
+    float worn=smoothstep(.304,.336,chipped)*(1.-smoothstep(.359,.382,chipped));
+    asphalt*=1.-.22*closeView*worn;
+    color=mix(color,asphalt,smoothstep(shoulder+.022,shoulder+.084,chipped)*.962);
+    color=mix(color,vec3(.96,.763,.458),smoothstep(.594,.873,chipped)*(.91-.62*closeView*smoothstep(.57,.73,fleck)));
+  }
   float picked=step(.5,idx)*(1.-step(.25,abs(idx-selected)));
   float hover=step(.5,idx)*(1.-step(.25,abs(idx-hovered)));
   vec4 flag=texture2D(ownership,vec2((idx+.5)/64.,.5));
@@ -92,8 +113,16 @@ void main() {
   vec3 edge=mix(flag.rgb,accent,clamp(picked+hover,0.,1.));
   float amplitude=max(max(picked,hover),owned*.85);
   color=mix(color,color*.43,outline*vis*.6);
-  color+=edge*(bevel*.37+outline*.8)*amplitude;
-  color+=vec3(.28,.23,.19)*outline*amplitude;
+  vec4 lineColor=vec4(edge,1.)*amplitude;
+  if(bevel+outline>.01&&closeView>.01){
+    vec2 cell=uv*vec2(textureSize(districts,0))-.5;
+    ivec2 q=ivec2(floor(cell));vec2 subtile=fract(cell);
+    vec4 aa=mix(mix(highlightAt(q),highlightAt(q+ivec2(1,0)),subtile.x),
+      mix(highlightAt(q+ivec2(0,1)),highlightAt(q+ivec2(1,1)),subtile.x),subtile.y);
+    lineColor=mix(lineColor,aa,closeView);
+  }
+  color+=lineColor.rgb*(bevel*.37+outline*.8);
+  color+=vec3(.28,.23,.19)*outline*lineColor.a;
   color*=mix(.5,1.,getShadowMask());
   gl_FragColor=vec4(color,1.);
 }`;

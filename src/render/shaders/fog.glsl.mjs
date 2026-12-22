@@ -42,6 +42,7 @@ void main(){
   vec4 land=texture2D(atlas,uv);
   if(land.a<.36)discard;
   float view=mix(texture2D(oldVision,uv).r,texture2D(vision,uv).r,blend);
+  if(view>.98&&weather<.01)discard;
   vec2 q=w.xz*vec2(1.05,1.42)+vec2(-time*.043,time*.012)+dust;
   float curl=simplex(q*.69);
   q+=vec2(curl*.13,sin(curl)*.15);

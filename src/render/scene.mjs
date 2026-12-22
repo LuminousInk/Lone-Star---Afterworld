@@ -1,9 +1,9 @@
 import * as T from '../../vendor/three.module.min.js';
 import {makeMap,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
-import {scatter} from './miniatures.mjs';
+import {scatter} from './wilds.mjs';
 import {makeEntities} from './entities3d.mjs';
 import {tabletop} from './camera.mjs';
-import {height} from './geo.mjs';
+import {ground} from './geo.mjs';
 import {REGIONS,ORIGINS,REGION_IDS,HOSTILES,factionName} from '../sim/canon_texas.mjs';
 import {bandById,townAt,frontier,explored} from '../sim/world.mjs';
 
@@ -49,7 +49,7 @@ function labels(container,cam,hooks){
       if(t&&ui.political){
         const [x,z]=anchors[id],banner=document.createElement('span');banner.className='faction-banner';
         banner.textContent=ORIGINS[t.owner]?.short||'Independent';banner.style.color=ORIGINS[t.owner]?.color||'#fff';
-        add(banner,new T.Vector3(x,height(x,z)+.17,z),22,{banner:true});
+        add(banner,new T.Vector3(x,ground(x,z)+.17,z),22,{banner:true});
       }
     }
     const stampsGeo=[
@@ -64,7 +64,7 @@ function labels(container,cam,hooks){
     ];
     for(const [name,x,z,cls] of stampsGeo){
       const el=document.createElement('span');el.className='map-note '+cls;el.textContent=name;
-      add(el,new T.Vector3(x,cls==='gulf'?0:height(x,z)+.12,z),cls==='interstate'?9:4,{note:cls});
+      add(el,new T.Vector3(x,cls==='gulf'?0:ground(x,z)+.12,z),cls==='interstate'?9:4,{note:cls});
     }
     stamps.sort((a,b)=>b.prio-a.prio);
     for(const m of stamps){m.width=m.el.offsetWidth;m.height=m.el.offsetHeight}
@@ -141,6 +141,8 @@ export function createScene(canvas,container,hooks) {
     cam.update(dt);map.update(reduce.matches?dt*.18:dt);entities.update(dt,cam.distance,cam.camera);
     fill.intensity=1.14+Math.max(0,2.75-cam.distance)*.78;
     const half=Math.max(.42,cam.distance*.65);
+    sun.shadow.normalBias=Math.min(.005,.0016*half);
+    sun.shadow.bias=-Math.min(.00032,.000067*half);
     const dir=cam.camera.getWorldDirection(new T.Vector3());
     sun.target.position.copy(cam.camera.position).addScaledVector(dir,cam.distance);
     sun.position.copy(sun.target.position).add(new T.Vector3(-7,6,-4));

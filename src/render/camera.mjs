@@ -1,5 +1,5 @@
 import * as T from '../../vendor/three.module.min.js';
-import {height} from './geo.mjs';
+import {ground} from './geo.mjs';
 import {nearest,onLand,worldPoint,centers} from './texas_mesh.mjs';
 
 export function tabletop(canvas,terrain,handlers){
@@ -14,7 +14,7 @@ export function tabletop(canvas,terrain,handlers){
     if(tracking&&!tracking.parent)tracking=tracking.userData.band?handlers.track(tracking.userData.band):null;
     if(tracking){
       dest.copy(tracking.position);dest.y+=tracking.userData.type==='truck'?.087:.121;
-    }else dest.y=height(dest.x,dest.z)*Math.min(1,6/zoom);
+    }else dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom);
     zoom=T.MathUtils.clamp(zoom,.54,23);
     tilt=T.MathUtils.clamp(tilt,17,69);
   }

@@ -1,6 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
 import {centers} from './texas_mesh.mjs';
-import {height} from './geo.mjs';
+import {ground} from './geo.mjs';
 
 function sequence(n){return ()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)}
 let material,geometry;
@@ -52,12 +52,12 @@ function leafyBoughs(parts,group){
 // same order on every reload, independently of the simulation's RNG streams.
 export function edenCanopy(stage,Kit){
   const k=new Kit(),rand=sequence(68488),health=stage/4,parts=[];
-  const [x0,z0]=centers.junction,h0=height(x0,z0);
+  const [x0,z0]=centers.junction,h0=ground(x0,z0);
   for(let i=0;i<162;i++){
     const a=Math.PI*2*rand(),r=.31+.34*rand(),x=r*Math.sin(a),z=r*.82*Math.cos(a);
     if(z>.06&&Math.abs(x)<.29)continue;
     if(Math.abs(x+.79*z)<.05||Math.abs(x-.94*z)<.043)continue;
-    const h=height(x+x0,z+z0)-h0,size=(.052+rand()*.1)*(1-health*.12),healthy=rand()<health;
+    const h=ground(x+x0,z+z0)-h0,size=(.052+rand()*.1)*(1-health*.12),healthy=rand()<health;
     const crown=healthy?[0x7cae38,0xbac758,0x588541,0x749e41]:[0xdf4c28,0xcb3722,0xa62022,0xdf602b];
     k.cylinder(0x56362b,x,h+size*.34,z,size*.049,size*.8);
     for(let j=0;j<4;j++){

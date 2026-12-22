@@ -2,8 +2,6 @@ import {truck} from './truck.mjs';
 import {banner,weatheredMetal} from './banners.mjs';
 import * as T from '../../vendor/three.module.min.js';
 import {ORIGINS,REGIONS,isMutant} from '../sim/canon_texas.mjs';
-import {height} from './geo.mjs';
-import {centers,onLand,worldPoint} from './texas_mesh.mjs';
 
 const box=new T.BoxGeometry(),tube=new T.CylinderGeometry(1,1,1,12),
   cone=new T.CylinderGeometry(.045,1,1,10),stone=new T.DodecahedronGeometry(1,0),
@@ -289,7 +287,7 @@ export function squad(faction,convoy,variant,bird=false,cargo=null){
     axles=truck(k,Kit,color,cargo);
     flag(k,.043,-.073,.188,faction,.059);
   }else{
-    k.add(disc,0x242523,0,.01,0,.097,.021,.097);
+    k.add(disc,0x242523,0,-.004,0,.097,.049,.097);
     k.add(disc,color,0,.022,0,.094,.008,.094);
     k.add(disc,0x5c543e,0,.029,0,.084,.01,.084);
     for(let i=0;i<13;i++){
@@ -338,23 +336,4 @@ export function squad(faction,convoy,variant,bird=false,cargo=null){
     g.userData.pawn=body.finish();g.add(g.userData.pawn);
   }
   return g;
-}
-export function scatter(scene){
-  const k=new Kit(),rand=random(43573),rock=new T.OctahedronGeometry(1);
-  for(let i=0;i<5300;i++){
-    const x=rand()*11.2-5.6,z=rand()*10.98-5.49;
-    if(!onLand(x,z))continue;
-    const y=height(x,z),h=.012+rand()**2*.036;
-    if(Object.values(centers).some(([u,v])=>Math.hypot(x-u,z-v)<.23))continue;
-    if(x>1.7&&z<2.4&&rand()<.74){
-      const color=rand()<.5?0x324535:0x566037;
-      k.block(0x553d28,x,y+h*.27,z,h*.093,h*.65,h*.093);
-      for(let j=0;j<3;j++)k.add(cone,color,x,y+h*(.47+.33*j),z,h*(.43-j*.07),h*.81,h*(.43-j*.07));
-    }else if(rand()<.15){
-      k.block(0x6e7736,x,y+h/2,z,.009,h,.009);
-      k.block(0x6a6e31,x+.009,y+h*.59,z,.019,.007,.007);
-      k.block(0x737f45,x+.015,y+h*.71,z,.006,h*.33,.006);
-    }else k.add(rock,rand()<.47?0x998153:0x645740,x,y+h*.17,z,h*.8,h*.62,h,[0,rand()*3,.3]);
-  }
-  scene.add(k.finish(false));
 }

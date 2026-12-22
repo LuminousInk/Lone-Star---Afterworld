@@ -3,19 +3,12 @@ import polylabel from '../../vendor/polylabel.mjs';
 import rivers from '../../vendor/rivers.json';
 import {ORIGINS,REGION_IDS,REGIONS,HIGHWAYS} from '../sim/canon_texas.mjs';
 import {townAt} from '../sim/world.mjs';
-import {boundary,project,mapCanvas,trace,SIDE,height} from './geo.mjs';
+import {boundary,centers,project,mapCanvas,trace,SIDE,ground,SEGMENTS} from './geo.mjs';
 import {terrainVertex,terrainFragment,sideFragment,tableFragment} from './shaders/terrain.glsl.mjs';
 import {waterVertex,waterFragment} from './shaders/water.glsl.mjs';
 import {fogVertex,fogFragment} from './shaders/fog.glsl.mjs';
 
-// Separate tightly grouped map pins by a few kilometers at tabletop scale.
-// Geographic coordinates in the simulation remain unmodified.
-const offsets={sam:[.161,-.117],san_antonio:[-.092,.068],dyess:[-.144,.04],abilene:[.06,-.054],
-  worth:[-.077,.018],dallas:[.035,-.017],galveston:[.032,-.025],space:[0,-.042],el_paso:[.088,-.02],texarkana:[-.07,.006]};
-export const centers=Object.fromEntries(REGION_IDS.map(id=>{
-  const r=REGIONS[id],p=project([r.lon,r.lat]);
-  return [id,p.map((v,i)=>v+(offsets[id]?.[i]||0))];
-}));
+export {centers} from './geo.mjs';
 const distance=(p,q)=>(p[0]-q[0])**2+(p[1]-q[1])**2;
 export function nearest(x,z){
   let best=null,min=Infinity;
@@ -57,12 +50,32 @@ function cell(id) {
 export const cells=Object.fromEntries(REGION_IDS.map(id=>[id,cell(id)]));
 export const anchors=Object.fromEntries(REGION_IDS.map(id=>[id,polylabel([cells[id]],.006)]));
 export const worldPoint=(id,offset=0)=>{
-  const [x,z]=centers[id];return new T.Vector3(x,height(x,z)+offset,z);
+  const [x,z]=centers[id];return new T.Vector3(x,ground(x,z)+offset,z);
 };
 function canvasTexture(ctx,nearest=false) {
   const tex=new T.CanvasTexture(ctx.canvas);tex.flipY=false;
   if(nearest){tex.minFilter=tex.magFilter=T.NearestFilter;tex.generateMipmaps=false}
   return tex;
+}
+// The Texas road atlas also includes the eastern branch of I-35.
+// Concatenate paths in each pass to avoid adding brightness at joins.
+const interstates=[...Object.values(HIGHWAYS),'waco dallas denton'].map(path=>path.split(' '));
+const roadKey=(a,b)=>a<b?a+'/'+b:b+'/'+a;
+const paved=new Set(interstates.flatMap(path=>path.slice(1).map((v,i)=>roadKey(path[i],v))));
+const tracks=REGION_IDS.flatMap(a=>REGIONS[a].links.filter(b=>a<b&&!paved.has(roadKey(a,b))).map(b=>[a,b]));
+export const highways=interstates.flatMap(path=>path.slice(1).map((v,i)=>[centers[path[i]],centers[v]]));
+export const dirtRoads=tracks.map(pair=>pair.map(k=>centers[k]));
+function roads(ctx,paths,passes){
+  ctx.beginPath();
+  for(const route of paths){
+    ctx.moveTo(...centers[route[0]]);
+    for(let i=1;i<route.length;i++)ctx.lineTo(...centers[route[i]]);
+  }
+  for(const [width,value,dash] of passes){
+    ctx.lineWidth=width;ctx.strokeStyle='rgb('+value+',0,0)';
+    ctx.setLineDash(dash||[]);ctx.stroke();
+  }
+  ctx.setLineDash([]);
 }
 function atlasTexture(){
   const ctx=mapCanvas(2048);
@@ -73,14 +86,9 @@ function atlasTexture(){
     ctx.lineWidth=.038;ctx.shadowBlur=26;ctx.shadowColor='#00fb00';ctx.strokeStyle='#006500';ctx.stroke();
     ctx.shadowBlur=0;ctx.lineWidth=.0175;ctx.strokeStyle='#0000ff';ctx.stroke();
   }
-  for(const route of Object.values(HIGHWAYS)){
-    const points=route.split(' ').map(k=>centers[k]);
-    trace(ctx,points,false);
-    ctx.lineWidth=.046;ctx.strokeStyle='#480000';ctx.stroke();
-    ctx.lineWidth=.033;ctx.strokeStyle='#320000';ctx.stroke();
-    ctx.setLineDash([.041,.031]);ctx.lineWidth=.007;ctx.strokeStyle='#850000';ctx.stroke();
-    ctx.setLineDash([]);
-  }
+  roads(ctx,tracks,[[.088,16],[.060,13],[.031,7]]);
+  roads(ctx,interstates,[[.149,48],[.122,14],[.107,20],[.093,7],
+    [.078,8],[.056,9],[.034,17],[.007,129,[.037,.029]]]);
   return canvasTexture(ctx);
 }
 function districtTexture(){
@@ -126,9 +134,9 @@ function noiseMap(){
   t.generateMipmaps=true;t.needsUpdate=true;return t;
 }
 function elevationMesh(){
-  const g=new T.PlaneGeometry(SIDE,SIDE,176,176).rotateX(-Math.PI/2);
+  const g=new T.PlaneGeometry(SIDE,SIDE,SEGMENTS,SEGMENTS).rotateX(-Math.PI/2);
   const p=g.attributes.position;
-  for(let i=0;i<p.count;i++)p.setY(i,height(p.getX(i),p.getZ(i)));
+  for(let i=0;i<p.count;i++)p.setY(i,ground(p.getX(i),p.getZ(i)));
   g.computeVertexNormals();
   // Cull rectangular ocean and table faces before handing them to WebGL.
   const mask=mapCanvas(512);trace(mask,boundary);mask.fill();mask.lineWidth=.23;mask.stroke();
@@ -146,7 +154,7 @@ function rim(scene) {
     const a=boundary[j-1],b=boundary[j],steps=Math.ceil(Math.sqrt(distance(a,b))/.021);
     for(let i=0;i<steps;i++){
       const x=T.MathUtils.lerp(a[0],b[0],i/steps),z=T.MathUtils.lerp(a[1],b[1],i/steps);
-      const h=height(x,z);
+      const h=ground(x,z);
       pts.push(new T.Vector3(x,h+.005,z));positions.push(x,h,z,x,-.315,z);
     }
   }
