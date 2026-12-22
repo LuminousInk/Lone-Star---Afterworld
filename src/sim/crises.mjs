@@ -117,12 +117,16 @@ export function crisisReason(s,choice){
   }
   return '';
 }
+export function crisisFor(s,id){
+  const e=structuredClone(EVENTS[id]);
+  if(e.choices.every(c=>crisisReason(s,c))){
+    e.choices.push(option('Endure the shortage','The stores cannot cover either plan. Lose 10 health and 15 trust.',{health:-10,loyalty:-15}));
+  }
+  return e;
+}
 function launch(s,id){
   const e=EVENTS[id];if(!e||s.crisis||s.history.some(x=>x.id===id))return false;
-  s.crisis=structuredClone(e);
-  if(e.choices.every(c=>crisisReason(s,c))){
-    s.crisis.choices.push(option('Endure the shortage','The stores cannot cover either plan. Lose 10 health and 15 trust.',{health:-10,loyalty:-15}));
-  }
+  s.crisis=crisisFor(s,id);
   s.factions[s.player].stats.crises++;
   log(s,s.player,e.title+'.','crisis');return true;
 }

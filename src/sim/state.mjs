@@ -1,6 +1,7 @@
 import {ORIGINS,FACTIONS,REGION_IDS,REGIONS} from './canon_texas.mjs';
-import {NEEDS,GEAR_KEYS,STOCK,makeSlot,inventory} from './constants.mjs';
-import {makeRng,roll,choose,STREAMS} from './rng.mjs';
+import {validate} from './validate.mjs';
+import {makeSlot,inventory} from './constants.mjs';
+import {makeRng,roll,choose} from './rng.mjs';
 import {stateHash} from './hash.mjs';
 import {openingNeeds} from './bands.mjs';
 import {ideaTree} from './ideas.mjs';
@@ -40,19 +41,15 @@ export function serialize(s){return JSON.stringify({format:VERSION,hash:stateHas
 export function deserialize(text){
   if(typeof text!=='string'||text.length>2000000)throw Error('Invalid save size.');
   const data=JSON.parse(text,(k,v)=>{
-    if(['__proto__','prototype','constructor'].includes(k)||typeof v==='number'&&!Number.isSafeInteger(v))throw Error('Illegal save data.');
+    if(['__proto__','prototype','constructor'].includes(k)||/[<>]/.test(k)||typeof v==='string'&&/[<>]/.test(v)||typeof v==='number'&&!Number.isSafeInteger(v))throw Error('Illegal save data.');
     return v;
   });
   const s=data?.state;
   if(data?.format!==VERSION||s?.version!==VERSION)throw Error('Expected an owb-3d.save.v1 campaign.');
   if(data.hash!==stateHash(s))throw Error('Save checksum mismatch. The current campaign was kept.');
-  const stockOK=(t,keys)=>keys.every(k=>Number.isSafeInteger(t[k])&&t[k]>=0);
-  if(!FACTIONS.includes(s.player)||!Number.isInteger(s.day)||s.day<1||s.day>365||
-    !STREAMS.every(k=>s.rng[k].length===4&&s.rng[k].every(Number.isInteger))||
-    !REGION_IDS.every(k=>s.regions[k]?.site===k&&stockOK(s.regions[k].cache,STOCK))||
-    !FACTIONS.every(id=>s.factions[id]?.id===id&&s.factions[id].laws.length===4&&s.factions[id].seen.every(r=>REGION_IDS.includes(r)))||
-    !s.towns.every(t=>REGION_IDS.includes(t.regionId)&&stockOK(t.stock,STOCK))||
-    !s.bands.every(b=>REGION_IDS.includes(b.regionId)&&FACTIONS.includes(b.factionId)&&b.coreNorms.length===2&&
-      stockOK(b.needs,NEEDS)&&stockOK(b.gear,GEAR_KEYS)&&b.order&&b.pop>=0&&b.pop<=120))throw Error('Inconsistent campaign data.');
-  return s;
+  try{return validate(s)}
+  catch(e){
+    if(e.message.startsWith('Inconsistent campaign'))throw e;
+    throw Error('Incomplete campaign. Check the selected file.');
+  }
 }

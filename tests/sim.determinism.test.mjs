@@ -81,3 +81,18 @@ test('at day boundaries all simulation state numbers are finite integers and sto
 test('simulation is independent of renderers, browser globals, wall time and random globals',()=>{
   for(const file of readdirSync('src/sim'))assert.doesNotMatch(readFileSync('src/sim/'+file,'utf8'),/\b(?:window|document|localStorage|Date|performance|THREE)\b|Math\.random|from ['"]\.\.\//);
 });
+
+test('portable imports reject impossible campaigns even when a checksum is present',()=>{
+  for(const change of [
+    s=>s.bands[0].needs.trust=1001,s=>s.bands[0].customs.push({id:'drill',level:4}),
+    s=>s.bands[0].order={type:'Move',targetRegionId:'waco',daysLeft:2,route:['el_paso'],legDays:2,origin:'dallas',travelled:[]},
+    s=>s.towns.push({...s.towns[0]}),s=>s.towns[0].market.ammo=-1,s=>s.factions[s.player].ideas[0].cost.caps=-1,
+    s=>s.bands[0].prominentLeader.trait='<bad>',s=>s.bands[0].id='invalid',s=>s.factions[s.player].capital='austin'
+  ]){
+    const s=newGame(93);change(s);assert.throws(()=>deserialize(serialize(s)),/Inconsistent|Illegal/);
+  }
+  const s=newGame(29);
+  for(let i=0;i<6;i++)tick(s);
+  assert.ok(s.crisis);s.crisis.choices[0].effects.scrap=9000;
+  assert.throws(()=>deserialize(serialize(s)),/crisis/);
+});
