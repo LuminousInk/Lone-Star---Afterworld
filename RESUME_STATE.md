@@ -399,3 +399,10 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Format the original dispatches when displaying them. The new wording leaves stored events and deterministic campaign hashes intact. Eden's victory features the vault and Shale's victory features his army.
 - Four focused tests passed. All 39 opening objectives identify the right capital. Both payment agreements handle payment, default and repudiation. Two full campaigns reproduced the existing military victory hashes `c3e95b0cf509bb9e` and `e7bd39df0222cfbf`.
 - The standalone build and the full browser trials are recorded separately below once checked.
+
+## Frontier recheck · P6 and save continuity
+
+- Rebuilding reproduced the candidate SHA-256 `1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c`. All 176 tests passed, with zero skips. The seven interface trials cover 790 desktop layouts, 6,678 smaller layouts, keyboard focus, the first survey by keyboard and touch, a law preview and a transfer of five rifles, three Custom choices, and pausing and stepping a 17-bone figure.
+- The final 50 seeded campaigns ran through 18,250 days. The median was 99.767 ms per year, the slowest was 295.256 ms. Each campaign reached at least 16 Customs, seven discoveries and four crises. Lone Star won 18, Austin 11, Alamo eight, Shale seven and the Brotherhood six. All first verdicts, final hashes and other non-timing rows matched P6. The time samples retain earlier slower runs on this shared machine.
+- Replayed 39 additional pairs of campaigns with daily restores and extra saves during the turn. The 8,831 restored states included 346 councils and 5,695 in-progress journeys. Checkpoint and final hashes agreed across 8,182 active campaign days.
+- Checked each of 78 founding GLBs and five optional field GLBs in the player archives against the Blender export reports. All 83 include a bound skin, vertex weights, no external resources and both Watch and March for 166 clips. The terrain and buildings are static. The game articulates vehicle axles and suspension separately.

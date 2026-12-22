@@ -1,0 +1,149 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "poses": {
+    "watch": {
+      "frames": 5,
+      "visible": true,
+      "rotation": -0.42,
+      "tilt": 0.065,
+      "zoom": 0,
+      "motion": {
+        "bones": 17,
+        "skins": 2,
+        "running": false,
+        "walking": false,
+        "elapsed": 0.28500000000000003
+      },
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "ink": false,
+      "webgl2": true,
+      "triangles": 68480,
+      "draws": 7,
+      "shaders": 12,
+      "programsOK": true,
+      "width": 470,
+      "height": 445,
+      "glError": 0
+    },
+    "march": {
+      "frames": 13,
+      "visible": true,
+      "rotation": -0.42,
+      "tilt": 0.065,
+      "zoom": 0,
+      "motion": {
+        "bones": 17,
+        "skins": 2,
+        "running": false,
+        "walking": true,
+        "elapsed": 0.7149999999999999
+      },
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "ink": false,
+      "webgl2": true,
+      "triangles": 68480,
+      "draws": 7,
+      "shaders": 12,
+      "programsOK": true,
+      "width": 470,
+      "height": 445,
+      "glError": 0
+    },
+    "grip": {
+      "frames": 17,
+      "visible": true,
+      "rotation": 0.29,
+      "tilt": 0.065,
+      "zoom": 1,
+      "motion": {
+        "bones": 17,
+        "skins": 2,
+        "running": false,
+        "walking": true,
+        "elapsed": 0.7566666666666665
+      },
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "ink": false,
+      "webgl2": true,
+      "triangles": 67616,
+      "draws": 4,
+      "shaders": 12,
+      "programsOK": true,
+      "width": 470,
+      "height": 445,
+      "glError": 0
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "pass": true,
+  "start": "98981acb5588d1e8",
+  "opened": [
+    [
+      "tray:nav",
+      "[data-do=\"band\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"band\"]"
+    ]
+  ],
+  "screens": [
+    {
+      "name": "watch",
+      "modal": "model",
+      "theme": "amber",
+      "controls": 28,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "march",
+      "modal": "model",
+      "theme": "amber",
+      "controls": 28,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "grip",
+      "modal": "model",
+      "theme": "amber",
+      "controls": 28,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "pictures": {
+    "watch": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4079,
+      "sha256": "d9a926eda0c4ffccb15c7ce5e2192f747548c90ab46e5f859c85a6056d702984"
+    },
+    "march": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4109,
+      "sha256": "97755a0ae7a0df73516e22540e10e5b48d34548c8f438550dc5b7428d126dbd3"
+    },
+    "grip": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5956,
+      "sha256": "6cb65846bec18344002224fc3fa3e02da0f00ceb0829f646987a0cb3d04ef6e7"
+    }
+  },
+  "end": "98981acb5588d1e8"
+}

@@ -1,0 +1,36 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "fixtures": 1113,
+  "controls": 42022,
+  "checked": 6678,
+  "viewports": {
+    "320x568": {
+      "count": 1113,
+      "failures": []
+    },
+    "390x844": {
+      "count": 1113,
+      "failures": []
+    },
+    "568x320": {
+      "count": 1113,
+      "failures": []
+    },
+    "844x390": {
+      "count": 1113,
+      "failures": []
+    },
+    "768x1024": {
+      "count": 1113,
+      "failures": []
+    },
+    "1024x768": {
+      "count": 1113,
+      "failures": []
+    }
+  }
+}

@@ -1,284 +1,284 @@
 {
-  "sha256": "9dd69628a65703bbbe419348a96cd88a42702ea00dddd7b1e288d8d4df16f3eb",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
   "engine": "v24.22.3",
   "pass": true,
-  "days": 8653,
-  "restores": 9338,
-  "crises": 395,
-  "travel": 7203,
+  "days": 8182,
+  "restores": 8831,
+  "crises": 346,
+  "travel": 5695,
   "verdicts": [
     {
       "id": "tex_bos",
       "seed": 0,
-      "day": 220,
+      "day": 217,
       "outcome": "republic",
-      "hash": "f7d56219e82dd729"
+      "hash": "124bbc931af5a4e0"
     },
     {
       "id": "lon_star",
       "seed": 4294967295,
-      "day": 142,
-      "outcome": "republic",
-      "hash": "ebaf79a99072b90d"
+      "day": 207,
+      "outcome": "dominion",
+      "hash": "79683c77b0517229"
     },
     {
       "id": "alamo",
       "seed": 1,
-      "day": 204,
-      "outcome": "collapse",
-      "hash": "d3b583f08bfb7e2e"
+      "day": 248,
+      "outcome": "republic",
+      "hash": "f319dcd0252d6adc"
     },
     {
       "id": "austin",
       "seed": 4294967294,
-      "day": 149,
+      "day": 146,
       "outcome": "republic",
-      "hash": "02651532e87f4ada"
+      "hash": "2ee486af0eb6f3fe"
     },
     {
       "id": "shale",
       "seed": 2,
-      "day": 245,
+      "day": 188,
       "outcome": "republic",
-      "hash": "e1a3614c6cea41e8"
+      "hash": "e4272b845364c696"
     },
     {
       "id": "eden",
       "seed": 4294967293,
-      "day": 311,
-      "outcome": "republic",
-      "hash": "c2bdc0a5617b9650"
+      "day": 172,
+      "outcome": "collapse",
+      "hash": "3dbc21e8335687aa"
     },
     {
       "id": "houston",
       "seed": 3,
-      "day": 184,
+      "day": 171,
       "outcome": "republic",
-      "hash": "c1db8e99441e4729"
+      "hash": "01e5b609e3acf3d0"
     },
     {
       "id": "ironmongers",
       "seed": 4294967292,
-      "day": 286,
+      "day": 266,
       "outcome": "republic",
-      "hash": "4feb13e9cfa27d0c"
+      "hash": "2d11983aace1409f"
     },
     {
       "id": "taa",
       "seed": 4,
-      "day": 309,
+      "day": 307,
       "outcome": "republic",
-      "hash": "f6d246d77543159c"
+      "hash": "af15c09566fe61cd"
     },
     {
       "id": "assassin",
       "seed": 4294967291,
-      "day": 195,
-      "outcome": "republic",
-      "hash": "069bb9ad0bfac0b5"
+      "day": 203,
+      "outcome": "collapse",
+      "hash": "cc4755225456324b"
     },
     {
       "id": "carbon",
       "seed": 5,
-      "day": 175,
+      "day": 145,
       "outcome": "republic",
-      "hash": "09751ea0182cea40"
+      "hash": "4fbfc93dbed87ea9"
     },
     {
       "id": "cypher",
       "seed": 4294967290,
-      "day": 230,
+      "day": 207,
       "outcome": "collapse",
-      "hash": "4765ad6bfbe874a9"
+      "hash": "c985d2b178d04296"
     },
     {
       "id": "los",
       "seed": 6,
-      "day": 176,
-      "outcome": "collapse",
-      "hash": "0ac88a5f5154b1c4"
+      "day": 213,
+      "outcome": "republic",
+      "hash": "6891592ef46666be"
     },
     {
       "id": "lubbock",
       "seed": 4294967289,
-      "day": 229,
+      "day": 231,
       "outcome": "republic",
-      "hash": "b86b831b16533174"
+      "hash": "ee797681dfcdae3d"
     },
     {
       "id": "pecos",
       "seed": 7,
-      "day": 241,
-      "outcome": "republic",
-      "hash": "94d187944910a98e"
+      "day": 163,
+      "outcome": "collapse",
+      "hash": "32dd6eb264d2282f"
     },
     {
       "id": "carthage",
       "seed": 4294967288,
-      "day": 181,
-      "outcome": "republic",
-      "hash": "70e6eaaee5964e2d"
+      "day": 210,
+      "outcome": "collapse",
+      "hash": "5db7ea9194b79081"
     },
     {
       "id": "lodge",
       "seed": 8,
-      "day": 246,
+      "day": 291,
       "outcome": "republic",
-      "hash": "b1bcef8d26a14dec"
+      "hash": "a2e89beb2e454385"
     },
     {
       "id": "pursuant",
       "seed": 4294967287,
-      "day": 226,
+      "day": 148,
       "outcome": "republic",
-      "hash": "5d64757643fc4741"
+      "hash": "7f2ce8af7d563866"
     },
     {
       "id": "tubeheads",
       "seed": 9,
-      "day": 177,
-      "outcome": "collapse",
-      "hash": "b7bc5541af4b91de"
+      "day": 190,
+      "outcome": "republic",
+      "hash": "202880da355d2fc8"
     },
     {
       "id": "choir",
       "seed": 4294967286,
-      "day": 206,
+      "day": 221,
       "outcome": "republic",
-      "hash": "3d8afd304b1c5ead"
+      "hash": "57863a3ea161e6a5"
     },
     {
       "id": "coalition",
       "seed": 10,
-      "day": 182,
+      "day": 184,
       "outcome": "collapse",
-      "hash": "3ada6668009e97eb"
+      "hash": "d2027e3809988619"
     },
     {
       "id": "executives",
       "seed": 4294967285,
-      "day": 246,
+      "day": 217,
       "outcome": "republic",
-      "hash": "ec21fd1283aeb581"
+      "hash": "705bda0e06450bfa"
     },
     {
       "id": "lastpatrol",
       "seed": 11,
-      "day": 192,
+      "day": 178,
       "outcome": "republic",
-      "hash": "3fc667d3538d1191"
+      "hash": "7d536681a17445c0"
     },
     {
       "id": "patrolmen",
       "seed": 4294967284,
-      "day": 238,
+      "day": 185,
       "outcome": "republic",
-      "hash": "749cb190abf0c592"
+      "hash": "5978155d52e5b6af"
     },
     {
       "id": "maws",
       "seed": 12,
-      "day": 168,
+      "day": 344,
       "outcome": "dominion",
-      "hash": "d47b29e881099af3"
+      "hash": "f2a001d900f761c7"
     },
     {
       "id": "bayou",
       "seed": 4294967283,
-      "day": 364,
+      "day": 160,
       "outcome": "republic",
-      "hash": "e8fc1ad2c4ee9484"
+      "hash": "37a2cfaf9a38e9db"
     },
     {
       "id": "cherokee",
       "seed": 13,
-      "day": 212,
-      "outcome": "republic",
-      "hash": "48c5fba7e3cd077a"
+      "day": 217,
+      "outcome": "collapse",
+      "hash": "85fb1cf953278021"
     },
     {
       "id": "choctaw",
       "seed": 4294967282,
-      "day": 176,
-      "outcome": "republic",
-      "hash": "6ba6fac1426a09cf"
+      "day": 198,
+      "outcome": "collapse",
+      "hash": "103ed60f1e406c4c"
     },
     {
       "id": "desperados",
       "seed": 14,
-      "day": 119,
+      "day": 116,
       "outcome": "collapse",
-      "hash": "8fb37cda53d96e7a"
+      "hash": "353f75fc0dc68ab8"
     },
     {
       "id": "rose",
       "seed": 4294967281,
-      "day": 307,
-      "outcome": "collapse",
-      "hash": "302b0cd52821a9bb"
+      "day": 216,
+      "outcome": "republic",
+      "hash": "a46e7d53f4274506"
     },
     {
       "id": "lanius",
       "seed": 15,
-      "day": 214,
-      "outcome": "republic",
-      "hash": "08a9c9d0985cb623"
+      "day": 201,
+      "outcome": "collapse",
+      "hash": "c3ebecafe3d8ef66"
     },
     {
       "id": "baggers",
       "seed": 4294967280,
-      "day": 278,
+      "day": 173,
       "outcome": "republic",
-      "hash": "38acbf93e358c8ca"
+      "hash": "8bdbab1078d4379c"
     },
     {
       "id": "hand",
       "seed": 16,
-      "day": 196,
-      "outcome": "republic",
-      "hash": "78307b15fb82211c"
+      "day": 205,
+      "outcome": "dominion",
+      "hash": "7f18df2c409f7010"
     },
     {
       "id": "crusher",
       "seed": 4294967279,
-      "day": 230,
-      "outcome": "republic",
-      "hash": "153105150de9e752"
+      "day": 251,
+      "outcome": "collapse",
+      "hash": "43c07dd74a4791f2"
     },
     {
       "id": "painted",
       "seed": 17,
-      "day": 169,
-      "outcome": "collapse",
-      "hash": "c10b97385933e72e"
+      "day": 230,
+      "outcome": "republic",
+      "hash": "6a00a675c544188a"
     },
     {
       "id": "soviet",
       "seed": 4294967278,
-      "day": 365,
-      "outcome": "year",
-      "hash": "328354df325e8640"
+      "day": 179,
+      "outcome": "republic",
+      "hash": "86efe1cd601002f9"
     },
     {
       "id": "territories",
       "seed": 18,
-      "day": 165,
-      "outcome": "collapse",
-      "hash": "7caeebb7c30badc2"
+      "day": 245,
+      "outcome": "republic",
+      "hash": "662b0fdd0a3af63a"
     },
     {
       "id": "enclave",
       "seed": 4294967277,
-      "day": 236,
+      "day": 246,
       "outcome": "republic",
-      "hash": "fd851eb78b693bb4"
+      "hash": "af25b2c35fdc8306"
     },
     {
       "id": "feast",
       "seed": 19,
-      "day": 264,
+      "day": 293,
       "outcome": "republic",
-      "hash": "0b8387438ffc7e4c"
+      "hash": "d94f70fc7c41071c"
     }
   ]
 }

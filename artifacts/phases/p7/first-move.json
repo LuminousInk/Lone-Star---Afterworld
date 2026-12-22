@@ -1,0 +1,63 @@
+{
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "routes": [
+    {
+      "player": "tex_bos",
+      "width": 1366,
+      "height": 768,
+      "touch": false,
+      "home": "dallas",
+      "targetRegionId": "waco",
+      "errors": [],
+      "warnings": [],
+      "requests": [],
+      "initial": "98981acb5588d1e8",
+      "caption": "Explore · 2 days",
+      "plan": {
+        "x": 599.1953125,
+        "y": 442.5,
+        "bottom": 473.5,
+        "drawer": 550,
+        "route": [
+          "dallas",
+          "waco"
+        ]
+      },
+      "ordered": "d5cfc302cdf3a9b1",
+      "final": "4a786b4bd0b8631a",
+      "day": 3,
+      "shields": [],
+      "pass": true
+    },
+    {
+      "player": "eden",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "home": "junction",
+      "targetRegionId": "brady",
+      "errors": [],
+      "warnings": [],
+      "requests": [],
+      "initial": "1f600c58ee5ca3a9",
+      "caption": "Explore · 2 days",
+      "plan": {
+        "x": 214.1015625,
+        "y": 246,
+        "bottom": 282,
+        "drawer": 583,
+        "route": [
+          "junction",
+          "brady"
+        ]
+      },
+      "ordered": "f2676897df5ba3a1",
+      "final": "f916b1605d79fe02",
+      "day": 3,
+      "shields": [],
+      "blocked": "Not enough in local stores.",
+      "pass": true
+    }
+  ],
+  "pass": true
+}

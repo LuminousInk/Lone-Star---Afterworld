@@ -1,0 +1,205 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "cover": 6,
+  "screens": [
+    {
+      "name": "cover",
+      "modal": "",
+      "theme": "amber",
+      "controls": 6,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "map",
+      "modal": "",
+      "theme": "amber",
+      "controls": 12,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Manage with keyboard",
+      "modal": "",
+      "theme": "amber",
+      "controls": 20,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Roster with keyboard",
+      "modal": "",
+      "theme": "amber",
+      "controls": 18,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "stores",
+      "modal": "",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Workshop from stores",
+      "modal": "workshop",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Full map labeling",
+      "modal": "",
+      "theme": "amber",
+      "controls": 20,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "all-labels",
+      "modal": "",
+      "theme": "amber",
+      "controls": 12,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "pictures": {
+    "cover": {
+      "width": 1366,
+      "height": 768,
+      "colors": 35148,
+      "sha256": "126e6000e32d308006a11727facd5d177f985921b1a042b84810b826d0ac6606"
+    },
+    "map": {
+      "width": 1366,
+      "height": 768,
+      "colors": 9212,
+      "sha256": "3343e7e7a492ea13d7f19d59a3ad891274b4e93be8039fc167363c0eae8628d2"
+    },
+    "stores": {
+      "width": 1366,
+      "height": 768,
+      "colors": 7323,
+      "sha256": "b2d81abd0a05f8586cf8b8ba943331c9846091fee405685d495dc89dc18dce50"
+    },
+    "all-labels": {
+      "width": 1366,
+      "height": 768,
+      "colors": 9474,
+      "sha256": "ab1db791b382bf3f24f7390514fb573ea8e9668f5ccb4958e13535a3e62c9a7b"
+    }
+  },
+  "map": {
+    "controls": 12,
+    "points": 5,
+    "notes": 0
+  },
+  "keyboard": true,
+  "forecast": [
+    "-0.7",
+    "+0.4",
+    "+2.1",
+    "+1.2"
+  ],
+  "shields": 7,
+  "destination": "paris",
+  "initial": "98981acb5588d1e8",
+  "final": "98981acb5588d1e8",
+  "renderer": {
+    "frames": 23,
+    "detail": "auto",
+    "samples": 0,
+    "pixelRatio": 1,
+    "lighting": "sunset",
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 139,
+    "triangles": 424094,
+    "geometries": 51,
+    "textures": 35,
+    "camera": {
+      "distance": 4.16,
+      "pitch": 47,
+      "yaw": 0
+    },
+    "shaders": 25,
+    "programsOK": true,
+    "flora": {
+      "oaks": 903,
+      "pines": 206,
+      "cacti": 578,
+      "outcrops": 1611,
+      "grasses": 14352,
+      "snags": 834
+    },
+    "roads": {
+      "wrecks": 34,
+      "poles": 37,
+      "barriers": 14,
+      "markers": 14
+    },
+    "pieces": 3,
+    "models": {
+      "sites": [
+        {
+          "id": "dallas",
+          "aftermath": "",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 3,
+      "preview": [
+        "dallas",
+        "paris"
+      ],
+      "arcs": 0,
+      "alarms": 0,
+      "details": [],
+      "closeups": 0,
+      "traffic": [],
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": -1
+  },
+  "pass": true
+}

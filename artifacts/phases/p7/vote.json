@@ -1,0 +1,27 @@
+{
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "entry": "98981acb5588d1e8",
+  "voters": [
+    {
+      "id": "tex_bos-1",
+      "values": [
+        -158,
+        -79
+      ]
+    },
+    {
+      "id": "tex_bos-2",
+      "values": [
+        -33,
+        -17
+      ]
+    }
+  ],
+  "enacted": "4b799d9fb3ec484b",
+  "equipped": "ce5773590509d4b6",
+  "returned": "4b799d9fb3ec484b",
+  "pass": true
+}

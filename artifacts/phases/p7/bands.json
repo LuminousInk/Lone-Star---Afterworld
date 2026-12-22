@@ -1,0 +1,73 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "day": 9,
+  "initial": "4d689a0054af28e1",
+  "effects": [
+    "+20% field foraging",
+    "+25% salvage yield",
+    "+35 defense in settlements"
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "pass": true,
+  "screens": [
+    {
+      "name": "bands",
+      "modal": "band",
+      "theme": "amber",
+      "controls": 33,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "pictures": {
+    "bands": {
+      "width": 1366,
+      "height": 768,
+      "colors": 2958,
+      "sha256": "c334fae078acbe0373eb39cf8d214454c9311caa51906b8b07eb189bb174a9d6"
+    }
+  },
+  "phones": [
+    {
+      "width": 390,
+      "height": 844,
+      "text": 153,
+      "available": 240,
+      "overflow": 0,
+      "choices": [
+        167.15625,
+        228.25,
+        289.34375
+      ]
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "text": 153,
+      "available": 173,
+      "overflow": 0,
+      "choices": [
+        161.640625,
+        222.734375,
+        283.828125
+      ]
+    }
+  ],
+  "scroll": {
+    "before": 479,
+    "after": 479
+  },
+  "final": "d2a8a6ec5ed2ed55",
+  "gl": [
+    0,
+    0,
+    true,
+    true
+  ]
+}
