@@ -296,3 +296,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Compared eight isolated layers of the same convoy. The warped patch below the cab came from the raised fog surface where it crossed the low camera. Fade that surface close to the eye and keep the distant shroud and vehicle dust. Add six contact points to the terrain for animated axles or a three-person squad. A first visual check caught an oversized shadow on the tiny map boots. Corrected the inverse projection and added an assertion for the exact sole radius.
 - Passed both new contact tests and four follow-up camera checks on the corrected kernels. No browser, shader or GL errors, warnings or external requests. Rose retains the raised leg and the protected composition from the supplied design.
 - The offline Dallas rehearsal reached the Republic verdict on day 50. The end-screen screenshot test appropriately failed after capturing the overlay at zero opacity. Open panels at 92% opacity and require full opacity before recording, including an explicit result and review control check. A fresh full run is under way. No verdict or image thresholds changed.
+
+## Wasteland · R8i · smoke and the aftermath of combat
+
+- Allow individual settlement chimneys, open fires and recent battles to share a wind-driven smoke pass. A region that saw a recorded battle burns for three days, smolders through day six, then keeps its damaged wreck until day fourteen. Rendering uses the public battle log, so loading and saving need no migration.
+- Both campaign record tests passed. Examined six city shots with fires, then four close-up shots of Houston at different intervals in Chrome for Testing. Checked all three damage states and the return to the original street.
+- The repeat full rehearsal passed the day 50 Republic verdict and image measurement. Other late positions are still being tested. The published build stays on the previously verified version during the revision.

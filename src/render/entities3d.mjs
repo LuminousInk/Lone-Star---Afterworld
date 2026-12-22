@@ -9,6 +9,7 @@ import {worldPoint,roadPoint} from './texas_mesh.mjs';
 import {squad,lit,surface,Kit} from './miniatures.mjs';
 import {roadDust} from './road-dust.mjs';
 import {castContact} from './contact.mjs';
+import {aftermath} from './aftermath.mjs';
 import {place} from './places.mjs';
 import {supportTeam} from './formation.mjs';
 import {orient,fieldScale,baseHeight,chest} from './approach.mjs';
@@ -90,7 +91,8 @@ export function makeEntities(scene,environment){
         const vault=vaultAt(s,id);
         const type=t?'city'+t.owner+t.buildings.join(''):r.site?'field-'+(a.field?.status||'intact'):
           vault?'vault-'+vault:(r.ruin||a.wreck?'ruin':'camp');
-        const obj=set('place-'+id,type,()=>place(id,t,a,time,vault));
+        const marks=aftermath(s,id);
+        const obj=set('place-'+id,type,()=>place(id,t,a,time,vault,environment,marks),marks);
         obj.userData.region=id;
         obj.scale.setScalar(townScale[id]);
       }

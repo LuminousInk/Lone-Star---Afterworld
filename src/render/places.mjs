@@ -6,6 +6,7 @@ import {stormEntrance} from './storm-vault.mjs';
 import {camp,remains} from './relics.mjs';
 import {fieldMark} from './fieldmarks.mjs';
 import {life} from './streetlife.mjs';
+import {burnedRoad} from './burnout.mjs';
 import {sign} from './streets.mjs';
 const codes={grain:'ELEVATOR',pump:'OIL FIELD',mill:'SAWMILL',yard:'FREIGHT',coast:'LANDING',range:'RANCH',ford:'BRIDGE',spring:'WATER',relay:'RADIO',pass:'LOOKOUT'};
 function small(k,site,condition){
@@ -24,7 +25,7 @@ function field(k,site,status){
   sign(k,codes[site],70,b+51,99,77,17,restored?0x1c5046:stripped?0x5a4840:0x77401e,restored?mint:cream,stripped?.31:-.055);
   if(restored)k.traffic.push([-67,84,26,92,1]);
 }
-export function place(id,t,a,clock,vault=null){
+export function place(id,t,a,clock,vault=null,atmosphere=null,scars=''){
   const site=REGIONS[id].site,ruin=REGIONS[id].ruin||a.wreck,condition=a.field?.status;
   const g=new T.Group(),y=new Yard(id);
   const build=(k,far)=>{
@@ -33,6 +34,7 @@ export function place(id,t,a,clock,vault=null){
     else if(site){if(far)small(k,site,condition);else field(k,site,condition)}
     else if(ruin)remains(k,far);
     else camp(k,far);
+    if(!far&&scars)burnedRoad(k,scars,site);
   };
   build(y,true);
   const proxy=y.k.finish(false);g.add(proxy);
@@ -43,8 +45,8 @@ export function place(id,t,a,clock,vault=null){
       const [x,y,z]=lamp;
       g.userData.lantern=new T.Vector3(x,y+28,z).multiplyScalar(yard.size*.001).add(g.position);
     }
-    move=life(yard,mesh,clock);g.add(mesh);return mesh};
-  g.userData.place={id,site:site||null,condition:vault||condition||'intact',kind:t?'settlement':vault?'vault':site?'field':ruin?'ruin':'camp'};
+    move=life(yard,mesh,clock,atmosphere);g.add(mesh);return mesh};
+  g.userData.place={id,aftermath:scars,site:site||null,condition:vault||condition||'intact',kind:t?'settlement':vault?'vault':site?'field':ruin?'ruin':'camp'};
   g.userData.updatePlace=(time,focus,d)=>{
     const range=g.position.distanceTo(focus);
     const close=d<(t?6.84:5.14)&&range<Math.max(1.58,Math.min(2.5,d*.74))&&g.position.distanceToSquared(focus)<7.2;

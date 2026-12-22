@@ -24,7 +24,7 @@ function headhouse(k,x,z,w,h,roof=patina,c=brick){
   k.box(iron,x,y+h*.29,z+36,w,4,17,[.25,0,0]);
   k.col(rust,x+w*.32,y+h+13,z-16,6,42);
   k.col(iron,x+w*.32,y+h+36,z-16,8,5);
-  k.exhaust(x+w*.32,y+h+38,z-16,1);
+  k.exhaust(x+w*.32,y+h+38,z-16,1.13);
 }
 function derrickPlant(k,x,z){
   const y=k.h(x,z);

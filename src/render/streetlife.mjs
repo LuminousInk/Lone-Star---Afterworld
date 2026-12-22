@@ -1,61 +1,7 @@
 import * as T from '../../vendor/three.module.min.js';
 import {iron,cream,slate,wood,olive,tin,rust,tar,ocher,brick} from './workyard.mjs';
 const {sin,cos,abs,PI}=Math;
-const vertexShader=/* glsl */`
-attribute vec3 params;
-varying vec3 vapour;
-varying float p;
-uniform float clock,resolution;
-void main(){
-  float kind=params.z;
-  bool heat=kind>.5;
-  float seed=params.x;
-  float t=fract(clock*(heat?.76:.21)+seed);
-  vec3 v=position;
-  float height=heat?.033:.19;
-  v.y+=height*params.y*t;
-  v.x+=params.y*(heat?.006:.031)*(t*.61*sin(seed*42.+t*2.)+t*t*1.47);
-  v.z+=params.y*(heat?.004:.006)*sin(t*6.+seed*95.);
-  vec4 eye=modelViewMatrix*vec4(v,1.);
-  gl_Position=projectionMatrix*eye;
-  float w=heat?(.011-.007*t):(.013+.063*t);
-  gl_PointSize=clamp(w*params.y*resolution/max(-eye.z,.001),1.,128.);
-  vapour=vec3(t,kind,seed);
-  p=smoothstep(.0,.026,-eye.z);
-}`;
-const fragmentShader=/* glsl */`
-varying vec3 vapour;
-varying float p;
-void main(){
-  vec2 uv=gl_PointCoord-.5;
-  float t=vapour.x,kind=vapour.y;
-  float fade=(1.-smoothstep(.037,.52,length(uv)+.035*sin(uv.x*15.+t*5.)*sin(uv.y*13.+vapour.z*54.)));
-  float a=(1.-smoothstep(.31,1.,t))*fade*smoothstep(.0,.08,t);
-  vec3 ash=kind<-.5?vec3(.254,.472,.062):mix(vec3(.074,.068,.054),vec3(.41,.36,.31),t);
-  vec3 heat=mix(vec3(1.,.87,.31),vec3(1.,.096,.006),smoothstep(.1,.63,t));
-  gl_FragColor=vec4(kind>.5?heat:ash,a*p*(kind>.5?.87:.27));
-}`;
-function smoke(yard,root,clock){
-  if(!yard.stacks.length)return null;
-  const v=[],u=[];
-  for(const [beacons,kind] of [[yard.stacks,0],[yard.fires,1]]){
-    for(const [x,y,z,r] of beacons){
-      const count=kind?15:13;
-      const phase=yard.rand();
-      for(let i=0;i<count;i++){
-        v.push(x*.001,y*.001,z*.001);
-        u.push((i/count+phase)%1,r,!kind&&yard.id==='stockton'&&y>250?-1:kind);
-      }
-    }
-  }
-  const geo=new T.BufferGeometry();
-  geo.setAttribute('position',new T.Float32BufferAttribute(v,3));geo.setAttribute('params',new T.Float32BufferAttribute(u,3));
-  const material=new T.ShaderMaterial({vertexShader,fragmentShader,transparent:true,depthWrite:false,uniforms:{clock,resolution:{value:800}}});
-  const points=new T.Points(geo,material);points.userData.owned=true;points.renderOrder=2;
-  points.onBeforeRender=(renderer,scene,camera)=>{material.uniforms.resolution.value=renderer.domElement.height*.5*camera.projectionMatrix.elements[5]};
-  points.frustumCulled=false;root.add(points);
-  return points;
-}
+import {smoke} from './smoke.mjs';
 // Three independently articulated walkers in a single instanced draw. They
 // walk the camp paths, turn at the stalls and put their feet on the ground.
 const block=new T.BoxGeometry();
@@ -106,8 +52,8 @@ function walkers(yard,root){
   }
   walk(0);return walk;
 }
-export function life(yard,root,clock){
-  const mist=smoke(yard,root,clock),walk=walkers(yard,root);
+export function life(yard,root,clock,atmosphere){
+  const mist=smoke(yard,root,clock,atmosphere),walk=walkers(yard,root);
   const flags=[],beacons=[],rotors=[];
   root.traverse(o=>{
     if(o.userData.flagTime)flags.push(o.userData.flagTime);
