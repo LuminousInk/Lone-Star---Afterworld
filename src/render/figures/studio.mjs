@@ -1,0 +1,117 @@
+import * as T from '../../../vendor/three.module.min.js';
+
+// A compact portrait light rig. The same glTF-style physical materials work
+// in the warm evening light of the tabletop and here under a broad key.
+export function studioLights(scene){
+  scene.add(new T.HemisphereLight(0xffefd8,0xcabbab,1.05));
+  const directional=(x,y,z,hue,value)=>{
+    const l=new T.DirectionalLight(hue,value);l.position.set(x,y,z);scene.add(l);return l;
+  };
+  const key=directional(-126,156,104,0xffe1b6,2.7);
+  const rim=directional(132,80,-95,0xff9b45,4.72);
+  const fill=directional(66,18,80,0x9bc5eb,.96);
+  directional(-52,32,-100,0xdceeff,2.2);
+  return {key,rim,fill};
+}
+
+import {equipmentStyle} from './kit.mjs';
+import {survivor} from './survivor.mjs';
+import {equipmentFinish} from './finish.mjs';
+
+export function portraitStudio(){
+  const canvas=document.createElement('canvas');
+  canvas.setAttribute('aria-label','3D survivor. Drag to turn, scroll to zoom.');
+  canvas.tabIndex=0;
+  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+  const software=ext&&/swiftshader|llvmpipe/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+  renderer.setPixelRatio(software?1:Math.min(1.75,devicePixelRatio));
+  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.075;
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
+  const scene=new T.Scene(),camera=new T.PerspectiveCamera(28,1,.4,1000);
+  const {key}=studioLights(scene);
+  key.castShadow=true;key.position.set(-126,248,104);key.target.position.set(0,104,0);scene.add(key.target);
+  Object.assign(key.shadow.camera,{top:95,bottom:-110,left:-109,right:109,near:2,far:450});
+  key.shadow.camera.updateProjectionMatrix();
+  key.shadow.mapSize.set(software?1024:2048,software?1024:2048);
+  key.shadow.bias=-.0004;key.shadow.normalBias=.23;
+  const mat=equipmentFinish(),stand=new T.Group();
+  scene.add(stand);
+  for(const [y,r,h,c] of [[-2,42,4,0x3c3b34],[-4.55,43,1.1,0xca9245],[-7,44,4.55,0x222523]]){
+    const m=new T.Mesh(new T.CylinderGeometry(r-.8,r,h,72),new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.34}));
+    m.position.y=y;m.receiveShadow=true;stand.add(m);
+  }
+  let figure=null,visible=false,drag=null,frames=0,dirty=0,rotation=-.42,tilt=.065,zoom=0,prev=0,frameId=0,stage;
+  const minimal=matchMedia('(prefers-reduced-motion: reduce)');
+  const clean=()=>{if(figure){figure.removeFromParent();figure.traverse(m=>m.geometry?.dispose());figure=null}};
+  function draw(now){
+    frameId=0;
+    if(!visible||!figure||!stage?.isConnected)return;
+    if(!document.hidden&&(dirty||now-prev>33)){
+      const rect=stage.getBoundingClientRect();
+      const w=Math.round(rect.width),h=Math.round(rect.height);
+      if(w>0&&h>0){
+        const ratio=renderer.getPixelRatio();
+        if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))renderer.setSize(w,h,false);
+        camera.aspect=w/h;camera.updateProjectionMatrix();
+        const hero=zoom===0;
+        const dist=hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,168/camera.aspect):Math.max(111,101/camera.aspect);
+        const target=hero?86:zoom===1?134:162;
+        camera.position.set(0,target+dist*Math.sin(tilt),dist*Math.cos(tilt));camera.lookAt(0,target,0);
+        figure.rotation.y=rotation;
+        figure.userData.pose(minimal.matches||software?0:now/1000);
+        renderer.render(scene,camera);frames++;prev=now;
+      }
+      dirty=0;
+    }
+    if(!minimal.matches&&!software)frameId=requestAnimationFrame(draw);
+  }
+  function redraw(){
+    dirty=1;
+    if(visible&&!frameId)frameId=requestAnimationFrame(draw);
+  }
+  const reset=()=>{rotation=-.42;tilt=.065;zoom=0};
+  const observer=new ResizeObserver(redraw);
+  canvas.addEventListener('pointerdown',e=>{
+    e.stopPropagation();canvas.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,rotation,tilt};
+    canvas.classList.add('turning');
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    rotation=drag.rotation+.014*(e.clientX-drag.x);
+    tilt=T.MathUtils.clamp(drag.tilt+(e.clientY-drag.y)*.006,-.24,.43);redraw();
+  });
+  canvas.addEventListener('lostpointercapture',()=>{drag=null;canvas.classList.remove('turning')});
+  canvas.addEventListener('wheel',e=>{
+    e.preventDefault();e.stopPropagation();
+    zoom=T.MathUtils.clamp(zoom-Math.sign(e.deltaY),0,2);redraw();
+  },{passive:false});
+  function control(action){
+    if(action==='reset')reset();
+    else if(action==='left'||action==='right')rotation+=(action==='left'?-1:1)*.71;
+    else if(['whole','kit','head'].includes(action))zoom=['whole','kit','head'].indexOf(action);
+    redraw();
+  }
+  canvas.addEventListener('keydown',e=>{
+    const command=({ArrowLeft:'left',ArrowRight:'right',Home:'reset',ArrowUp:'head',ArrowDown:'whole'})[e.key];
+    if(command){e.preventDefault();e.stopPropagation();control(command)}
+  });
+  function attach(el,b){
+    if(!visible)reset();
+    visible=true;stage=el;
+    const style=equipmentStyle(b);
+    if(figure?.userData.style.key!==style.key){
+      clean();figure=survivor(b,mat);scene.add(figure);
+    }
+    el.append(canvas);observer.disconnect();observer.observe(el);redraw();
+  }
+  function hide(){
+    visible=false;drag=null;observer.disconnect();canvas.remove();
+    if(frameId)cancelAnimationFrame(frameId);frameId=0;
+  }
+  const stats=()=>({frames,visible,rotation,tilt,zoom,model:figure?.userData.style.key,webgl2:gl instanceof WebGL2RenderingContext,
+    triangles:renderer.info.render.triangles,draws:renderer.info.render.calls,shaders:renderer.info.programs.length,
+    programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),
+    width:canvas.width,height:canvas.height,glError:gl.getError()});
+  return {attach,hide,control,stats,dispose(){hide();clean();mat.dispose();key.shadow.dispose();renderer.dispose()}};
+}
