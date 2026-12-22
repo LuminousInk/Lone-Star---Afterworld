@@ -15,3 +15,10 @@ Working branch `feature/afterworld-texas-3d` in a private local repository. The 
 - The command `node --test tests/sim.determinism.test.mjs tests/sim.afterworld.test.mjs` passed all 22 cases. Results are in `artifacts/gate1/results.txt`. The suite checks FNV-1a vectors, stream independence, save replay through a campaign, invariants, frontiers, crisis branches, coalition/tribute, convoy interception, gear conservation, casualties and the end conditions.
 - Stores, meters and Pride are in tenths. People and equipment are indivisible. Origin leaders represent their bands unless the supplied handoff names a second figure. Later outcomes are game choices, not claims of new canon.
 - Tag `gate1-sim-verified`. Next up is the final WebGL2 renderer and interface.
+
+## Gate 2 · verified
+
+- The offline build contains Three.js, custom terrain, dust and water GLSL, an orbitable tabletop, regional miniatures, convoy and march arcs, the CRT interface, an illustrated archive of 16 wiki-sourced reports, original portraits, SVG glyphs, local fonts, ZzFX and portable saves. The first bundled build at this gate measures 3,741,142 bytes.
+- Added finite civilian markets, norm-sensitive gifts, seed-sensitive opening needs and portable save validation. A separate stress pass accepted 12,606 legal daily states and 867 save reloads in 65 campaigns.
+- `GATE2_CAPTURE=1 npm test` passed 27 tests. The offline browser suite checked 26 screens across the five origins, starting hashes against Node, all display themes and 12 player panels. The lowest measured text palette contrast was 7.07 to 1. Zero overflow, missing symbols, unexplained disabled buttons, console errors or external requests. All 13 initial shader programs were runnable. Report, captures and suite output are in `artifacts/gate2`.
+- Tag `gate2-ui-verified`. Next up is the full-year balance sweep and isolated-file Chromium playthrough.

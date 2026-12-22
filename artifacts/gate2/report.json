@@ -1,0 +1,335 @@
+{
+  "engine": "141.0.7390.54",
+  "screens": [
+    {
+      "name": "Title",
+      "modal": "",
+      "controls": 12,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "green",
+      "modal": "settings",
+      "controls": 23,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "contrast",
+      "modal": "settings",
+      "controls": 23,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "amber",
+      "modal": "settings",
+      "controls": 23,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "lon_star briefing",
+      "modal": "briefing",
+      "controls": 40,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "lon_star game",
+      "modal": "",
+      "controls": 38,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "alamo briefing",
+      "modal": "briefing",
+      "controls": 40,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "alamo game",
+      "modal": "",
+      "controls": 38,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "austin briefing",
+      "modal": "briefing",
+      "controls": 40,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "austin game",
+      "modal": "",
+      "controls": 38,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "shale briefing",
+      "modal": "briefing",
+      "controls": 40,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "shale game",
+      "modal": "",
+      "controls": 38,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "tex_bos briefing",
+      "modal": "briefing",
+      "controls": 40,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "tex_bos game",
+      "modal": "",
+      "controls": 38,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "band",
+      "modal": "band",
+      "controls": 45,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "equipment",
+      "modal": "equipment",
+      "controls": 72,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "ideas",
+      "modal": "ideas",
+      "controls": 40,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "laws",
+      "modal": "laws",
+      "controls": 52,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "convoy",
+      "modal": "convoy",
+      "controls": 46,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "workshop",
+      "modal": "workshop",
+      "controls": 50,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "goals",
+      "modal": "goals",
+      "controls": 39,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "log",
+      "modal": "log",
+      "controls": 42,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "save",
+      "modal": "save",
+      "controls": 44,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "route",
+      "modal": "route",
+      "controls": 43,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "help",
+      "modal": "help",
+      "controls": 45,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "archive",
+      "modal": "archive",
+      "controls": 42,
+      "scroll": [
+        1366,
+        768
+      ]
+    }
+  ],
+  "origins": [
+    {
+      "id": "lon_star",
+      "hash": "dede66146d2c7890",
+      "capital": "abilene"
+    },
+    {
+      "id": "alamo",
+      "hash": "7960a0b69649182f",
+      "capital": "san_antonio"
+    },
+    {
+      "id": "austin",
+      "hash": "2e1324f22aa78fc8",
+      "capital": "austin"
+    },
+    {
+      "id": "shale",
+      "hash": "99bad282a846ee08",
+      "capital": "stockton"
+    },
+    {
+      "id": "tex_bos",
+      "hash": "35bd83dfa4201250",
+      "capital": "dallas"
+    }
+  ],
+  "themes": {
+    "amber": {
+      "paper-base": 15.26,
+      "paper-card": 14.14,
+      "muted-base": 9.85,
+      "muted-card": 9.13,
+      "faint-base": 7.63,
+      "faint-card": 7.07,
+      "accent-base": 10.56,
+      "accent-card": 9.78,
+      "good-base": 11.36,
+      "good-card": 10.53,
+      "bad-base": 8.34,
+      "bad-card": 7.73,
+      "primary-label": 9.89
+    },
+    "green": {
+      "paper-base": 17.69,
+      "paper-card": 15.2,
+      "muted-base": 12.38,
+      "muted-card": 10.64,
+      "faint-base": 10.43,
+      "faint-card": 8.96,
+      "accent-base": 13.91,
+      "accent-card": 11.95,
+      "good-base": 15.57,
+      "good-card": 13.38,
+      "bad-base": 10.53,
+      "bad-card": 9.05,
+      "primary-label": 13.62
+    },
+    "contrast": {
+      "paper-base": 20.5,
+      "paper-card": 19.03,
+      "muted-base": 17.83,
+      "muted-card": 16.55,
+      "faint-base": 15.98,
+      "faint-card": 14.83,
+      "accent-base": 17.5,
+      "accent-card": 16.24,
+      "good-base": 16.68,
+      "good-card": 15.48,
+      "bad-base": 10.46,
+      "bad-card": 9.71,
+      "primary-label": 17.1
+    }
+  },
+  "renderer": {
+    "frames": 18,
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 29,
+    "triangles": 112116,
+    "geometries": 14,
+    "textures": 8,
+    "camera": {
+      "distance": 5.35,
+      "pitch": 51,
+      "yaw": 0
+    },
+    "shaders": 13,
+    "programsOK": true,
+    "pieces": 3
+  },
+  "errors": [],
+  "warnings": [],
+  "requests": []
+}

@@ -1,0 +1,39 @@
+
+> test
+> node --test tests/*.test.mjs
+
+✔ a journey reveals only visited regions and a river idea on arrival, never when queued (10.366491ms)
+✔ military salvage opens a prerequisite chain and places loose supplies at the ruin (5.600818ms)
+✔ contact, weather survival and a real mutant engagement produce distinct field reports (4.530282ms)
+✔ 100 Pride draws three weighted choices. A frequently practiced custom reaches III and is retired (3.078471ms)
+✔ all seven needs react to conditions and mood thresholds flip under coercion (4.877878ms)
+✔ Council orders change political needs and direct coercion can provoke armed mutiny (1.32979ms)
+✔ workshop and equipment transfers conserve physical items, with finite ammo and fuel (4.766535ms)
+✔ ten suits of armor decisively improve the same armed 25-person band (2.384345ms)
+✔ migrating carries a share of real inventory, establishes a new valley capital and enables deliveries (7.522266ms)
+✔ a caravan buys gear, gains reputation and can be physically intercepted (2.649013ms)
+✔ three signed trade nodes with high trust and motivation require 30 uninterrupted days (29.382099ms)
+✔ Day 6 moral choice pauses time. Different choices yield different follow-up crises (57.546331ms)
+✔ the vault requires on-site scavenging and one branch leads to a quarantine (0.9887ms)
+✔ asymmetric demands, real tribute payments, defiance and a legal inbound Dominion march (4.933035ms)
+✔ the war, year, starvation and total mutiny endings have independent verdicts (11.424427ms)
+✔ starting needs reflect the seed, equipment and seat. Luxury effects follow norms and decay gradually (2.640475ms)
+✔ trade payments and purchases debit a physical market. An exhausted vendor cannot sell again (1.070691ms)
+✔ canonical FNV-1a 64 matches published vectors and ignores object key insertion order (3.863786ms)
+✔ four independent sfc32 streams reproduce and preserve the other three (72.370823ms)
+✔ all origins start small in the connected, partially unknown Texas graph (19.01057ms)
+✔ invalid commands never mutate the state or its random streams (38.076115ms)
+✔ owb-3d.save.v1 round trip and continuation through choice, travel and combat (668.471302ms)
+✔ at day boundaries all simulation state numbers are finite integers and stores are nonnegative (170.127054ms)
+✔ simulation is independent of renderers, browser globals, wall time and random globals (5.971039ms)
+✔ portable imports reject impossible campaigns even when a checksum is present (159.630176ms)
+✔ standalone HTML embeds all runtime resources under an offline content policy (261.923063ms)
+✔ file-based WebGL2 boot, five origins, themes, panel geometry and HUD contracts (28990.327458ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 30228.096592

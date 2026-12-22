@@ -1,0 +1,64 @@
+import assert from 'node:assert/strict';
+
+// This callback runs in Chromium against the actual rendered page. Overflow
+// checks include bounding boxes because the desktop document hides scrollbars.
+export function inspectViewport(){
+  const {innerWidth:w,innerHeight:h}=window,doc=document.documentElement;
+  const problems=[];
+  const descendants=q=>[...document.querySelectorAll(q)];
+  const major=['.panel','.panel-body','.title-screen','.title-dossier','.origin-pane','.hud-left','.hud-right','.plate','.map-tools','.hud-top','.hud-bottom','.today','.review-bar','.resources','.orders','.route-track','.custom-wrap','.tree','.law-row'];
+  const controls=['#overlay button','#main button','select','input:not([hidden])'];
+  const visible=e=>!!e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden';
+  const examine=(e,checkScroll)=>{
+    if(!visible(e))return;
+    const r=e.getBoundingClientRect(),err=[];
+    if(r.left<-.5||r.right>w+.5)err.push('horizontal bounds');
+    if(r.top<-.5||r.bottom>h+.5)err.push('vertical bounds');
+    if(checkScroll&&e.scrollWidth>e.clientWidth+1)err.push('horizontal scroll');
+    if(checkScroll&&e.scrollHeight>e.clientHeight+1)err.push('vertical scroll');
+    if(err.length)problems.push({element:e.className||e.tagName,text:e.textContent.trim().slice(0,38),why:err,
+      rect:[r.x,r.y,r.width,r.height].map(Math.round),scroll:[e.scrollWidth,e.scrollHeight]});
+  };
+  for(const e of descendants(major.join(',')))examine(e,true);
+  for(const e of descendants(controls.join(',')))examine(e,e.tagName==='BUTTON');
+  if(doc.scrollWidth>w||doc.scrollHeight>h||document.body.scrollWidth>w||document.body.scrollHeight>h)
+    problems.push({element:'document',scroll:[doc.scrollWidth,doc.scrollHeight]});
+  const unresolvedIcons=descendants('use').map(e=>e.getAttribute('href')).filter(n=>!n?.startsWith('#')||!document.getElementById(n.slice(1)));
+  const missingReasons=descendants('button:disabled').filter(e=>!e.dataset.tip).map(e=>e.textContent.slice(0,30));
+  const external=descendants('[src],[href]').map(e=>e.getAttribute('href')??e.getAttribute('src')).filter(x=>!x.match(/^(?:#|data:|blob:)/));
+  const css=getComputedStyle(document.body);
+  function luminance(key){
+    let v=css.getPropertyValue('--'+key).trim().slice(1);
+    if(v.length===3)v=v.split('').map(c=>c+c).join('');
+    return [.2126,.7152,.0722].reduce((sum,a,j)=>{
+      const code=parseInt(v.slice(j*2,j*2+2),16)/255;
+      return sum+a*(code<=.04045?code/12.92:((code+.055)/1.055)**2.4);
+    },0);
+  }
+  function contrast(a,b){
+    const x=luminance(a)+.05,y=luminance(b)+.05;
+    return Number(Math.max(x/y,y/x).toFixed(2));
+  }
+  const ratios={};
+  for(const key of ['paper','muted','faint','accent','good','bad']){
+    for(const bg of ['base','card'])ratios[key+'-'+bg]=contrast(key,bg);
+  }
+  ratios['primary-label']=contrast('ink','accent');
+  return {width:w,height:h,scrollWidth:doc.scrollWidth,scrollHeight:doc.scrollHeight,
+    theme:document.body.dataset.theme,modal:document.querySelector('#overlay')?.dataset.modal||'',
+    contrast:ratios,problems,unresolvedIcons,missingReasons,external,controlCount:descendants(controls.join(',')).filter(visible).length};
+}
+export function assertViewport(result,name){
+  assert.equal(result.width,1366);assert.equal(result.height,768);
+  for(const key of ['problems','unresolvedIcons','missingReasons','external'])
+    assert.deepEqual(result[key],[],name+' '+key+' '+JSON.stringify(result[key]));
+  for(const [key,value] of Object.entries(result.contrast))
+    assert.ok(value>=4.5,name+' '+key+' has insufficient contrast '+value);
+  return result;
+}
+export function assertRenderer(stats){
+  assert.equal(stats.webgl2,true);assert.equal(stats.revision,'170');assert.equal(stats.glError,0);
+  assert.ok(stats.shaders>=8&&stats.programsOK,'Expected linked terrain, water, fog and miniature programs');
+  assert.ok(stats.frames>=2&&stats.triangles>10000&&stats.calls>5,'Expected a drawn 3D tabletop');
+  return stats;
+}
