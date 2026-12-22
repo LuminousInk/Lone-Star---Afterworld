@@ -1,3 +1,5 @@
+import {field} from './field.mjs';
+import {fieldAt} from '../sim/field.mjs';
 import {journal} from './log.mjs';
 import {storyArt} from './title.mjs';
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
@@ -7,7 +9,7 @@ import {shell,tabs,line,cargoList,focusBand,townSwitch} from './panel-parts.mjs'
 import {inspect,model} from './inspector.mjs';
 import {icon,crest} from './icons.mjs';
 import {ORIGINS,REGIONS,REGION_IDS,NODES,sites,factionName} from '../sim/canon_texas.mjs';
-import {inventory,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,RES,level,law,fmt,div,makeSlot} from '../sim/constants.mjs';
+import {inventory,STOCK,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,RES,level,law,fmt,div,makeSlot} from '../sim/constants.mjs';
 import {capital,explored,frontier,townAt,bandsOf,assetsAt,pathTo,unity,leaders} from '../sim/world.mjs';
 import {legalOpinion,demand} from '../sim/bands.mjs';
 import {production,forecast,price,ambushRisk,marketQuote} from '../sim/economy.mjs';
@@ -68,6 +70,7 @@ function workshop(s,u){
 function ideas(s,u){
   const f=s.factions[s.player],store=capital(s).stock;
   const available=f.ideas.filter(i=>i.unlocked);
+  const branches=available.some(i=>i.triggerType==='field')?{...TRIGGERS,field:'Field work'}:TRIGGERS;
   const item=available.find(i=>i.id===u.idea)||available.find(i=>!i.researched)||available[0];
   function node(i){
     const active=f.research?.id===i.id;
@@ -78,10 +81,10 @@ function ideas(s,u){
   return shell('Dynamic ideas','Field research &nbsp; / &nbsp; '+available.length+' discoveries','light-bulb',`
     <div class="idea-grid">
       <div class="tree">
-      ${Object.entries(TRIGGERS).map(([type,label],index)=>{
+      ${Object.entries(branches).map(([type,label],index)=>{
         const branch=available.filter(n=>n.triggerType===type);
         return `<div class="branch ${branch.length?'lit':''}">
-          <div class="branch-root">${icon(['water-drop','truck','military-fort','radioactive','rifle'][index])}<small>${['Rivers','Contact','Ruins','Weather','Combat'][index]}</small></div>
+          <div class="branch-root">${icon(['water-drop','truck','military-fort','radioactive','rifle','gear-hammer'][index])}<small>${['Rivers','Contact','Ruins','Weather','Combat','Field work'][index]}</small></div>
           <div class="branch-nodes">${branch.length?branch.map(node).join('<i>'+(branch[1]?.parent?'→':type==='mutants'?'or':'·')+'</i>'):'<span class="hint-path">'+icon('lock')+label+'</span>'}</div>
         </div>`
       }).join('')}
@@ -120,22 +123,26 @@ export function destinations(s,u,explore=false){
   const f=s.factions[s.player],b=chosen(s,u);
   return REGION_IDS.filter(k=>k!==b.regionId&&(explored(f,k)||explore&&frontier(f,k))).map(k=>{
     const path=pathTo(b.regionId,k,f);
-    return {id:k,path,label:(explored(f,k)?'':'? ')+sites(k)+(explored(f,k)&&townAt(s,k)?.market?' · Trade':'')};
+    const known=explored(f,k),t=known&&townAt(s,k),stock=s.regions[k].cache;
+    const tag=!known?'':t?.market&&t.owner!==s.player?' · Trade':t?'':STOCK.some(i=>stock[i])?' · Cache':fieldAt(k)?' · '+fieldAt(k).name:'';
+    return {id:k,path,label:(known?'':'? ')+sites(k)+tag};
   }).filter(x=>x.path).sort((a,b)=>a.path.length-b.path.length);
 }
 function journey(s,u,explore=false){
   const b=chosen(s,u),f=s.factions[s.player],origin=b.regionId,t=townAt(s,origin);
   const choices=destinations(s,u,explore),dest=choices.find(x=>x.id===u.dest)||choices[0];
   const destination=dest?.id,to=townAt(s,destination),market=!!to&&to.owner!==s.player&&to.market;
-  const migrate=!explore&&u.tab==='migrate',cargo=u.cargo||'water';
+  const migrate=!explore&&u.tab==='migrate',collect=!explore&&u.tab==='collect',cargo=u.cargo||'water';
+  const cache=dest&&!to&&s.regions[destination].cache;
+  const contents=cache?STOCK.filter(k=>cache[k]>0):[];
   const type=explore?'Move':migrate?'Migrate':'Convoy';
   const options=choices.map(x=>[x.id,x.label]);
   const name=explore?'Choose destination':'Convoys & migration';
   const amount=u.amount||10;
   const buy=market&&cargo==='caps'?u.purchase:null;
-  const cmd={type,bandId:b.id,targetRegionId:destination,...(explore?{}:migrate?{makeCapital:u.relocate,abandon:!!u.abandon}:{item:cargo,amount,purchase:buy})};
+  const cmd={type,bandId:b.id,targetRegionId:destination,...(explore?{}:collect?{collect:true}:migrate?{makeCapital:u.relocate,abandon:!!u.abandon}:{item:cargo,amount,purchase:buy,...(to?{}:{leaveCache:u.leaveCache!==false})})};
   let trade='';
-  if(market&&!migrate&&!explore){
+  if(market&&!migrate&&!explore&&!collect&&cargo!=='scrap'){
     const load=inventory();load[cargo]=amount*(cargo==='ammo'?1:10);
     const q=marketQuote(f,to,load,buy);
     trade=(buy?'Buy up to '+q.quantity+' for '+fmt(q.cost)+' caps.':cargo==='caps'?'Give '+amount+' caps to the traders.':'Earn up to '+fmt(q.revenue)+' caps.')+' Completed trades earn 25 reputation. Cargo and stock can change en route.';
@@ -145,7 +152,7 @@ function journey(s,u,explore=false){
   const hazard=dest?.path.filter(r=>explored(f,r)).map(r=>ambushRisk(s,b,r))||[];
   const stock=t?.owner===s.player?t.stock:s.regions[origin].cache;
   return shell(name,'Operations &nbsp; / &nbsp; '+sites(origin),explore?'map':'truck',`
-    ${!explore?tabs([['ship','Supply convoy'],['migrate','Band migration']],migrate?'migrate':'ship'):''}
+    ${!explore?tabs([['ship','Supply convoy'],['collect','Collect cache'],['migrate','Band migration']],migrate?'migrate':collect?'collect':'ship'):''}
     <div class="journey-grid">
     <div>${sub('Departure')}${line('Band',esc(b.name))}${line('From',sites(origin))}
       ${sub('Destination')}
@@ -161,18 +168,22 @@ function journey(s,u,explore=false){
         <h3>${dest&&explored(f,destination)?'Return to known ground':'Into the dust'}</h3>
         <p>Scout one unknown region at a time. Your band uses its field pack and forages along the route. A journey by bike uses one fuel per leg.</p>
         ${cargoList(b.pack,['rations','water'])}`:
+        collect?`<h3>Collect a field cache</h3>
+        <p>Travel light, load the goods still here on arrival and bring them home. Ambushes can cost supplies on the way back.</p>
+        ${contents.length?sub('On hand today')+cargoList(cache,contents):'<p class="accent">Look for a destination marked Cache.</p>'}`:
         migrate?`<h3>Move the band</h3><p>Found a settlement for 20 scrap or join one you own. ${u.abandon?'Take every remaining supply and piece of gear. The old town becomes independent on arrival.':'Carry one third of supplies, ammo, fuel and Med-Stims. The old settlement stays under your control.'}</p>
         <label class="check"><input type="checkbox" data-field="abandon" ${u.abandon?'checked':''}>Evacuate and give up ${sites(origin)}</label>
         ${u.abandon&&f.capital===origin?'<p class="accent">The capital moves with this band.</p>':'<label class="check"><input type="checkbox" data-field="relocate" '+(u.relocate?'checked':'')+'>Move the capital here</label>'}`:
-        `<div class="form-pair"><label>Cargo${choice('cargo',['water','rations','ammo','caps'].map(k=>[k,resLabel(k)]),cargo,'Cargo')}</label>
+        `<div class="form-pair"><label>Cargo${choice('cargo',['water','rations','ammo','caps','scrap'].map(k=>[k,resLabel(k)]),cargo,'Cargo')}</label>
         <label>Amount${choice('amount',[1,3,5,10,15,20,25,30,40,50,75,100].map(n=>[String(n),String(n)]),String(amount),'Amount')}</label></div>
         ${market&&cargo==='caps'?'<label>Buy at market'+choice('purchase',[['','Send as a gift'],...GEAR_KEYS.map(k=>[k,GEAR[k].name+' · '+fmt(price(f,k))+' caps · '+to.market[k]+' left'])],u.purchase||'','Buy at market')+'</label>':''}
-        <p>${market?trade:to?'Deliver cargo to the settlement, then return home.':'Supply a remote band and collect cached salvage on the return leg.'}</p>`}
+        <p>${market?(trade||'Scrap can go to one of your settlements or a field cache.'):to?'Deliver cargo to the settlement, then return home.':'Drop the supplies into this cache, then return to '+sites(origin)+'.'}</p>
+        ${dest&&!to?'<label class="check"><input type="checkbox" data-field="leaveCache" '+(u.leaveCache!==false?'checked':'')+'>Leave existing supplies here for other crews</label>':''}`}
       </div>
     </div>
     </div>
     <div class="bottom-row"><small>${esc(reason||'Each leg advances with the campaign clock.')}</small>
-    ${dest?command(s,cmd,explore?'Set out':migrate?'Migrate':'Send convoy',explore?'footsteps':'truck','primary'):btn('route','Explore','map','primary')}</div>`,
+    ${dest?command(s,cmd,explore?'Set out':migrate?'Migrate':collect?'Collect goods':'Send convoy',explore?'footsteps':'truck','primary'):btn('route','Explore','map','primary')}</div>`,
     'journey',focusBand(s,u));
 }
 function battle(s,u){
@@ -313,7 +324,7 @@ function credits(){
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){
-  const pages={eden,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
+  const pages={eden,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,convoy:journey,route:(s,u)=>journey(s,u,true),
     attack:battle,goals,log:journal,crisis,ending,settings,save:savePanel,load:savePanel,help,credits};
   return pages[u.modal]?.(s,u)||'';
 }

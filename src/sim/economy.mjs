@@ -3,6 +3,7 @@ import {U,RES,STOCK,GEAR,div,percentage,knows,law,level,inventory,clamp} from '.
 import {townAt,assetsAt,capital,log,bandsOf,remember,addTown,severCharters} from './world.mjs';
 import {pride,demand} from './bands.mjs';
 import {trigger} from './ideas.mjs';
+import {fieldAt,fieldOutput,operating,patrol} from './field.mjs';
 import {roll} from './rng.mjs';
 
 export const quantity=(k,n)=>RES.includes(k)?U(n):n;
@@ -37,6 +38,10 @@ export function production(s,t){
     result.rations=Math.max(0,result.rations+[-10,-5,0,12,42][f.eden]);
     if(f.eden===4)result.water+=24;
   }
+  if(operating(r)){
+    const field=fieldOutput(s,fieldAt(t.regionId),knows(f,'depots'));
+    for(const k in field)result[k]+=field[k];
+  }
   if(t.damage)for(const k in result)result[k]=div(result[k],2);
   return result;
 }
@@ -67,7 +72,7 @@ export function scavenge(s,b){
   const area=s.regions[loc],r=REGIONS[loc];
   if(area.salvage<=0){log(s,id,'Nothing remained at '+sites(loc)+'.');return}
   area.salvage--;
-  const large=!!r.ruin,bonus=100+(f.legacy==='salvage'?30:0)+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
+  const large=!!r.ruin,bonus=100+(knows(f,'reclamation')?20:0)+(f.legacy==='salvage'?30:0)+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
   const gear=[2+roll(s,'world',6),large?1+roll(s,'world',4):0,0,roll(s,'world',4),6+roll(s,'world',9),5+roll(s,'world',7),1+roll(s,'world',3)];
   if(MILITARY.includes(loc)){gear[2]=2+roll(s,'world',6);trigger(s,id,'military',r.ruin)}
   if(loc==='sam')gear[6]+=10;
@@ -117,7 +122,7 @@ export function settle(s,b,o){
 export const ambushRisk=(s,b,loc)=>{
   const r=s.regions[loc];
   return clamp((HOSTILES.includes(loc)&&!r.cleared?68:div(r.threat,2))+
-    (r.raid?24:0)-level(b,'guard')*9-(s.factions[b.factionId].legacy==='escort'?15:0)-(b.prominentLeader.trait==='Caravaneer'?5:0),0,95);
+    (r.raid?24:0)-patrol(s,loc)-level(b,'guard')*9-(s.factions[b.factionId].legacy==='escort'?15:0)-(b.prominentLeader.trait==='Caravaneer'?5:0),0,95);
 };
 export function intercept(s,b,o){
   const loc=b.regionId,area=s.regions[loc],f=s.factions[b.factionId];
@@ -158,6 +163,10 @@ export function unload(s,b,o){
     log(s,f.id,b.name+' returned to '+sites(loc)+' with the convoy.','trade',loc);
     pride(s,b,27,'trade');return;
   }
+  if(t&&o.collect){
+    log(s,f.id,'A town now holds '+sites(loc)+'. The collection crew is returning empty.','trade',loc);
+    return;
+  }
   if(t&&t.owner!==f.id&&t.market&&!f.wars.includes(t.owner)){
     const {quantity:amount,cost,revenue}=marketQuote(f,t,o.cargo,o.purchase);
     if(amount)goodsMove(t.market,o.cargo,o.purchase,amount);
@@ -178,9 +187,9 @@ export function unload(s,b,o){
   }else{
     const store=assetsAt(s,loc,f.id);
     // Collect cached equipment and scrap before dropping outbound supplies.
-    if(!t||t.owner!==f.id)deposit(store,o.backhaul);
+    if(!t&&!o.leaveCache)deposit(store,o.backhaul);
     deposit(o.cargo,store);deposit(o.backhaul,o.cargo);
-    log(s,f.id,'Supplies delivered at '+sites(loc)+'.','trade',loc);
+    log(s,f.id,(o.collect?'Cache collected at ':'Supplies delivered at ')+sites(loc)+'.','trade',loc);
   }
   pride(s,b,38,'trade');
 }

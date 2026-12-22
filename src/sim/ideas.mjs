@@ -1,4 +1,5 @@
 import {REGIONS,RIVER_IDEAS,MINORS,sites} from './canon_texas.mjs';
+import {fieldAt} from './field.mjs';
 import {log,townAt,explored} from './world.mjs';
 import {U,knows,law} from './constants.mjs';
 export const TRIGGERS={
@@ -22,6 +23,25 @@ export function ideaTree(){
     id,name,category,triggerType,unlocked:false,researched:false,cost:{scrap:U(scrap),caps:U(caps),days},effects,parent,day:null,source:null
   }));
 }
+// These designs do not even join the research catalogue until a crew
+// finishes a job. A saved campaign retains the order of its discoveries.
+const designs={
+  depots:['Roadside Depots','Commerce',14,8,5,'Restored sites make 25% more supplies. Remote caches can store twice their normal output.'],
+  reclamation:['Parts Reclamation','Engineering',16,8,5,'Gain 20% more material from ordinary salvage runs and from dismantling field sites.']
+};
+export function fieldDesign(id){
+  if(!Object.hasOwn(designs,id))return null;
+  const [name,category,scrap,caps,days,effects]=designs[id];
+  return {id,name,category,triggerType:'field',unlocked:false,researched:false,
+    cost:{scrap:U(scrap),caps:U(caps),days},effects,parent:null,day:null,source:null};
+}
+export function fieldLesson(s,b,id){
+  const f=s.factions[b.factionId];
+  if(f.ideas.some(i=>i.id===id))return;
+  const topic=fieldDesign(id);
+  f.ideas.push(topic);
+  trigger(s,b.factionId,'field',sites(b.regionId)+' · '+fieldAt(b.regionId).name);
+}
 export function trigger(s,id,kind,source){
   const f=s.factions[id];
   for(const idea of f.ideas)if((kind==='parley'?idea.id==='integration':idea.triggerType===kind)&&!idea.unlocked){
@@ -36,7 +56,7 @@ export function discover(s,b,region){
     f.seen.push(region);
     const report=({denton:'broadcast',odessa:'battlewagon',carthage:'gas'})[region];
     if(report&&f.id===s.player&&townAt(s,region)?.owner!==f.id)s.effects.push({type:report,due:s.day});
-    const find=r.ruin||MINORS[region]||s.regions[region].wanderer||r.node||(s.regions[region].wreck?'Collapsed depot':r.river);
+    const find=r.ruin||MINORS[region]||s.regions[region].wanderer||r.node||(s.regions[region].wreck?'Collapsed depot':fieldAt(region)?.name||r.river);
     log(s,f.id,`${b.name} surveyed ${sites(region)}${find?' · '+find:''}.`,'survey',region);
   }
   if(RIVER_IDEAS.includes(r.river))trigger(s,f.id,'river',r.river+' River');

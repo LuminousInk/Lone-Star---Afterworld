@@ -42,6 +42,7 @@ export function art(n,cls=''){
   return '<div aria-hidden="true" class="art '+cls+'" style="background-position:'+(n%2*100)+'% '+(Math.floor(n/2)*50)+'%"></div>';
 }
 export const status=b=>free(b)?'Guarding '+sites(b.regionId):b.order.type==='Scavenge'?'Scavenging · '+b.order.daysLeft+'d':
+  b.order.type==='Restore'?'Repairing · '+b.order.daysLeft+'d':b.order.type==='Strip'?'Dismantling · '+b.order.daysLeft+'d':
   (b.order.returning?'Returning':b.order.type)+' → '+sites(b.order.targetRegionId);
 export const mini=(k,v,tip='')=>'<span class="mini"'+hint(tip||resLabel(k))+'>'+icon(resIcon[k])+' '+v+'</span>';
 export const sub=(text,side='')=>'<div class="sub"><span>'+text+'</span>'+side+'</div>';

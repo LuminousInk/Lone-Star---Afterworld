@@ -3,6 +3,8 @@
 import {NODES,HOSTILES,REGION_IDS,sites,isMutant} from './canon_texas.mjs';
 import {U,div,law,knows,clamp,GEAR,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
 import {log,free,createBand,bandById,bandsOf,townAt,capital,explored,pathTo,isEnemy,declareWar,assetsAt} from './world.mjs';
+import {workOrder,workReason} from './field.mjs';
+import {startWork} from './repair.mjs';
 import {dispatch} from './orders.mjs';
 import {validLook} from './appearances.mjs';
 import {legalOpinion,adopt,pride,openingNeeds,luxury} from './bands.mjs';
@@ -72,7 +74,12 @@ export function explain(s,c,id=s.player){
     if(stock.water<10&&stock.rations<10)return 'No supplies at this site.';
     return b.pack.water>=210&&b.pack.rations>=210?'Both packs are full.':'';
   }
-  if(c.type==='Scavenge')return a.salvage>0?'':'This site is picked clean.';
+  if(workOrder(c))return c.targetRegionId!==undefined&&c.targetRegionId!==r?
+    'The crew must be at that work site.':workReason(s,b,c.type);
+  if(c.type==='Scavenge'){
+    if(s.bands.some(x=>x.regionId===r&&x.pop&&workOrder(x.order)))return 'Another crew is working here.';
+    return a.salvage>0?'':'This site is picked clean.';
+  }
   if(c.type==='Enlist'){
     if(!a.wanderer)return 'No free band is camped here.';
     if(home.stock.caps<U(35))return 'Recruitment costs 35 caps.';
@@ -120,7 +127,16 @@ export function explain(s,c,id=s.player){
     if(!to&&t.stock.scrap<U(20))return 'Founding a town costs 20 scrap.';
     return '';
   }
-  if(!['caps','rations','water','ammo'].includes(c.item)||!Number.isSafeInteger(c.amount)||c.amount<1||c.amount>500)return 'Load 1–500 units.';
+  if(c.leaveCache!==undefined&&typeof c.leaveCache!=='boolean')return 'Choose whether to collect the original cache.';
+  if(c.collect){
+    if(c.collect!==true||c.leaveCache||c.purchase||c.item!==undefined||c.amount!==undefined)return 'Select collection without another cargo.';
+    if(to)return 'Collection is for unoccupied caches only.';
+    if(!Object.values(s.regions[dest].cache).some(Boolean))return 'No cargo is cached at this location.';
+    return '';
+  }
+  if(c.leaveCache&&to)return 'Only field sites have open caches.';
+  if(c.item==='scrap'&&to&&to.owner!==id)return 'Only supply your own settlements or a field cache with scrap.';
+  if(!['caps','rations','water','ammo','scrap'].includes(c.item)||!Number.isSafeInteger(c.amount)||c.amount<1||c.amount>500)return 'Load 1–500 units.';
   if(t.stock[c.item]<c.amount*(c.item==='ammo'?1:10))return 'Insufficient cargo in this settlement.';
   if(to&&to.owner!==id&&(isEnemy(f,to.owner)||!to.market))return 'No open market at this settlement.';
   if(to&&to.owner!==id&&c.item!=='caps'&&!to.market.caps)return 'This market has run out of caps.';
@@ -159,6 +175,7 @@ export function issue(s,c,id=s.player){
       t.queue={item:c.item,daysLeft:Math.max(1,v.days-(t.buildings.includes('workshop')?1:0)-(f.legacy==='lines'?1:0))};
       log(s,id,sites(t.regionId)+' began '+v.name+'.','industry',t.regionId);break;
     }
+    case 'Restore':case 'Strip':startWork(s,b,c.type);break;
     case 'SetLook':
       if(c.look)b.look=c.look;
       else delete b.look;

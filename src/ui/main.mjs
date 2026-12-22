@@ -5,6 +5,8 @@ import {issue,explain} from '../sim/commands.mjs';
 import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
 import {reports} from './reports.mjs';
 import {wardrobe} from './wardrobe.mjs';
+import {inspection} from '../render/inspection.mjs';
+import {workOrder} from '../sim/field.mjs';
 import {portraitStudio} from '../render/figures/studio.mjs';
 import {capital,bandsOf,bandById,explored,frontier,free} from '../sim/world.mjs';
 import {createScene} from '../render/scene.mjs';
@@ -22,7 +24,7 @@ const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers'
 document.body.insertAdjacentHTML('afterbegin',sprite());
 const u={origin:'tex_bos',seed:2077,theme:'amber',muted:false,crt:true,pauseOrder:true,political:false,
   modal:'',speed:0,band:'',region:'',tab:'',dest:'',amount:10,cargo:'water',purchase:'',relocate:true,review:false,photo:false,lighting:'sunset',clean:false};
-let s=null,scene=null,studio=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
+let s=null,scene=null,studio=null,shed=null,recent=null,started=false,modalHistory=[],toastTimer=0,lastTick=0,lastSpeed=1;
 const preferences=['theme','muted','crt','pauseOrder'];
 try{
   const opt=JSON.parse(read('settings')||'{}');
@@ -92,7 +94,7 @@ function open(name,remember=false){
     u.page=Math.floor(FACTIONS.indexOf(u.origin)/PAGE);
   }
   if(name==='route'||name==='convoy'){
-    u.abandon=false;
+    u.abandon=false;u.leaveCache=true;
     const options=destinations(s,u,name==='route');
     u.dest=options.find(o=>o.id===u.region)?.id||options[0]?.id||'';
   }
@@ -124,6 +126,9 @@ function render(){
   const stage=modal.querySelector('.figure-stage');
   if(stage){studio??=portraitStudio();studio.attach(stage,chosen(s,u))}
   else studio?.hide();
+  const site=modal.querySelector('.site-stage');
+  if(site){shed??=inspection();shed.attach(site,u.region,site.dataset.mode)}
+  else shed?.hide();
 }
 function select(hit){
   if(!s||u.modal)return;
@@ -199,7 +204,7 @@ function oneDay(){
 function execute(cmd){
   const result=issue(s,cmd);
   if(!result.ok){toast(result.reason);return result}
-  if(['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
+  if(workOrder(cmd)||['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
     const b=bandById(s,cmd.bandId);
     u.modal='';modalHistory=[];audio('march');
     if(b){u.region=b.order.targetRegionId;toast(cmd.type+' ordered. Press Space to run time or choose Next day.')}
@@ -280,6 +285,7 @@ function act(id){
   if(id==='older'||id==='newer'){u.page+=id==='older'?1:-1;render();return}
   if(!s)return;
   if(id==='model'){open(id,true);return}
+  if(id.startsWith('rotateSite:')){shed?.turn(id.endsWith('left')?.48:-.48);return}
   if(id.startsWith('turn:')){studio?.control(id.slice(5));return}
   if(id==='review'){u.review=true;close(true);return}
   if(id==='verdict'){u.review=false;open('ending');return}
@@ -380,7 +386,7 @@ setInterval(()=>{
 window.__OWB_3D__=Object.freeze({
   state:()=>s?structuredClone(s):null,ui:()=>structuredClone(u),hash:()=>s?stateHash(s):null,
   snapshot:()=>s?serialize(s):null,stats:()=>scene?.stats(),screen:id=>scene?.screen(id),
-  figure:()=>studio?.stats(),unitScreen:id=>scene?.unitScreen(id),
+  figure:()=>studio?.stats(),site:()=>shed?.stats(),unitScreen:id=>scene?.unitScreen(id),
   command:c=>s?execute(c):{ok:false,reason:'Start a campaign first.'},
   explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&oneDay()
 });

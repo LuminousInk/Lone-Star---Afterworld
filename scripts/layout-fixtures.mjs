@@ -2,7 +2,9 @@
 // enter a live campaign or the shipped game.
 import {newGame} from '../src/sim/state.mjs';
 import {GEAR_KEYS,CUSTOMS,inventory} from '../src/sim/constants.mjs';
-import {REGION_IDS,FACTIONS} from '../src/sim/canon_texas.mjs';
+import {FIELD} from '../src/sim/field.mjs';
+import {fieldDesign} from '../src/sim/ideas.mjs';
+import {REGIONS,REGION_IDS,FACTIONS} from '../src/sim/canon_texas.mjs';
 import {EVENTS,crisisFor} from '../src/sim/crises.mjs';
 import {bandsOf,capital,createBand,leaders} from '../src/sim/world.mjs';
 import {hud} from '../src/ui/hud.mjs';
@@ -36,6 +38,22 @@ for(const region of REGION_IDS)add('Field orders '+region,()=>{
   b.regionId=region;
   draw(s,'',{region});
 });
+for(const type of Object.keys(FIELD))for(const tab of ['Restore','Strip','restored','stripped','town','collect','ship']){
+  add(type+' · '+tab,()=>{
+    const s=newGame(2077,'eden'),f=s.factions.eden,b=bandsOf(s)[0];
+    const region=REGION_IDS.find(id=>REGIONS[id].site===type);
+    f.seen=REGION_IDS;
+    s.day=290;
+    const a=s.regions[region];
+    for(const k in a.cache)a.cache[k]=1419;
+    if(tab==='collect'||tab==='ship')return draw(s,'convoy',{region,dest:region,tab,cargo:'scrap'});
+    if(tab!== 'town')b.regionId=region;
+    else capital(s).regionId=region;
+    if(!['Restore','Strip'].includes(tab))a.field={status:tab==='town'?'restored':tab,day:150,sponsor:'eden'};
+    b.isDominated=true;
+    draw(s,'field',{region,tab});
+  });
+}
 for(const id of FACTIONS)add('Full roster '+id,()=>{
   const s=newGame(2077,id),f=s.factions[id];
   for(const [i,r] of Object.values(s.regions).filter(x=>x.wanderer).entries()){
@@ -51,6 +69,7 @@ for(const theme of ['amber','green','contrast'])for(const dialog of ['band','ide
     const s=newGame(2077,'eden'),f=s.factions.eden,b=bandsOf(s)[0];
     s.day=365;f.seen=REGION_IDS;f.eden=4;f.legacy='science';
     Object.assign(s.dominion,{active:true,tribute:true,next:391});
+    f.ideas.push(fieldDesign('depots'),fieldDesign('reclamation'));
     for(const idea of f.ideas)Object.assign(idea,{unlocked:true,source:'Fort Sam Houston Medical Depot',day:150});
     b.customs=Object.keys(CUSTOMS).map(id=>({id,level:3}));b.traumas=['Survived Famine','Rad-Scarred','Broke the Siege','G.E.C.K. Restored'];
     for(const k of GEAR_KEYS)b.gear[k]=0;

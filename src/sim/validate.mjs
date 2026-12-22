@@ -3,7 +3,8 @@ import {validLook} from './appearances.mjs';
 // but it is not proof that the embedded data fits this version of the game.
 import {FACTIONS,REGION_IDS,REGIONS,NODES,liveFactions,isMarketSite,VISITORS} from './canon_texas.mjs';
 import {PREFERENCES,CUSTOMS,NEEDS,STOCK,GEAR_KEYS,BUILDINGS,LAW_DEFS,makeSlot} from './constants.mjs';
-import {ideaTree} from './ideas.mjs';
+import {fieldAt,workOrder} from './field.mjs';
+import {ideaTree,fieldDesign} from './ideas.mjs';
 import {EVENTS,crisisFor} from './crises.mjs';
 import {STREAMS} from './rng.mjs';
 import {LEGACIES} from './origins.mjs';
@@ -28,7 +29,8 @@ const baseIdeas=ideaTree();
 
 function validIdea(i,n){
   const {unlocked,researched,day,source,...spec}=i;
-  const defaults=baseIdeas[n];
+  const defaults=n<baseIdeas.length?baseIdeas[n]:fieldDesign(i.id);
+  if(!defaults||(n>=baseIdeas.length&&!unlocked))return false;
   return eq({...spec,unlocked:false,researched:false,day:null,source:null},defaults)&&
     typeof unlocked==='boolean'&&typeof researched==='boolean'&&
     (unlocked?integer(day,1,365)&&label(source):day===null&&source===null&&!researched);
@@ -41,6 +43,7 @@ function validOrder(b){
   const o=b.order;
   if(o.type==='Idle')return o.daysLeft===0&&o.targetRegionId===null&&!o.route;
   if(!region(o.targetRegionId)||!integer(o.legDays,1,10)||!integer(o.daysLeft,1,o.legDays))return false;
+  if(workOrder(o))return !!fieldAt(b.regionId)&&o.targetRegionId===b.regionId&&!o.route&&!o.cargo&&o.legDays<=(o.type==='Strip'?2:6);
   if(o.type==='Scavenge')return o.targetRegionId===b.regionId&&!o.route;
   if(!['Convoy','Migrate','Attack','Move'].includes(o.type)||!region(o.origin)||
     !list(o.route,region,REGION_IDS.length)||!list(o.travelled,region,REGION_IDS.length))return false;
@@ -51,7 +54,10 @@ function validOrder(b){
     here=next;
   }
   if(here!==o.targetRegionId)return false;
-  if(o.type==='Convoy')return stock(o.cargo)&&stock(o.backhaul)&&(!o.purchase||GEAR_KEYS.includes(o.purchase))&&typeof o.returning==='boolean';
+  if(o.type==='Convoy')return stock(o.cargo)&&stock(o.backhaul)&&
+    (o.collect===undefined||o.collect===true&&!o.purchase&&!o.leaveCache&&(o.returning||STOCK.every(k=>!o.cargo[k])))&&
+    (o.leaveCache===undefined||o.leaveCache===true&&!o.purchase)&&
+    (!o.purchase||GEAR_KEYS.includes(o.purchase))&&typeof o.returning==='boolean';
   if(o.type==='Migrate')return stock(o.cargo)&&typeof o.makeCapital==='boolean'&&typeof (o.abandon??false)==='boolean';
   return true;
 }
@@ -61,7 +67,9 @@ export function validate(s){
   expect(STREAMS.every(k=>s.rng[k].length===4&&list(s.rng[k],x=>integer(x,0,4294967295))),'streams');
   expect(s.mapRevision===2&&Object.keys(s.regions).length===REGION_IDS.length&&REGION_IDS.every(k=>{
     const a=s.regions[k];
-    return a?.site===k&&stock(a.cache)&&numbers(a,['richness','water','threat','salvage','raid'])&&
+    return a?.site===k&&(a.field===undefined||!!fieldAt(k)&&['stripped','restored'].includes(a.field.status)&&
+      integer(a.field.day,1,s.day)&&Object.hasOwn(s.factions,a.field.sponsor)&&
+      (a.field.status!=='stripped'||a.salvage===0))&&stock(a.cache)&&numbers(a,['richness','water','threat','salvage','raid'])&&
       typeof a.cleared==='boolean'&&(a.wanderer===null||label(a.wanderer));
   }),'terrain');
   expect(list(s.towns,t=>region(t.regionId)&&owner(t.owner)&&stock(t.stock)&&
@@ -80,6 +88,9 @@ export function validate(s){
     numbers(b.recent,['explore','battle','trade','salvage','recover','guard'])&&
     numbers(b,['hunger','inCombat','rest','since'])&&integer(b.privilege,-400,400)&&integer(b.loyalty,-450,450)&&
     integer(b.pop,10,120)&&validOrder(b),20)&&unique(s.bands.map(b=>b.id)),'survivor bands');
+  const activeWork=s.bands.filter(b=>workOrder(b.order)).map(b=>b.regionId);
+  expect(unique(activeWork)&&activeWork.every(id=>!s.regions[id].field)&&
+    s.bands.every(b=>b.order.type!=='Scavenge'||!activeWork.includes(b.regionId)),'work orders');
   expect(Object.keys(s.factions).length===liveFactions(s.player).length&&liveFactions(s.player).every(id=>{
     const f=s.factions[id];
     return f?.id===id&&typeof f.alive==='boolean'&&(!f.legacy||Object.hasOwn(LEGACIES,f.legacy))&&integer(f.eden??0,0,4)&&
@@ -89,7 +100,8 @@ export function validate(s){
       Object.values(f.relations).every(v=>integer(v,-1000,1000))&&
       numbers(f,['renown','unionDays','policyDay'])&&
       numbers(f.stats,['ideas','customs','crises','trades','victories','defeats','scavenges','migrations','mutinies','intercepts'])&&
-      f.ideas.length===baseIdeas.length&&list(f.ideas,validIdea)&&
+      f.ideas.length>=baseIdeas.length&&f.ideas.length<=baseIdeas.length+2&&list(f.ideas,validIdea)&&
+      unique(f.ideas.map(i=>i.id))&&
       (f.research===null||integer(f.research.daysLeft,1,10)&&f.ideas.some(i=>i.id===f.research.id&&i.unlocked&&!i.researched));
   }),'societies');
   expect(['Drought','Clear','Rad-storm'].includes(s.weather.type)&&numbers(s.weather,['next','left'])&&

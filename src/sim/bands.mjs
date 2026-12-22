@@ -1,5 +1,6 @@
 import {U,div,clamp,percentage,NEEDS,CUSTOMS,law,level,knows} from './constants.mjs';
 import {bandsOf,log,remember,townAt,free} from './world.mjs';
+import {operating} from './field.mjs';
 import {roll} from './rng.mjs';
 import {REGIONS,HOSTILES,sites} from './canon_texas.mjs';
 
@@ -111,15 +112,16 @@ export function sustain(s,b) {
   const f=s.factions[b.factionId],loc=b.regionId,r=REGIONS[loc],area=s.regions[loc],t=townAt(s,loc);
   const atHome=t?.owner===f.id&&!b.order.route;
   const stock=atHome?t.stock:area.cache;
+  const shelter=operating(area)&&!b.order.route&&(!t||atHome);
   const needs=b.needs,d=demand(f,b);
   const nutrition=eat(f,b,r,'rations',d.rations,stock,atHome);
   const hydration=eat(f,b,r,'water',d.water,stock,atHome);
   const storm=s.weather.type==='Rad-storm',walls=atHome&&t.buildings.includes('walls');
   const {trust,standing}=socialTargets(f,b,atHome?t:null);
-  const security=(atHome?840:670)+(walls?80:0)+(b.gear.ammo?35:-125)-area.threat*5-
+  const security=(atHome?840:shelter?789:670)+(walls?80:0)+(b.gear.ammo?35:-125)-area.threat*5-
     (area.raid?355:0)-(b.inCombat?190:0)-(HOSTILES.includes(loc)&&!area.cleared?210:0);
   const wants={nutrition,hydration,trust,standing,security:clamp(security),
-    shelter:clamp((atHome?(walls?980:830):555)-(storm?atHome?115:345:0)),
+    shelter:clamp((atHome?(walls?980:830):shelter?785:555)-(storm?atHome||shelter?115:345:0)),
     medicine:clamp((b.gear.medStims?800:310)+(atHome&&stock.medStims?100:0)+(knows(f,'clinics')?100:0))};
   for(const k of NEEDS)needs[k]=approach(needs[k],wants[k],k==='trust'?32:k==='standing'?45:140);
   let harm=0;
@@ -132,11 +134,11 @@ export function sustain(s,b) {
     b.hunger=0;
   }
   if(storm){
-    const damage=(atHome?7:22);
+    const damage=(atHome?7:shelter?10:22);
     harm+=knows(f,'clinics')?div(damage,2):damage;
-    if(!atHome)remember(b,'Rad-Scarred');
+    if(!atHome&&!shelter)remember(b,'Rad-Scarred');
   }
-  let heal=(atHome?10:2)+(f.legacy==='clinic'?10:0)+level(b,'medic')*10+(knows(f,'clinics')?10:0);
+  let heal=(atHome?10:shelter?6:2)+(f.legacy==='clinic'?10:0)+level(b,'medic')*10+(knows(f,'clinics')?10:0);
   if(b.health<740&&b.gear.medStims&&s.day%3===0&&b.hunger<2){
     b.gear.medStims--;heal+=b.prominentLeader.trait==='Medic'?155:100;pride(s,b,6,'recover');
   }

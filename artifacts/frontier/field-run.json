@@ -1,0 +1,179 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "name": "arrival",
+      "day": 3,
+      "model": {
+        "region": "greenville",
+        "status": "intact",
+        "frames": 3,
+        "yaw": 0.42,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 4994,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "site": "relay",
+        "condition": "intact",
+        "kind": "field",
+        "close": false
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4179
+      },
+      "problems": []
+    },
+    {
+      "name": "rebuild",
+      "day": 3,
+      "model": {
+        "region": "greenville",
+        "status": "restored",
+        "frames": 2,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 5714,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "site": "relay",
+        "condition": "intact",
+        "kind": "field",
+        "close": false
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4497
+      },
+      "problems": []
+    },
+    {
+      "name": "salvage",
+      "day": 3,
+      "model": {
+        "region": "greenville",
+        "status": "stripped",
+        "frames": 2,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 5074,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "site": "relay",
+        "condition": "intact",
+        "kind": "field",
+        "close": false
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4304
+      },
+      "problems": []
+    },
+    {
+      "name": "operating",
+      "day": 12,
+      "model": {
+        "region": "greenville",
+        "status": "restored",
+        "frames": 3,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 5714,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "site": "relay",
+        "condition": "restored",
+        "kind": "field",
+        "close": false
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4252
+      },
+      "problems": []
+    },
+    {
+      "name": "ideas",
+      "day": 12,
+      "model": {
+        "region": "greenville",
+        "status": "restored",
+        "frames": 9,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": false,
+        "glError": 0,
+        "triangles": 5714,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "site": "relay",
+        "condition": "restored",
+        "kind": "field",
+        "close": false
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4890
+      },
+      "problems": []
+    },
+    {
+      "name": "collection",
+      "day": 12,
+      "map": {
+        "id": "greenville",
+        "site": "relay",
+        "condition": "restored",
+        "kind": "field",
+        "close": false
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 7150
+      },
+      "problems": []
+    }
+  ],
+  "hash": "e90762c887246026",
+  "reloaded": "e90762c887246026",
+  "delivery": {
+    "lastStock": 796,
+    "loaded": {
+      "day": 15,
+      "scrap": 20,
+      "caps": 81,
+      "cache": 0
+    },
+    "day": 18,
+    "place": "dallas",
+    "stock": 833
+  }
+}

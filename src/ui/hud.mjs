@@ -1,4 +1,5 @@
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
+import {fieldDetails} from './field.mjs';
 import {reports} from './reports.mjs';
 import {icon,crest} from './icons.mjs';
 import {ORIGINS,REGIONS,NODES,HOSTILES,isMutant,factionName,sites} from '../sim/canon_texas.mjs';
@@ -67,7 +68,8 @@ function sector(s,u,b){
     const find=[r.ruin||(!t?r.minor:''),area.wreck?'Collapsed depot':'',area.wanderer].filter(Boolean);
     if(find.length)details+='<p class="find">'+esc([...new Set(find)].join(' · '))+'</p>';
     if(reports(s).some(x=>x.site===id))details+=btn('archive','Field report','book-cover','link');
-    details+='<div class="info-line"><span>Salvage runs</span><b>'+area.salvage+'</b></div>';
+    if(r.site&&(!here||!free(b)))details+=fieldDetails(s,id);
+    else details+='<div class="info-line"><span>Salvage runs</span><b>'+area.salvage+'</b></div>';
     if(!own)details+='<div class="info-line"><span>Road ambush risk</span><b>'+ambushRisk(s,b,id)+'%</b></div>';
     if(t&&!own)details+='<div class="info-line"><span>Reputation</span><b>'+(f.relations[t.owner]||0)+'</b></div>';
     if(own&&t.queue)details+='<div class="info-line"><span>Workshop</span><b>'+t.queue.daysLeft+'d left</b></div>';
@@ -77,7 +79,8 @@ function sector(s,u,b){
     actions='<div class="order-text">'+esc(status(b))+'<br>Next report in '+b.order.daysLeft+'d</div>'+meter(1000-Math.floor(b.order.daysLeft*1000/b.order.legDays));
   }else if(!here)actions+=cmd('Move',(known?'Move band':'Explore')+(eta?' · '+eta+'d':''),'footsteps','primary',{},path?'Route via '+path.map(sites).join(' → '):'');
   else{
-    if(known)actions+=cmd('Scavenge','Scavenge · 3d','gear-hammer','primary',{},'Recover gear and supplies. Loose goods stay in a field cache until collected.');
+    if(known&&r.site)actions+=btn('field',area.field?'Inspect site':'Field work & salvage','gear-hammer','primary');
+    else if(known)actions+=cmd('Scavenge','Scavenge · 3d','gear-hammer','primary',{},'Recover gear and supplies. Loose goods stay in a field cache until collected.');
     actions+=btn('route','Choose destination','map');
     if(area.wanderer)actions+=cmd('Enlist','Recruit · 35 caps','three-friends');
     if(t&&!own&&isMutant(t.owner)&&!f.talks?.includes(t.owner))actions+=cmd('Parley','Parley · 3 water','water-drop','',{},'Give 3 water from your pack. Gain 15 reputation and hear the council.');

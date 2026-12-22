@@ -1,4 +1,5 @@
 import {ORIGINS} from './canon_texas.mjs';
+import {advanceField,operating} from './field.mjs';
 import {restoreEden} from './legacy.mjs';
 import {bandsOf,townsOf,townAt,capital,unity,leaders,log,resettle,severCharters} from './world.mjs';
 import {sustain} from './bands.mjs';
@@ -58,11 +59,13 @@ function verdict(s){
 function daysWork(s){
   // 1. Weather and transient map markers
   climate(s);
-  for(const r of Object.values(s.regions))if(r.raid)r.raid--;
+  const places=Object.values(s.regions);
+  for(const r of places)if(r.raid)r.raid--;
   // 2. The other societies use the same command API as the player.
   for(const id of Object.keys(s.factions))if(id!==s.player)aiTurn(s,id);
   // 3. Production, repairs and finite workshop queues
   for(const t of s.towns)produce(s,t);
+  for(const r of places)if(operating(r))advanceField(s,r);
   // 4. Orders in deterministic band creation order, including interception and combat
   for(const b of s.bands)if(b.pop)advanceOrder(s,b);
   // 5. Needs, equipment consumption, Pride and mutinies

@@ -4,6 +4,8 @@ import {log,townAt,explored} from './world.mjs';
 import {pride} from './bands.mjs';
 import {discover} from './ideas.mjs';
 import {intercept,unload,settle,scavenge,goodsMove,deposit} from './economy.mjs';
+import {workOrder} from './field.mjs';
+import {finishWork} from './repair.mjs';
 import {resolveBattle} from './combat.mjs';
 export function legTime(b,target,type){
   const fast=b.gear.scrapBikes>0&&b.gear.fuel>0;
@@ -34,7 +36,11 @@ export function dispatch(s,b,c,path){
       }
     }else{
       o.backhaul=inventory();o.purchase=c.purchase||null;o.returning=false;
-      goodsMove(t.stock,o.cargo,c.item,c.item==='ammo'?c.amount:c.amount*10);
+      if(c.collect)o.collect=true;
+      else{
+        if(!townAt(s,o.targetRegionId)&&(c.leaveCache??c.item==='scrap'))o.leaveCache=true;
+        goodsMove(t.stock,o.cargo,c.item,c.item==='ammo'?c.amount:c.amount*10);
+      }
     }
   }
   if(path.length)beginLeg(b,o);
@@ -44,6 +50,7 @@ export function dispatch(s,b,c,path){
 export function advanceOrder(s,b){
   const o=b.order,f=s.factions[b.factionId];
   if(o.type==='Idle'||--o.daysLeft>0)return;
+  if(workOrder(o)){finishWork(s,b);return}
   if(o.type==='Scavenge'){scavenge(s,b);b.order=idle();return}
   const prev=b.regionId;
   if(o.route.length){
