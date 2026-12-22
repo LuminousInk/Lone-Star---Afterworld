@@ -38,7 +38,7 @@ export const ARCHIVE=[
   ['odessa','Ironmongers',2,'Ironmongers',24886,
     'Juggernaut’s super mutants took control of former Texan Arms Association factories. At the Forge of Giants, captured industrial equipment gives them an advantage over warbands living on salvage alone.',
     'Their armored Battlewagons carry enormous guns. An Ironmonger patrol on the highway can be as serious a threat as the crews loyal to Shale.'],
-  ['lubbock','Tubeheads',0,'Tubeheads',25159,
+  ['denton','Tubeheads',0,'Tubeheads',25159,
     'At KXII Station, Mr. Entertainment broadcasts films and a weekly variety show. Tubehead missionaries travel with televisions and raise the masts that bring the signal to new settlements.',
     'The broadcasters trade market access for the protection of the Texan Brotherhood. Some of their programs also depend on paying raiders to fight for an audience.'],
   ['carthage','Carthage',2,'The Carthaginians',24899,
