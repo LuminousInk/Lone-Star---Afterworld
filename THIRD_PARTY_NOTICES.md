@@ -1,0 +1,19 @@
+# Component notices
+
+This private scenario uses the supplied handoff as its source for faction, leader, band and location names. It includes original implementation and artwork. No commercial game code, textures, character portraits, or sound files are included.
+
+## Software
+
+- Three.js r170, MIT. Original npm package three@0.170.0, build/three.module.min.js.
+- topojson-client 3.1.0, ISC, used to extract the Texas feature from the us-atlas 3.0.1 states-10m topology (ISC, derived from US Census geographic data). The map is stored as GeoJSON.
+- Polylabel 1.1.0 by Mapbox, ISC. Its module header uses a local ES import of tinyqueue 2.0.3, ISC.
+- ZzFXMicro 1.4.0 by Frank Force, MIT. Converted to an ES module with lazy AudioContext creation for offline playback.
+- Full license texts are in vendor/licenses and embedded in the playable HTML.
+
+## Geography
+
+Texas state outline from us-atlas. Six river courses simplified and clipped from [Natural Earth](https://www.naturalearthdata.com/) 1:10m rivers and North America river supplement, public domain. Relief resampled from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) Terrarium, zoom 7, attribution [Mapzen, USGS and contributing sources](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Elevation is exaggerated. Roads and region borders are schematic and unsuitable for navigation.
+
+## Glyphs
+
+White-on-transparent adaptations from [Game-icons.net](https://game-icons.net/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The filenames in vendor/icons identify each artist and glyph. Adaptations use currentColor and SVG symbols for display. Artists are Lorc, Delapouite, sbed and Skoll.
