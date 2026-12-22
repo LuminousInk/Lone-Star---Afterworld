@@ -1,3 +1,4 @@
+import {journal} from './log.mjs';
 import {storyArt} from './title.mjs';
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
 import {edenProgress} from '../sim/legacy.mjs';
@@ -239,13 +240,6 @@ function eden(s){
     <p>${['−1 ration a day. Your unprepared bands lose 18% strength until the first report.','−0.5 rations a day. Your bands are now prepared.','Normal food production restored.','+1.2 rations per day. Only the interior is still overgrown.','Paradise produces an extra 4.2 rations and 2.4 water every day.'][f.eden]}</p>
     <div class="bottom-row">${btn('route','Plan journey','map')}${btn('ideas','Open ideas','light-bulb','primary')}</div>`,'small-panel');
 }
-function journal(s,u){
-  const page=Math.min(u.page||0,Math.max(0,Math.ceil(s.log.length/8)-1));
-  return shell('Field log','Reports &nbsp; / &nbsp; Day '+pad(s.day,3),'book-cover',`
-    <div class="log-rows">${s.log.slice(page*8,page*8+8).map(e=>`<div class="log-entry ${e.kind}">
-      <small>Day ${pad(e.day,3)}</small><span>${esc(e.text)}</span>${e.regionId&&s.factions[s.player].seen.includes(e.regionId)?iconBtn('loc:'+e.regionId,'target','Find on map'):''}</div>`).join('')}</div>
-    <div class="bottom-row">${btn('newer','Newer','prev','', '',!page?'Most recent reports':'')}<span>Page ${page+1} / ${Math.ceil(s.log.length/8)}</span>${btn('older','Older','next','','',(page+1)*8>=s.log.length?'Oldest report reached':'')}</div>`,'log-panel');
-}
 function ending(s){
   const r=s.result,v=r.victory,f=s.factions[s.player],own=ORIGINS[s.player];
   const title=v?(r.cause==='year'?'Texas endures':s.player==='shale'?'Shale rules Texas':'Provisional Republic of Texas'):'The last transmission';
@@ -300,7 +294,7 @@ function settings(s,u){
 const manual=[
   ['Explore','Dispatch a band','Click a portrait to select its band. Click a question mark or use Choose destination, then Explore. Unknown regions can only be the last leg of a route. Each stop reveals its settlement, supplies and ruins.','Move the camera','Drag or use WASD to pan. Wheel zooms. Shift-drag to orbit, or use Z/X to rotate and Q/E to tilt. Double-click a town to zoom in. F follows the selected band. V hides the controls, Home centers the capital and M shows Texas.','Control time','Space pauses or resumes. Enter advances a single day. Use 1, 2 or 4 to set speed. Orders move once daily. Band arrivals and urgent council decisions pause time.'],
   ['Bands','Keep people fed','A band at home draws water and rations from local stores. In the field it forages, draws from the local cache and uses its pack. Refill before a long trip. A drought cuts pump output to a quarter. Build cisterns and brahmin pens early.','Shape a society','B opens the inspector. Drag the miniature to turn it or scroll to zoom. Each band has two norms. Choose laws with L, grant the council seat, or spend caps on luxuries. Coercion can force discipline but raises mutiny risk. Release coerced bands before resentment climbs.','Earn Customs','Working, exploring and guarding earn Pride. At 100, pick one of three weighted Customs. Repeat a specialty up to level III. Research new Ideas with I after encounters and disasters.'],
-  ['Supply','Carry or cache','Scavenge ruins for equipment. Away from home the band carries its gear, while excess supplies wait in the field cache. Send a convoy from home to collect them. G opens equipment transfers.','Convoys and migration','C opens logistics. Dispatch caps to trade for gear. A convoy comes back, a migration stays. Settle empty surveyed land for 20 scrap. Mark it as your new capital to move your seat of government.','Fight with supplies','Rifles need ammunition. Armor needs fuel. Battles consume up to four ammo and two fuel, and bikes burn one fuel per leg. Manufacture gear at your workshop. Use J to read the field log.'],
+  ['Supply','Carry or cache','Scavenge ruins for equipment. Away from home the band carries its gear, while excess supplies wait in the field cache. Send a convoy from home to collect them. G opens equipment transfers.','Convoys and migration','C opens logistics. Dispatch caps to trade for gear. A convoy comes back, a migration stays. Settle empty surveyed land for 20 scrap. Mark it as your new capital to move your seat of government.','Fight with supplies','Rifles need ammunition. Armor needs fuel. Battles consume up to four ammo and two fuel, and bikes burn one fuel per leg. Manufacture gear at your workshop. Open J to review dispatches, decisions and battles.'],
   ['Victory','Forge the Republic','Hold or charter three of five trade nodes. Stay independent with average motivation of at least 60 for 30 straight days. A foreign charter requires research, 25 reputation, a visit and a fee.','Break the Dominion','Between days 90 and 150, Shale and CALIX demand tribute. Shale faces Rusk instead. Refuse and take the enemy seat, or pay until you can renounce tribute in Campaign objectives.','Lead on day 365','If the war and the council remain undecided, the highest leadership score wins. Trade, survivors, victories, towns, knowledge and morale matter. All bands or all towns lost means defeat.']
 ];
 function help(s,u){

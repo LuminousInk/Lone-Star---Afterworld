@@ -60,4 +60,14 @@ for(const theme of ['amber','green','contrast'])for(const dialog of ['band','ide
     draw(s,dialog,{region:'austin',dest:'houston',tab:dialog==='convoy'?'migrate':'',abandon:true});
   });
 }
+for(const theme of ['amber','green','contrast']){
+  for(const tab of ['council','battles']){
+    add(theme+' journal '+tab,()=>{
+      const s=newGame(),choices=Object.values(EVENTS).flatMap(e=>e.choices.map((c,i)=>({id:e.id,index:i,chars:c.detail.length+c.label.length})));
+      s.history=choices.sort((a,b)=>a.chars-b.chars).map(c=>({id:c.id,day:340,choice:c.index}));
+      s.battles=Array.from({length:12},(_,i)=>({day:365-i,regionId:'dallas',attacker:'tex_bos',defender:'territories',attack:1042,defense:1235,won:i%2===1}));
+      document.body.dataset.theme=theme;draw(s,'log',{tab});
+    });
+  }
+}
 window.layout={names:fixtures.map(([n])=>n),load:i=>fixtures[i][1]()};

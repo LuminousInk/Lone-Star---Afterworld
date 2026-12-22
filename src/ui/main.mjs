@@ -111,7 +111,7 @@ function render(){
     if(u.photo){
       main.innerHTML='<button data-do="photo" class="leave-photo">Return to command · V</button>';
     }else if(u.review){
-      main.innerHTML='<div class="review-bar">'+btn('verdict','Campaign result','star','primary')+btn('overview','Overview','map')+btn('export','Export save','save')+'</div>';
+      main.innerHTML='<div class="review-bar">'+btn('verdict','Campaign result','star','primary')+btn('overview','Overview','map')+btn('log','Field log','book-cover')+btn('export','Export save','save')+'</div>';
     }else main.innerHTML=hud(s,u);
     scene.sync(s,u);
     scene.dim(!!u.modal);
@@ -185,7 +185,10 @@ function oneDay(){
       }
     }
   }
-  if(s.crisis||s.result||s.battles[0]?.day!==battleCount){audio(s.result?.victory?'chime':'alarm');stop=true}
+  const fight=s.battles[0];
+  if(fight&&fight.day!==battleCount&&!s.crisis&&!s.result)
+    toast((fight.won?'Victory at ':'Defeat at ')+sites(fight.regionId)+' · J to review the battle',4800);
+  if(s.crisis||s.result||fight?.day!==battleCount){audio(s.result?.victory?'chime':'alarm');stop=true}
   if(stop)setSpeed(0);
   if(s.day%7===0||stop||!u.speed)autosave();
   render();return true;
@@ -297,7 +300,7 @@ document.addEventListener('click',e=>{
   else if(a.preview){u.preview=a.preview;render()}
   else if(a.origin){u.origin=a.origin;render()}
   else if(a.idea){u.idea=a.idea;render()}
-  else if(a.tab!=null){u.tab=a.tab;render()}
+  else if(a.tab!=null){u.tab=a.tab;u.page=0;render()}
   else if(a.theme){u.theme=a.theme;applyPrefs();render()}
   else if(a.speed!=null){setSpeed(Number(a.speed));render()}
 });

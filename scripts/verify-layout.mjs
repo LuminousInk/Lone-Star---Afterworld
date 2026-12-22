@@ -29,7 +29,7 @@ try{
     for(const [n,e] of failures.slice(0,8))console.log(n,e.substring(0,360));
     assert.equal(failures.length,0);
     assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);assert.deepEqual(warnings,[]);
-    const dir='artifacts/phases/p5/';
+    const dir=process.argv[2]||'artifacts/phases/p5/';
     await mkdir(dir,{recursive:true});
     const report={browser:browser.version(),screens:metrics.length,failures,errors,warnings,requests,
       viewport:[1366,768],minimumContrast:Math.min(...metrics.flatMap(m=>Object.values(m.contrast))),fixtures:metrics.map(m=>m.name)};
