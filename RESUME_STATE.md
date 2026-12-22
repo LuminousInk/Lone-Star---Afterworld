@@ -350,3 +350,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Use shorter dialog headings, restrained emphasis and sentence case. Show one portrait per band. Put the leader, activity and two Core Norms together. Keep the seven weighted Needs visible, with a direct link to the most important shortfall under 65. When Pride reaches 100, write the effect beneath every Custom and put those choices first on narrow phones.
 - Retain keyboard focus when switching bands and restore the originating control and scroll position when coming back from a nested detail. Label the back arrow separately from Close. Keep Tab and Shift+Tab in the current dialog.
 - Passed 778 desktop screens and 498 targeted small-screen probes. Corrected the resize observer timing in the live test. At 320 px and 390 px the complete name fits and all three Customs are visible without scrolling. A real trip to Medicine and back restored 479 px exactly. Choosing Trail Finders by touch changed 4d689a0054af28e1 to d2a8a6ec5ed2ed55, matching the simulation. No browser, WebGL or network errors. Repeat via scripts/verify-bands.mjs.
+
+## Interface · R9d · first campaign tests
+
+- The old five-campaign assertion correctly flagged a change to the title screen. Test the exact six featured IDs, play through each briefing including Eden, and open the field report through Intel in the compact HUD.
+- Both offline and WebGL2 contracts passed in Chrome for Testing from file URLs. The full catalogue still has 39 starts.

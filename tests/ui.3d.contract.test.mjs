@@ -17,7 +17,7 @@ test('standalone HTML embeds all runtime resources under an offline content poli
   assert.match(html,/data:image\/webp;base64/);
   assert.ok(html.includes('third-party-notices'));
 });
-test('file-based WebGL2 boot, five origins, themes, panel geometry and HUD contracts',{timeout:240000},async()=>{
+test('file-based WebGL2 boot, six featured origins including Eden, themes, panel geometry and HUD contracts',{timeout:240000},async()=>{
   const {browser,page,errors,warnings,requests}=await openBrowser(file);
   const capture=process.env.GATE2_CAPTURE==='1';
   const dir='artifacts/gate2';
@@ -31,7 +31,8 @@ test('file-based WebGL2 boot, five origins, themes, panel geometry and HUD contr
   const action=a=>button('[data-do="'+a+'"]');
   try{
     await page.evaluate(()=>document.fonts.ready);await measure('Title');
-    assert.equal(await page.locator('[data-origin]').count(),5);
+    const featured=[...CORE,'eden'];
+    assert.deepEqual(await page.locator('[data-origin]').evaluateAll(items=>items.map(el=>el.dataset.origin)),featured);
     if(capture){
       await mkdir(dir,{recursive:true});const path=dir+'/00-campaign-setup.png';
       await page.screenshot({path,animations:'disabled'});await nonblank(path);
@@ -42,7 +43,7 @@ test('file-based WebGL2 boot, five origins, themes, panel geometry and HUD contr
       assert.equal(await page.locator('body').getAttribute('data-theme'),name);
     }
     await action('close');
-    for(const id of [...CORE.slice(1),'tex_bos']){
+    for(const id of [...featured.slice(1),'tex_bos']){
       await button('[data-origin="'+id+'"]');await action('begin');
       await page.waitForFunction(id=>window.__OWB_3D__.ui().modal==='briefing'&&window.__OWB_3D__.state().player===id,id);
       const start=await page.evaluate(()=>({hash:__OWB_3D__.hash(),ui:__OWB_3D__.ui()}));
@@ -63,6 +64,7 @@ test('file-based WebGL2 boot, five origins, themes, panel geometry and HUD contr
     for(const [id,selector,count] of [['band','.need',7],['equipment','.gear-row',8],['ideas','.branch',5],['laws','.law-row',4],
         ['convoy','.journey-grid',1],['workshop','.plan',7],['goals','.goals',1],['log','.log-entry',1],
         ['save','.file-row',2],['route','.route-track',1],['help','.panel',1],['archive','.archive-report',1]]){
+      if(id==='archive')await action('intel');
       if(id==='help')await page.keyboard.press('h');else await action(id);
       await measure(id);
       assert.equal(await page.locator('#overlay '+selector).count(),count,id+' '+selector);
