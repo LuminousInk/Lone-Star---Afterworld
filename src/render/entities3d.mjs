@@ -8,6 +8,7 @@ import {suspend} from './suspension.mjs';
 import {worldPoint,roadPoint} from './texas_mesh.mjs';
 import {squad,lit,surface,Kit} from './miniatures.mjs';
 import {roadDust} from './road-dust.mjs';
+import {castContact} from './contact.mjs';
 import {place} from './places.mjs';
 import {supportTeam} from './formation.mjs';
 import {orient,fieldScale,baseHeight,chest} from './approach.mjs';
@@ -219,6 +220,7 @@ export function makeEntities(scene,environment){
       }
     }
     const unit=objects.get('band-'+selected);
+    castContact(environment,unit,distance,ground);
     target.visible=!!unit&&!photo&&(unit.userData.axles||distance>1.06);
     traces.visible=distance>.76&&(!photo||distance>1.35);
     alarms.visible=!photo;

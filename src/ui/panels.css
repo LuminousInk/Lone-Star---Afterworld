@@ -1,7 +1,9 @@
+/* Keep newly opened orders readable while the last WebGL frame completes. */
+@keyframes panel-in{from{opacity:.92;transform:translateY(4px)}to{opacity:1;transform:none}}
 /* Council panels */
 .panel{position:relative;background:linear-gradient(131deg,#f7df9d06,transparent 48%),var(--card);
  width:min(800px,96vw);max-height:calc(100dvh - 30px);box-shadow:0 20px 100px #000a,0 0 0 5px #0a0e0bb3;
- animation:reveal .16s ease-out both}
+ animation:panel-in .16s ease-out both}
 .panel.big{width:min(980px,96vw)}
 .panel-head,.panel-tools,.panel-head>div,.info-strip,.button-row,.sub,.tags,.mini,.resources-mini,.identity-row,.mood-label,.need,.tabs,.stock-line,.stock-line>div,.file-row,.save-current,.versus{display:flex;align-items:center}
 .panel-head{padding:16px 22px 17px;gap:15px;background:#070b0a54;border-bottom:1px solid var(--strong)}

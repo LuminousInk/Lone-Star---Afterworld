@@ -223,6 +223,8 @@ export async function dallas(page,dir,report){
   await days(1);
   assert.equal(s.result.cause,'republic');assert.equal(s.result.day,50);assert.ok(s.result.victory);
   assert.equal(f.unionDays,30);assert.ok(f.stats.trades&&f.stats.victories&&f.stats.migrations);
+  assert.equal(await page.evaluate(()=>__OWB_3D__.ui().modal),'ending');
+  await page.locator('#overlay [data-do=review]').waitFor({state:'visible'});
   await picture('05-3d-convoys-combat-endscreen');
   report.dallas={...s.result,...f.stats,hash:stateHash(s),nodes:unity(s).nodes};
   await act('review');await check('review');

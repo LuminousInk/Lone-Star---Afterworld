@@ -38,6 +38,11 @@ export function controls(page,dir,report){
     await page.mouse.move(1,1);
     await page.locator('#toasts.show').waitFor({state:'hidden',timeout:12000});
     await page.evaluate(()=>document.fonts.ready);
+    // Layout may be measurable a frame before the entrance animation has
+    // painted. Require fully visible panels even on a busy software GPU.
+    await page.waitForFunction(()=>[...document.querySelectorAll(
+      '#overlay.visible .panel, .origin-pane'
+    )].every(e=>!e.getClientRects().length||getComputedStyle(e).opacity==='1'),null,{timeout:90000});
     await check(name);
     const path=dir+name+'.png';
     await page.screenshot({path,animations:'disabled',timeout:125000});

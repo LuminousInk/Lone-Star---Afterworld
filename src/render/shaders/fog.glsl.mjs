@@ -15,6 +15,11 @@ uniform float blend,time,dust,weather,range,night,parched;
 uniform float selected,hovered;
 
 void main(){
+  // From a low angle the lifted sheet passes through the eye. Fade its
+  // nearest part before sampling the noisy field. Keep the far bank in view.
+  float span=distance(cameraPosition,w);
+  float clearance=max(smoothstep(.69,1.60,range),smoothstep(.72,1.57,span));
+  if(clearance<=.001)discard;
   vec2 uv=w.xz/11.4+.5;
   vec4 land=texture2D(atlas,uv);
   if(land.a<.36)discard;
@@ -45,7 +50,7 @@ void main(){
   vec4 borders=texelFetch(districts,ivec2(uv*vec2(textureSize(districts,0))),0);
   float idx=floor(borders.r*127.5+.5);
   float highlight=step(.5,idx)*(1.-step(.25,min(abs(idx-selected),abs(idx-hovered))));
-  alpha*=(1.-highlight*.61)*(.21+.79*smoothstep(.82,3.61,range));
+  alpha*=clearance*(1.-highlight*.61)*(.21+.79*smoothstep(.82,3.61,range));
   col*=mix(vec3(1.),vec3(.32,.426,.585),night);
   gl_FragColor=sRGBTransferEOTF(vec4(col,clamp(alpha,0.,.862)));
 }`;

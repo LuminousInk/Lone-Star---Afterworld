@@ -1,3 +1,4 @@
+import {contactShader} from '../contact.mjs';
 import {flow} from './water.glsl.mjs';
 export const terrainVertex=/* glsl */`
 #include <common>
@@ -38,6 +39,7 @@ uniform float hovered;
 uniform vec3 accent;
 uniform vec3 sun;
 ${flow}
+${contactShader}
 float lineAt(float d,float thickness){
   return 1.-smoothstep(0.,thickness*max(fwidth(d),.0001),abs(fract(d+.5)-.5));
 }
@@ -221,7 +223,8 @@ void main() {
   float marks=mix(smoothstep(1.1,3.8,range),1.,political);
   color+=lineColor.rgb*(bevel*.292+outline*.84)*marks;
   color+=vec3(.26,.23,.19)*outline*lineColor.a*marks;
-  color*=mix(vec3(.45,.53,.58),vec3(1.),getShadowMask());
+  color*=mix(vec3(.57,.627,.688),vec3(1.),getShadowMask());
+  if(range<1.54)color*=contact(p);
   color=mix(color,color*vec3(.858,.964,.74)+.024,weather);
   gl_FragColor=sRGBTransferEOTF(vec4(color,1.));
 }`;
