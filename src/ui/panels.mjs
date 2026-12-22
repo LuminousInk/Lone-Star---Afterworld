@@ -13,11 +13,11 @@ import {ORIGINS,REGIONS,REGION_IDS,NODES,sites,factionName} from '../sim/canon_t
 import {inventory,STOCK,LAW_DEFS,GEAR,BUILDINGS,GEAR_KEYS,RES,level,law,fmt,div,makeSlot} from '../sim/constants.mjs';
 import {capital,explored,frontier,townAt,bandsOf,assetsAt,pathTo,unity,leaders} from '../sim/world.mjs';
 import {legalOpinion,demand} from '../sim/bands.mjs';
-import {production,forecast,price,ambushRisk,marketQuote} from '../sim/economy.mjs';
+import {production,forecast,price,marketQuote} from '../sim/economy.mjs';
 import {power,defenses,shortages} from '../sim/combat.mjs';
 import {TRIGGERS} from '../sim/ideas.mjs';
 import {explain} from '../sim/commands.mjs';
-import {legTime} from '../sim/orders.mjs';
+import {legSummary} from './journey.mjs';
 import {read,memoryOnly,encodeCampaign} from './storage.mjs';
 import {esc,pad,title,pct,sub,command,meter,mini,art,portrait,btn,iconBtn,hint,chosen,resLabel,value,resIcon,signed,choice,bname} from './common.mjs';
 
@@ -149,8 +149,7 @@ function journey(s,u,explore=false){
     trade=(buy?'Buy up to '+q.quantity+' for '+fmt(q.cost)+' caps.':cargo==='caps'?'Give '+amount+' caps to the traders.':'Earn up to '+fmt(q.revenue)+' caps.')+' Completed trades earn 25 reputation. Cargo and stock can change en route.';
   }
   const reason=dest?explain(s,cmd):'Explore a second region before sending a convoy.';
-  const days=dest?.path.reduce((sum,k,i)=>sum+legTime({...b,gear:{...b.gear,fuel:Math.max(0,b.gear.fuel-i)}},k,type),0);
-  const hazard=dest?.path.filter(r=>explored(f,r)).map(r=>ambushRisk(s,b,r))||[];
+  const {plan,supply}=legSummary(s,b,dest?.path,cmd);
   const stock=t?.owner===s.player?t.stock:s.regions[origin].cache;
   return shell(name,'Operations &nbsp; / &nbsp; '+sites(origin),explore?'map':'truck',`
     ${!explore?tabs([['ship','Supply convoy'],['collect','Collect cache'],['migrate','Band migration']],migrate?'migrate':collect?'collect':'ship'):''}
@@ -159,16 +158,14 @@ function journey(s,u,explore=false){
       ${sub('Destination')}
       ${choices.length?choice('dest',options,destination,'Destination'):'<p>Survey another region first.</p>'}
       ${dest?`<div class="route-track">${icon('map')}<span>${[origin,...dest.path].map(sites).join(' → ')}</span></div>
-      ${line('Outbound travel',days+' days')}${line('Band fuel',b.gear.fuel+' units')}
-      ${!explore&&!migrate?line('Highest ambush risk',Math.max(...hazard,0)+'% per leg'):''}`:''}
+      ${plan}`:''}
       ${sub('Local supplies')}${cargoList(stock)}
     </div>
     <div class="dispatch-card">
       ${art(explore?0:migrate?4:2,'small-art')}
       <div class="detail-copy">${explore?`
         <h3>${dest&&explored(f,destination)?'Return to known ground':'Into the dust'}</h3>
-        <p>Scout one unknown region at a time. Your band uses its field pack and forages along the route. A journey by bike uses one fuel per leg.</p>
-        ${cargoList(b.pack,['rations','water'])}`:
+        <p>Scout one unknown region at a time. The band forages along the road and draws from caches before opening its pack. Bikes use one fuel per leg.</p>`:
         collect?`<h3>Collect a field cache</h3>
         <p>Travel light, load the goods still here on arrival and bring them home. Ambushes can cost supplies on the way back.</p>
         ${contents.length?sub('On hand today')+cargoList(cache,contents):'<p class="accent">Look for a destination marked Cache.</p>'}`:
@@ -183,6 +180,7 @@ function journey(s,u,explore=false){
       </div>
     </div>
     </div>
+    ${supply}
     <div class="bottom-row"><small>${esc(reason||'Each leg advances with the campaign clock.')}</small>
     ${dest?command(s,cmd,explore?'Set out':migrate?'Migrate':collect?'Collect goods':'Send convoy',explore?'footsteps':'truck','primary'):btn('route','Explore','map','primary')}</div>`,
     'journey',focusBand(s,u));

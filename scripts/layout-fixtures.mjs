@@ -55,6 +55,19 @@ for(const type of Object.keys(FIELD))for(const tab of ['Restore','Strip','restor
     draw(s,'field',{region,tab});
   });
 }
+for(const theme of ['amber','green','contrast'])for(const tab of ['ship','collect','migrate','route']){
+  add('Long trip '+theme+' '+tab,()=>{
+    const s=newGame(),b=bandsOf(s)[0],region='fort_hancock';
+    document.body.dataset.theme=theme;
+    b.pack={rations:0,water:1};b.gear.fuel=2;
+    b.pledge={key:'law-2-1',day:210,due:225,count:3};s.day=223;
+    s.factions.tex_bos.seen=REGION_IDS;
+    const a=s.regions[region];
+    for(const k in a.cache)a.cache[k]=13407;
+    a.field={day:104,status:'restored',sponsor:'tex_bos'};
+    draw(s,tab==='route'?'route':'convoy',{region,tab,dest:region,abandon:true,cargo:'water'});
+  });
+}
 for(const id of FACTIONS)for(const slot of [0,1]){
   add('Hear '+id+' '+slot,()=>{
     const s=newGame(2077,id),b=bandsOf(s)[slot];

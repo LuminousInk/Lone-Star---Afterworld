@@ -10,7 +10,8 @@ import {forecast,ambushRisk} from '../sim/economy.mjs';
 import {mood} from '../sim/bands.mjs';
 import {power,defenses} from '../sim/combat.mjs';
 import {explain} from '../sim/commands.mjs';
-import {legTime} from '../sim/orders.mjs';
+import {planJourney} from '../sim/journey.mjs';
+import {warning} from './journey.mjs';
 import {iconBtn,btn,esc,hint,chosen,command,pct,portrait,pad,signed,title,bname,resIcon,resLabel,status,meter} from './common.mjs';
 
 function resources(s,t){
@@ -58,7 +59,8 @@ function sector(s,u,b){
   const hostile=known&&((HOSTILES.includes(id)&&!area.cleared)||t&&f.wars.includes(t.owner));
   const cmd=(type,label,ic,cls='',extra={},tip='')=>command(s,{type,bandId:b.id,targetRegionId:id,...extra},label,ic,cls,tip);
   const path=pathTo(b.regionId,id,f);
-  const eta=path?.reduce((n,k,i)=>n+legTime({...b,gear:{...b.gear,fuel:Math.max(0,b.gear.fuel-i)}},k,'Move'),0);
+  const trip=!here&&free(b)&&planJourney(s,b,path,{type:'Move'}),eta=trip?.days;
+  const alert=warning(trip);
   const category=!known?'Unsurveyed':own?id===f.capital?'Capital':'Settlement':t?'Trade settlement':r.ruin||area.wreck?'Pre-war ruin':hostile?'Hostile camp':'Surveyed';
   const title2=known?[r.node?'Trade node':null,r.river?r.river+' River':null].filter(Boolean).join(' · '):'Dust shroud';
   let details='',actions='';
@@ -78,7 +80,11 @@ function sector(s,u,b){
   }
   if(!free(b)){
     actions='<div class="order-text">'+esc(status(b))+'<br>Next report in '+b.order.daysLeft+'d</div>'+meter(1000-Math.floor(b.order.daysLeft*1000/b.order.legDays));
-  }else if(!here)actions+=cmd('Move',(known?'Move band':'Explore')+(eta?' · '+eta+'d':''),'footsteps','primary',{},path?'Route via '+path.map(sites).join(' → '):'');
+  }else if(!here){
+    if(alert)actions+='<button class="road-alert" data-do="route">'+icon('warn')+'<span>'+esc(alert)+' Review packs</span></button>';
+    actions+=cmd('Move',(known?'Move band':'Explore')+(eta?' · '+eta+'d':''),'footsteps','primary',{},path?
+      'Route via '+path.map(sites).join(' → ')+'\\n'+trip.fuel+' fuel · '+fmt(trip.pack.rations)+' rations and '+fmt(trip.pack.water)+' water projected.'+(alert?'\\n'+alert:''):'');
+  }
   else{
     if(known&&r.site)actions+=btn('field',area.field?'Inspect site':'Field work & salvage','gear-hammer','primary');
     else if(known)actions+=cmd('Scavenge','Scavenge · 3d','gear-hammer','primary',{},'Recover gear and supplies. Loose goods stay in a field cache until collected.');

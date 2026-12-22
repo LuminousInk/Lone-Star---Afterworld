@@ -1,0 +1,57 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "name": "low",
+      "day": 11,
+      "pack": [
+        13,
+        15,
+        0,
+        3
+      ],
+      "alert": "Food below survival needs on travel day 20.\nAssumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip12d out + 15d back",
+        "Fuel needed5 of 5 · 3 on foot",
+        "Peak risk8% · Fort Stockton"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 5683
+      },
+      "problems": []
+    },
+    {
+      "name": "filled",
+      "day": 11,
+      "pack": [
+        21,
+        21,
+        4.9,
+        9
+      ],
+      "alert": "Assumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip12d out + 15d back",
+        "Fuel needed5 of 5 · 3 on foot",
+        "Peak risk8% · Fort Stockton"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 5625
+      },
+      "problems": []
+    }
+  ],
+  "before": "34d9981c62155438"
+}

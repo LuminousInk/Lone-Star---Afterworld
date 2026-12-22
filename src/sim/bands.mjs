@@ -85,7 +85,7 @@ export function demand(f,b){
     water:Math.max(2,div((b.pop*6+9)*(knows(f,'rationing')?75:100),1000))};
 }
 function approach(x,target,rate){return x+Math.sign(target-x)*Math.min(Math.abs(target-x),rate)}
-function eat(f,b,r,k,amount,stock,atHome){
+export function eat(f,b,r,k,amount,stock,atHome){
   const field=level(b,'scout')*20+(f.legacy==='forage'?35:0);
   let forage=atHome?0:percentage(k==='water'?(r.river?amount:4):5,100+field);
   const wanted=Math.max(0,amount-forage);

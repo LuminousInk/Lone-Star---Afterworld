@@ -1,0 +1,26 @@
+.pack-preview,.pack-preview>div>span,.road-alert{display:flex;align-items:center}
+.pack-preview{gap:17px;border-block:1px solid var(--rule);margin-top:15px;background:#0003;padding:11px 14px}
+.pack-preview>div{display:grid;gap:4px}
+.pack-preview>div>small{font:500 11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.pack-preview>.ico{color:var(--muted)}
+.pack-preview>div>span{gap:11px}
+.pack-preview>p{font:500 15px/1.25 var(--body);flex:1;min-width:160px}
+.pack-preview>p small{display:block;margin-top:2px}
+.pack-preview+.bottom-row{border:none;padding-top:0;margin-top:12px}
+.road-alert{gap:8px;color:var(--bad);padding:3px 0;font-size:15px;line-height:1.17}
+.road-alert:hover{color:var(--paper)}
+.journey-grid>div{min-width:0}
+.journey .dispatch-card .art{height:89px;aspect-ratio:auto;background-size:201% auto}
+.journey .dispatch-card .detail-copy{padding:14px 16px}
+.journey .dispatch-card .check{margin-top:11px}
+.journey .journey-grid .route-track{font-size:14px}
+.journey .journey-grid .info-line{min-height:27px}
+.journey .journey-grid .resources-mini{gap:9px 13px}
+.journey .journey-grid .sub{margin-block:11px 6px}
+.journey .journey-grid .sub:first-child{margin-top:0}
+.journey .journey-grid .info-line b{overflow-wrap:anywhere;text-align:right}
+.journey .journey-grid .info-line>span{white-space:nowrap}
+@media(max-width:850px),(max-height:690px){
+ .journey{overflow:auto}
+ .pack-preview{flex-wrap:wrap;gap:11px}
+}
