@@ -1,10 +1,11 @@
 import * as T from '../../vendor/three.module.min.js';
 import {ground} from './geo.mjs';
+import {chest,cameraRange} from './approach.mjs';
 import {regionAt,onLand,worldPoint,centers} from './texas_mesh.mjs';
 
 export function tabletop(canvas,terrain,handlers){
   const camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.035,80);
-  const focus=new T.Vector3(),dest=new T.Vector3();
+  const focus=new T.Vector3(),dest=new T.Vector3(),lock=new T.Vector3();
   let tracking=null;
   let distance=18.8,zoom=18.8,pitch=62,tilt=62,yaw=0,azimuth=0,drag=null;
   const held=new Set(),ray=new T.Raycaster(),pointer=new T.Vector2();
@@ -12,11 +13,11 @@ export function tabletop(canvas,terrain,handlers){
   function clamp(){
     dest.x=T.MathUtils.clamp(dest.x,-5.68,5.68);dest.z=T.MathUtils.clamp(dest.z,-5.55,5.55);
     if(tracking&&!tracking.parent)tracking=tracking.userData.band?handlers.track(tracking.userData.band):null;
+    zoom=T.MathUtils.clamp(zoom,tracking?.userData.axles?.4:.064,23);
     if(tracking){
-      dest.copy(tracking.position);dest.y+=tracking.userData.type==='truck'?.087:.121;
-    }else dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom);
-    zoom=T.MathUtils.clamp(zoom,.54,23);
-    tilt=T.MathUtils.clamp(tilt,6,73);
+      dest.copy(tracking.position);dest.y+=tracking.userData.axles?.087:chest(zoom);
+    }else dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom)+.016*(1-T.MathUtils.smoothstep(zoom,.12,.55));
+    tilt=T.MathUtils.clamp(tilt,1.5,73);
   }
   function north(){
     // Set the nearest full turn, so resetting north never spins through a full circle.
@@ -36,7 +37,9 @@ export function tabletop(canvas,terrain,handlers){
   }
   function follow(obj,immediate=false){
     if(!obj)return;
-    tracking=obj;zoom=.61;tilt=9.2;azimuth=Math.round(yaw/(Math.PI*2))*Math.PI*2+.63;
+    tracking=obj;lock.copy(obj.position);zoom=cameraRange(obj,camera.aspect);tilt=obj.userData.axles?9.2:4.2;
+    const angle=obj.userData.axles?.63:obj.userData.angle;
+    azimuth=angle+Math.round((yaw-angle)/(Math.PI*2))*Math.PI*2;
     clamp();
     if(immediate){focus.copy(dest);distance=zoom;pitch=tilt;yaw=azimuth;update(0)}
   }
@@ -55,8 +58,16 @@ export function tabletop(canvas,terrain,handlers){
     }
     clamp();
     const damp=1-Math.exp(-dt*9.1);
+    if(tracking){
+      // Match translation exactly. Damping then applies to the approach,
+      // yaw and zoom without losing a walking unit at a close focal length.
+      focus.add(tracking.position).sub(lock);
+      lock.copy(tracking.position);
+    }
     focus.lerp(dest,damp);distance+=damp*(zoom-distance);pitch+=damp*(tilt-pitch);
     yaw+=damp*(azimuth-yaw);
+    const near=.004+.031*T.MathUtils.smoothstep(distance,.25,.97);
+    if(camera.near!==near){camera.near=near;camera.updateProjectionMatrix()}
     const r=T.MathUtils.degToRad(pitch),flat=distance*Math.cos(r);
     camera.position.set(focus.x+flat*Math.sin(yaw),focus.y+distance*Math.sin(r),focus.z+flat*Math.cos(yaw));
     // Protect the near plane and the line of sight when climbing the
@@ -65,7 +76,7 @@ export function tabletop(canvas,terrain,handlers){
       const eye=camera.position,dx=eye.x-focus.x,dz=eye.z-focus.z;
       for(let i=3;i<=18;i++){
         const k=i/18;
-        const y=ground(focus.x+dx*k,focus.z+dz*k)+.055*k*k;
+        const y=ground(focus.x+dx*k,focus.z+dz*k)+Math.min(.055,distance*.107)*k*k;
         eye.y=Math.max(eye.y,focus.y+(y-focus.y)/k);
       }
     }

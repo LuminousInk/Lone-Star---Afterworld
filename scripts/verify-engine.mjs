@@ -1,3 +1,4 @@
+/* global board */
 import {REGION_IDS} from '../src/sim/canon_texas.mjs';
 import {inline} from './bundle.mjs';
 import {openBrowser,nonblank} from './browser.mjs';
@@ -43,9 +44,12 @@ try{
     const startPos=await page.evaluate(()=>board.position('tex_bos-1'));
     await page.mouse.dblclick(startPos.x,startPos.y);
     assert.equal(await page.evaluate(()=>board.hits.at(-1)?.band),'tex_bos-1');
-    await wait(()=>board.stats().camera.distance<.618);
+    await wait(()=>board.stats().camera.distance<.097);
     const close=await frame('iron-spur',true);
     assert.ok(close.models.closeups>=2);
+    const lead=close.models.details.find(d=>d.id==='tex_bos-1');
+    assert.ok(lead.fine&&!lead.stand&&lead.escorts===2);
+    assert.ok(lead.scale<.00023&&lead.offset>=0&&lead.offset<.0001);
     assert.ok(close.triangles>start.triangles+70000);
     await page.evaluate(()=>{
       board.ctrl.cam.center('dallas',4.6,true);

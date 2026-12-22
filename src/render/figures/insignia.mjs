@@ -68,6 +68,8 @@ export function decorations(chest,style){
     });
   }
   return upper=>{
+    // A headless geometry export keeps the metal setting without the woven decal.
+    if(typeof document==='undefined')return;
     const face=new T.Mesh(new T.CircleGeometry(radius,36),embroidered(style.faction));
     face.applyMatrix4(matrix);face.name='Faction emblem';face.userData.owned=true;
     face.receiveShadow=true;upper.add(face);

@@ -2,6 +2,7 @@ import * as T from '../../vendor/three.module.min.js';
 import {fieldLens} from './finish.mjs';
 import {makeMap,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
 import {scatter} from './wilds.mjs';
+import {wayside} from './wayside.mjs';
 import {makeEntities} from './entities3d.mjs';
 import {tabletop} from './camera.mjs';
 import {ground} from './geo.mjs';
@@ -117,7 +118,7 @@ export function createScene(canvas,container,hooks) {
   scene.add(ambient,sun,sun.target,fill);
   const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time);
   const lens=fieldLens(renderer,map.uniforms.rough,software);
-  const entities=makeEntities(scene,map.uniforms.time);
+  const entities=makeEntities(scene,map.uniforms.time),small=wayside(scene,map.uniforms.time);
   const events={...hooks,pick:entities.pick,track:entities.track,hover(hit,e){
     const id=hit?.region,f=current?.factions[current.player];
     map.uniforms.hovered.value=indexOf(id&&f&&(explored(f,id)||frontier(f,id))?id:null);
@@ -140,9 +141,9 @@ export function createScene(canvas,container,hooks) {
     if(reduce.matches&&now-last<115)return;
     if(dirty)dirty--;
     const dt=Math.min(.16,Math.max(.001,(now-last)/1000));last=now;
-    cam.update(dt);wilds.update(cam);map.uniforms.range.value=cam.distance;map.update(reduce.matches?dt*.18:dt);entities.update(dt,cam.distance,cam.camera);
+    entities.advance(dt,cam.distance);cam.update(dt);wilds.update(cam);small.update(cam);map.uniforms.range.value=cam.distance;map.update(reduce.matches?dt*.18:dt);entities.update(dt,cam.distance,cam.camera);
     fill.intensity=1.14+Math.max(0,2.75-cam.distance)*.78;
-    const half=Math.max(.42,cam.distance*.65);
+    const half=Math.max(.125,cam.distance*.65);
     sun.shadow.normalBias=Math.min(.005,.0016*half);
     sun.shadow.bias=-Math.min(.00032,.000067*half);
     const dir=cam.camera.getWorldDirection(new T.Vector3());
@@ -159,11 +160,11 @@ export function createScene(canvas,container,hooks) {
     textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
     programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
   return {sync,cam,stats,focusBand:(id,instant=false)=>cam.follow(entities.track(id),instant),
-    unitScreen:id=>{const unit=entities.track(id);if(!unit)return null;const p=unit.position.clone();p.y+=.108;return cam.screen(p)},
+    unitScreen:id=>{const unit=entities.track(id);if(!unit)return null;const p=unit.position.clone();p.y+=unit.userData.level??.108;return cam.screen(p)},
     active(v){active=v;if(v)dirty=2},dim(v){slow=v},
     screen:id=>cam.screen(worldPoint(id,.005)),reveal:id=>cam.center(id),
     dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
-      scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
+      scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose()});
       for(const u of Object.values(map.uniforms))if(u.value?.isTexture)u.value.dispose();
       wilds.dispose();lens.dispose();sun.shadow.dispose();renderer.dispose()}};
 }

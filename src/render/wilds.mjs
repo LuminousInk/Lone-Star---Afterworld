@@ -45,6 +45,9 @@ function landMask(){
   return (x,z)=>map[(Math.floor((x/11.4+.5)*1024)+Math.floor((z/11.4+.5)*1024)*1024)*4+3]===255;
 }
 let available;
+export function isRoad(x,z,margin=0){
+  return pavement(x,z,.049+margin)||trails(x,z,.017+margin);
+}
 export function openSpace(x,z,radius){
   available??=landMask();
   return available(x,z)&&!pavement(x,z,radius+.042)&&!trails(x,z,radius+.012);

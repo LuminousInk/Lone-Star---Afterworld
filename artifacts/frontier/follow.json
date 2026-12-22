@@ -1,0 +1,114 @@
+{
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "shots": [
+    {
+      "name": "title",
+      "width": 1366,
+      "height": 768,
+      "colors": 34766,
+      "overflow": []
+    },
+    {
+      "name": "selector",
+      "width": 1366,
+      "height": 768,
+      "colors": 2150,
+      "overflow": []
+    },
+    {
+      "name": "assigned",
+      "width": 1366,
+      "height": 768,
+      "colors": 4527,
+      "overflow": []
+    },
+    {
+      "name": "inspect",
+      "width": 1366,
+      "height": 768,
+      "colors": 5229,
+      "overflow": []
+    },
+    {
+      "name": "follow",
+      "width": 1366,
+      "height": 768,
+      "colors": 31666,
+      "overflow": []
+    }
+  ],
+  "scene": {
+    "frames": 14,
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 121,
+    "triangles": 1147127,
+    "geometries": 117,
+    "textures": 25,
+    "camera": {
+      "distance": 0.09600214564509173,
+      "pitch": 4.200017478798997,
+      "yaw": -0.5326988641533932
+    },
+    "shaders": 31,
+    "programsOK": true,
+    "flora": {
+      "oaks": 845,
+      "pines": 203,
+      "cacti": 585,
+      "outcrops": 1557,
+      "grasses": 14147
+    },
+    "pieces": 3,
+    "models": {
+      "sites": [
+        {
+          "id": "dallas",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 3,
+      "arcs": 0,
+      "alarms": 0,
+      "details": [
+        {
+          "id": "tex_bos-1",
+          "look": "rose",
+          "fine": true,
+          "stand": false,
+          "escorts": 2,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        },
+        {
+          "id": "tex_bos-2",
+          "look": "",
+          "fine": false,
+          "stand": false,
+          "escorts": 0,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        }
+      ],
+      "closeups": 2,
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": -1
+  },
+  "hashes": {
+    "before": "bba26a46e266d07e",
+    "selected": "6fbc3a7c922b209a",
+    "reloadMatches": true,
+    "removedMatches": true
+  }
+}

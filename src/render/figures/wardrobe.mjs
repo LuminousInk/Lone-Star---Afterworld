@@ -74,7 +74,11 @@ function leg(k,s,j){
 }
 export function lowerBody(k,s){
   k.form(scaleColor(s.linen,.64),cloth,[[82,15.87,11,-1],[87,19.8,13,-1.1],[92,20,13.93,-.2],[100,18.5,13.55,.4]],.84);
-  for(const j of [-1,1])leg(k,s,j);
+  k.legGroups=[];
+  for(const j of [-1,1]){
+    const first=k.p.length/3;
+    leg(k,s,j);k.legGroups.push({s:j,first,last:k.p.length/3});
+  }
   k.form(boot,leather,[[93,20.93,15.27,0],[94,21.28,15.65],[100.17,21.27,15.74],[101,20.67,15.38]],.86);
   k.box(brass,metal,[0,97.35,15.7],[10.65,6.41,1.67],[0,0,0],.65);
   k.box(iron,metal,[0,97.4,16.3],[8.88,4.73,1.07]);

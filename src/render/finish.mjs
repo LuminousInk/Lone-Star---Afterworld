@@ -12,10 +12,10 @@ uniform sampler2D picture,depth,noiseField;
 uniform vec2 pixel,span;
 uniform vec3 eye,glowDir;
 uniform mat3 basis;
-uniform float focus,clock,storm,evening;
+uniform float focus,clock,storm,evening,nearClip;
 float worldZ(vec2 p){
   float z=texture2D(depth,p).r;
-  return .035*80./(80.-z*(80.-.035));
+  return nearClip*80./(80.-z*(80.-nearClip));
 }
 float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 float clouds(vec2 p){
@@ -66,6 +66,7 @@ void main(){
   float close=1.-smoothstep(.83,3.7,focus);
   float nearMap=1.-smoothstep(3.,9.,focus);
   float optical=clamp(abs((z-focus)/max(z,.001)),0.,1.);
+  float street=1.-smoothstep(.18,.54,focus);
   float blur=smoothstep(.18,.76,optical)*close;
   vec3 src=texture2D(picture,tex).rgb;
   // Local contrast antialiasing. On close focus use the same taps to take
@@ -79,6 +80,21 @@ void main(){
   float contrast=abs(luma(av-src));
   float aa=.08+.3*smoothstep(.013,.27,contrast);
   vec3 col=mix(src,av,max(aa,blur*.71));
+  if(street>.001&&blur>.12){
+    // Short depth-aware taps preserve the silhouette of the foreground
+    // figure, especially the feather tips and exposed wiring.
+    vec3 sum=src+2.*av;
+    float count=3.;
+    for(int j=0;j<11;j++){
+      float k=float(j)+1.,a=k*2.399963;
+      vec2 offset=vec2(cos(a),sin(a))*sqrt(k)*1.6*blur*street*pixel;
+      float depthSample=worldZ(tex+offset);
+      float reject=smoothstep(.15,.35,abs((depthSample-focus)/max(depthSample,.001)));
+      sum+=texture2D(picture,tex+offset).rgb*reject;
+      count+=reject;
+    }
+    col=mix(col,sum/count,street*smoothstep(.18,.96,blur));
+  }
   float scale=min(1.35,.48+.75*nearMap)*(.6+.52*close);
   vec2 rr=vec2(4.45,1.84)*scale;
   float reach=z*.018;
@@ -92,11 +108,12 @@ void main(){
   vec3 tint=mix(vec3(.365,.307,.26),amber,scatter*.79);
   float path=max(0.,z-focus*1.16);
   float haze=nearMap*.13*(1.-exp(-path*.63))+close*(1.-exp(-path*.55))*.74;
+  haze+=street*.14*(1.-exp(-6.61*path));
   col=mix(col,tint,haze);
   float horizon=close*smoothstep(1.8+focus*.6,6.8+focus,z)*smoothstep(-.215,-.025,ray.y);
   if(horizon>.001)col=mix(col,sunset(ray,amber,scatter),horizon);
   // A little dust catches the last light, especially in the direction of the sun.
-  col+=vec3(1.,.46,.13)*scatter*.066*close;
+  col+=vec3(1.,.46,.13)*scatter*.054*close;
   col+=max(av-.54,vec3(0.))*.13;
   vec3 display=sRGBTransferOETF(vec4(max(col,vec3(0.)),1.)).rgb;
   float lum=luma(display);
@@ -116,7 +133,7 @@ export function fieldLens(renderer,noiseField,software){
   const uniforms={picture:{value:target.texture},depth:{value:depth},noiseField,
     pixel:{value:new T.Vector2(1/viewport.x,1/viewport.y)},span:{value:new T.Vector2()},basis:{value:new T.Matrix3()},
     eye:{value:new T.Vector3()},glowDir:{value:new T.Vector3(-.81,.082,-.58).normalize()},
-    focus:{value:5},clock:{value:0},evening:{value:.35},storm:{value:0}};
+    focus:{value:5},nearClip:{value:.035},clock:{value:0},evening:{value:.35},storm:{value:0}};
   const post=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,depthTest:false,depthWrite:false});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),mat);quad.frustumCulled=false;post.add(quad);
@@ -124,7 +141,7 @@ export function fieldLens(renderer,noiseField,software){
   function render(scene,cam,t,weather,evening){
     const c=cam.camera,h=Math.tan(c.fov*Math.PI/360);
     uniforms.span.value.set(h*c.aspect,h);uniforms.basis.value.setFromMatrix4(c.matrixWorld);
-    uniforms.focus.value=cam.distance;uniforms.eye.value.copy(c.position);
+    uniforms.focus.value=cam.distance;uniforms.nearClip.value=c.near;uniforms.eye.value.copy(c.position);
     uniforms.clock.value=t;uniforms.storm.value=weather;uniforms.evening.value=evening;
     renderer.info.reset();renderer.setRenderTarget(target);renderer.render(scene,c);
     renderer.setRenderTarget(null);renderer.render(post,camera);

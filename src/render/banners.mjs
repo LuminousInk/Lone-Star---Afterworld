@@ -57,10 +57,14 @@ export function weatheredMetal(){
         g+=dot(g,g.yzx+23.83);
         return fract((g.x+g.y)*g.z);
       }\n`+shader.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
-        float weathered=flecks(floor(pos*167.));
-        float fine=flecks(floor(pos*650.));
+        float weathered=flecks(floor(pos*535.));
+        float fine=flecks(floor(pos*2640.));
         float rust=smoothstep(.66,.94,.6*weathered+.4*fine);
-        diffuseColor.rgb*=.83+.18*weathered+.14*fine;
+        float gradient=flecks(floor(pos*172.+vec3(0.,0.,.014)));
+        float bands=flecks(floor(pos*vec3(485.,63.,369.)));
+        float sharp=1.-smoothstep(.004,.02,length(fwidth(pos)));
+        diffuseColor.rgb*=.76+.093*gradient+.104*bands+.14*weathered+.106*fine;
+        diffuseColor.rgb+=vec3(.056,.027,.011)*smoothstep(.81,.98,bands)*sharp;
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.184,.082,.034),rust*.43);
         diffuseColor.rgb*=.73+.27*smoothstep(.0,.11,pos.y);
       `);

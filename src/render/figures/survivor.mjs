@@ -1,3 +1,4 @@
+import {walker} from './trudge.mjs';
 import {makeLook} from './atelier/index.mjs';
 import {decorations} from './insignia.mjs';
 import {flock} from './flock.mjs';
@@ -9,16 +10,16 @@ import {torso} from './torso.mjs';
 import {arms} from './arms.mjs';
 import {portrait as buildHead} from './face.mjs';
 
-export function survivor(b,mat,fine=true){
-  const kit=equipmentStyle(b);
+export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
   if(kit.look)return makeLook(kit.look,mat,fine,kit);
-  if(kit.bird)return flock(kit,mat,fine);
-  const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine);
+  if(kit.bird)return flock(kit,mat,fine,onRoad);
+  const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine||kit.escort);
   lowerBody(legs,kit);torso(chest,kit);arms(chest,kit);
   buildHead(head,kit);
   const mount=decorations(chest,kit);
   body.name=kit.name;
-  const lower=legs.bake(mat,'Field kit'),upper=chest.bake(mat,'Armament'),portrait=head.bake(mat,'Head');
+  const shell=legs.bake(mat,'Field kit'),upper=chest.bake(mat,'Armament'),portrait=head.bake(mat,'Head');
+  const lower=onRoad?walker(shell,legs.legGroups,kit):shell;
   mount(upper);
   const shoulders=new T.Group();shoulders.position.y=100;
   upper.position.y=-100;
@@ -31,9 +32,17 @@ export function survivor(b,mat,fine=true){
   portrait.position.set(0,66.88,2.44);
   shoulders.add(upper,portrait);body.add(lower,shoulders);
   body.userData.style=kit;
-  body.userData.pose=(t=0)=>{
-    shoulders.rotation.set(.018+.009*Math.sin(t*1.93),-.073+.014*Math.sin(t*.87),-.014);
-    portrait.rotation.set(-.027+.021*Math.cos(t*1.54),.21+.102*Math.sin(t*.79),.038+.008*Math.sin(t*1.64));
+  body.userData.pose=(t=0,w=0)=>{
+    const phase=t*Math.PI*2/1.2;
+    if(onRoad){
+      const pos=lower.userData.move(t,w);
+      shoulders.position.set(pos.x,8+pos.y,pos.z);
+    }
+    const breath=1-w;
+    shoulders.rotation.set(.018+breath*.009*Math.sin(t*1.93)+w*.062,
+      -.073+breath*.014*Math.sin(t*.87)+w*.12*Math.sin(phase),-.014+w*.031*Math.sin(phase+.4));
+    portrait.rotation.set(-.027+breath*.021*Math.cos(t*1.54)+w*.021*Math.cos(phase*2),
+      .21+breath*.102*Math.sin(t*.79)-w*.097*Math.sin(phase),.038+breath*.008*Math.sin(t*1.64));
   };
   body.userData.pose();
   return body;

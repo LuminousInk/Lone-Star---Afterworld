@@ -1,3 +1,4 @@
+import {drumstick} from './strut.mjs';
 import * as T from '../../../vendor/three.module.min.js';
 import {Sculpt,PI,sin,cos,skin,hair,leather,metal,copper,lens,glass,lerp,scaleColor} from './sculpt.mjs';
 
@@ -27,33 +28,34 @@ function tail(m){
     m.at([0,70,-20],[-.4,0,i*.209],()=>feather(m,69,9,blue,0x784927,0xbf8958,2));
   }
 }
-function leg(m,side){
+function leg(m,side,shank=m,foot=m){
   const x=side*12,z=side*5;
   const ankle=[x,9,z+1],hock=[x*1.12,35,z-9],knee=[x*.93,58,z+3];
-  m.oval(0x67453c,skin,ankle,[4.5,4.4,4.9]);
-  m.tube(0x965941,skin,ankle,hock,2.35,3.59);
+  foot.oval(0x67453c,skin,ankle,[4.5,4.4,4.9]);
+  shank.tube(0x965941,skin,ankle,hock,2.35,3.59);
   for(let i=0;i<11;i++){
     const a=i/11;
-    m.tube(i%2?0x9f6c4d:0x865d44,skin,lerp(ankle,hock,a),lerp(ankle,hock,a+.058),2.96+a,2.97+a,9);
+    shank.tube(i%2?0x9f6c4d:0x865d44,skin,lerp(ankle,hock,a),lerp(ankle,hock,a+.058),2.96+a,2.97+a,9);
   }
   m.tube(0x855241,skin,hock,knee,4.3,6.3);
   m.oval(0x745137,skin,hock,[4.1,5.35,4.5]);
-  m.tube(ivory,skin,lerp(ankle,hock,.49),[x*1.27,26,z-16],2.55,.16,10);
+  shank.tube(ivory,skin,lerp(ankle,hock,.49),[x*1.27,26,z-16],2.55,.16,10);
   m.oval(umber,vane,[x*.94,62,z],[12,21,13],[.23,0,0]);
   m.oval(coal,hair,[x*1.13,58,z-4],[10,15,12],[.32,0,0]);
   for(const i of [-1,0,1,2]){
     const rear=i===2,a=i*.57;
     const p=[x+(rear?0:sin(a)*18),3.45,z+(rear?-14:cos(a)*21)];
     const joint=lerp(ankle,p,.49);joint[1]=4.35;
-    m.tube(0xab7254,skin,ankle,joint,2.84,2.5,10);
-    m.tube(0xaa7454,skin,joint,p,2.53,1.54,10);
-    for(let j=0;j<4;j++)m.oval(0x986546,skin,lerp(joint,p,j/4),[2.7-j*.27,2.59-j*.25,2.8-j*.27]);
-    m.tube(0x4b3020,glass,p,[p[0]+(rear?0:sin(a)*4),.43,p[2]+(rear?-4:cos(a)*5)],1.8,.22,10);
+    foot.tube(0xab7254,skin,ankle,joint,2.84,2.5,10);
+    foot.tube(0xaa7454,skin,joint,p,2.53,1.54,10);
+    for(let j=0;j<4;j++)foot.oval(0x986546,skin,lerp(joint,p,j/4),[2.7-j*.27,2.59-j*.25,2.8-j*.27]);
+    foot.tube(0x4b3020,glass,p,[p[0]+(rear?0:sin(a)*4),.43,p[2]+(rear?-4:cos(a)*5)],1.8,.22,10);
   }
   if(side<0){
-    m.tube(0xb58846,copper,lerp(ankle,hock,.59),lerp(ankle,hock,.83),4.72,4.92);
-    m.bolt([x*1.1,26,z-1.24],1.45,ivory);
+    shank.tube(0xb58846,copper,lerp(ankle,hock,.59),lerp(ankle,hock,.83),4.72,4.92);
+    shank.bolt([x*1.1,26,z-1.24],1.45,ivory);
   }
+  return {ankle,hock,knee};
 }
 function body(m,style){
   m.oval(0x2d342f,vane,[0,87,0],[34,34,43],[-.14,0,0]);
@@ -125,16 +127,28 @@ function head(m){
   m.oval(0xb83129,skin,[6,-16,14],[3.14,5.3,2.9]);
   m.oval(0xac3128,skin,[0,-15,11],[4.9,12.4,4.15]);
 }
-export function flock(style,mat,fine){
+export function flock(style,mat,fine,onRoad){
   const root=new T.Group(),frame=new Sculpt(fine),fan=new Sculpt(fine),neck=new Sculpt(fine);
-  leg(frame,-1);leg(frame,1);body(frame,style);tail(fan);head(neck);
+  const moving=[];
+  if(onRoad)for(const side of [-1,1])moving.push(drumstick(root,fine,mat,side,leg));
+  else{leg(frame,-1);leg(frame,1)}
+  body(frame,style);tail(fan);head(neck);
   const plumage=fan.bake(mat,'Tail fan'),crown=neck.bake(mat,'Gobbler');
   crown.position.set(0,151,28);
-  root.add(frame.bake(mat,'Field bird'),plumage,crown);
+  const trunk=new T.Group();
+  trunk.add(frame.bake(mat,'Field bird'),plumage,crown);root.add(trunk);
   root.name=style.name;root.userData.style=style;
-  root.userData.pose=t=>{
+  root.userData.pose=(t,w=0)=>{
     crown.rotation.set(.066+.035*sin(t*1.4),-.19+.16*cos(t*.87),-.08*sin(t*.94));
     plumage.rotation.set(.015*sin(t),.019*cos(t*.7),0);
+    if(onRoad){
+      const phase=t*2*PI/1.025;
+      trunk.position.set(w*1.83*cos(phase),w*(-1.24+.87*cos(phase*2)),0);
+      crown.position.z=28+w*4.1*sin(phase*2);
+      crown.rotation.x+=w*.064*sin(phase*2+.62);
+      plumage.rotation.y+=w*.11*cos(phase);
+      for(const move of moving)move(phase,trunk.position,w);
+    }
   };
   root.userData.pose(0);return root;
 }

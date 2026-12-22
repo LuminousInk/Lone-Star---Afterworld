@@ -274,7 +274,8 @@ export function squad(faction,convoy,variant,bird=false,cargo=null){
     }
     flag(k,-.068,-.045,.222,faction,.065);
   }
-  const g=k.finish();
+  const g=convoy?k.finish():new T.Group();
+  if(!convoy){g.userData.base=k.finish();g.add(g.userData.base)}
   if(axles){g.userData.axles=axles;g.add(...axles)}
   if(!convoy&&bird){
     const body=new Kit();

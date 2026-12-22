@@ -129,6 +129,28 @@ void main() {
     color=mix(color,asphalt,smoothstep(.254,.324,chipped)*.96);
     color=mix(color,vec3(.99,.773,.423),smoothstep(.58,.88,chipped)*(.94-.63*closeView*smoothstep(.56,.76,fleck)));
   }
+  // At boot level, the large scale albedo alone would cover a whole
+  // screen with a few gravel stones. Retain the region's painted palette
+  // while resolving its actual grain and normals down to a few millimetres.
+  float boots=(1.-smoothstep(.32,.94,range))*(1.-smoothstep(.19,1.57,distance(cameraPosition,w)));
+  if(boots>.002){
+    vec2 patchUV=turn*p*13.78+vec2(.128,.749);
+    vec3 beads=texture2D(gravel,patchUV).rgb;
+    vec2 smallNormal=texture2D(gravelN,patchUV).rg-.5;
+    vec3 chips=texture2D(scree,p*20.9).rgb;
+    vec3 shoots=texture2D(grass,p*7.84).rgb;
+    float ash=texture2D(rough,p*6.55).b;
+    float gravelLight=dot(normalize(vec3(smallNormal.x*1.53,.65,-smallNormal.y*1.53)),sun);
+    float paving=smoothstep(.25,.36,road);
+    float pasture=green*(1.-smoothstep(.008,.09,road));
+    vec3 clean=mix(vec3(.512,.424,.297),vec3(.568,.371,.232),desert);
+    vec3 groundPigment=mix(mix(clean,shoots*1.34,pasture),vec3(.24,.23,.209),paving);
+    float fine=.18*(ash-.5)+.24*(gravelLight-.41)+.43*(chips.g-.24);
+    vec3 weathered=mix(color,groundPigment,.237);
+    weathered+=fine*vec3(.94,.872,.72)+.37*(beads-vec3(.53,.445,.318));
+    weathered=mix(weathered,color+fine*.35,smoothstep(.55,.95,road));
+    color=mix(color,weathered,boots*(1.-river));
+  }
   float picked=step(.5,idx)*(1.-step(.25,abs(idx-selected)));
   float hover=step(.5,idx)*(1.-step(.25,abs(idx-hovered)));
   vec4 flag=texture2D(ownership,vec2((idx+.5)/128.,.5));

@@ -13,7 +13,7 @@ export function strata(){
   for(const key in maps){
     const t=loader.load(maps[key]);
     t.wrapS=t.wrapT=T.RepeatWrapping;
-    t.generateMipmaps=true;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;
+    t.generateMipmaps=true;t.anisotropy=4;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;
     // Colors are blended in the same painted palette as the map before
     // its final conversion to the scene's linear lighting space.
     t.colorSpace=T.NoColorSpace;t.flipY=false;

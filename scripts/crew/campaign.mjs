@@ -41,11 +41,14 @@ try{
   assert.equal((await current()).look,'rose');
   await shot('assigned');await action('model');await shot('inspect');
   await action('focusBand');await page.waitForFunction(()=>{
-    const s=window.__OWB_3D__.stats();return s.models.closeups>0&&s.camera.distance<1.1;
+    const s=window.__OWB_3D__.stats();return s.models.closeups>0&&s.camera.distance<.097;
   });
   await shot('follow');
   output.scene=await page.evaluate(()=>window.__OWB_3D__.stats());
   assert.ok(output.scene.webgl2&&output.scene.programsOK&&!output.scene.glError);
+  const model=output.scene.models.details.find(d=>d.id==='tex_bos-1');
+  assert.equal(model.look,'rose');assert.ok(model.fine&&!model.stand);
+  assert.equal(model.escorts,2);assert.ok(model.offset>0&&model.offset<.0001);
   await page.reload({waitUntil:'load'});await action('continue');
   await page.waitForFunction(()=>!!window.__OWB_3D__.state());
   assert.equal(await hash(),selected);assert.equal((await current()).look,'rose');
