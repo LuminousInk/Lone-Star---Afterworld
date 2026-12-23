@@ -421,3 +421,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Regenerated the eight example saves and reimported each through the browser’s file selector. Ran 13 paths across 32 screens, including both decisions at five councils and the day-173 and day-126 payment agreements.
 - Added the illustrated, offline `FIELD-GUIDE.html` to the optional pack. It needs no JavaScript. Its local Play links open the game at the relevant moment. Outcomes stay inside collapsed disclosures until selected.
 - The packer checked the distribution, saves, guide, credits, sources and six required PNGs. After extraction, the guide passed at five sizes from 320 to 1366 pixels wide. Followed all ten Play links, confirmed the scenario selected in the game and checked that no turn began automatically.
+
+## Frontier recheck · P7 field models and convoy
+
+- Ran the campaign model test on a clean local copy of the standalone HTML. The copy and original still matched at the end. Rose kept her Ink finish through camera movement and reload. The Metal assignment produced a different hash. Reassigning Ink and then restoring standard equipment reproduced the earlier hashes.
+- The renderer fixture passed terrain and moving-band raycasts, shroud reveal, 126 map anchors and the outbound and return journey of the six-wheel convoy. The water tank and supply bed changed with the load.
+- The field roster test rendered 78 starting uniforms plus the day 143 Dallas pair. The opening renders had 78 different pixel hashes. The test checked coverage, shaders, insignia, 11 headgear designs and Custom ribbons. Replaced all four roster sheets and the model-selection and ground-camera images.

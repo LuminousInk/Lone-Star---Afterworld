@@ -5,28 +5,59 @@
     {
       "name": "shrouded",
       "frames": 4,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 35,
-      "triangles": 201058,
-      "geometries": 16,
-      "textures": 10,
+      "calls": 146,
+      "triangles": 429404,
+      "geometries": 55,
+      "textures": 35,
       "camera": {
         "distance": 4.6,
-        "pitch": 51,
+        "pitch": 47,
         "yaw": 0
       },
-      "shaders": 20,
+      "shaders": 25,
       "programsOK": true,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
       "pieces": 3,
       "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          }
+        ],
         "vehicles": [],
         "objects": 3,
+        "preview": [],
         "arcs": 0,
         "alarms": 0,
+        "details": [],
         "closeups": 0,
+        "traffic": [],
         "moving": 0,
         "trucks": 0
       },
@@ -35,29 +66,81 @@
     },
     {
       "name": "iron-spur",
-      "frames": 12,
+      "frames": 10,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 36,
-      "triangles": 345830,
-      "geometries": 24,
-      "textures": 12,
+      "calls": 111,
+      "triangles": 647537,
+      "geometries": 95,
+      "textures": 46,
       "camera": {
-        "distance": 0.6105507779805641,
-        "pitch": 21.00414118782379,
-        "yaw": 0.6299130350557005
+        "distance": 0.0960044303405239,
+        "pitch": 4.2000421000387265,
+        "yaw": -0.5326985577115289
       },
-      "shaders": 23,
+      "shaders": 35,
       "programsOK": true,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
       "pieces": 3,
       "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          }
+        ],
         "vehicles": [],
         "objects": 3,
+        "preview": [],
         "arcs": 0,
         "alarms": 0,
+        "details": [
+          {
+            "id": "tex_bos-1",
+            "look": "",
+            "ink": false,
+            "fine": true,
+            "stand": false,
+            "escorts": 2,
+            "scale": 0.00022236,
+            "offset": 0.00009000000000000674
+          },
+          {
+            "id": "tex_bos-2",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00022236,
+            "offset": 0.00009000000000000674
+          }
+        ],
         "closeups": 2,
+        "traffic": [],
         "moving": 0,
         "trucks": 0
       },
@@ -66,34 +149,68 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 23767
+        "colors": 26717,
+        "sha256": "2e429fb25aab801d464a9820d75b6d96a48883908eb47dc0ce9d65cf5d98d81c"
       }
     },
     {
       "name": "march",
-      "frames": 16,
+      "frames": 14,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 37,
-      "triangles": 201826,
-      "geometries": 26,
-      "textures": 12,
+      "calls": 148,
+      "triangles": 430172,
+      "geometries": 97,
+      "textures": 46,
       "camera": {
         "distance": 4.6,
-        "pitch": 51,
+        "pitch": 47,
         "yaw": 0
       },
-      "shaders": 24,
+      "shaders": 36,
       "programsOK": true,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
       "pieces": 3,
       "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          }
+        ],
         "vehicles": [],
         "objects": 3,
+        "preview": [],
         "arcs": 1,
         "alarms": 0,
+        "details": [],
         "closeups": 0,
+        "traffic": [
+          "tex_bos-1"
+        ],
         "moving": 1,
         "trucks": 0
       },
@@ -102,37 +219,81 @@
     },
     {
       "name": "convoy",
-      "frames": 25,
+      "frames": 24,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 44,
-      "triangles": 210170,
-      "geometries": 22,
-      "textures": 12,
+      "calls": 206,
+      "triangles": 538748,
+      "geometries": 99,
+      "textures": 45,
       "camera": {
         "distance": 4.6,
-        "pitch": 51,
+        "pitch": 47,
         "yaw": 0
       },
-      "shaders": 24,
+      "shaders": 37,
       "programsOK": true,
-      "pieces": 4,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
+      "pieces": 5,
       "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          }
+        ],
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.000006502245097184112,
-            "laneOffset": 0.013994553295437744,
+            "clearance": 0.000007294217454434371,
+            "laneOffset": 0.04426810377250145,
             "axles": 3,
-            "rotation": 1.6616343600216337
+            "rotation": 3.665083059621246
           }
         ],
-        "objects": 4,
+        "objects": 5,
+        "preview": [
+          "waco",
+          "dallas"
+        ],
         "arcs": 1,
         "alarms": 0,
+        "details": [],
         "closeups": 0,
+        "traffic": [
+          "tex_bos-2"
+        ],
         "moving": 1,
         "trucks": 1
       },
@@ -141,37 +302,81 @@
     },
     {
       "name": "water-tanker",
-      "frames": 34,
+      "frames": 32,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 29,
-      "triangles": 205478,
-      "geometries": 22,
-      "textures": 12,
+      "calls": 139,
+      "triangles": 420871,
+      "geometries": 110,
+      "textures": 45,
       "camera": {
-        "distance": 0.6101495008067095,
-        "pitch": 21.001124066215862,
-        "yaw": 0.629976394609467
+        "distance": 0.6100000001225859,
+        "pitch": 9.20000000116134,
+        "yaw": 0.6299999999806444
       },
-      "shaders": 24,
+      "shaders": 38,
       "programsOK": true,
-      "pieces": 4,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
+      "pieces": 5,
       "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          }
+        ],
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.000004315568076035392,
-            "laneOffset": 0.00008935020023070185,
+            "clearance": 0.00000918343756661777,
+            "laneOffset": 0.0003740164167742555,
             "axles": 3,
-            "rotation": 10.239111094615781
+            "rotation": 12.94222340595809
           }
         ],
-        "objects": 4,
+        "objects": 5,
+        "preview": [
+          "waco",
+          "dallas"
+        ],
         "arcs": 1,
         "alarms": 0,
+        "details": [],
         "closeups": 0,
+        "traffic": [
+          "tex_bos-2"
+        ],
         "moving": 1,
         "trucks": 1
       },
@@ -180,42 +385,87 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 27655
+        "colors": 22757,
+        "sha256": "0e808bb5907a2856d2ac32792334e4c3cba34630158ac1377dd608c52847e325"
       }
     },
     {
       "name": "supply-return",
-      "frames": 45,
+      "frames": 39,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 30,
-      "triangles": 206622,
-      "geometries": 22,
-      "textures": 12,
+      "calls": 135,
+      "triangles": 358477,
+      "geometries": 110,
+      "textures": 45,
       "camera": {
-        "distance": 0.6100000002251332,
-        "pitch": 21.00000000169273,
-        "yaw": 0.6299999999644527
+        "distance": 0.61,
+        "pitch": 9.2,
+        "yaw": 0.63
       },
-      "shaders": 24,
+      "shaders": 37,
       "programsOK": true,
-      "pieces": 4,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
+      "pieces": 5,
       "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          }
+        ],
         "vehicles": [
           {
             "load": "supplies",
-            "clearance": 0.0000027656656031715965,
-            "laneOffset": 1.8362190162262516e-7,
+            "clearance": 0.00000721730815261834,
+            "laneOffset": 0.000011291155177905274,
             "axles": 3,
-            "rotation": -16.028847222479648
+            "rotation": -14.003501554486181
           }
         ],
-        "objects": 4,
+        "objects": 5,
+        "preview": [
+          "waco",
+          "dallas"
+        ],
         "arcs": 1,
         "alarms": 0,
-        "closeups": 1,
+        "details": [],
+        "closeups": 0,
+        "traffic": [
+          "tex_bos-2"
+        ],
         "moving": 1,
         "trucks": 1
       },
@@ -224,34 +474,87 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 25605
+        "colors": 23388,
+        "sha256": "6c3514454302c870a05f2bf9d109ff49558bf81907718a76809e23632db48d55"
       }
     },
     {
       "name": "vault-of-eden",
-      "frames": 50,
+      "frames": 44,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 39,
-      "triangles": 374294,
-      "geometries": 25,
-      "textures": 15,
+      "calls": 168,
+      "triangles": 640777,
+      "geometries": 139,
+      "textures": 46,
       "camera": {
         "distance": 2.35,
-        "pitch": 43,
+        "pitch": 35,
         "yaw": 0
       },
-      "shaders": 25,
+      "shaders": 37,
       "programsOK": true,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
       "pieces": 4,
       "models": {
+        "sites": [
+          {
+            "id": "junction",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          }
+        ],
         "vehicles": [],
         "objects": 4,
+        "preview": [],
         "arcs": 0,
         "alarms": 0,
+        "details": [
+          {
+            "id": "eden-1",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": true,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.0030000000000000027
+          },
+          {
+            "id": "eden-2",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": true,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.0030000000000000027
+          }
+        ],
         "closeups": 2,
+        "traffic": [],
         "moving": 0,
         "trucks": 0
       },
@@ -260,34 +563,111 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 35182
+        "colors": 11995,
+        "sha256": "410cf839c328d3d5a90057f533f91de9c8e6978c24a5507c8cea6609d83570ec"
       }
     },
     {
       "name": "restored-eden-fixture",
-      "frames": 61,
+      "frames": 52,
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 41,
-      "triangles": 384170,
-      "geometries": 25,
-      "textures": 15,
+      "calls": 198,
+      "triangles": 712759,
+      "geometries": 146,
+      "textures": 52,
       "camera": {
         "distance": 2.35,
-        "pitch": 43,
+        "pitch": 35,
         "yaw": 0
       },
-      "shaders": 25,
+      "shaders": 37,
       "programsOK": true,
+      "flora": {
+        "oaks": 903,
+        "pines": 206,
+        "cacti": 578,
+        "outcrops": 1611,
+        "grasses": 14352,
+        "snags": 834
+      },
+      "roads": {
+        "wrecks": 34,
+        "poles": 37,
+        "barriers": 14,
+        "markers": 14
+      },
       "pieces": 11,
       "models": {
+        "sites": [
+          {
+            "id": "junction",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "austin",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "odessa",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "stockton",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          }
+        ],
         "vehicles": [],
         "objects": 11,
+        "preview": [],
         "arcs": 0,
         "alarms": 0,
+        "details": [
+          {
+            "id": "eden-1",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": true,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.0030000000000000027
+          },
+          {
+            "id": "eden-2",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": true,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.0030000000000000027
+          }
+        ],
         "closeups": 2,
+        "traffic": [],
         "moving": 0,
         "trucks": 0
       },
@@ -296,7 +676,8 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 38788
+        "colors": 12369,
+        "sha256": "b6407458c086c05841bf3fdbc1bd9ebbda875f453f10a5beb1d4f7113cff4d4a"
       }
     }
   ],
@@ -321,7 +702,7 @@
       "band": "tex_bos-1"
     }
   ],
-  "anchors": 42,
+  "anchors": 126,
   "vision": [
     0,
     1

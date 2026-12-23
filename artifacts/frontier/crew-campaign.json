@@ -1,4 +1,6 @@
 {
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "browser": "141.0.7390.54",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -7,7 +9,8 @@
       "name": "title",
       "width": 1366,
       "height": 768,
-      "colors": 34740,
+      "colors": 35148,
+      "sha256": "126e6000e32d308006a11727facd5d177f985921b1a042b84810b826d0ac6606",
       "overflow": []
     },
     {
@@ -15,76 +18,91 @@
       "width": 1366,
       "height": 768,
       "colors": 2165,
+      "sha256": "208f02bdee3cb134a095006e3cda594eebf8e075a19a5951b71cd8543ee9a9d1",
       "overflow": []
     },
     {
       "name": "assigned",
       "width": 1366,
       "height": 768,
-      "colors": 4093,
+      "colors": 2174,
+      "sha256": "27da8042294cab5b6faee0325b208f0bb685cc02c9b8f37dca3518ec8f86f967",
       "overflow": []
     },
     {
       "name": "inspect",
       "width": 1366,
       "height": 768,
-      "colors": 4207,
+      "colors": 2913,
+      "sha256": "0b3cb51b2aaabc465b424874ca6fe8aa7d27dfd81f2077c9b064505ce585770a",
       "overflow": []
     },
     {
       "name": "follow",
       "width": 1366,
       "height": 768,
-      "colors": 29437,
+      "colors": 27117,
+      "sha256": "7580da0dc4ce6a851b2da29ebe4ef86f91f0dff292e17ca63604fce6435b569c",
       "overflow": []
     },
     {
       "name": "orbit",
       "width": 1366,
       "height": 768,
-      "colors": 41698,
+      "colors": 22137,
+      "sha256": "baab9b63b1084c15314fbc2f904b451b2640819abcfe2f72be7b82563ed87681",
       "overflow": []
     },
     {
       "name": "metal",
       "width": 1366,
       "height": 768,
-      "colors": 4550,
+      "colors": 2583,
+      "sha256": "9636cc6bd46d941ff370697f945637738693d3c364b19153d4ed67923ef3363e",
       "overflow": []
     }
   ],
   "scene": {
-    "frames": 16,
+    "frames": 13,
     "detail": "auto",
+    "samples": 0,
     "pixelRatio": 1,
     "lighting": "sunset",
     "webgl2": true,
     "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "revision": "170",
     "glError": 0,
-    "calls": 143,
-    "triangles": 1193447,
-    "geometries": 111,
-    "textures": 25,
+    "calls": 170,
+    "triangles": 1402261,
+    "geometries": 108,
+    "textures": 43,
     "camera": {
-      "distance": 0.09600000000175936,
-      "pitch": 4.200000000014332,
-      "yaw": -0.532699081698546
+      "distance": 0.09600000002355077,
+      "pitch": 4.200000000248025,
+      "yaw": -0.5326990816956374
     },
-    "shaders": 33,
+    "shaders": 35,
     "programsOK": true,
     "flora": {
-      "oaks": 845,
-      "pines": 203,
-      "cacti": 585,
-      "outcrops": 1557,
-      "grasses": 14147
+      "oaks": 903,
+      "pines": 206,
+      "cacti": 578,
+      "outcrops": 1611,
+      "grasses": 14352,
+      "snags": 834
+    },
+    "roads": {
+      "wrecks": 34,
+      "poles": 37,
+      "barriers": 14,
+      "markers": 14
     },
     "pieces": 3,
     "models": {
       "sites": [
         {
           "id": "dallas",
+          "aftermath": "",
           "site": null,
           "condition": "intact",
           "kind": "settlement",
@@ -93,6 +111,7 @@
       ],
       "vehicles": [],
       "objects": 3,
+      "preview": [],
       "arcs": 0,
       "alarms": 0,
       "details": [
@@ -118,17 +137,18 @@
         }
       ],
       "closeups": 2,
+      "traffic": [],
       "moving": 0,
       "trucks": 0
     },
     "shroud": 1,
     "eden": -1
   },
-  "angle": 0.33251429553834905,
+  "angle": 0.6514926545214454,
   "hashes": {
-    "before": "bba26a46e266d07e",
-    "selected": "b976bc63c825fb60",
-    "metal": "6fbc3a7c922b209a",
+    "before": "98981acb5588d1e8",
+    "selected": "ce31d44c653eda44",
+    "metal": "c0345e27747d6828",
     "reloadMatches": true,
     "reassignedMatches": true,
     "removedMatches": true

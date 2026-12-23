@@ -1,6 +1,7 @@
 import {openBrowser,nonblank} from '../browser.mjs';
 import {strict as assert} from 'node:assert';
-import {mkdtemp,rm,mkdir,copyFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdtemp,rm,mkdir,copyFile,writeFile,readFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 const [html='dist/owb-texas-3d.html',out='.work/crew/campaign']=process.argv.slice(2);
@@ -13,7 +14,8 @@ const button=key=>page.locator('dialog [data-ward="'+key+'"]').click();
 const shown=async()=>page.waitForFunction(()=>Number(document.querySelector('dialog canvas')?.dataset.frame)>0);
 const count=async()=>page.evaluate(()=>window.__OWB_3D__.figure()?.frames||0);
 const hash=()=>page.evaluate(()=>window.__OWB_3D__.hash());
-const output={errors,warnings,requests,shots:[]};
+const digest=async path=>createHash('sha256').update(await readFile(path)).digest('hex');
+const output={sha256:await digest(file),browser:browser.version(),errors,warnings,requests,shots:[]};
 async function shot(name){
   console.log('Checking',name);
   const path=join(out,name+'.png');
@@ -87,6 +89,8 @@ try{
   assert.equal(await hash(),before);
   output.hashes={before,selected,metal,reloadMatches:true,reassignedMatches:true,removedMatches:true};
   for(const x of [errors,warnings,requests])assert.deepEqual(x,[]);
+  assert.equal(await digest(html),output.sha256);
+  assert.equal(await digest(file),output.sha256);
   await writeFile(join(out,'report.json'),JSON.stringify(output,null,2)+'\n');
   console.log('Pass',output.hashes);
 }catch(e){
