@@ -499,3 +499,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Built the T-51 suit from the supplied front three-quarter illustration, completing the unseen legs and backpack as interpretations. Added Patrol, Foundry and Recon as original designs. These are visual assets for the next build.
 - Measured all six telescoping actuators, knee and heel alignment, support under each foot and the loop seam for Watch and March on all four armor rigs. Corrected an initial 0.6 cm separation between the heel pin and barrel by increasing their overlap. Each heel retains at least 3.05 cm of engagement on the measured gait.
+
+## V6 • Armor exports and the requested access change
+
+- At the owner’s express request the existing ChatGPT Site now serves version 5 publicly. A fresh Sites read confirmed both the current audience and the policy switched to public. Future builds should use the existing public audience. Do not publish playthrough data or working directories.
+- Validated each of the four exported GLBs with the Khronos validator and imported each in Blender 5.3.1. Four rigs with 29 bones each pass Watch and March. The optional download includes four individual studio packs and a smaller GLB-only set. The recorded manifest includes animation, geometry, archive, render and round-trip checks.
+- The source reference supplied a three-quarter T-51 view. The unseen surfaces and the Patrol, Foundry and Recon variants are original interpretations. Art alone does not supply equipment.
