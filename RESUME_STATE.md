@@ -449,3 +449,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - A reproducible WebKit capture showed a complete HUD over a cleared map. The Waco arrival briefly changed the backing width from 1,366 to 792 and back. Holding the surface fixed removed the dropout. The renderer now scales the two offscreen passes, then displays the moving image in the original canvas. The full-size pass still renders directly at rest.
 - Use the standard rendering device string where available across the tabletop, portraits, model gallery and work sites. Firefox now avoids the deprecated extension and its default heading style warning. Camera photographs restore both the display and map resolutions.
 - All 58 targeted rendering and interface tests passed. In simulated desktop and touch tests on Firefox and WebKit, Dallas and Eden reached identical third-day states. All 16 captures had terrain across the 32 sampled tiles. Neither route resized the map. The new camera and coverage trials will also run on the isolated release before publication.
+
+## V5 · P6 annual comparison
+
+- Two new isolated runs completed 50 seeded campaigns each. The first peaked at 299.145 ms per year and the second at 245.898 ms. Their simulation rows matched all earlier samples, including verdict days and year-end hashes. Historical timing misses remain recorded.
+- All five core origins won campaigns. Lone Star led with 18 of 50 wins. Every campaign met the Customs, discovery, crisis and Dominion requirements.
