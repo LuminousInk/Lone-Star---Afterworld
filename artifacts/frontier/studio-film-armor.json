@@ -1,0 +1,149 @@
+{
+  "rate": 24,
+  "seconds": 16,
+  "frames": 384,
+  "start": 1152,
+  "cast": [
+    {
+      "id": "t51",
+      "name": "JUNE MERCER   /   T-51 PILOT",
+      "glb": "dcdbf8041367667e8945d66ac1fe5685da9476e7f7a3308b6b6cddbf6ec3d395",
+      "take": "f498a975af889a6307133c5a30b2cf4ae4b5acafd87f77bb6203d32f5eec7d91",
+      "bones": 29,
+      "source": "59a3415a32df152191032c81689a94325f9c1c259a1acfe55d9a86bb6291a836",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6613588333129883,
+        0.8895769119262695
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "patrol",
+      "name": "PATROL ARMOR",
+      "glb": "d528309d9bdc8329cccd7d183e7cd3e88c401332ad7b09338ecdb7ff6ad703d3",
+      "take": "125cef15a54c5d343c6ae09b9e61772484a06d12a8506c85d2b3f1119310dc7b",
+      "bones": 29,
+      "source": "75e9baeb5bc511905e8cb3ae3b152143395554faee3bf58a21d6bb124ec81cc1",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6911780685186386,
+        0.9019250869750977
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "foundry",
+      "name": "FOUNDRY ARMOR",
+      "glb": "d1fda5c67d61ef9c5de789e7037a801e3581e307a688303914b39c71b60b1f1b",
+      "take": "a2d7c8c216e5f86c44345dda4e35d393f7f7ba7a0e117973e612d61630431b5f",
+      "bones": 29,
+      "source": "be9c90b6e910512eb83797f196ade277cb73d1f26b387e6ad7f52a8540f937cb",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.7133093476295471,
+        0.9026702642440796
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "recon",
+      "name": "RECON ARMOR",
+      "glb": "ad064d3261c35aef7da008e7fe5209d3594e7bad2f70a30a0db8727a40f5f3a4",
+      "take": "dc8d55b6505fa83fb53652dbf8807b706b4c39618aaaa0a46ecc78336fd63188",
+      "bones": 29,
+      "source": "2b330e61eeb60cc7fcade0f57d7006016abca00648f508f464bb1a2994b9b5f7",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6745022535324097,
+        0.9019572138786316
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 960,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "16.000000",
+      "nb_read_frames": "384",
+      "file": "texas-armor-hd.mp4",
+      "sha256": "4b5c6fc780979067cb426b2dcd02a441f3ae96cb0edcbf5a2ae38bc7c293e141",
+      "bytes": 12250519,
+      "unique": 384,
+      "decoded": "3891ba120a62d75bab713c347439d58fae7d2b986f38190d3e96691567f83071"
+    },
+    {
+      "codec_name": "h264",
+      "width": 480,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "16.000000",
+      "nb_read_frames": "384",
+      "file": "texas-armor.mp4",
+      "sha256": "23e91111fa9c907143f8ceb9348832ce55a98cb84a631c19ff464acbdde43241",
+      "bytes": 2066793,
+      "unique": 384,
+      "decoded": "1b8dfd322705491961894728d50f2b7fa338de7bcfed11a4874c1e66ea888f3e"
+    }
+  ],
+  "sourceFrames": "ef5920a1181adf7c666098612bca43d5b89cba142dd84c7ec3260a49baa9c462",
+  "sheet": "f5cfcbe9cd02213d8b44469cece78856b6b6dbdcd9e9fdf26f30ba222f2a27b4",
+  "pass": true
+}

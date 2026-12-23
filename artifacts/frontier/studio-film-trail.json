@@ -1,0 +1,230 @@
+{
+  "rate": 24,
+  "seconds": 28,
+  "frames": 672,
+  "start": 480,
+  "cast": [
+    {
+      "id": "flint",
+      "name": "FLINT REYES   /   RED LENS",
+      "glb": "7c238ca99b8ef0b964706cb32b030ce4c3efc285b22516cea63c39b71d6abdbe",
+      "take": "906851dd6d908a3a31b00f89349290a584d4284ace05d49f1cc215be23045303",
+      "bones": 17,
+      "source": "c59e2661f5a5dce1d31459e4196aa91eca8523221945333752d8940f7b3b59f0",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.551644042134285,
+        0.8915573358535767
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "marshal",
+      "name": "MARSHAL CALDER   /   BRASS MARSHAL",
+      "glb": "bbf8d77ac7d7b1ad941edf431f7ff150f8f7e9bcbdd8dbbddc0a8c81b11e8502",
+      "take": "dad3767043fae6fe6579e855ad6f939db05eaa99d6617c5803d41e0e17b04517",
+      "bones": 15,
+      "source": "0d3f1b93bbbcf4fd240caa6e9de759e3d1936825312b30f40d66a77f383b9163",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.4961943253874779,
+        0.9023978114128113
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "ribbon",
+      "name": "RITA SOLÍS   /   RED SCARF",
+      "glb": "1a4127e33a7d15ab503f6fc7afe6bdda5b7c936b4abb66f8f1b0ada13e8dcc1f",
+      "take": "033921c78c50b98135579d053f69f9f15a7ce3608b7cc06797102d749021c98c",
+      "bones": 17,
+      "source": "562d29aab25c6a8a3a277e91d25f3b1f7a73837aaef74f73c56c85416fb6c013",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.5693810433149338,
+        0.8931496143341064
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "witch",
+      "name": "VIRIDIAN   /   GEIGER WITCH",
+      "glb": "74a57f3cb32ab0c634a25e3c0d8842d50fcdf814f30c204ba1175de89d2ce053",
+      "take": "f97e0a68f53693d835a6dbdb3cd1e1e8cc31d08f4cffa27f11cb1c6c82f6d8ab",
+      "bones": 19,
+      "source": "ccaeffc9caa09eb9a60fe88ffcfd0369f92cf225f5f40ce77c1c0c8f7f499fd4",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6312146782875061,
+        0.8966039419174194
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "duelist",
+      "name": "SABINE CROW   /   FILTER DUELIST",
+      "glb": "1906179ca410aec816374b28a142cf3b553a1335edf08e44505be0ee5491e3d6",
+      "take": "1fef4b6d835a59b95089a8b150f5a4ef3213b6b49d2e184a6546eb02150323ad",
+      "bones": 15,
+      "source": "0565ceeb02c77362fe273b8761cfebad158515b8b1a48825d0371a2f5ea745c8",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.4584566503763199,
+        0.9066022634506226
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "TESS NAVARRO   /   VAULT RANGER",
+      "glb": "73e69d1fbe2d6b8488ae6e6b52032958b44c4c4a167b1168163c3b1ec5751fa6",
+      "take": "37fe0ce57da596bb2bdc11402a202c93b8007e3551373c21f69d4cb16dd7bc3c",
+      "bones": 15,
+      "source": "07a2d95ee2afee787ad87958390f6730bed10d8bb82fa59442fdae7ae628f1c1",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.570409782230854,
+        0.9030942916870117
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "warden",
+      "name": "ROWAN ASH   /   ASH WARDEN",
+      "glb": "e95e6ba9773e66e4ef4c9e3c48e9772bd736d2a48f8d358cba3b2f7f31723a86",
+      "take": "9cac1f2c9f4f2b63fa621efbfc2d507cdc0964bd77f4412bcb6a23a35a5c55fe",
+      "bones": 19,
+      "source": "eea773014fcfe23c705c85571ec1f664e720736c43b6bab65adc8fc7620db025",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.5832047760486603,
+        0.9027904272079468
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 960,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "28.000000",
+      "nb_read_frames": "672",
+      "file": "texas-travelers-hd.mp4",
+      "sha256": "4dc867b02739d20442226bc5a2cc068cce2faa2d19a6ea78278e2e936248bc05",
+      "bytes": 15392092,
+      "unique": 672,
+      "decoded": "7a1170345a652bf8c9ca3cde3aea30269916bca03952f44b16fc2ab7a970266d"
+    },
+    {
+      "codec_name": "h264",
+      "width": 480,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "28.000000",
+      "nb_read_frames": "672",
+      "file": "texas-travelers.mp4",
+      "sha256": "c735b573687b968a162caf23f7444715812722b7a47e6a83b7361d25d0b9326c",
+      "bytes": 3617089,
+      "unique": 672,
+      "decoded": "955943ca7ac407129f4742af547a96644eb328254b2934eceedd6c292347abf1"
+    }
+  ],
+  "sourceFrames": "8da8c3d66b5b80b06189c7fa471da6741495dc86050e7a144d638df7b5e32d90",
+  "sheet": "5582d80c4a1c5a6a0346b4a3d6f24a3a08489204322351c404a8cf4dcecd2538",
+  "pass": true
+}

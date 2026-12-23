@@ -1,0 +1,138 @@
+{
+  "source": "b301757b5510cd651c1c8289c81ceeb1f1f1655cfc46eae81280cb13368e7eec",
+  "sha256": "6df863738739313eaeee15c5c05a3d1ee2244e3b67ad76e43ed9f6e4465c9d19",
+  "bytes": 3575296,
+  "dimensions": [
+    384,
+    512
+  ],
+  "frames": 1536,
+  "seconds": 64,
+  "titles": [
+    "MARA QUILL / FEATHER SCOUT",
+    "NELL SERRANO / RIDGE GUNNER",
+    "ROSE ASSAULTRON",
+    "VERA HALE / HALO COMMANDER",
+    "IRIS VENN / SIGNAL MYSTIC",
+    "FLINT REYES / RED LENS",
+    "MARSHAL CALDER / BRASS MARSHAL",
+    "RITA SOLÍS / RED SCARF",
+    "VIRIDIAN / GEIGER WITCH",
+    "SABINE CROW / FILTER DUELIST",
+    "TESS NAVARRO / VAULT RANGER",
+    "ROWAN ASH / ASH WARDEN",
+    "JUNE MERCER / T-51 PILOT",
+    "PATROL ARMOR",
+    "FOUNDRY ARMOR",
+    "RECON ARMOR"
+  ],
+  "checked": 1536,
+  "file": "texas-models-64.mp4",
+  "frameRate": 24,
+  "contactSheet": "72652ab02d8c737dd546f9608d7055418bdfe2748769e24cfc48d226c638d33c",
+  "comparison": {
+    "metric": "FFmpeg SSIM All against Lanczos-downscaled 720 by 960 master, BT.709, YUV 4:2:0",
+    "frames": 1536,
+    "mean": 0.97533,
+    "minimum": 0.94378,
+    "lowestFrame": 421,
+    "perFigure": [
+      {
+        "id": "scout",
+        "startSecond": 0,
+        "ssimMean": 0.97549,
+        "ssimMinimum": 0.96082
+      },
+      {
+        "id": "mohawk",
+        "startSecond": 4,
+        "ssimMean": 0.97818,
+        "ssimMinimum": 0.96578
+      },
+      {
+        "id": "rose",
+        "startSecond": 8,
+        "ssimMean": 0.97935,
+        "ssimMinimum": 0.96901
+      },
+      {
+        "id": "halo",
+        "startSecond": 12,
+        "ssimMean": 0.97414,
+        "ssimMinimum": 0.96031
+      },
+      {
+        "id": "oracle",
+        "startSecond": 16,
+        "ssimMean": 0.96838,
+        "ssimMinimum": 0.94378
+      },
+      {
+        "id": "flint",
+        "startSecond": 20,
+        "ssimMean": 0.97762,
+        "ssimMinimum": 0.96493
+      },
+      {
+        "id": "marshal",
+        "startSecond": 24,
+        "ssimMean": 0.97565,
+        "ssimMinimum": 0.95981
+      },
+      {
+        "id": "ribbon",
+        "startSecond": 28,
+        "ssimMean": 0.97798,
+        "ssimMinimum": 0.96548
+      },
+      {
+        "id": "witch",
+        "startSecond": 32,
+        "ssimMean": 0.97589,
+        "ssimMinimum": 0.96537
+      },
+      {
+        "id": "duelist",
+        "startSecond": 36,
+        "ssimMean": 0.97995,
+        "ssimMinimum": 0.96761
+      },
+      {
+        "id": "ranger",
+        "startSecond": 40,
+        "ssimMean": 0.97591,
+        "ssimMinimum": 0.96008
+      },
+      {
+        "id": "warden",
+        "startSecond": 44,
+        "ssimMean": 0.9756,
+        "ssimMinimum": 0.95974
+      },
+      {
+        "id": "t51",
+        "startSecond": 48,
+        "ssimMean": 0.97182,
+        "ssimMinimum": 0.95454
+      },
+      {
+        "id": "patrol",
+        "startSecond": 52,
+        "ssimMean": 0.97512,
+        "ssimMinimum": 0.96216
+      },
+      {
+        "id": "foundry",
+        "startSecond": 56,
+        "ssimMean": 0.97017,
+        "ssimMinimum": 0.95651
+      },
+      {
+        "id": "recon",
+        "startSecond": 60,
+        "ssimMean": 0.97402,
+        "ssimMinimum": 0.96114
+      }
+    ]
+  }
+}

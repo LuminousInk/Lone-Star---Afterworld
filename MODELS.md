@@ -209,8 +209,22 @@ For one character, pass the ID to `--only` and use that ID in place of the chapt
 | --- | --- | ---: | ---: |
 | [core](artifacts/frontier/studio-film.json) | Five original characters | 480 | 20 s |
 | [riders](artifacts/frontier/studio-film-riders.json) | Flint, Calder and Rita | 288 | 12 s |
-| trail | Three gunslingers and four travelers | 672 | 28 s |
-| armor | T-51, Patrol, Foundry and Recon | 384 | 16 s |
-| complete | All sixteen figures | 1,536 | 64 s |
+| [trail](artifacts/frontier/studio-film-trail.json) | Three gunslingers and four travelers | 672 | 28 s |
+| [armor](artifacts/frontier/studio-film-armor.json) | T-51, Patrol, Foundry and Recon | 384 | 16 s |
+| [complete](artifacts/frontier/studio-film-complete.json) | All sixteen figures | 1,536 | 64 s |
 
 The **riders** preview uses the first 12 seconds of **trail**. Each chapter produces a 720 × 960 master, a 480 × 640 phone copy and a contact sheet. The script verifies both MP4s by decoding them, counting the frames and comparing thumbnail checksums. These files are optional. The game never fetches them.
+
+### Review the renders
+
+[![Close-ups of all sixteen characters in film order](artifacts/frontier/studio-cast.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#t51)
+
+Each subject has four seconds. The original five appear first. The three gunslingers start at 20 seconds, the other four guests at 32 seconds and the armor at 48 seconds. [Open June’s T-51](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#t51) to switch between Watch and March or set the camera yourself.
+
+The 384 × 512 phone edition has one chapter per figure and weighs 3,575,296 bytes. The [compression report](artifacts/frontier/studio-film-pocket.json) compares all 1,536 decoded frames with the master scaled to that size. The mean structural similarity score was 0.97533 on a scale where 1 means identical frames.
+
+To check the recorded joint counts, source identifiers, pose counts, chapter order and video metadata with Node, run the following from the repository root. This reads the saved results for all five regular editions. Decoding the video files requires the films from the earlier encoding step.
+
+```sh
+node --input-type=module -e "import {checkScreenings} from './scripts/crew/reels.mjs';await checkScreenings()"
+```

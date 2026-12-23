@@ -1,0 +1,473 @@
+{
+  "rate": 24,
+  "seconds": 64,
+  "frames": 1536,
+  "start": 0,
+  "cast": [
+    {
+      "id": "scout",
+      "name": "MARA QUILL   /   FEATHER SCOUT",
+      "glb": "90781215f02a9a36c2249402c9c27a231aec2b6521b29d0b65d19928640cfb30",
+      "take": "6738049fefad036db0b118b25dcf4edf31312aa38d6e745bbadf868a0c1e43c6",
+      "bones": 16,
+      "source": "30d7fec6df6029c8996c5eebd2a6b5d35e99a45a151fbeea2b45e9eae6fd39d0",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.7740101218223572,
+        0.8985855579376221
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "mohawk",
+      "name": "NELL SERRANO   /   RIDGE GUNNER",
+      "glb": "f84fa9a3115fffe16de88389d6746a6f8e62e1914d99f587e5b3ffaccbbccf57",
+      "take": "f87b9f705df57085856c7726bd081924ea25bc51c3d050517018d5178c79b48b",
+      "bones": 15,
+      "source": "ad1ada77a6094eb4ff4da3c04c55685ffb23b279dbcd00116c68a1a48ca453ac",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.6844703853130341,
+        0.9000279903411865
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "rose",
+      "name": "ROSE ASSAULTRON",
+      "glb": "47be5d3f9bc526bfdbd5c37b9b182e85b06ed917905d0ec33ef568a0eda39ca8",
+      "take": "3a78b20024a7bbd0a28a73f56de07e0a6cb9251d322bc6697cd21677703bbb52",
+      "bones": 22,
+      "source": "27679777d86b2a47725ac8eac20a7a0ea2f8b2107fd5100bff511f1922d5947b",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.7340839505195618,
+        0.8890315294265747
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "name": "VERA HALE   /   HALO COMMANDER",
+      "glb": "4cb158d9c40352342a6448b4408126dda3ae88c7bcc900b34c26a39b2a8bbc9a",
+      "take": "ab187307896499674b6eeab1648d6ca3c7ee1aa459c025718c4ef480f7037583",
+      "bones": 18,
+      "source": "4c046533e29987cb7f19fcd7cd6412adf264b3e9bf79c7a744e172053ccf9886",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.7482008635997772,
+        0.8996092081069946
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "IRIS VENN   /   SIGNAL MYSTIC",
+      "glb": "618022b0f3ee54014f498dabe6f0190904cf49b0e9e0f70d58533d56e6c43397",
+      "take": "5299af8053aba7ac399d89aad4b24b6b60d5c341ffefb1de410e17d7b828f40e",
+      "bones": 22,
+      "source": "7ea47c5076580e5d1ca8b68f4f2fcb2f79277c57a93af83e95606d02c985575e",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.821257084608078,
+        0.8955289125442505
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "flint",
+      "name": "FLINT REYES   /   RED LENS",
+      "glb": "7c238ca99b8ef0b964706cb32b030ce4c3efc285b22516cea63c39b71d6abdbe",
+      "take": "906851dd6d908a3a31b00f89349290a584d4284ace05d49f1cc215be23045303",
+      "bones": 17,
+      "source": "c59e2661f5a5dce1d31459e4196aa91eca8523221945333752d8940f7b3b59f0",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.551644042134285,
+        0.8915573358535767
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "marshal",
+      "name": "MARSHAL CALDER   /   BRASS MARSHAL",
+      "glb": "bbf8d77ac7d7b1ad941edf431f7ff150f8f7e9bcbdd8dbbddc0a8c81b11e8502",
+      "take": "dad3767043fae6fe6579e855ad6f939db05eaa99d6617c5803d41e0e17b04517",
+      "bones": 15,
+      "source": "0d3f1b93bbbcf4fd240caa6e9de759e3d1936825312b30f40d66a77f383b9163",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.4961943253874779,
+        0.9023978114128113
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "ribbon",
+      "name": "RITA SOLÍS   /   RED SCARF",
+      "glb": "1a4127e33a7d15ab503f6fc7afe6bdda5b7c936b4abb66f8f1b0ada13e8dcc1f",
+      "take": "033921c78c50b98135579d053f69f9f15a7ce3608b7cc06797102d749021c98c",
+      "bones": 17,
+      "source": "562d29aab25c6a8a3a277e91d25f3b1f7a73837aaef74f73c56c85416fb6c013",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.5693810433149338,
+        0.8931496143341064
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "witch",
+      "name": "VIRIDIAN   /   GEIGER WITCH",
+      "glb": "74a57f3cb32ab0c634a25e3c0d8842d50fcdf814f30c204ba1175de89d2ce053",
+      "take": "f97e0a68f53693d835a6dbdb3cd1e1e8cc31d08f4cffa27f11cb1c6c82f6d8ab",
+      "bones": 19,
+      "source": "ccaeffc9caa09eb9a60fe88ffcfd0369f92cf225f5f40ce77c1c0c8f7f499fd4",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6312146782875061,
+        0.8966039419174194
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "duelist",
+      "name": "SABINE CROW   /   FILTER DUELIST",
+      "glb": "1906179ca410aec816374b28a142cf3b553a1335edf08e44505be0ee5491e3d6",
+      "take": "1fef4b6d835a59b95089a8b150f5a4ef3213b6b49d2e184a6546eb02150323ad",
+      "bones": 15,
+      "source": "0565ceeb02c77362fe273b8761cfebad158515b8b1a48825d0371a2f5ea745c8",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.4584566503763199,
+        0.9066022634506226
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "TESS NAVARRO   /   VAULT RANGER",
+      "glb": "73e69d1fbe2d6b8488ae6e6b52032958b44c4c4a167b1168163c3b1ec5751fa6",
+      "take": "37fe0ce57da596bb2bdc11402a202c93b8007e3551373c21f69d4cb16dd7bc3c",
+      "bones": 15,
+      "source": "07a2d95ee2afee787ad87958390f6730bed10d8bb82fa59442fdae7ae628f1c1",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.570409782230854,
+        0.9030942916870117
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "warden",
+      "name": "ROWAN ASH   /   ASH WARDEN",
+      "glb": "e95e6ba9773e66e4ef4c9e3c48e9772bd736d2a48f8d358cba3b2f7f31723a86",
+      "take": "9cac1f2c9f4f2b63fa621efbfc2d507cdc0964bd77f4412bcb6a23a35a5c55fe",
+      "bones": 19,
+      "source": "eea773014fcfe23c705c85571ec1f664e720736c43b6bab65adc8fc7620db025",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.5832047760486603,
+        0.9027904272079468
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "t51",
+      "name": "JUNE MERCER   /   T-51 PILOT",
+      "glb": "dcdbf8041367667e8945d66ac1fe5685da9476e7f7a3308b6b6cddbf6ec3d395",
+      "take": "f498a975af889a6307133c5a30b2cf4ae4b5acafd87f77bb6203d32f5eec7d91",
+      "bones": 29,
+      "source": "59a3415a32df152191032c81689a94325f9c1c259a1acfe55d9a86bb6291a836",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6613588333129883,
+        0.8895769119262695
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "patrol",
+      "name": "PATROL ARMOR",
+      "glb": "d528309d9bdc8329cccd7d183e7cd3e88c401332ad7b09338ecdb7ff6ad703d3",
+      "take": "125cef15a54c5d343c6ae09b9e61772484a06d12a8506c85d2b3f1119310dc7b",
+      "bones": 29,
+      "source": "75e9baeb5bc511905e8cb3ae3b152143395554faee3bf58a21d6bb124ec81cc1",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6911780685186386,
+        0.9019250869750977
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "foundry",
+      "name": "FOUNDRY ARMOR",
+      "glb": "d1fda5c67d61ef9c5de789e7037a801e3581e307a688303914b39c71b60b1f1b",
+      "take": "a2d7c8c216e5f86c44345dda4e35d393f7f7ba7a0e117973e612d61630431b5f",
+      "bones": 29,
+      "source": "be9c90b6e910512eb83797f196ade277cb73d1f26b387e6ad7f52a8540f937cb",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.7133093476295471,
+        0.9026702642440796
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "recon",
+      "name": "RECON ARMOR",
+      "glb": "ad064d3261c35aef7da008e7fe5209d3594e7bad2f70a30a0db8727a40f5f3a4",
+      "take": "dc8d55b6505fa83fb53652dbf8807b706b4c39618aaaa0a46ecc78336fd63188",
+      "bones": 29,
+      "source": "2b330e61eeb60cc7fcade0f57d7006016abca00648f508f464bb1a2994b9b5f7",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.6745022535324097,
+        0.9019572138786316
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 960,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "64.000000",
+      "nb_read_frames": "1536",
+      "file": "texas-studio-hd.mp4",
+      "sha256": "b301757b5510cd651c1c8289c81ceeb1f1f1655cfc46eae81280cb13368e7eec",
+      "bytes": 40956705,
+      "unique": 1536,
+      "decoded": "e683589442ef6e08e001ae1218efb6a5978ed60bc3526c4fc326b6300aad53e2"
+    },
+    {
+      "codec_name": "h264",
+      "width": 480,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "64.000000",
+      "nb_read_frames": "1536",
+      "file": "texas-studio.mp4",
+      "sha256": "b5b55b763195d6311e138e849118f49d0b97e0fb21fdc88d13ebf4e9475e48cf",
+      "bytes": 8265100,
+      "unique": 1536,
+      "decoded": "d42f0144ab6c0da9ccca4ac5cd124566f174af2e384153c451dcfcac133ec62d"
+    }
+  ],
+  "sourceFrames": "d845e5ce0949ee65ee902c84687a891d91ce6f31bb7e6c651172671aa66311c7",
+  "sheet": "d8fef626f84659f534f48bee6ddf01daf7a32587f5f86b73d28aab96141a6a7c",
+  "pass": true
+}

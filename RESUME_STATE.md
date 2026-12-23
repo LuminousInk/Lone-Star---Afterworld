@@ -977,3 +977,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The release replay was on GitHub at a2f250af before 08:00 Pacific. Two additional films use the unchanged public build with SHA-256 beginning 1ac99f19. Their recorded presentation clocks and added captions or touch positions are specific to the films.
 - In a 390 × 844 touch profile, each of the 83 frames in one upward drag showed the selected nation’s two models. The March clock advanced from 3.60 to 10.24 seconds during the gesture. Both models were visible throughout the 168 live views. Chrome for Testing 141 reported no console warnings, WebGL errors or external requests. The selection reached Eden without starting a game.
 - Decoded the 22.16-second portrait recording with all 277 frames and 13 game cues. The separate 815-frame tour uses F, E and F to raise the view over the Dallas wreck. Checked the two MP4 and chapter sheet digests against the copies delivered separately. The repository contains the stills and checksums.
+
+## Studio · Complete all sixteen Watch and March performances
+
+- The seven travelers produced 672 frames and the four suits produced 384. With the first five figures, all 1,536 original frames passed the geometry, pose, camera coverage and source file checks. The sixteen figures have two shots each, starting with a close view before a full walking cycle repeats twice.
+- Compared all ten standard H.264 files and five contact sheets with their saved digests. The extra 64-second phone copy has sixteen chapters and takes 3,575,296 bytes. Decoded all 1,536 frames and compared each one with the master resized to 384 × 512. The mean structural similarity was 0.97533 and the lowest frame scored 0.94378.
+- The chapter records and portrait sheet are in MODELS.md. Delivered the MP4 files separately. No game, editor, guide or studio HTML changed for these supplemental films.
