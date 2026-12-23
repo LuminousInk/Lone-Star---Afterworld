@@ -825,3 +825,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Checked the previous public tree at 77c0ea83 and confirmed 35 identical simulation and storage modules. The new code read 156 slots, 156 JSON files and 156 text codes. Subsequent states agreed across 39 starts, with all sixteen looks and all ten moments represented. The test emulates browser storage in a Map. The existing version 5 browser test is independent.
 - WebKit and Firefox loaded all embedded images and fonts. On the first survey, both returned 4a786b4bd0b8631a for Waco and f916b1605d79fe02 for Brady. No route reset the drawing surface on arrival.
+
+## P7 · Replay First patrols and the complete character studio
+
+- Committed the standalone studio and starting guide next to the single-file game. The atlas replay matched both expeditions, the council outcomes and the salvage checks for all 39 starts. The guide embedded in the starter still points to the neighboring HTML file.
+- Reopened the exported files to check the rigs and animation channels in 95 models. The separate studio test captured all 16 selectable figures across 78 screens on Chromium, Firefox and WebKit, including the narrow phone and short landscape layouts.
