@@ -432,3 +432,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Opened all 39 starts in the packed game. Checked 326 views, including Eden’s two miniatures and an 86,654-triangle model for The Final Feast. All 39 councils reached day 7 and their responses produced the same hashes in the UI and the separate simulation. The 34 non-core starts recorded an opening policy.
 - Compared the opening roster, home regions, chosen policies and post-council hashes against fresh campaigns. For Eden, replayed the 17 orders and checked the places seen, restoration progress and save round trip after each of the five discoveries. The restored vault on day 39 still has hash `65b7fd9bb89318e6`.
+
+## Frontier recheck · P7 touch and campaign moments
+
+- Replayed all ten built-in moments, the separate main and moment autosaves, both Big Bend outcomes and the Austin needs under drought, storm and coercion. Opening a moment left the main save unchanged. Thirteen phone screens passed at 390 × 844 and 844 × 390 with no console, renderer or network errors. All testing used emulation.
+- The portrait recording followed Eden from the nation list through the order preview, both days of the journey and the ground camera at Brady. The recording and first-order trials agreed on all six campaign checkpoints. The touch trial restored the same final hash from a manual save. Verified 12 taps, 375 encoded frames at 20 fps and 18.75 seconds of H.264 playback.
+- A separate comparison caught a difference between the portable campaign examples and two built-in moments. The normal browser convoy left the Waco cache in place. The moment collected it, changing Dallas stock by the Houston assault. Keep the full comparison in place and fix the starting order before final release.

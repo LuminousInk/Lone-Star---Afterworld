@@ -1,0 +1,62 @@
+{
+  "engine": "141.0.7390.54",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "frames": [
+    {
+      "name": "austin-raid",
+      "width": 1366,
+      "height": 768,
+      "colors": 2292,
+      "sha256": "6b3b4f1cef21ed1f42d55cd984becb8bf12da141833b101bfd70bf5b4834818a",
+      "problems": []
+    },
+    {
+      "name": "drought-hydration",
+      "width": 1366,
+      "height": 768,
+      "colors": 2251,
+      "sha256": "b8f5ffd18f0ed5bf2d70ae634167b9c2dba9d503871008e2e44de6142c9b8b5c",
+      "problems": []
+    },
+    {
+      "name": "trust-under-coercion",
+      "width": 1366,
+      "height": 768,
+      "colors": 2277,
+      "sha256": "289164d231d79cc8ee827eb5d5bfe90e2c4db5365dc6885846089ba73eb5d099",
+      "problems": []
+    }
+  ],
+  "pressure": {
+    "id": "tex_bos-2",
+    "day": 21,
+    "seed": 2081,
+    "site": "austin",
+    "alert": "houston",
+    "weather": "Drought",
+    "weights": {
+      "nutrition": 2,
+      "hydration": 4,
+      "shelter": 1,
+      "trust": 2,
+      "standing": 1,
+      "security": 2,
+      "medicine": 1
+    },
+    "terms": {
+      "total": 13,
+      "mean": 837,
+      "health": 38,
+      "trust": 85,
+      "loyalty": 48,
+      "target": 1000,
+      "step": 0
+    },
+    "hash": "e2232f1362c6a838"
+  },
+  "hash": "bc09b493b337aa0b",
+  "pass": true
+}

@@ -1,0 +1,184 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "width": 390,
+  "height": 844,
+  "rate": 20,
+  "frames": 375,
+  "taps": [
+    {
+      "id": "nations",
+      "x": 195,
+      "y": 590,
+      "frame": 20
+    },
+    {
+      "id": "Eden",
+      "x": 194,
+      "y": 539,
+      "frame": 45
+    },
+    {
+      "id": "select:eden",
+      "x": 194,
+      "y": 774,
+      "frame": 77
+    },
+    {
+      "id": "begin",
+      "x": 145,
+      "y": 725,
+      "frame": 97
+    },
+    {
+      "id": "scout:brady",
+      "x": 81,
+      "y": 593,
+      "frame": 134
+    },
+    {
+      "id": "Explore",
+      "x": 195,
+      "y": 696,
+      "frame": 174
+    },
+    {
+      "id": "day",
+      "x": 338,
+      "y": 818,
+      "frame": 197
+    },
+    {
+      "id": "day",
+      "x": 338,
+      "y": 818,
+      "frame": 226
+    },
+    {
+      "id": "tools",
+      "x": 324,
+      "y": 25,
+      "frame": 255
+    },
+    {
+      "id": "photo",
+      "x": 269,
+      "y": 169,
+      "frame": 273
+    },
+    {
+      "id": "focusBand",
+      "x": 75,
+      "y": 811,
+      "frame": 293
+    },
+    {
+      "id": "shutter",
+      "x": 191,
+      "y": 811,
+      "frame": 331
+    }
+  ],
+  "stops": [
+    {
+      "label": "Briefing",
+      "frame": 102,
+      "hash": "1f600c58ee5ca3a9",
+      "day": 1,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "junction",
+      "view": {
+        "distance": 5.35,
+        "pitch": 47,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "Preview",
+      "frame": 164,
+      "hash": "1f600c58ee5ca3a9",
+      "day": 1,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250008011041181,
+        "pitch": 53.99994902064703,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "Departing",
+      "frame": 179,
+      "hash": "f2676897df5ba3a1",
+      "day": 1,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250005082588798,
+        "pitch": 53.9999676562531,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "On the road",
+      "frame": 226,
+      "hash": "516f76cca1932b2d",
+      "day": 2,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250000000000016,
+        "pitch": 53.99999999999989,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "Arrival",
+      "frame": 255,
+      "hash": "f916b1605d79fe02",
+      "day": 3,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250000000000016,
+        "pitch": 47.000080352299236,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "Vault Watch in Brady",
+      "frame": 375,
+      "hash": "f916b1605d79fe02",
+      "day": 3,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 0.1752923076923174,
+        "pitch": 4.200000000000102,
+        "yaw": -0.13999999999999957
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "movie": "804c5ca0ea1f1c2d8afa7bcfdb589b7e214bc98e9c5095077492aa58f84016fd"
+}
