@@ -8,7 +8,10 @@ import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
 import {reports} from './reports.mjs';
 import {revealNation,filterNations} from './catalog.mjs';
 import {linkedMoment,enterMoment} from './moments.mjs';
-import {chooseModel} from './wardrobe.mjs';
+import {chooseModel,wardrobe} from './wardrobe.mjs';
+import {lead} from './advisors.mjs';
+import {firstWeek,practice} from './exercise.mjs';
+import {primer} from './primer.mjs';
 import {planNode} from './trade-node.mjs';
 import {inspection} from '../render/inspection.mjs';
 import {workOrder} from '../sim/field.mjs';
@@ -56,8 +59,8 @@ function saved(){
   try{recent=loadLocal('auto')}catch{recent=null}
 }
 function autosave(){
-  if(!s)return;
-  if(!saveLocal(s,u.inMoment?'moment':'auto')&&!u.storageWarn){
+  if(!s||u.lesson)return;
+  if(!saveLocal(s,u.practice?'practice':u.inMoment?'moment':'auto')&&!u.storageWarn){
     u.storageWarn=true;toast('Browser storage blocked. Use Export save to keep this campaign.',6000);
   }
 }
@@ -78,6 +81,7 @@ function open(name,remember=false,tab=''){
   else modalHistory=[];
   setSpeed(0);u.modal=name;u.tab=tab;u.page=0;
   if(name==='equipment')u.lot=1;
+  if(name==='advisors'&&!u.legend)u.legend=lead(s);
   if(name==='workshop')u.town=tab==='capital'?s.factions[s.player].capital:currentTown(s,u)?.regionId;
   if(name==='archive')u.file='';
   if(name==='nations'){
@@ -94,7 +98,7 @@ function open(name,remember=false,tab=''){
 function render(){
   const previous=focusPath.snapshot();
   hideTip();
-  main.inert=markers.inert=!!u.modal;
+  main.inert=!!u.modal;markers.inert=!!u.modal||!!u.lesson;
   document.body.classList.toggle('playing',!!s);
   document.body.classList.toggle('diorama',!!u.photo);
   if(!s||u.photo||u.review||u.speed)u.tray='';
@@ -104,10 +108,13 @@ function render(){
   else{
     if(!bandById(s,u.band))u.band=bandsOf(s)[0]?.id||'';
     if(!u.region)u.region=s.factions[s.player].capital||ORIGINS[s.player].home;
-    if(s.crisis)u.modal='crisis';
+    if(s.crisis&&!u.lesson)u.modal='crisis';
     if(s.result&&!u.review)u.modal='ending';
     if(u.modal)setSpeed(0);
-    if(u.photo){
+    if(u.lesson){
+      u.region=u.lesson.to;
+      main.innerHTML=primer(s,u);
+    }else if(u.photo){
       main.innerHTML=photoBar(s,u);
     }else if(u.review){
       main.innerHTML='<div class="review-bar">'+btn('verdict','Campaign result','star','primary')+btn('overview','Overview','map')+btn('log','Field log','book-cover')+btn('export','Export save','save')+'</div>';
@@ -127,7 +134,7 @@ function render(){
   focusPath.restore(previous,u.modal,modalHistory.length);
 }
 function select(hit){
-  if(!s||u.modal)return;
+  if(!s||u.modal||u.lesson)return;
   // Tapping outside a menu dismisses it without selecting an unseen place.
   if(u.tools||['stores','nav'].includes(u.tray)){u.tools=false;u.tray='';render();return}
   if(hit.band&&bandById(s,hit.band)?.factionId===s.player)u.band=hit.band;
@@ -139,7 +146,7 @@ function select(hit){
   audio('select');render();
 }
 function hover(hit,e){
-  if(u.modal||u.photo||!s||!hit){hideTip();return}
+  if(u.lesson||u.modal||u.photo||!s||!hit){hideTip();return}
   const f=s.factions[s.player],r=REGIONS[hit.region];
   const surveyed=explored(f,r.id);
   let txt=surveyed?r.name+(r.ruin?' · '+r.ruin:'')+(r.river?' · '+r.river+' River':''):
@@ -147,17 +154,18 @@ function hover(hit,e){
   if(e?.target===canvas)canvas.style.cursor='pointer';
   showTip(txt,e);
 }
-function start(state,brief=true,inMoment=false){
+function start(state,brief=true,inMoment=false,training=null){
   setSpeed(0);
-  Object.assign(u,{inMoment,origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
+  const previous={origin:u.origin,seed:u.seed,outfit:u.outfit};
+  Object.assign(u,{inMoment,lesson:training?.lesson,practice:!!training,prior:training?previous:null,origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
     region:state.factions[state.player].capital||ORIGINS[state.player].home,
-    modal:brief?'briefing':'',tray:'',tools:false,intel:'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
+    legend:'',pupil:'',modal:brief?'briefing':'',tray:'',tools:false,intel:'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
   modalHistory=[];
   if(!scene){
     try{
       scene=createScene(canvas,markers,{select,hover,enabled:()=>!!s&&!u.modal});
     }catch(err){
-      console.error(err);s=null;u.modal='';render();
+      console.error(err);s=null;u.modal='';u.lesson=null;u.practice=false;render();
       modal.innerHTML='<section class="panel small-panel" role="alert"><div class="panel-body"><h2>WebGL2 unavailable</h2><p>Use a current desktop browser with hardware acceleration enabled, then reopen this file.</p>'+btn('menu','Return to title','back')+'</div></section>';
       modal.classList.add('visible');return;
     }
@@ -171,7 +179,27 @@ function start(state,brief=true,inMoment=false){
 }
 function goMenu(){
   autosave();setSpeed(0);scene?.active(false);s=null;u.modal='';u.review=false;u.photo=false;
+  if(u.practice&&u.prior)Object.assign(u,u.prior);
+  u.lesson=null;u.practice=false;u.prior=null;
   saved();render();
+}
+function lessonAction(action){
+  if(action==='exit'){
+    goMenu();main.querySelector('[data-do="learn"]')?.focus({preventScroll:true});return;
+  }
+  if(action==='keep'&&u.lesson.step==='finish'){
+    u.lesson=null;u.region=chosen(s,u).regionId;u.legend='scout';
+    scene.cam.center(u.region,4.6);render();autosave();
+    if(!u.storageWarn)toast('Practice continues. Use Load → Practice to return.',4000);
+    return;
+  }
+  const result=practice(s,u.lesson,action);
+  if(!result.ok){toast(result.reason);return}
+  if(s.crisis)audio('alarm');
+  else if(action==='send')audio('march');
+  else if(['teach','appoint','research','shelter'].includes(action))audio('chime');
+  render();
+  main.querySelector('.first-week h2')?.focus({preventScroll:true});
 }
 function selectBand(id,focus=true){
   const b=bandById(s,id);
@@ -232,7 +260,7 @@ function execute(cmd){
     u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
   }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('chime')}
   else if(cmd.type==='Custom'){audio('chime');toast(s.log[0]?.text||'Custom adopted.')}
-  else if(cmd.type==='Pledge'){audio('chime');toast(s.log[0]?.text,4000)}
+  else if(cmd.type==='Pledge'||cmd.type==='Advisor'){audio('chime');toast(s.log[0]?.text,4000)}
   else if(cmd.type==='Parley'){audio('chime');toast('The council accepted your water. Reputation +15.')}
   else if(cmd.type==='Law'){
     if(u.modal==='vote'){Object.assign(u,modalHistory.pop()||{modal:'laws'});u.tab=String(cmd.slot)}
@@ -253,7 +281,19 @@ function change(field,v){
 }
 function act(id,initial=''){
   if(!id)return;
+  if(u.lesson){if(id.startsWith('learn:'))lessonAction(id.slice(6));return}
+  if(!s&&id==='learn'){
+    const week=firstWeek();start(week.state,false,false,week);return;
+  }
   if(['nav','stores'].includes(u.tray)&&!id.startsWith('tray:')&&id!=='fold')u.tray='';
+  if(s&&id==='advisorView'&&u.modal==='advisors'){
+    hideTip();
+    wardrobe({start:u.legend,list:[u.legend],metal:true,leave(){modal.querySelector('.contact-model')?.focus({preventScroll:true})}});
+    return;
+  }
+  if(s&&id.startsWith('office:')){u.legend=lead(s,id.slice(7));render();return}
+  if(s&&id.startsWith('legend:')){u.legend=id.slice(7);render();return}
+  if(id==='advisorHelp'||id==='advisors'){open(id,true);return}
   if(id==='outfits'){
     const b=s&&chosen(s,u);
     setSpeed(0);studio?.hide();hideTip();
@@ -299,7 +339,7 @@ function act(id,initial=''){
   }
   if(id==='import'){$('upload').click();return}
   if(id.startsWith('load:')){
-    try{const next=loadLocal(id.slice(5));start(next,false);toast('Campaign loaded.')}catch(e){toast(e.message)}return;
+    try{const slot=id.slice(5),next=loadLocal(slot);start(next,false,false,slot==='practice'?{}:null);toast('Campaign loaded.')}catch(e){toast(e.message)}return;
   }
   if(['settings','save','load','help','credits','archive','code'].includes(id)){
     open(id,!!u.modal);return;
@@ -405,6 +445,10 @@ $('upload').addEventListener('change',async e=>{
 });
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]'))return;
+  if(u.lesson){
+    if(e.key==='Escape'){e.preventDefault();lessonAction('exit')}
+    return;
+  }
   if(e.key==='Tab'){focusPath.cycle(e);return}
   if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.intel)act('intel');else if(u.tray)act('fold');else if(u.tools)act('tools');else if(u.review)act('verdict');else open('settings');return}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
@@ -426,7 +470,7 @@ document.addEventListener('keydown',e=>{
   if(e.code==='Space'){e.preventDefault();setSpeed(u.speed?0:u.pace);render();return}
   if(e.code==='Enter'&&e.target.tagName!=='BUTTON'){e.preventDefault();act('day');return}
   if(['1','2','4'].includes(e.key)){setSpeed(Number(e.key));render();return}
-  const action=({KeyB:'band',KeyR:'council',KeyF:'focusBand',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
+  const action=({KeyB:'band',KeyR:'council',KeyF:'focusBand',KeyG:'equipment',KeyL:'laws',KeyI:'ideas',KeyC:'convoy',KeyJ:'log',KeyN:'advisors',KeyM:'overview',Home:'home',KeyH:'help',Equal:'zoomIn',Minus:'zoomOut'})[e.code];
   if(action){e.preventDefault();act(action)}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&s){setSpeed(0);autosave();render()}});
@@ -443,14 +487,18 @@ window.__OWB_3D__=Object.freeze({
   state:()=>s?structuredClone(s):null,ui:()=>structuredClone(u),hash:()=>s?stateHash(s):null,
   snapshot:()=>s?serialize(s):null,stats:()=>scene?.stats(),screen:id=>scene?.screen(id),
   figure:()=>studio?.stats(),site:()=>shed?.stats(),unitScreen:id=>scene?.unitScreen(id),
-  command:c=>s?execute(c):{ok:false,reason:'Start a campaign first.'},
-  explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&oneDay()
+  command:c=>s&&!u.lesson?execute(c):{ok:false,reason:'Start a campaign first.'},
+  explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&!u.lesson&&oneDay()
 });
 applyPrefs();saved();render();
 function openTitleLink(){
   if(s||u.modal)return;
   const key=location.hash.slice(1),moment=linkedMoment(key);
-  if(moment)open('moments',false,moment);
+  if(key==='learn')act('learn');
+  else if(moment)open('moments',false,moment);
+  else if(key.startsWith('nation-')&&FACTIONS.includes(key.slice(7))){
+    u.origin=key.slice(7);render();
+  }
   else if(validLook(key))act('outfits',key);
 }
 window.addEventListener('hashchange',openTitleLink);

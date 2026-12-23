@@ -1,0 +1,203 @@
+/* Recruits use the same portrait plates as the field units. */
+.advisor-panel{width:min(876px,96vw);overflow-y:auto}
+.advisor-panel .panel-body{padding:0}
+.advisor-panel .panel-tools .mini{padding:0;margin-right:8px}
+.advisor-panel small,.advisor-notes small{display:block;font:500 15px/1.25 var(--body);color:var(--muted);letter-spacing:0;text-transform:none}
+.advisor-notes h3{font:600 21px/1.15 var(--heading);color:var(--lit);margin:0 0 3px}
+.advisor-notes p{margin:0 0 15px}
+.post-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--base)}
+.post-select button,.contact-list button{gap:14px;text-align:left;padding:12px 20px;min-width:0;border-bottom:1px solid var(--rule);color:var(--paper);font:600 21px/1.2 var(--heading);display:flex;align-items:center}
+.post-select button>span,.contact-list button>span{min-width:0}
+.post-select small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-select button+button{border-left:1px solid var(--rule)}
+.post-select .ico,.post-select .portrait{width:32px;height:32px}
+.post-select .ico{width:23px;margin:0 4px;color:var(--faint)}
+.post-select button[aria-pressed=true],.contact-list button[aria-pressed=true]{color:var(--lit);background:rgba(var(--accent-rgb),.08);box-shadow:inset 0 -2px var(--accent)}
+.post-select button:hover,.contact-list button:hover,.contact-model:hover span:last-child{color:var(--accent);background-color:rgba(var(--accent-rgb),.12)}
+.advisor-desk{display:grid;grid-template-columns:minmax(240px,30%) minmax(0,1fr)}
+.contact-list{border-right:1px solid var(--rule);background:#01070422}
+.contact-list button{width:100%;padding:13px 15px;gap:12px;min-height:82px;font-size:20px}
+.contact-list button:last-child{border-bottom:0}
+.contact-list .portrait{width:52px}
+.contact-list .ico{margin-left:auto;width:17px}
+.contact-list .contact-ready,.contact-list .serving .ico{color:var(--good)}
+.contact-list button[aria-pressed=true]{box-shadow:inset 3px 0 var(--accent)}
+.contact-picker{display:none}
+.advisor-file{padding:24px 28px;min-width:0;display:flex;flex-direction:column;gap:17px;justify-content:flex-start}
+.contact-bio{display:grid;grid-template-columns:154px auto;align-items:center;gap:22px}
+.contact-bio>div{min-width:0}
+.contact-bio h3{font:600 36px/1.04 var(--heading);margin:3px 0 12px;letter-spacing:0}
+.contact-bio small{color:var(--accent)}
+.contact-bio blockquote{font:500 18px/1.25 var(--body);margin:0;color:var(--muted)}
+.contact-model{position:relative;display:block;padding:0}
+.contact-model .portrait{width:100%}
+.contact-model span:last-child{position:absolute;inset:auto 0 0 0;display:flex;gap:7px;align-items:center;justify-content:center;font:600 16px/1 var(--heading);padding:8px;background:#0b100ec9;color:var(--paper)}
+.contact-model:hover span:last-child{background:#151c16f0}
+.contact-model .ico{width:16px;height:16px}
+.contact-perk{padding:12px 0;border-block:1px solid var(--rule)}
+.advisor-file h4{display:flex;align-items:center;gap:7px;font:600 21px/1.1 var(--heading);margin:0;text-transform:none;letter-spacing:0}
+.advisor-file p{font:500 17px/1.3 var(--body);margin:4px 0;color:var(--paper)}
+.contact-perk h4,.advisor-file h4 .ico,.pledge-due b{color:var(--lit)}
+.advisor-file h4 small{margin-left:auto;font-size:14px}
+.advisor-file h4 .ico{width:17px}
+.advisor-file b{font-weight:600}
+.contract-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px}
+.contract-row .btn{min-height:42px;flex:0 1 auto}
+.contract-row small{flex:1 1 112px}
+.one-lesson{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.one-lesson h4{font-size:19px}
+@media (max-height:700px),(max-width:870px){
+ .contact-list button{min-height:68px;padding-block:9px}
+ .post-select button{padding:9px 14px}
+ .advisor-file{gap:14px;padding:16px 22px}
+ .contact-bio{grid-template-columns:122px auto;gap:16px}
+ .contact-bio h3{font-size:31px}
+ .contact-bio blockquote{font-size:17px}
+ .contact-perk{padding:10px 0}
+}
+@media (max-width:735px){
+ .advisor-panel .panel-head{padding:8px 12px}
+ .advisor-panel .panel-head h2{font-size:21px}
+ .advisor-panel .panel-icon,.advisor-panel .panel-head .kicker{display:none}
+ .advisor-panel .panel-tools{gap:6px}
+ .advisor-panel .panel-tools .mini{margin-right:0}
+ .advisor-panel .advisor-help{padding:0 6px;min-height:36px}
+ .advisor-help .ico{display:none}
+ .post-select button{flex-direction:column;padding:9px 7px;font-size:18px;gap:0;align-items:stretch;text-align:center}
+ .post-select small{font-size:14px}
+ .post-select button>.ico,.post-select button>.portrait,.contact-list{display:none}
+ .advisor-desk{display:block}
+ .contact-picker{display:block;padding:12px 14px 0}
+ .contact-picker select{width:100%;height:42px;font:600 18px/1.1 var(--heading)}
+ .advisor-file{padding:15px;gap:12px}
+ .contact-bio{grid-template-columns:112px auto;gap:14px}
+ .contact-bio h3{font-size:28px;margin-bottom:6px}
+ .contact-bio blockquote{font-size:16px}
+ .advisor-file h4{font-size:19px}
+ .advisor-file p{font-size:16px}
+ .contract-row{gap:7px}
+ .contract-row .btn{padding:9px 10px;min-height:44px;flex:1 1 auto}
+}
+@media (max-width:381px){
+ .advisor-panel .panel-head{padding-inline:9px;gap:4px}
+ .advisor-panel .panel-head h2{font-size:19px}
+ .advisor-panel .panel-tools .square{min-width:32px;width:32px}
+ .advisor-panel .advisor-help{font-size:0;min-width:30px;gap:0}
+ .advisor-panel .advisor-help .ico{display:block}
+ .advisor-file{padding:12px}
+ .contact-bio{grid-template-columns:91px auto;gap:12px}
+ .contact-bio h3{font-size:25px}
+ .contact-bio blockquote{font-size:15px}
+ .contact-model span:last-child{padding:6px}
+ .contract-row .btn{padding-inline:6px}
+}
+@media (max-height:500px) and (min-width:736px){
+ .advisor-panel .panel-head{padding:6px 12px}
+ .advisor-panel .panel-head h2{font-size:22px}
+ .post-select button{padding-block:5px;font-size:17px}
+ .contact-list button{padding-block:6px;min-height:51px;font-size:17px}
+ .contact-list .portrait{width:39px}
+ .advisor-file{padding:12px 16px;gap:9px}
+ .contact-bio{grid-template-columns:88px auto;gap:14px}
+ .contact-bio h3{font-size:25px;margin-bottom:4px}
+ .contact-bio blockquote{font-size:15px}
+ .contact-perk{padding:6px 0}
+ .advisor-file h4{font-size:17px}
+ .advisor-file p{font-size:15px}
+}
+@media (max-height:640px) and (max-width:735px){
+ .advisor-panel .panel-head{padding-block:4px}
+ .post-select button{padding-block:5px}
+ .contact-picker{padding:7px 10px 0}
+ .contact-picker select{height:38px}
+ .advisor-file{padding:9px 11px 11px;gap:8px}
+ .advisor-file h4{font-size:18px}
+ .contact-bio{grid-template-columns:86px auto;gap:10px}
+ .contact-bio h3{font-size:24px;margin:1px 0 4px}
+ .contact-bio blockquote{font-size:15px;line-height:1.16}
+ .contact-perk{padding:6px 0}
+ .advisor-file p{font-size:15px;margin:3px 0}
+ .contract-row{margin-top:7px}
+ .advisor-file small{font-size:14px}
+ .advisor-file .contract-row .btn{min-height:41px;font-size:15px}
+}
+@media (max-height:430px) and (min-width:736px){
+ .advisor-panel .panel-head{padding:2px 12px}
+ .post-select button{padding-block:3px}
+ .advisor-file{padding:8px 12px;gap:6px}
+ .advisor-file p{margin:2px 0;line-height:1.15}
+ .advisor-file small{font-size:14px}
+ .contact-perk{padding:4px 0}
+ .contact-bio{grid-template-columns:76px auto}
+ .contact-bio h3{font-size:23px;margin:0 0 2px}
+ .contact-bio blockquote{line-height:1.1}
+ .contract-row{margin-top:6px}
+ .contact-model span:last-child{padding:4px;font-size:14px}
+ .one-lesson{margin-top:7px;padding-top:6px}
+}
+.one-lesson .contract-row{flex-wrap:nowrap}
+.one-lesson select{flex:1;min-width:0;width:1%;min-height:40px}
+.one-lesson select+.btn{flex:0 0 auto}
+@media (max-width:381px) and (max-height:640px){
+ .advisor-panel{max-height:calc(100dvh - 8px)}
+ .advisor-file:has(.one-lesson) .contact-bio{grid-template-columns:70px auto}
+ .advisor-file:has(.one-lesson) blockquote{display:none}
+ .advisor-file:has(.one-lesson) .contact-model span:last-child .ico{display:none}
+ .advisor-file:has(.one-lesson) .contact-model span:last-child{padding:4px 0}
+ .one-lesson{padding-top:6px;margin-top:7px}
+ .one-lesson .contract-row{margin-top:5px}
+}
+/* When a phone is on its side, keep the portrait and picker together
+   and give the remaining width to terms and the teaching target. */
+@media (orientation:landscape) and (max-height:450px) and (min-width:560px){
+ .advisor-panel{max-height:calc(100dvh - 8px);width:min(920px,100vw - 10px)}
+ .advisor-panel .panel-head{padding:2px 12px}
+ .advisor-panel .panel-head h2{font-size:21px}
+ .advisor-panel .panel-head .panel-icon{display:none}
+ .advisor-panel .panel-tools .square{min-height:35px;height:35px}
+ .advisor-panel .panel-tools .btn{min-height:35px;padding:5px 10px}
+ .post-select button{padding:4px 12px;min-height:36px;gap:0}
+ .post-select button>span:not(.portrait){display:flex;flex-direction:row;gap:9px;align-items:center;min-width:0;font-size:17px}
+ .post-select .ico,.post-select .portrait,.contact-list{display:none}
+ .advisor-desk{display:grid;grid-template-columns:35% minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:15px;row-gap:8px;padding:10px 15px 14px}
+ .advisor-file{display:contents}
+ .contact-picker{display:block;grid-column:1;grid-row:1;padding:0}
+ .contact-picker select{display:block;width:100%;font-size:16px;height:38px}
+ .contact-bio{grid-row:2 / 4;grid-column:1;display:flex;flex-direction:column;justify-content:flex-start;gap:8px;text-align:center}
+ .contact-model{width:90px;flex:none}
+ .contact-bio h3{font-size:24px;margin:0 0 5px}
+ .contact-bio small{display:none}
+ .contact-bio blockquote{font-size:15px}
+ .contact-perk{grid-row:1 / 3;grid-column:2;border-top:0;padding:1px 0 7px}
+ .contract{grid-column:2;grid-row:3}
+ .contract-row{margin-top:6px}
+ .contract-row .btn{min-height:38px;padding:6px 10px;flex:0 1 auto}
+ .one-lesson{padding-top:7px;margin-top:7px}
+ .advisor-file p{font-size:15px;margin:3px 0}
+ .contact-model span:last-child{padding:4px 0}
+ .advisor-file h4{font-size:18px}
+ .advisor-file small{font-size:14px}
+ .contact-bio small{display:none}
+}
+@media (orientation:landscape) and (max-height:350px) and (min-width:560px){
+ .advisor-desk{padding:7px 10px;gap:6px 12px}
+ .contact-model{width:70px}
+ .contact-model span:last-child .ico{display:none}
+ .contact-bio{gap:5px}
+ .contact-bio h3{font-size:21px}
+ .contact-bio blockquote{font-size:14px}
+ .contact-perk{padding-bottom:3px}
+ .advisor-file h4{font-size:17px}
+ .advisor-file p{line-height:1.14}
+ .one-lesson{padding-top:4px;margin-top:5px}
+ .contract-row{margin-top:4px}
+}
+@media (orientation:landscape) and (max-height:350px) and (min-width:560px){
+ .advisor-desk{grid-template-columns:33% minmax(0,1fr);padding:5px 8px;gap:4px 9px}
+ .contact-model{width:64px}
+ .contact-perk:has(>small) h4 small{display:none}
+ .contact-perk:has(>small){position:relative}
+ .contact-perk>small{position:absolute;right:0;top:2px;font-size:13px}
+ .advisor-file p{margin:3px 0}
+ .contract-row .btn,.one-lesson select{min-height:36px}
+}

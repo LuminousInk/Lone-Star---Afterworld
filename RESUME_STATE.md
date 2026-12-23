@@ -527,3 +527,10 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replayed 50 matched pairs of 365-day observations across the 39 starts. In each pair the two bots shared a seed, start and strategy. Only one recruited, posted and taught with advisors. The regular stopping games matched all 50 advisor verdict hashes after interleaved save and load.
 - In this sample, the advisor bot won 21 times and the baseline won 17. The bot paid 50 retainers, kept 80 promises and repaired 20 breaches. The trial covered all thirteen recruits. Treat the difference as descriptive, not a measured human advantage.
+
+## Playable recruitment and a first week in Eden
+
+- Added Manage → Advisors and N. Inspect the original guest portraits, open their animated models, pay or make a promise, fill three offices, rotate advisors and select a student for a Veteran’s one-time lesson.
+- Learn to play or #learn starts Eden in an isolated exercise. The first week uses real movement, needs, appointments, research and a two-way crisis. Keep playing writes a separate Practice slot. #nation-<id> selects a starting nation without starting a campaign.
+- Verified both paid and promise routes and both council choices in simulation tests. Chromium completed both guided routes and 31 checks against a regular campaign, preserving existing saves. Tested 126 layouts at 10 sizes from 320 × 568 to 1366 × 768 with no scrolling or spill in Chromium, Firefox and WebKit. Full release tests in progress.
+- Two independent 50-seed sweeps matched earlier yearly hashes. All 100 timings were under 300 ms per campaign, with maxima of 287.208 and 254.059 ms.

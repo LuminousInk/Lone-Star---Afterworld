@@ -60,7 +60,7 @@ export async function checkInterface(sha256){
     return r;
   }
   const quiet=await evidence('quiet');
-  assert.ok(quiet.keyboard&&quiet.cover<=6&&quiet.map.controls<=13);
+  assert.ok(quiet.keyboard&&quiet.cover<=7&&quiet.map.controls<=13);
   assert.ok(quiet.map.points>0&&quiet.shields>0&&quiet.map.notes===0);
   assert.equal(quiet.initial,stateHash(newGame(2077,'tex_bos')));
   assert.equal(quiet.final,quiet.initial);

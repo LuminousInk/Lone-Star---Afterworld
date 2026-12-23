@@ -12,6 +12,7 @@ import {fmt,RES,STOCK} from '../sim/constants.mjs';
 import {bandsOf,capital,explored,free,townAt,unity,pathTo} from '../sim/world.mjs';
 import {ambushRisk} from '../sim/economy.mjs';
 import {mood} from '../sim/bands.mjs';
+import {contactReady,legendIds} from '../sim/legends.mjs';
 import {power,defenses} from '../sim/combat.mjs';
 import {explain} from '../sim/commands.mjs';
 import {planJourney} from '../sim/journey.mjs';
@@ -124,9 +125,11 @@ export function hud(s,u){
   const pace=u.pace||u.speed||1,next=pace===4?1:pace*2;
   const playing=u.speed>0,ready=playing||bandsOf(s).some(b=>!free(b));
   const ideas=f.ideas.filter(i=>i.unlocked&&!i.researched).length,customs=bandsOf(s).filter(x=>x.offers.length).length;
+  const leads=legendIds.filter(id=>!s.advisors?.roster[id]&&contactReady(s,id)).length;
   const actions=[['band','Bands','three-friends',customs,'B'],['equipment','Equipment','rifle',0,'G'],
     ['convoy','Convoys','truck',0,'C'],['workshop','Workshop','factory'],['ideas','Ideas','light-bulb',ideas,'I'],
-    ['laws','Laws','scales',0,'L'],['goals','Goals','star'],['log','Log','book-cover',0,'J']];
+    ['laws','Laws','scales',0,'L'],['advisors','Advisors','radio-tower',leads,'N'],['goals','Goals','star'],
+    ['log','Log','book-cover',0,'J'],['help','Field manual','help',0,'H']];
   return `<header class="hud-top">
     <button class="identity" aria-label="Center ${esc(o.name)}" data-do="home" ${hint(o.name+' · '+o.leader+'\nCenter capital · Home')}>${crest(s.player)}<span><b>${esc(o.name.length>22?o.short:o.name)}</b></span></button>
     ${supplyStrip(s,u,t)}
@@ -162,7 +165,7 @@ export function hud(s,u){
     <button class="nav-toggle" aria-label="Manage campaign" aria-controls="campaign-menu" aria-expanded="${u.tray==='nav'}" data-do="tray:nav">
       ${icon(u.tray==='nav'?'close':'more')}Manage${ideas+customs?'<i>'+(ideas+customs)+'</i>':''}
     </button>
-    <nav id="campaign-menu" aria-label="Campaign" class="flyout ${u.tray==='nav'?'menu-open':''}">${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+(key?' · '+key:''))}>${icon(glyph)}${name}${key?'<kbd>'+key+'</kbd>':''}${n?'<i>'+n+'</i>':''}</button>`).join('')}
+    <nav id="campaign-menu" aria-label="Campaign" class="flyout ${u.tray==='nav'?'menu-open':''}">${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+(key?' · '+key:'')+(id==='advisors'&&leads?' · '+leads+' available to recruit':''))}>${icon(glyph)}${name}${key?'<kbd>'+key+'</kbd>':''}${n?'<i>'+n+'</i>':''}</button>`).join('')}
       ${s.day>1&&s.log[0]?`<button class="latest-note" data-do="log">${icon('radio-tower')}<span>${esc(campaignText(s,s.log[0].text))}</span></button>`:''}
     </nav>
     <div class="time-row">

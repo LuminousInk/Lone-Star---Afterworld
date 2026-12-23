@@ -1,3 +1,4 @@
+import {advisors,advisorHelp} from './advisors.mjs';
 import {researchFee} from '../sim/legends.mjs';
 import {showdown} from './endgame.mjs';
 import {laws,vote} from './statutes.mjs';
@@ -270,16 +271,16 @@ function ending(s){
     <div class="button-row">${btn('menu','New campaign','flag','primary')}${btn('export','Export record','download')}${btn('review','Review map','map')}</div></div>`,'story result','',true);
 }
 function savePanel(s,u){
-  return shell('Campaign files',s&&u.inMoment?'Separate autosave':'','save',`
+  return shell('Campaign files',s&&u.practice?'Practice · Separate autosave':s&&u.inMoment?'Separate autosave':'','save',`
     ${s?`<div class="save-current">${crest(s.player)}<span><h3>${ORIGINS[s.player].name}</h3><small>Day ${s.day} · Seed ${s.seed} · ${s.factions[s.player].seen.length} surveyed</small></span></div>
     <div class="button-row">${btn('saveLocal','Quick save','save')}${btn('export','Export save','download','primary')}</div>`:''}
     ${!s?'<div class="button-row">'+btn('moments','Play a campaign moment','book-cover','primary')+'</div>':''}
     ${sub(memoryOnly()?'Session only':'Local campaigns')}
     ${memoryOnly()?'<small class="bad">Browser storage is blocked. Export or copy a save before closing this tab.</small>':''}
-    ${['auto','manual'].map(k=>{
+    ${['auto','manual',...(read('practice')?['practice']:[])].map(k=>{
       let data;try{data=JSON.parse(read(k))?.state}catch{}
       const label=data&&ORIGINS[data.player]?ORIGINS[data.player].name+' · Day '+data.day:'Empty';
-      return '<div class="file-row"><span><b>'+(k==='auto'?'Main autosave':'Quick save')+'</b><small>'+esc(label)+'</small></span>'+btn('load:'+k,'Load','load','','',!data?'This slot is empty.':'')+'</div>';
+      return '<div class="file-row"><span><b>'+(k==='auto'?'Main autosave':k==='practice'?'Practice':'Quick save')+'</b><small>'+esc(label)+'</small></span>'+btn('load:'+k,'Load','load','','',!data?'This slot is empty.':'')+'</div>';
     }).join('')}
     ${sub('Portable save')}
     <p>Export a <strong>.owb-save.json</strong> file to keep your campaign when moving the game. Some browsers restrict storage for local files.</p>
@@ -305,11 +306,11 @@ function settings(s,u){
     <div class="button-row">${btn('help','Field manual','book-cover')}${btn('save','Campaign files','save')}</div>
     ${s?btn('menu','Return to title','home','full') : ''}
     ${btn('archive','Texas field archive','book-cover','full')}
-    <div class="bottom-row"><small>Afterworld × OWB Texas · 2.0</small>${btn('credits','Credits','star','link')}</div>`,'small-panel');
+    <div class="bottom-row"><small>Afterworld × OWB Texas · Advisors</small>${btn('credits','Credits','star','link')}</div>`,'small-panel');
 }
 const manual=[
   ['Explore','Dispatch a band','Tap the portrait to switch bands. Select a town or a small dot, then choose Explore. Open Orders for local work or a list of destinations. Unknown regions can only be the last leg of a route. Each stop reveals its settlement, supplies and ruins.','Move the camera','Drag or use WASD to pan. Scroll to zoom. Shift-drag to orbit, or use Z/X to rotate and Q/E to tilt. Double-click a town to zoom in. F follows the selected band, Home centers the capital and M shows Texas.','Control time','Play starts time. The speed button cycles between 1×, 2× and 4×. Space pauses or resumes. Enter advances a single day. Use 1, 2 or 4 to set speed. Orders move once daily. Band arrivals and urgent council decisions pause time.'],
-  ['Bands','Keep people fed','A band at home draws water and rations from local stores. In the field it forages, draws from the local cache and uses its pack. Refill before a long trip. A drought cuts pump output to a quarter. Build cisterns and brahmin pens early.','Hear a leader','B opens the inspector. R brings leaders to council. Select any need to see how it affects motivation. Needs and memories shape the proposals. Check the deadline before making a promise. Each band has two norms. Use L to choose laws. Coercion can force discipline but raises mutiny risk.','Earn Customs','Working, exploring and guarding earn Pride. At 100, pick one of three weighted Customs. Repeat a specialty up to level III. Research new Ideas with I after encounters and disasters.'],
+  ['Bands','Keep people fed','A band at home draws water and rations from local stores. In the field it forages, draws from the local cache and uses its pack. Refill before a long trip. A drought cuts pump output to a quarter. Build cisterns and brahmin pens early.','Hear a leader','B opens Bands. Inspect a need to see how it affects motivation. R brings leaders to council. Their values and memories shape their proposals. Use L for laws. Coercion raises mutiny risk. Open Manage → Advisors (N) to recruit travelers, agree on terms and fill three posts.','Earn Customs','Working, exploring and guarding earn Pride. At 100, pick one of three weighted Customs. Repeat a specialty up to level III. Research new Ideas with I after encounters and disasters.'],
   ['Supply','Carry or cache','Scavenge ruins for equipment. Away from home the band carries its gear, while excess supplies wait in the field cache. Send a convoy from home to collect them. G opens equipment transfers.','Convoys and migration','C opens logistics. Dispatch caps to trade for gear. A convoy comes back, a migration stays. Settle empty surveyed land for 20 scrap. Mark it as your new capital to move your seat of government.','Fight with supplies','Rifles need ammunition. Armor needs fuel. Battles consume up to four ammo and two fuel, and bikes burn one fuel per leg. Manufacture gear at your workshop. Open J to review dispatches, decisions and battles.'],
   ['Routes','Read the forecast','Open Orders and choose a destination. The forecast shows how long the route takes, including the return for a convoy. Check pack space, bike fuel and the first day without supplies before confirming.','Work a site','Send a band to a rural site and open its field report. Restore equipment for a continuing benefit or strip it for a single haul. A depot can supply travelers. Bring a convoy to drop off goods or collect the cache.','Sign a charter','Open Campaign objectives and pick a market. Survey each unknown leg, then sell surplus or buy supplies to gain reputation. Research Chartered Brahmin Convoys and send a band to sign. Keep enough caps at your capital. Only one society can hold the charter.'],
   ['Camera','On a touchscreen','Open Map for all labels, borders, photo mode or zoom. Drag to pan. Pinch to zoom, twist to turn and slide two fingers up or down to tilt. Select a band and tap Follow to reach the ground. Drag with one finger to circle it.','Take a photograph','V enters photo mode. F finds your band. Choose noon, sunset or moonlight. H hides the controls. P takes a picture you can save as a JPG. Press V or Escape to return. In the model viewer, Art restores the illustrated pose.','Map resolution','Adaptive lowers resolution during movement on slower devices. Full keeps the same resolution in motion and smooths edges on displays up to two megapixels. Battery saver limits resolution and frame rate. All three use the same photograph settings.'],
@@ -327,11 +328,11 @@ function credits(){
     <p>Original strategy game based on the supplied Texas scenario. The scenario and OWB Wiki supply the faction histories. The paintings depict anonymous field personnel and imagined events.</p>
     ${sub('Technology')}<p>Three.js r170 · Polylabel · tinyqueue · TopoJSON · ZzFX by Frank Force.</p>
     ${sub('Cartography')}<p>US Census via US Atlas · Natural Earth · Mapzen Terrain Tiles, USGS and contributing sources.</p>
-    ${sub('Artwork & typography')}<p>Original illustrations generated with OpenAI. Five playable models based on supplied artwork. Heads use CC0 MakeHuman meshes. Terrain uses CC0 Poly Haven scans by Rob Tuytel. Game-icons.net glyphs by Lorc, Delapouite, sbed and Skoll under CC BY 3.0. Anton, Barlow and IBM Plex Mono under the SIL Open Font License.</p>
+    ${sub('Artwork & typography')}<p>Original illustrations generated with OpenAI. Sixteen playable models based on supplied artwork. The thirteen recruitable advisors are original guests. Heads use CC0 MakeHuman meshes. Terrain uses CC0 Poly Haven scans by Rob Tuytel. Game-icons.net glyphs by Lorc, Delapouite, sbed and Skoll under CC BY 3.0. Anton, Barlow and IBM Plex Mono under the SIL Open Font License.</p>
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){
-  const pages={moments,eden,node:nodePanel,council,condition,stormVault,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,vote,convoy:journey,route:(s,u)=>journey(s,u,true),
+  const pages={advisors,advisorHelp,moments,eden,node:nodePanel,council,condition,stormVault,field,model,code:codePanel,nations:catalog,archive,briefing,band:inspect,equipment,workshop,ideas,laws,vote,convoy:journey,route:(s,u)=>journey(s,u,true),
     attack:battle,goals,log:journal,crisis,ending,settings,save:savePanel,load:savePanel,help,credits};
   return pages[u.modal]?.(s,u)||'';
 }

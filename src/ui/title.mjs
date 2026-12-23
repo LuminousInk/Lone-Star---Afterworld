@@ -33,7 +33,8 @@ export function titleScreen(u,recent){
     </div>
     <div class="secondary-line">
       ${recent?'<button class="continue" data-do="continue">Continue · Day '+recent.day+icon('next')+'</button>':''}
-      <button class="sample" data-do="moments">Try a moment ${icon('next')}</button>
+      <button class="sample learn" data-do="learn">${recent?'Tutorial':'Learn to play'} ${icon('next')}</button>
+      <button class="sample" data-do="moments">${recent?'Moments':'Try a moment'} ${icon('next')}</button>
     </div>
   </div>
   </section>`;

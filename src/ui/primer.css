@@ -1,0 +1,109 @@
+/* Guided play leaves the route visible, above the sheet on a phone. */
+.secondary-line .learn{color:var(--paper)}
+.secondary-line .learn:hover{color:var(--accent)}
+@media (max-width:450px),(max-height:500px){
+  .secondary-line:has(.continue) .ico{display:none}
+}
+.first-week{
+  position:absolute;right:clamp(22px,5vw,110px);top:50%;transform:translateY(-50%);width:382px;
+  max-height:calc(100dvh - 36px);overflow-y:auto;
+  background:linear-gradient(120deg,#ffffff05,transparent 65%),var(--base);
+  border:1px solid var(--strong);box-shadow:0 16px 54px #06090387,0 0 0 4px #0b0b0840
+}
+.first-week header{padding:10px 16px 10px 24px;display:flex;align-items:center;gap:9px}
+.first-week header .crest{width:25px;height:25px;color:var(--lit)}
+.first-week header strong{font:600 21px/1.1 var(--heading)}
+.first-week header span{font-size:16px;color:var(--muted);border-left:1px solid var(--rule);padding-left:12px;margin-left:5px}
+.first-week header button{margin-left:auto;color:var(--muted);font:600 17px/1 var(--heading);display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 8px}
+.first-week header button:hover{color:var(--lit)}
+.first-week header button .ico{width:16px;height:16px}
+.practice-track{display:flex;gap:4px;opacity:.84}
+.practice-track i{height:3px;background:var(--rule);flex:1}
+.practice-track i.passed{background:var(--accent)}
+.first-week article{padding:26px}
+.first-week h2{font:600 35px/1.03 var(--heading);letter-spacing:0;margin:7px 0 10px;text-transform:none}
+.first-week h2:focus{outline:0}
+.first-week p{font:500 18px/1.34 var(--body);margin:0;color:var(--paper)}
+.first-week small{display:block;font:500 15px/1.28 var(--body);letter-spacing:0;color:var(--muted);text-transform:none}
+.first-week .practice-index{color:var(--accent);font:500 13px/1.2 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+.practice-foot{margin-top:14px}
+.practice-choices{display:flex;gap:9px;margin-top:22px;align-items:stretch}
+.practice-choices .btn{justify-content:center;font-size:18px;min-height:45px;flex:auto;gap:7px;line-height:1.1;text-transform:none;letter-spacing:0;padding-inline:10px}
+.practice-crews,.practice-reading,.practice-contact{display:flex;align-items:center;gap:12px;padding:15px 0 0;margin:16px 0 0;border-top:1px solid var(--rule)}
+.practice-crews>div{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;flex:1}
+.practice-crews .portrait{width:44px;grid-row:span 2}
+.practice-crews strong{font:600 19px/1.1 var(--heading)}
+.practice-reading{justify-content:space-between;color:var(--muted)}
+.practice-reading b,.practice-reading .mini{font:600 21px/1 var(--heading);color:var(--lit)}
+.practice-contact .portrait{width:72px}
+.practice-contact h3{font:600 25px/1 var(--heading);margin:0 0 6px}
+.practice-vote,.practice-need{flex:1;border:1px solid var(--strong);color:var(--paper);background:rgba(var(--accent-rgb),.05);padding:13px 15px}
+.practice-vote:hover,.practice-need:hover{border-color:var(--accent);background:rgba(var(--accent-rgb),.12)}
+.practice-vote strong,.practice-need strong{font:600 20px/1.16 var(--heading);color:var(--lit);display:flex;justify-content:space-between;align-items:center;gap:4px}
+.practice-vote .ico,.practice-need .ico{width:15px;height:15px}
+.practice-need{padding:10px 4px;text-align:center}
+.practice-need strong{margin-top:6px;justify-content:center;font-size:17px}
+.practice-vote small{margin-top:4px}
+.first-week[data-step=crisis] .practice-choices{flex-direction:column}
+@media (max-width:930px),(max-height:640px){
+ .first-week{width:min(362px,48vw);right:16px;max-height:calc(100dvh - 24px)}
+ .first-week header{padding:5px 10px 5px 18px}
+ .first-week article{padding:18px}
+ .first-week h2{font-size:30px}
+ .first-week p{font-size:17px}
+ .practice-choices{margin-top:14px;gap:6px}
+ .practice-choices .btn{font-size:17px;padding-inline:7px}
+}
+@media (orientation:portrait) and (max-width:780px),(max-width:575px){
+ .first-week{right:50%;top:auto;bottom:max(env(safe-area-inset-bottom),9px);transform:translateX(50%);max-height:calc(100dvh - 130px);width:min(470px,100vw - 16px)}
+ .first-week article{padding:15px 18px 18px}
+ .first-week header{padding:3px 8px 3px 18px}
+ .first-week h2{font-size:29px;margin:5px 0 9px}
+ .practice-crews,.practice-contact,.practice-reading{margin-top:13px;padding-top:12px}
+ .practice-contact .portrait{width:57px}
+ .practice-need{padding-inline:2px}
+ .practice-foot{margin-top:11px}
+}
+@media (max-width:370px),(max-height:510px){
+ .first-week{max-height:calc(100dvh - 12px)}
+ .first-week header{padding:0 8px 0 13px}
+ .first-week header .crest{width:20px;height:20px}
+ .first-week header strong,.practice-reading b,.practice-reading .mini{font-size:18px}
+ .first-week article{padding:11px 13px}
+ .first-week h2{font-size:26px;margin:4px 0 7px}
+ .first-week p{font-size:16px;line-height:1.23}
+ .first-week small{font-size:14px}
+ .first-week .practice-index{font-size:12px}
+ .practice-crews,.practice-contact,.practice-reading{margin-top:9px;padding-top:8px;gap:7px}
+ .practice-crews>div{column-gap:7px}
+ .practice-crews .portrait{width:35px}
+ .practice-crews strong{font-size:17px}
+ .practice-reading{font-size:15px}
+ .practice-contact .portrait{width:43px}
+ .practice-contact h3{font-size:21px;margin-bottom:2px}
+ .practice-choices{margin-top:11px;gap:6px}
+ .practice-choices .btn{font-size:16px;gap:5px;min-height:42px}
+ .practice-foot{margin-top:8px}
+ .practice-need strong{gap:2px;font-size:15px}
+ .practice-vote{padding:8px 10px}
+ .practice-vote strong{font-size:17px}
+}
+@media (orientation:landscape) and (max-height:510px) and (min-width:576px){
+ .first-week{right:9px;width:min(440px,56vw)}
+ .practice-contact .portrait{width:36px}
+ .practice-vote small{margin:2px 0 0}
+}
+@media (orientation:landscape) and (max-height:350px) and (min-width:560px){
+ .first-week{width:min(437px,60vw)}
+ .first-week article{padding-block:6px}
+ .first-week h2{font-size:23px}
+ .practice-track i{height:2px}
+}
+@media (orientation:landscape) and (max-height:350px) and (min-width:560px){
+ .first-week{right:6px;bottom:auto;top:50%;transform:translateY(-50%);width:min(426px,70vw);max-height:calc(100dvh - 8px)}
+ .first-week header{padding:0 8px 0 13px}
+ .first-week p{font-size:15px}
+ .practice-choices{margin-top:8px}
+ .practice-reading,.practice-crews,.practice-contact{margin-top:6px;padding-top:6px}
+ .practice-foot{margin-top:5px}
+}

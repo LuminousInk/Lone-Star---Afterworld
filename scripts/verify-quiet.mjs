@@ -32,7 +32,8 @@ page.setDefaultTimeout(125000);
 try{
   await page.evaluate(()=>document.fonts.ready);
   report.cover=await count('#main button');
-  assert.equal(report.cover,6);
+  assert.equal(report.cover,7);
+  assert.equal(await count('[data-do="learn"]'),1);
   await picture('cover');
   await act('settings');
   const seed=page.locator('#seed');

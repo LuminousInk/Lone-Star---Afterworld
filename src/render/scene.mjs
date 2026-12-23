@@ -151,6 +151,16 @@ export function createScene(canvas,container,hooks) {
   const cam=tabletop(canvas,map.terrain,events),pins=labels(container,cam,events);
   let lastPlan='';
   function frameOrders(){
+    if(ui?.lesson){
+      const card=document.querySelector('.first-week');
+      if(card){
+        const {from,to}=ui.lesson;
+        const box=clearBoard(innerWidth,innerHeight,card.getBoundingClientRect(),10,innerHeight-10);
+        const key=['lesson',from,to,innerWidth,innerHeight,...Object.values(box)].join('/');
+        if(key!==lastPlan){lastPlan=key;cam.plan(from,to,box)}
+      }
+      return;
+    }
     const drawer=ui?.tray==='orders'&&!ui.modal&&document.querySelector('.hud-right.drawn');
     const b=drawer&&bandById(current,ui.band);
     if(!b||b.regionId===ui.region){lastPlan='';return}
