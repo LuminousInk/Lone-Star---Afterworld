@@ -1,0 +1,137 @@
+{
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "width": 1280,
+  "height": 720,
+  "rate": 16,
+  "frames": 216,
+  "cut": "dial",
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "actions": [
+    {
+      "action": "nations",
+      "x": 1051,
+      "y": 163,
+      "at": 20
+    },
+    {
+      "action": "muster:open",
+      "x": 1133,
+      "y": 65,
+      "at": 34
+    },
+    {
+      "action": "turn:march",
+      "x": 1160,
+      "y": 214,
+      "at": 44
+    },
+    {
+      "action": "tune:next",
+      "x": 834,
+      "y": 635,
+      "at": 68
+    },
+    {
+      "action": "muster:close",
+      "x": 99,
+      "y": 70,
+      "at": 86
+    },
+    {
+      "action": "dial",
+      "from": 1,
+      "to": 2,
+      "at": 101
+    },
+    {
+      "action": "dial",
+      "from": 2,
+      "to": 3,
+      "at": 121
+    },
+    {
+      "action": "dial",
+      "from": 3,
+      "to": 4,
+      "at": 141
+    },
+    {
+      "action": "dial",
+      "from": 4,
+      "to": 5,
+      "at": 161
+    },
+    {
+      "action": "select:eden",
+      "x": 1067,
+      "y": 635,
+      "at": 191
+    }
+  ],
+  "stations": [
+    "tex_bos",
+    "tex_bos",
+    "tex_bos",
+    "lon_star",
+    "lon_star",
+    "alamo",
+    "austin",
+    "shale",
+    "eden"
+  ],
+  "screens": [],
+  "bursts": [
+    [
+      22,
+      6491
+    ],
+    [
+      36,
+      2699
+    ],
+    [
+      46,
+      3651
+    ],
+    [
+      70,
+      2699
+    ],
+    [
+      88,
+      2699
+    ],
+    [
+      103,
+      6491
+    ],
+    [
+      123,
+      6491
+    ],
+    [
+      143,
+      6491
+    ],
+    [
+      163,
+      6491
+    ],
+    [
+      193,
+      7461
+    ],
+    [
+      193,
+      6491
+    ]
+  ],
+  "movie": {
+    "bytes": 2147865,
+    "seconds": 13.5,
+    "sha256": "5d0e22592b32c2dc063ef58e52f09e32f0a2e70703d2b67b6ed2706846696159"
+  }
+}

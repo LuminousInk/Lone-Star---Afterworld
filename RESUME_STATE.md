@@ -777,3 +777,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Recorded the 20-second first chapter and the 12-second riders cut in Cycles. Verified the mesh packages, rig poses, both H.264 sizes and the decoded frames. The three riders use 288 frames at 24 fps with a separate close and walking view for each character.
 - The short cut uses the first three subjects from the longer guest sequence. The films are optional downloads. In the game, the dial uses paired portraits and View 3D renders both models interactively.
+
+## P7 · Dial playback, saved outfits and the four launch pages
+
+- Tuned the dial through Dallas, Abilene, the Alamo, Austin, Fort Stockton and Junction. Decoded all 216 screen images, 11 ZzFX cues and 13.5 seconds of the new recording. Opened both models together and compared them in motion before returning to the dial.
+- In Chromium, Firefox and WebKit the first patrols guide opened Austin with the Dallas outfit still saved as b0385578d5c7c3f7. Repeated the upgrade from an older edition with separate manual, automatic and moment slots. The three original hashes survived. The old export also imported successfully.
+- Repeated the optional PNG press and clean personal copy test for 1ac99f19. All 39 input designs stayed distinct, both texture sizes carried the mark, and the opening Dallas state was 98981acb5588d1e8 after the Waco preview.

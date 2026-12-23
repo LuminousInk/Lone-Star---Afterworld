@@ -1,8 +1,8 @@
 {
   "press": {
-    "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
-    "press": "9f23f7075f2454ddc6a87a19782b29e39d44f232f52b46aa28d6a0371ee5dcb9",
-    "size": 25939944,
+    "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+    "press": "68ff88421cc4581723adbddbcbd4d8770cb612c71a87c936a4f608e9eb7e9930",
+    "size": 25940136,
     "printing": [
       "banners.mjs",
       "signal-flag.mjs"
@@ -51,12 +51,12 @@
       }
     },
     "unique": 39,
-    "personal": "d10b3b2f340444821e7472f9f49686c9b94beac048fde7926b7691c50d03971a",
-    "bytes": 26637782
+    "personal": "da070b5aef14390ac192d3d99cd577922616e3b95dd8373748c0f5b24551f619",
+    "bytes": 26637971
   },
   "trial": {
-    "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
-    "edition": "d10b3b2f340444821e7472f9f49686c9b94beac048fde7926b7691c50d03971a",
+    "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+    "edition": "da070b5aef14390ac192d3d99cd577922616e3b95dd8373748c0f5b24551f619",
     "engine": "chromium",
     "errors": [],
     "warnings": [],
@@ -81,8 +81,8 @@
       "geometries": 63,
       "textures": 36,
       "camera": {
-        "distance": 4.249999974459633,
-        "pitch": 53.999998013527,
+        "distance": 4.249999981153632,
+        "pitch": 53.99999853417136,
         "yaw": 0
       },
       "shaders": 29,

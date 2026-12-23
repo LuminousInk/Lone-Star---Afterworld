@@ -1,9 +1,10 @@
 {
   "engine": "firefox",
   "digests": {
-    "/": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
-    "/models.html": "fecbe64978553aa8cffb490c0f26a809404adc38aa0888dcff3f99525f238081",
-    "/studio.html": "1ba6a3435089d0310b93df1ca732e5c547afcdf687dba4a34599d65d826ba90a"
+    "/": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+    "/models.html": "41982ad36a9834ec0b02a40c18b5386dfd14968dda1a9b223a0eebcb7303857b",
+    "/studio.html": "ee531039ff0bb0e68cde811598512f357d9b2e4f322b017ed463b06ae16e6767",
+    "/first-patrols.html": "59ba002e09c8ad63c576c25bdcd437d93045d92c5955b8b4efe57502e856db3a"
   },
   "visited": [
     "/studio.html",
@@ -14,6 +15,8 @@
     "/",
     "/models.html",
     "/",
+    "/",
+    "/first-patrols.html",
     "/"
   ],
   "shots": [
@@ -21,15 +24,15 @@
       "name": "choose-marshal",
       "width": 390,
       "height": 844,
-      "colors": 4197,
-      "sha256": "adcff8959bd433cb29ad8a57e811d349c065c5a0c4cdf74fbd8eca314358d01f"
+      "colors": 6346,
+      "sha256": "5d80c15a7b5955343456c1cf6b637e69dec1eaa95ca9a53c4a349263bd7d8cca"
     },
     {
       "name": "choose-armor",
       "width": 320,
       "height": 568,
-      "colors": 2259,
-      "sha256": "61bdc9860904631a74174568b248637b43210b56c5257ea074802e701321ec01"
+      "colors": 4715,
+      "sha256": "1e486187042381bc3f75cbb4ce9cfa13d6b89257bc944ebf4ab8d539dce451f4"
     }
   ],
   "errors": [],
@@ -40,5 +43,10 @@
   "seed": 2077,
   "restored": "b0385578d5c7c3f7",
   "practice": "1f600c58ee5ca3a9",
-  "menuAfterReload": true
+  "menuAfterReload": true,
+  "patrols": {
+    "count": 40,
+    "preview": "austin",
+    "save": "b0385578d5c7c3f7"
+  }
 }
