@@ -1,5 +1,6 @@
 // Standalone, offline model viewer. No game data or remote dependencies.
 import {validLook} from '../../src/sim/appearances.mjs';
+import {tabIcon} from '../tab-icon.mjs';
 import {inline} from '../bundle.mjs';
 import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
@@ -19,6 +20,8 @@ for(const name of ['three','makehuman-cc0','anton','barlow-condensed','barlow-se
 const html=`<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+${tabIcon}
+<meta name="theme-color" content="#141614">
 <title>Texas • Field Models</title>
 <style>body{margin:0;background:#111412;overflow:hidden;color:#fff5dc}${faces}${css}</style></head>
 <body data-models="${ids.join(',')}"><noscript>Enable JavaScript and WebGL2 to view the models.</noscript>

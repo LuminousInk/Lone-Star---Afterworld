@@ -540,3 +540,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The viewer keeps one inspection canvas, clears its GPU resources on close and reuses the context. The Firefox test opened three different travelers, checked that the context survived both reopens, then finished all 21 save and campaign checks and 51 layout checks without a warning.
 - The hosted title and model studio now link to the selected figure in the companion catalog. The offline file stays self-contained. A second build path supports testing a release candidate in parallel with its predecessor.
 - Added a read-only replay of the two teaching routes and the recruitment campaign. Shared the deterministic 50-pair trial between the independent release check and the evidence writer.
+
+## Field register · Portraits, dioramas and website links
+
+- Built the catalog from 39 fresh games and a separate Dallas day 143 save. The data check replays each first trip, compares the game records with all 80 uniform photographs and checks the 16 studio portraits. The first Chromium tour covered 23 rendered views and 24 layouts.
+- Added the public shortcut from the studio or campaign setup to the selected character in the collection. Exiting the linked Eden lesson clears the tutorial route. Each web entry has an embedded star, avoiding an implicit icon request under the offline content policy.
+- Created a 1440 × 2412 cast sheet with all 16 Blender photographs, advisor posts, abilities and retainers. Added the catalog builder, the browser inventory trial, the local website handoff test and a read-only verifier. The final cross-browser pass is a separate release step.

@@ -1,0 +1,78 @@
+// A printable index of all sixteen models, rendered from the same studio
+// photographs as the offline catalog. There is no 3D or network dependency.
+import {openBrowser} from '../browser.mjs';
+import {mkdtemp,readFile,writeFile,mkdir,readdir,rm} from 'node:fs/promises';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {looks} from '../../src/sim/appearances.mjs';
+import {LEGENDS,OFFICES} from '../../src/sim/legends.mjs';
+const [out='.work/roster']=process.argv.slice(2);
+const folder=await mkdtemp(join(tmpdir(),'texas-roster-')),pageFile=join(folder,'roster.html');
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+const images={},cards=[],fonts=[];
+const ids=['scout','mohawk','rose','oracle','flint','marshal','ribbon','ranger',
+  'halo','witch','duelist','warden','t51','patrol','foundry','recon'];
+assert.deepEqual(new Set(ids),new Set(Object.keys(looks)));
+for(const file of await readdir('vendor/fonts')){
+  const [,family,weight]=file.match(/(.+)-(\d+)\.woff2/);
+  const bytes=await readFile(join('vendor/fonts',file));
+  fonts.push(`@font-face{font-family:${family};font-weight:${weight};src:url(data:font/woff2;base64,${bytes.toString('base64')})}`);
+}
+for(const id of ids){
+  const bytes=await readFile('artifacts/frontier/studio/'+id+'.jpg');
+  images[id]=hash(bytes);
+  const recruit=LEGENDS[id],label=recruit?recruit.name:looks[id];
+  cards.push(`<article>
+    <img src="data:image/jpeg;base64,${bytes.toString('base64')}" alt="${looks[id]}">
+    <div><b>${label}</b><small>${recruit?OFFICES[recruit.post]:'Suit'}</small></div>
+    <p>${recruit?recruit.perk:'Cosmetic variant'}<span>${recruit?recruit.fee+' caps':'Standard gear'}</span></p>
+  </article>`);
+}
+const body=`<!doctype html><html lang="en"><meta charset="utf-8"><title>Texas field register</title>
+<style>
+${fonts.join('\n')}
+*{box-sizing:border-box;margin:0}
+body{--gold:#f1b256;--ink:#151816;--paper:#fff3d9;background:var(--ink);color:var(--paper);padding:42px 44px 33px;font:500 22px/1 barlow-semi-condensed,sans-serif}
+header,footer,article div,p{display:flex;justify-content:space-between;align-items:center}
+header{border-top:5px solid var(--gold);padding-top:24px;margin-bottom:28px}
+h1{font:400 62px/1.05 anton,sans-serif;letter-spacing:.018em;text-transform:uppercase;white-space:nowrap}
+h1 span{margin-right:20px;font:inherit;color:var(--gold)}
+aside{text-align:right;font:600 25px/1.2 barlow-condensed,sans-serif}
+aside strong{font:500 19px/1.6 ibm-plex-mono,monospace;display:block;color:var(--gold);letter-spacing:.09em}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 20px}
+img{display:block;width:100%;height:auto;aspect-ratio:860/1158;object-fit:contain;background:#1b2020}
+article div{margin-top:12px;gap:5px}
+b{font:700 32px/1.06 barlow-condensed,sans-serif;white-space:nowrap}
+small{font:500 16px/1.1 ibm-plex-mono,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+p{margin-top:7px;font-size:22px;color:#cbc7ba}
+p span{font-size:19px}
+footer{margin-top:34px;padding-top:19px;border-top:1px solid #73674e;gap:24px}
+footer strong{font:500 18px/1.4 ibm-plex-mono,monospace;letter-spacing:.06em;color:var(--gold)}
+</style>
+<header><h1><span>✦</span>Texas field register</h1>
+<aside><strong>AFTERWORLD × OWB TEXAS</strong>13 advisors &nbsp; / &nbsp; 3 alternate suits</aside></header>
+<main>${cards.join('\n')}</main>
+<footer><strong>MANAGE → ADVISORS</strong>Pay the listed fee or make a promise. Appoint one advisor per post.</footer>
+</html>`;
+await mkdir(out,{recursive:true});await writeFile(pageFile,body);
+const {browser,page,errors,warnings,requests}=await openBrowser(pageFile,{view:{width:1440,height:2300}});
+try{
+  const fit=await page.evaluate(async()=>{
+    await document.fonts.ready;await Promise.all([...document.images].map(img=>img.decode()));
+    const bad=[...document.querySelectorAll('article div,p,header,footer')].filter(el=>{
+      const [a,b]=el.children;
+      return (a&&b&&a.getBoundingClientRect().right>b.getBoundingClientRect().left-3)||el.scrollWidth>el.clientWidth;
+    }).map(el=>el.textContent);
+    return {bad,photos:document.images.length,height:document.body.offsetHeight};
+  });
+  assert.deepEqual(fit.bad,[]);assert.equal(fit.photos,16);
+  await page.setViewportSize({width:1440,height:fit.height});
+  const picture=join(out,'roster.jpg');
+  await page.screenshot({path:picture,quality:92,fullPage:true});
+  for(const check of [errors,warnings,requests])assert.deepEqual(check,[]);
+  const report={sha256:hash(await readFile(picture)),width:1440,height:fit.height,images};
+  await writeFile(join(out,'roster.json'),JSON.stringify(report,null,2)+'\n');
+  console.log(fit,report.sha256);
+}finally{await browser.close();await rm(folder,{recursive:true,force:true})}

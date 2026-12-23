@@ -28,6 +28,7 @@ const glyphs={
   step:'M5 5l10 7L5 19ZM19 5v14',left:'M18 5l-8 7 8 7M4 5v14',
   closer:'M4 12h16M12 4v16',farther:'M4 12h16',
   camera:'M3 7h4l2-3h6l2 3h4v13H3ZM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0',
+  expand:'M5 19L19 5M6 5H19V18',
   paint:'M12 2a10 10 0 0 1 0 20A10 10 0 0 1 12 2ZM12 2v20M12 7h8M12 12h10M12 17h8'
 };
 function icon(glyph){
@@ -44,7 +45,7 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal,setup=false
   const hosted=(setup||!leave)&&/^https?:$/.test(location.protocol)
     &&/\/(index\.html|studio\.html)?$/.test(location.pathname);
   const brand=hosted
-    ?'<a class="ward-logo ward-collection" aria-label="Browse all models, places and convoys"><span>✦</span> ALL MODELS <i>↗</i></a>'
+    ?'<a class="ward-logo ward-collection" aria-label="Browse all models, places and convoys"><span>✦</span> ALL MODELS '+icon('expand')+'</a>'
     :'<div class="ward-logo"><span>✦</span> TEXAS <i>/</i> FIELD MODELS</div>';
   const root=document.createElement('dialog');root.className='wardrobe';root.setAttribute('aria-label','Survivor models');
   root.innerHTML=`<div class="ward-shell">

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141614">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; object-src 'none'; base-uri 'none'">
+<meta name="game-build" content="@@BUILD@@">
+@@ICON@@
+<title>Texas field register · Afterworld × OWB Texas</title>
+<style>@@FONTS@@
+@@CSS@@</style>
+</head><body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><path d="M50 4 61 37 96 37 67 58 78 91 50 70 22 91 33 58 4 37 39 37Z"/></svg>
+    <div>AFTERWORLD <small>OWB TEXAS</small></div></div>
+  <nav aria-label="Model collection" id="sections">
+    <button data-shelf="legends">Legends</button>
+    <button data-shelf="bands">Bands</button>
+    <button data-shelf="places">Places</button>
+    <button data-shelf="convoys">Convoys</button>
+  </nav>
+  <div class="utility"><button id="help" aria-label="About this field register" title="Guide" aria-haspopup="dialog">?</button>
+    <a class="play" id="play" href="./" hidden>Play Texas <span>↗</span></a></div>
+</header>
+<main>
+  <aside id="catalog" aria-label="Model list">
+    <div class="find"><h1 id="index-heading">Field register</h1>
+      <label><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg>
+      <input type="search" id="query" aria-label="Find a model" placeholder="Find a model" autocomplete="off" spellcheck="false"></label></div>
+    <div id="list"></div><output id="count"></output>
+  </aside>
+  <section id="workbench" aria-label="Model studio">
+    <div id="canvas-host">
+      <div id="pad" aria-hidden="true"></div>
+      <div id="model"></div>
+      <div class="caption"><span id="serial"></span><span id="material"></span></div>
+      <p id="alert" role="alert" hidden></p>
+      <div class="actions" id="tools"></div>
+      <span class="drag" id="hint">Drag to turn</span>
+    </div>
+    <div id="bars"></div>
+    <div class="switcher">
+      <button data-act="previous" aria-label="Previous model" title="Previous">‹</button>
+      <select id="picker" aria-label="Select model"></select>
+      <button data-act="next" aria-label="Next model" title="Next">›</button>
+    </div>
+  </section>
+  <article id="bio" aria-label="Current model" aria-live="polite"></article>
+</main>
+<dialog id="about">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <small>Afterworld × OWB Texas</small><h2>Field register</h2>
+  <p>Turn a model by dragging. Use the arrows below it to browse. The model viewer works offline with WebGL2. The game and this collection have separate files.</p>
+  <p><b>Legends</b> includes 13 optional travelers and three alternate armor designs. In a campaign, use Manage → Advisors. Choose a portrait to learn how to make contact. Changing a band’s outfit has no effect on recruitment.</p>
+  <p><b>Bands</b> includes both starting groups from all 39 nations, plus two views of Dallas veterans. Each first survey was played from seed 2077 with that nation selected.</p>
+  <p><b>Places</b> shows alternatives for the same location, including different starting governments. <b>Convoys</b> lets you inspect the three cargo designs in each nation’s colors.</p>
+  <p>Travelers are original guests based on supplied artwork. Full credits and licenses are embedded in this file.</p>
+  <small id="build"></small>
+</dialog>
+<script type="application/json" id="register">@@DATA@@</script>
+<script type="text/plain" id="third-party-notices">@@LICENSE@@</script>
+<script>@@JS@@</script>
+</body></html>

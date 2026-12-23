@@ -6,7 +6,7 @@ import {readFile} from 'node:fs/promises';
 import {PNG} from 'pngjs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-async function launch(engine){
+export async function launch(engine){
   // Firefox on Linux can need a real GL display for local WebGL tests.
   // Set this switch only when running the tests in a virtual framebuffer.
   const headless=process.env.TEXAS_VIRTUAL_DISPLAY!=='1';

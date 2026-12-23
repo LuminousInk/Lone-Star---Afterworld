@@ -184,10 +184,16 @@ function goMenu(){
   saved();render();
 }
 function lessonAction(action){
+  const continuing=action==='keep'&&u.lesson.step==='finish';
+  // Closing a linked lesson returns reloads to the menu, where both the
+  // player's auto-save and an optional practice save can be resumed.
+  if((action==='exit'||continuing)&&location.hash==='#learn'){
+    try{history.replaceState(null,'',location.href.split('#')[0])}catch{}
+  }
   if(action==='exit'){
     goMenu();main.querySelector('[data-do="learn"]')?.focus({preventScroll:true});return;
   }
-  if(action==='keep'&&u.lesson.step==='finish'){
+  if(continuing){
     u.lesson=null;u.region=chosen(s,u).regionId;u.legend='scout';
     scene.cam.center(u.region,4.6);render();autosave();
     if(!u.storageWarn)toast('Practice continues. Use Load → Practice to return.',4000);

@@ -1,3 +1,4 @@
+import {tabIcon} from './tab-icon.mjs';
 import {inline} from './bundle.mjs';
 import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
@@ -19,6 +20,8 @@ const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data: blob:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+${tabIcon}
+<meta name="theme-color" content="#141614">
 <title>Afterworld × OWB Texas</title>
 <style>${fonts}:root{${[...art,wear].join(';')}}${css}</style>
 </head><body data-theme="amber">
