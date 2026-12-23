@@ -961,3 +961,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replayed the first 89 frames on the unchanged release. Pressed F and held E for 39 steps of 15 ms, then released E and refocused. The camera passed over the Dallas wreck. The initial state, Dallas approach and sight of the patrol each matched 98981acb5588d1e8. Compared every view from frame 70 through 85 with the first pass.
 - The illustrated guide uses the tilt key available on the live build. It also identifies the brief obstruction on the default low path. Camera behavior in the shipped game is unchanged.
+
+## P7 · Reload the Brady trip and turn the screen
+
+- An isolated touch profile selected Eden, opened the map and managed the vault. Dragging from a pin gave no order. Pinching reduced camera distance from 5.35 to 1.98 and changed both yaw and tilt. The player then placed the order, took the two-day journey and saved in Brady. Reloading in landscape and taking a ground-level view both preserved f916b1605d79fe02.
+- All ten 390 × 844 screens and three 844 × 390 screens fit. Checked the final landscape map, order tray and street view visually. The independent interface test also passed 6,678 fixture layouts and the three-engine opening routes. Touch emulation ran on Linux.

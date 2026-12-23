@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -9,104 +9,104 @@
       "id": "cover",
       "width": 390,
       "height": 844,
-      "colors": 9813,
-      "sha256": "1999bc509a7d0a32f58786cad6d4b8802049c2f306a6fc20d93204bcf388e5c8",
+      "colors": 11622,
+      "sha256": "ee0cc3483e22d96c8c80afa9fe8304a592c9d577ef018423172fd4726c4b5987",
       "bad": []
     },
     {
       "id": "eden",
       "width": 390,
       "height": 844,
-      "colors": 2337,
-      "sha256": "d340209d950563203457176f1be9871183ae3d5a9785711fdcb387d98b6b7767",
+      "colors": 11155,
+      "sha256": "f09c1b6a8ba4f02e9dbd0c37b0cff70f0039111144850cef75360985fac84098",
       "bad": []
     },
     {
       "id": "junction",
       "width": 390,
       "height": 844,
-      "colors": 5306,
-      "sha256": "4e1046bb1a4737139fe64816c9ef24ddcf5df5e93aad042086ebb96f79fff3b0",
+      "colors": 7256,
+      "sha256": "3f2750c9bbbbfc5a19126b1c6592520b0360593e17f7d2268709807efa22eaa8",
       "bad": []
     },
     {
       "id": "manage",
       "width": 390,
       "height": 844,
-      "colors": 5020,
-      "sha256": "3fad9af560d9222648e4ccc302aa3dbddf4964f7081e60bd18ec4937841579cd",
+      "colors": 8331,
+      "sha256": "6be7cd148f04599b78f0bc2a3fec63247acd9cd9a4b0db22fc325ea9be523149",
       "bad": []
     },
     {
       "id": "region-info",
       "width": 390,
       "height": 844,
-      "colors": 2566,
-      "sha256": "7348ca7be1add8bc65aa3f3b28a4856002747e9b86b165f9827ba621a8dcf12b",
+      "colors": 5928,
+      "sha256": "d9a581baf9b9298f6403fea1b9c8d822b338bad4ac6e8f9883afb656141d2e78",
       "bad": []
     },
     {
       "id": "bands",
       "width": 390,
       "height": 844,
-      "colors": 4919,
-      "sha256": "f3221c5692e7cd0f82ea9c16b6dd04b2d00e1c7260c7fef846b307d03fa533a4",
+      "colors": 7156,
+      "sha256": "072898cac6fed255c5334cb287d0ef1d35ae962e0e4dd653d2f3331675d46ac9",
       "bad": []
     },
     {
       "id": "garden",
       "width": 390,
       "height": 844,
-      "colors": 1230,
-      "sha256": "59d9f977d35971f25464fb31670891688653a3aadb0493735f599ecfdf6bb21a",
+      "colors": 3530,
+      "sha256": "f356bd4a1344dd95cf3cff442570f180fbbcd488d304ecaa7f7ef5159c50d2f4",
       "bad": []
     },
     {
       "id": "pinch",
       "width": 390,
       "height": 844,
-      "colors": 9324,
-      "sha256": "b6c35ac8f8b489a2934b262c340461ad093d2ae4b3cfab7c24ea7d0b522ca83f",
+      "colors": 10884,
+      "sha256": "ade1663d1016fdae620569122168dbef54f2d876e740a95dd2e8d27532ef862b",
       "bad": []
     },
     {
       "id": "texas",
       "width": 390,
       "height": 844,
-      "colors": 3814,
-      "sha256": "6bd2ade3837a23240e3b3e914bf3fcac0202dbb36da3a2a8f3ca1ad0dbce8e9e",
+      "colors": 5933,
+      "sha256": "318afc1b9bbaa48d0dfe594538c7707699f2340afd4c5ed07eb885624d3c073e",
       "bad": []
     },
     {
       "id": "orders",
       "width": 390,
       "height": 844,
-      "colors": 6683,
-      "sha256": "966051dc58d55c140fc995f26f34a8dd520ea0d6cb86b0a068766bb07c368a6f",
+      "colors": 9235,
+      "sha256": "23cae1feffc2278a2b6abdf05ce61d59eb5c3f156ec569e2c3bb0f96de628b3d",
       "bad": []
     },
     {
       "id": "landscape",
       "width": 844,
       "height": 390,
-      "colors": 5404,
-      "sha256": "3814add0f9480513533e467348a4b9a5da72d868f94c3281de6fa1f9bc2984e8",
+      "colors": 7479,
+      "sha256": "63986f1bb574a26e3a5f7f5a88902ffa13b1041537b3029c96b02b13079e973d",
       "bad": []
     },
     {
       "id": "landscape-orders",
       "width": 844,
       "height": 390,
-      "colors": 4636,
-      "sha256": "df596567edc175538fe88b913f1c3b86bb74b339185770a2da8145d033674741",
+      "colors": 7528,
+      "sha256": "20168ff78190b6ba3288c0691a342026bedfa381667658ec0cb370100b521a4d",
       "bad": []
     },
     {
       "id": "camera",
       "width": 844,
       "height": 390,
-      "colors": 11609,
-      "sha256": "ae0a56cb730c8c8caebc54bb8c3c737abad840f5e8dd437759913596728af3cb",
+      "colors": 11761,
+      "sha256": "9a9e5f75446b53a26a1f564ba5c9b461829c3dd3f88725493f285995785fc3be",
       "bad": []
     }
   ],
@@ -186,9 +186,9 @@
     }
   },
   "pinch": {
-    "distance": 1.9848192302937242,
-    "pitch": 40.638528452831245,
-    "yaw": 0.48885235432767865
+    "distance": 1.9848192302939967,
+    "pitch": 40.63852845283201,
+    "yaw": 0.48885235432765417
   },
   "overview": {
     "distance": 41.22692307571743,
@@ -213,7 +213,7 @@
     "calls": 128,
     "triangles": 713331,
     "geometries": 142,
-    "textures": 47,
+    "textures": 46,
     "camera": {
       "distance": 0.096,
       "pitch": 4.2,
