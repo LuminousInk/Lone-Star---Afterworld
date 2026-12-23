@@ -1,0 +1,1567 @@
+{
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "models": [
+    {
+      "id": "tex_bos-1",
+      "name": "Paladin Patrol \"Iron Spur\"",
+      "nation": "Texan Brotherhood",
+      "joints": 20,
+      "source": "1aa0efdbfae17d2a1f413f38a2c6ea0c05c087b9b9bf9385c3280b567c37c015",
+      "mesh": "e96c69dca8565e3dcc1655766c46aea8aa5c82ee44a02bb4bfaeb640e8d5d0c9",
+      "pbr": {
+        "file": "tex_bos-1.gltf",
+        "bytes": 61459,
+        "sha256": "aeaa8e875cad6a3d3a7e2574be7a7c0a58a4627e762b1eb2fe58e128f760acf9",
+        "images": 9,
+        "info": 20,
+        "data": {
+          "file": "tex_bos-1.bin",
+          "bytes": 14798416,
+          "sha256": "085ab2bbfbe1f8d472bf33dfb737d722087c2c417f002a54ef3fc080a43c6d45"
+        }
+      }
+    },
+    {
+      "id": "tex_bos-2",
+      "name": "Dallas Tech-Scribes",
+      "nation": "Texan Brotherhood",
+      "joints": 20,
+      "source": "ac29ef1f8f393421e43ad7f328d512a44e261ab780f7629c58200855cea24a4d",
+      "mesh": "11bb12595a1994913dc4f66ad4d9a26711134af106eb11e457d69b1d5cc451b3",
+      "pbr": {
+        "file": "tex_bos-2.gltf",
+        "bytes": 41666,
+        "sha256": "58010b2f161cf5ed5d8c0ff44e0aafd5a959370beb67154af8dc03344c10b135",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "tex_bos-2.bin",
+          "bytes": 5019308,
+          "sha256": "bcb2bf96dcdc0674ee9b2eceef2712834165454a8ff66eb29f56173d4b82265e"
+        }
+      }
+    },
+    {
+      "id": "lon_star-1",
+      "name": "I-20 Caravan Guild",
+      "nation": "Lone Star",
+      "joints": 20,
+      "source": "52fb6f7f4b19e6bb7a7125f63358e7afcf3175ae3b4c2d3952b518862f8181c8",
+      "mesh": "83b00b88c87cf6c99dd4ee9900d0c6684ee9566e9a38314f59bbd6f142c810b9",
+      "pbr": {
+        "file": "lon_star-1.gltf",
+        "bytes": 40047,
+        "sha256": "48f80742419c80f4eeb86e6b0b7f80702dfbfbff8b302d43892a02443070135f",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lon_star-1.bin",
+          "bytes": 4406348,
+          "sha256": "afab9b9f9087c1d17ba2bceac7269b02552b0e1000a0a745f0f7bdc0ccad64df"
+        }
+      }
+    },
+    {
+      "id": "lon_star-2",
+      "name": "Lone Star Lawmen",
+      "nation": "Lone Star",
+      "joints": 20,
+      "source": "35533f8c11271cf1fdf8edcc51e5f7624c7a7b8b3b07615319dc71309c800eca",
+      "mesh": "265a3eeb64a7a2ea2e957d0d1f835acfbf05aa4484c37901b1f773786e0706cd",
+      "pbr": {
+        "file": "lon_star-2.gltf",
+        "bytes": 40114,
+        "sha256": "13026b656c3613c42ca36628dfca4a5393478a69e66439072bd743f053ad2522",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lon_star-2.bin",
+          "bytes": 4523900,
+          "sha256": "a7ee0844c2564322a7de5bd853af12d2cc7c31ec33e073526592268cb9a20b77"
+        }
+      }
+    },
+    {
+      "id": "alamo-1",
+      "name": "Alamo Knights",
+      "nation": "Alamo Chapter",
+      "joints": 20,
+      "source": "33ad280a42b39d428eb347331424fe192d92b34878f115c36479896cb752433a",
+      "mesh": "8410a26cf9651387597a029bc22bea110eb1c3a7f77fd6ef9cfa39b3833fbc22",
+      "pbr": {
+        "file": "alamo-1.gltf",
+        "bytes": 112083,
+        "sha256": "3c2f1eda162ba859af6dca135aeb74b4cae17af0dea9661f1704d8160397e026",
+        "images": 9,
+        "info": 90,
+        "data": {
+          "file": "alamo-1.bin",
+          "bytes": 14152672,
+          "sha256": "a0cca9fdbce356c0b8650803ea422c7db7e0c5864559933acf1451786905dd03"
+        }
+      }
+    },
+    {
+      "id": "alamo-2",
+      "name": "Fort Sam Salvage Scribes",
+      "nation": "Alamo Chapter",
+      "joints": 20,
+      "source": "5446ae181243a4699cbfd144d5258437f5d4d414b10548e319fa3b8d6d6b30a6",
+      "mesh": "8c56ca67e0eb456285fd34b22d594d8ed367c394c4febf1e97fde6a3223e0f30",
+      "pbr": {
+        "file": "alamo-2.gltf",
+        "bytes": 40069,
+        "sha256": "670e8a887c30ae337f2cf0d9ad3ab86463cd7f87346414963eb9c652142f7a96",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "alamo-2.bin",
+          "bytes": 4051928,
+          "sha256": "6966b000b0bd0c9f5c8b961b38ae300351a5557720150de4a43e4d610d9adf29"
+        }
+      }
+    },
+    {
+      "id": "austin-1",
+      "name": "Austin Civic Mutants",
+      "nation": "Unity of Austin",
+      "joints": 20,
+      "source": "96695d0405bbbfc3aa0ac31966128fa475a177cd8830c163124c46f686eadf09",
+      "mesh": "e2b57a2fbb8bc424eb9be4936a23bf3724163a16fbc6bd5fb4342838ff534c9d",
+      "pbr": {
+        "file": "austin-1.gltf",
+        "bytes": 40012,
+        "sha256": "460a53d67031587119b7814160036802197eb40390f66667ac8adf9e29a2ca08",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "austin-1.bin",
+          "bytes": 3571112,
+          "sha256": "9d9580e25aa1fd161caad3e04a4d983e25260d5df3f4ba11e61daebc1a640d65"
+        }
+      }
+    },
+    {
+      "id": "austin-2",
+      "name": "Nightkin Peacekeepers",
+      "nation": "Unity of Austin",
+      "joints": 20,
+      "source": "7374358e3f12b543ad0c73947f1e7bf570b6e09af58ca6d9a81c34dc6f469d8b",
+      "mesh": "3f216b382925c84bf76808909d0025000ff1c57b8d655535c1ce122bd5314448",
+      "pbr": {
+        "file": "austin-2.gltf",
+        "bytes": 40106,
+        "sha256": "6fd3be0150fee5e4704fd716c16349d77271451fe5f67a27ec97f56179f18700",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "austin-2.bin",
+          "bytes": 4059764,
+          "sha256": "e14bd101a15789d114c2bfef6fbdc5a418906b4268e3633e80f5043480a88990"
+        }
+      }
+    },
+    {
+      "id": "shale-1",
+      "name": "Attis Warband Veterans",
+      "nation": "Shale's Army",
+      "joints": 20,
+      "source": "9734f72c21f68ef84e8e9b93b3f3fd68b782067ba10afe490894213e065f00ce",
+      "mesh": "c35032554381fdb9efb2d5aa98af578174475fcc0faf1d0f72f7ca66f83a90b4",
+      "pbr": {
+        "file": "shale-1.gltf",
+        "bytes": 40006,
+        "sha256": "2c7a389cfde9db8cc7eb4d19468140c04220cab1e31caea9a2736206f54c7320",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "shale-1.bin",
+          "bytes": 3559004,
+          "sha256": "4ed540dff31fc8931414b62878f0cb0472cd8f6d025ef687db4afb491f2b521a"
+        }
+      }
+    },
+    {
+      "id": "shale-2",
+      "name": "Stockton Vats Overseers",
+      "nation": "Shale's Army",
+      "joints": 20,
+      "source": "ef6be1b42c386bac601573482a704e31a9c7b63184e1e85924e3d42c0088fa79",
+      "mesh": "344a7448add3efee76265b734d7ce902efbbe8d90cfb03b4e2edec71e64ce111",
+      "pbr": {
+        "file": "shale-2.gltf",
+        "bytes": 40130,
+        "sha256": "548093058a7745be512b823e41e2cfa64c8a19b739abd4be644bdd4250ad638f",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "shale-2.bin",
+          "bytes": 4189736,
+          "sha256": "e1cb97f2f575467d447deecc69e73020fb4e333cbd6a8097a6fef989a6615c39"
+        }
+      }
+    },
+    {
+      "id": "eden-1",
+      "name": "Eden Vault Watch",
+      "nation": "Eden",
+      "joints": 20,
+      "source": "892990562f6a5470104ac9885d8e0dbb5c87817d503b7b579263d0fb044a0d3e",
+      "mesh": "842b84d0281c78b460f90962a32eb89f55dae9342a5b88f57b38a7f1d7cfb8e7",
+      "pbr": {
+        "file": "eden-1.gltf",
+        "bytes": 41641,
+        "sha256": "96fbe2f9c45541560fbd67dc7db857202fa2437939b7bc86771cd8a7fe2f8295",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "eden-1.bin",
+          "bytes": 4642412,
+          "sha256": "27f02c28409a61713567e87c985cfea4fd4a555c8fb3f14c4ee49daa4e5fa861"
+        }
+      }
+    },
+    {
+      "id": "eden-2",
+      "name": "Eden Field Medics",
+      "nation": "Eden",
+      "joints": 20,
+      "source": "a7d107f029b6628eb25e1220e9b905da8213e8509d6910399bf2dc58333809b6",
+      "mesh": "dad978d582de7ef6378def19e628fd0ee0c26d7ccdb2a750c53ce0533e6f1b5d",
+      "pbr": {
+        "file": "eden-2.gltf",
+        "bytes": 41615,
+        "sha256": "a6613710a738e6c4fdf81decb6f4a6619a738f4cc888cb039451763f2f9171e2",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "eden-2.bin",
+          "bytes": 4125536,
+          "sha256": "7f31b42285bf1810a7feb9e50aa1822c5e454f8a1a529074023a4d21fe73c665"
+        }
+      }
+    },
+    {
+      "id": "houston-1",
+      "name": "Houston Settlers",
+      "nation": "Houston Rockets",
+      "joints": 20,
+      "source": "9f02066fc203f52000970691fd3951880e9553b2dcd57f6664d89a3722d5331c",
+      "mesh": "7ace39af5d63222aaadac8ca988dc595cbcdd4736d38b0c4912a1d51f8c8b35c",
+      "pbr": {
+        "file": "houston-1.gltf",
+        "bytes": 40041,
+        "sha256": "d3e8d41435a93241c7855f33a97000ead7ef07a8be4ebbe3700ef54097158f51",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "houston-1.bin",
+          "bytes": 4253264,
+          "sha256": "b22f55da207881f380e3895f331f18f393943e553fe117cefd4b57d908173f42"
+        }
+      }
+    },
+    {
+      "id": "houston-2",
+      "name": "Space Center Crew",
+      "nation": "Houston Rockets",
+      "joints": 20,
+      "source": "6629f5a2afd58b17a5de3bb1c836746914c5a9b2e368616f029f303a8ddeb67b",
+      "mesh": "be68e672586b2c96b14611c254de6c15f546664caa8af385694c4971bc6e2eb8",
+      "pbr": {
+        "file": "houston-2.gltf",
+        "bytes": 40100,
+        "sha256": "e19f4e12201b14af11e55a393357c73fe56c21a88dc9a637f887fdf173495588",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "houston-2.bin",
+          "bytes": 3777920,
+          "sha256": "70fa4ae60920787491b5c3c1fdc9f3775bcddba6570def832a1e65096b876a10"
+        }
+      }
+    },
+    {
+      "id": "ironmongers-1",
+      "name": "Battlewagon Crew",
+      "nation": "Ironmongers",
+      "joints": 20,
+      "source": "b7f9e35a694453a9370437b6223c92cc00f9a5938d1e2b8732283543193a37f6",
+      "mesh": "95c76c6afcd4bf3b957241d0f502aea69249606ce4e53fbb23b898ed95887bdc",
+      "pbr": {
+        "file": "ironmongers-1.gltf",
+        "bytes": 41576,
+        "sha256": "71ba4bacc044cc9ade8eb6fadccc5d131f009fc4f1347c462805446a215dcf41",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "ironmongers-1.bin",
+          "bytes": 3835244,
+          "sha256": "41ba689cb59ef76608ccbfe7cd5bd4013be7a35eb2cd99fd88495baf3535d8de"
+        }
+      }
+    },
+    {
+      "id": "ironmongers-2",
+      "name": "Forge of Giants",
+      "nation": "Ironmongers",
+      "joints": 20,
+      "source": "be77a8b62c7ee1295acd1e7bb01c26018c3917e057046ef83bef7d6a42ef432f",
+      "mesh": "d351aebdda51b537b7b33295546f933c90e4b5d614670c3e3844dbe1a9f18127",
+      "pbr": {
+        "file": "ironmongers-2.gltf",
+        "bytes": 40008,
+        "sha256": "7231f5bedc61042ee60582ffd86550d4748d5e6b9eee2db57db1ba4f40687042",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "ironmongers-2.bin",
+          "bytes": 3347864,
+          "sha256": "a794cef0ce5ecddf03211905e587bdf8a7c731269a99f53f1f5d796b84963af1"
+        }
+      }
+    },
+    {
+      "id": "taa-1",
+      "name": "T.A.A. Gun Runners",
+      "nation": "Texan Arms Association",
+      "joints": 20,
+      "source": "360ec6fa54417e0dcca4b597c39b59413cd6c01164eafa1dbc0d114cd748cd20",
+      "mesh": "c0857db68cf4f24c14a290cf0287b8413b7599d51baa9f6d70f6a5ef8a2d524d",
+      "pbr": {
+        "file": "taa-1.gltf",
+        "bytes": 40042,
+        "sha256": "e2efffff52b7c288bd6b3a67f092bebb8c7ca3e8b52835ac145b43720f8c98e7",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "taa-1.bin",
+          "bytes": 4406348,
+          "sha256": "81c808c9fb1a4f2eafda94c1a7501577bfd164180b0739d65a0a7d09245caa19"
+        }
+      }
+    },
+    {
+      "id": "taa-2",
+      "name": "Estate Militia",
+      "nation": "Texan Arms Association",
+      "joints": 20,
+      "source": "dbb0b4ae2ab66b66c8c96f8105e3a957849fa2cd53cf4ec6036f3854380aa623",
+      "mesh": "b53c0e1c9274374cb7071844a79c8bdd36ecbc091bc8a0ab87627337e22baab1",
+      "pbr": {
+        "file": "taa-2.gltf",
+        "bytes": 40121,
+        "sha256": "b913b2eeba415f5f4cce41fdff0df4650d49187ad51c1d92abd1e5f57a5b3bf5",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "taa-2.bin",
+          "bytes": 4656596,
+          "sha256": "869dcb58d02e3069e658b5016012c371625a7167c95a936a195aabdb56697528"
+        }
+      }
+    },
+    {
+      "id": "assassin-1",
+      "name": "Assassin City Rollergirls",
+      "nation": "Assassin City",
+      "joints": 20,
+      "source": "3afaaa46c2885d65061671c0b1694dca3147e19eb5501a79f7325e4eae00fe3b",
+      "mesh": "f3b4fd00fa630280b1e08201afa0e762619f52ab0cbbd3117d941bbf248e00a6",
+      "pbr": {
+        "file": "assassin-1.gltf",
+        "bytes": 40102,
+        "sha256": "f284c20583f647932f9d10f803ef2cfd38b0c8ea7864d056d5102c988c6770a6",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "assassin-1.bin",
+          "bytes": 4287536,
+          "sha256": "15b5cbfcf90966edda057dfb7ffea76437ebf3621d9763f563f6bdd457fece10"
+        }
+      }
+    },
+    {
+      "id": "assassin-2",
+      "name": "Paris Skate Patrol",
+      "nation": "Assassin City",
+      "joints": 20,
+      "source": "7387584dc452990b5e201e7462896652f3c1e5e8584ccfae0c3465925ca161ea",
+      "mesh": "13902bf4490ce88a825e5339b645ccafc08ff3acf40d57e7a1827f7abb3d0661",
+      "pbr": {
+        "file": "assassin-2.gltf",
+        "bytes": 40102,
+        "sha256": "6e07e6bc34cadb982440001cb26faaace36361de111a9d93ba80d072d49ac58d",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "assassin-2.bin",
+          "bytes": 4363712,
+          "sha256": "df0dc093928da0d972298a88c2883649b37ca001071dfd02f94c36e4dcbbfa61"
+        }
+      }
+    },
+    {
+      "id": "carbon-1",
+      "name": "Carbon Builders",
+      "nation": "Carbon",
+      "joints": 20,
+      "source": "180770fb9716be2a71ceb3d1aa28d34542870ba9415bc3ed9c8d6211c75e5093",
+      "mesh": "90da45ce3725b50347edfb7302c8d84d29e617c3d99e4524160fbab3aedb4c5c",
+      "pbr": {
+        "file": "carbon-1.gltf",
+        "bytes": 41601,
+        "sha256": "d831f3de13723aef9bfb6452b63c3fa1d9c18bfb293679b35bdbea1fc29400af",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "carbon-1.bin",
+          "bytes": 4234184,
+          "sha256": "8c227b255647698d3046492ace8329cdf23220e0193468348dd73091002448ef"
+        }
+      }
+    },
+    {
+      "id": "carbon-2",
+      "name": "Carbon Town Watch",
+      "nation": "Carbon",
+      "joints": 20,
+      "source": "8ff7d9fd6b283307ab36912788d2406f5c90fc3c6a9358400602d249c9a3a04f",
+      "mesh": "9b5c6db5d4becbe5dcab46ae9caecbed5d6f599375fd0978eaafca2444bc832d",
+      "pbr": {
+        "file": "carbon-2.gltf",
+        "bytes": 40114,
+        "sha256": "dd6a78fc04da0eb5a8aeffee71cac0e617b5f5888ac605fde790d0872c30234c",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "carbon-2.bin",
+          "bytes": 4565744,
+          "sha256": "dd8159de418fcc4b105f0b9fa9001299e6bb401011f3795f5de48ca06ae124cf"
+        }
+      }
+    },
+    {
+      "id": "cypher-1",
+      "name": "Cypher Warband",
+      "nation": "Cypher Warband",
+      "joints": 20,
+      "source": "0362b7f3f2fd67d9e2d1a6a2292eccca084e8438de9feca6eacb78dbe86028b4",
+      "mesh": "165244c7822f55ff02f89071a3808b775842270f9da9e7a692b20e8f179fb51d",
+      "pbr": {
+        "file": "cypher-1.gltf",
+        "bytes": 40072,
+        "sha256": "f7718d0976ba3e7a2ebab71e76a9631c4b177d70d418288af2aac78e1c1a44ac",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "cypher-1.bin",
+          "bytes": 3682736,
+          "sha256": "628b80779f6e92f2907ddebaec41f9ea36371de33b39b120ddb29da5cb14dc3b"
+        }
+      }
+    },
+    {
+      "id": "cypher-2",
+      "name": "Armadillo Scouts",
+      "nation": "Cypher Warband",
+      "joints": 20,
+      "source": "c8415acd23c6bff8c5bbae01e4ca8920d0f0393144c8980ab968ad3fd65a6535",
+      "mesh": "6e2b84bfad57e2d2cd2f98bb49ab466eb4435675ff9ebcc33c1208071ee04a70",
+      "pbr": {
+        "file": "cypher-2.gltf",
+        "bytes": 40046,
+        "sha256": "b6272f352b1904af8ee277b9fce4b143983094647585d95f172ab71948924879",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "cypher-2.bin",
+          "bytes": 4273628,
+          "sha256": "827a46c06a3836070248e6451a3d92790552ea8475589a1f7c6f4212aa9283e5"
+        }
+      }
+    },
+    {
+      "id": "los-1",
+      "name": "Church of the Lost",
+      "nation": "Los",
+      "joints": 20,
+      "source": "be642973f333b105790e2f43bd47dd8c2b57ab5354b57bd0eb434fc9203b408f",
+      "mesh": "1cb010b7072c8f0cd96e7c66c099a56dab26135291a0a74aefcad6c090473009",
+      "pbr": {
+        "file": "los-1.gltf",
+        "bytes": 40067,
+        "sha256": "ebac7987fbb5daf7c55bcf1be6860e60503b196b569d9145c03ececc32be1849",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "los-1.bin",
+          "bytes": 4051928,
+          "sha256": "103a550c02eac2cf96afd1e0a471b1b0171f071c35e9c90fdd9bd448525415dc"
+        }
+      }
+    },
+    {
+      "id": "los-2",
+      "name": "Los Pilgrims",
+      "nation": "Los",
+      "joints": 20,
+      "source": "304441dd70c988d3b454aed6c1f33aec81f27f89517e323e02cd326b0264242d",
+      "mesh": "3199d0658166cf060ed28c67fbc1a39e6925579783969d49461d9935b0fd4438",
+      "pbr": {
+        "file": "los-2.gltf",
+        "bytes": 41663,
+        "sha256": "43e3e4a060b0e64b59da2984c2848620e06fc4f81584619497202d76b313571b",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "los-2.bin",
+          "bytes": 5074028,
+          "sha256": "ccad8b9f813ff5d057a9555275e1e4409132275020d106d8b4c17f045844e44d"
+        }
+      }
+    },
+    {
+      "id": "lubbock-1",
+      "name": "Lubbock Expedition",
+      "nation": "Lubbock",
+      "joints": 20,
+      "source": "515ae5bfe95a8c4676e3aacacfd45aa334dd8fafe65a33b9269fb3c37359bd0f",
+      "mesh": "34f08a113b9d0bb27858d4888de9857fe710ed64940c281aceedd35d506b26c9",
+      "pbr": {
+        "file": "lubbock-1.gltf",
+        "bytes": 40125,
+        "sha256": "5731bb43f63eac9289ad85ba98b3a2c1fc5afec40facdd7257e86c3084fc1b91",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lubbock-1.bin",
+          "bytes": 4656596,
+          "sha256": "c071d66410925a5720708fdd1508aee1249c4b4955a63e4f95dce24027a6e2db"
+        }
+      }
+    },
+    {
+      "id": "lubbock-2",
+      "name": "Lubbock Settlers",
+      "nation": "Lubbock",
+      "joints": 20,
+      "source": "79783066e1818bf696fd9be90bcd149d6e3538f9592c6fafdb359118254e694f",
+      "mesh": "9781fb8457a5a20ef2777e9f0d001fc087aa6046165f4fa1bf6401f3d2037bfe",
+      "pbr": {
+        "file": "lubbock-2.gltf",
+        "bytes": 40041,
+        "sha256": "50e2f38346209ba18976855ba175204e065917858e18c079fbd3e71c15f29803",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lubbock-2.bin",
+          "bytes": 4253264,
+          "sha256": "c50696492d05d5fa3d53ab80309eb3d8baef624a0f1c4b7fb1d7244eea166d46"
+        }
+      }
+    },
+    {
+      "id": "pecos-1",
+      "name": "Pecos Caravans",
+      "nation": "Pecos Colony",
+      "joints": 20,
+      "source": "545ebafe9ab669160cb8d81833c31aac43c82cde492eb5e91e6c290a3372af63",
+      "mesh": "53687124e31bcb10a50f98f77ede682c918bce803482bf87b5ba591d902dfdcd",
+      "pbr": {
+        "file": "pecos-1.gltf",
+        "bytes": 40044,
+        "sha256": "7fdb779e4afdae6e3784c95883079d4d7263dd86275fce5b241f8a799f298741",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "pecos-1.bin",
+          "bytes": 4406348,
+          "sha256": "156cdc066ca5908071e4422421dd27528982113b5ada6aa778a0a2a261c1780c"
+        }
+      }
+    },
+    {
+      "id": "pecos-2",
+      "name": "Colony Settlers",
+      "nation": "Pecos Colony",
+      "joints": 20,
+      "source": "bc1f3b69d554d25b971eb7771b669763ba1678345e1501c7ef21dbc3efaf7281",
+      "mesh": "e4d18367a2f441b05dcb122eee4ecf2cf4e7ec0c2c86b4325cb23fc53e43c52f",
+      "pbr": {
+        "file": "pecos-2.gltf",
+        "bytes": 40045,
+        "sha256": "8316ed90e3aad8366a4c4ad3f3d29643c9db80a188d0eaaded566e78baff486f",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "pecos-2.bin",
+          "bytes": 4273628,
+          "sha256": "b58625ccd1c580bb40b77d2f1805366f584d1ec3cdd8540421fb581a6603346d"
+        }
+      }
+    },
+    {
+      "id": "carthage-1",
+      "name": "Carthaginian Guard",
+      "nation": "The Carthaginians",
+      "joints": 20,
+      "source": "55c1cc27146123529a8c5c2eb11d05586ab06d51685fe81cbb026f1c46a14321",
+      "mesh": "ad7ed6729e1f68764606a4fd9886fc15b1f58047bd83fb5dcab67b04d8b2861a",
+      "pbr": {
+        "file": "carthage-1.gltf",
+        "bytes": 40126,
+        "sha256": "645dab6ca1b5765886c899d9d3835ecf065ae71b1e5547c2dd795d5a7a973938",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "carthage-1.bin",
+          "bytes": 4656596,
+          "sha256": "b3720a132657f5a708fe843990d26e7f12c71a5b2b69b1e5a7511bc4cc282c34"
+        }
+      }
+    },
+    {
+      "id": "carthage-2",
+      "name": "Gas Field Crews",
+      "nation": "The Carthaginians",
+      "joints": 20,
+      "source": "b68cd4cf9188bbcdf524cecec42979e05f648f2f241606dd72598bb55ceb1263",
+      "mesh": "d541f3f8dcca6013d050aab64dbc9f7ca64b949d07615ef44798ed87cf5b6124",
+      "pbr": {
+        "file": "carthage-2.gltf",
+        "bytes": 43234,
+        "sha256": "4735f05581147b2ebbf2402e0ec37ae485abf9e071e67a0ad410378c771a4f83",
+        "images": 9,
+        "info": 14,
+        "data": {
+          "file": "carthage-2.bin",
+          "bytes": 4137752,
+          "sha256": "a3d87fd7fa88002c4b866476ace2218c9ff93ced483f7d61800d88e609b7f546"
+        }
+      }
+    },
+    {
+      "id": "lodge-1",
+      "name": "Lodgehouse Watch",
+      "nation": "The Last Lodge",
+      "joints": 20,
+      "source": "2a8ed1fa8f14fd540d19860c11b37176b74c77189770415e6bc9462afe99592a",
+      "mesh": "224ea6419c4367c1b8692d7b8268187ceb02cb984f4a2acfe7aa1d92112a399f",
+      "pbr": {
+        "file": "lodge-1.gltf",
+        "bytes": 40112,
+        "sha256": "ac0c8a10b6389aceed418f5d41226255174edc0682c009896cf92c07fbdb9d31",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lodge-1.bin",
+          "bytes": 4463144,
+          "sha256": "1a0b83800be9d85045fe6f16730906d6a8b47a48e24d265ba8d98e8f9fa4644e"
+        }
+      }
+    },
+    {
+      "id": "lodge-2",
+      "name": "Lodge Keepers",
+      "nation": "The Last Lodge",
+      "joints": 20,
+      "source": "26301b46505f4c9b8be774705ecbb2daed2744479325c5829e3565a4f72a055a",
+      "mesh": "1ecfbea8c9ed316ddaab0684dbe307eb19d8f89f52e4fa82288594c02e615e42",
+      "pbr": {
+        "file": "lodge-2.gltf",
+        "bytes": 40069,
+        "sha256": "50433236a2cb6c0557a420ae9eb80f0db73cafd8a2b610a9bdbce5787bf8b0f2",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lodge-2.bin",
+          "bytes": 4051928,
+          "sha256": "a4133654d962d57cf59b7b2c70bdc4e641849002a9d060232fe34c82d2f6bc9a"
+        }
+      }
+    },
+    {
+      "id": "pursuant-1",
+      "name": "McAllen Hunters",
+      "nation": "The Pursuant",
+      "joints": 20,
+      "source": "4a025e632fbba14c61c94325bcb1c5d324861647d79884e744e1c5a92e9da3d6",
+      "mesh": "d5f62739a1f5810375fb9b5377be60ec572f292ca6a623ebd935fe3c1bb59677",
+      "pbr": {
+        "file": "pursuant-1.gltf",
+        "bytes": 40048,
+        "sha256": "e39e3ab72e92066d19a67d317b8ec30c20d85f534c6ec9572538d2d1679b79cb",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "pursuant-1.bin",
+          "bytes": 4273628,
+          "sha256": "3e89d0624c146eb3e1d02426f3bcea1c6bb48fd31ca8bc646090ed69d7affeed"
+        }
+      }
+    },
+    {
+      "id": "pursuant-2",
+      "name": "Lodge Trackers",
+      "nation": "The Pursuant",
+      "joints": 20,
+      "source": "5d7da6485c94266e6b31d151d84f47e1690690794c9c6dcd3657377ee793dbe2",
+      "mesh": "9d8a285846943dc61bb10f8aed879910ea3fb3a6c49f8aaa68cb4f91c1379e53",
+      "pbr": {
+        "file": "pursuant-2.gltf",
+        "bytes": 40102,
+        "sha256": "232891238009d751448892bf8cfe4f8a69541dbbd9729affbcdf270f8026cdd1",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "pursuant-2.bin",
+          "bytes": 4056584,
+          "sha256": "c1f987586fc996a72ea5231c5a9b0dc5b885822bdb51c860ba760ff42fadd7be"
+        }
+      }
+    },
+    {
+      "id": "tubeheads-1",
+      "name": "KXII Station Crew",
+      "nation": "Tubeheads",
+      "joints": 20,
+      "source": "ebc80ce6ac8ffedd00c4ad87aa84669b50522fc6eb1c074d65a3be76dac8d6c2",
+      "mesh": "05676ffc860ffc722c0567e76f9c24b6d74a37ecbf3f75eeaff0dc46a1f2090b",
+      "pbr": {
+        "file": "tubeheads-1.gltf",
+        "bytes": 41667,
+        "sha256": "7e7ee985ad1a0982b3fc5bf253f077321c82246f182776628440a0498a42982e",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "tubeheads-1.bin",
+          "bytes": 4128284,
+          "sha256": "f888175366d5cd08d1bebeacad69464ae18d83f1dfcd85c88f9040988002199c"
+        }
+      }
+    },
+    {
+      "id": "tubeheads-2",
+      "name": "Tubehead Missionaries",
+      "nation": "Tubeheads",
+      "joints": 20,
+      "source": "86e5b1badce6cceaac3777ad3511c89dbc4a97d543075f9f12a61d83341007b6",
+      "mesh": "65940ee22164fcfff55dea0e0926f6b4d3d3649f7ed75b5beb850ed0e5332004",
+      "pbr": {
+        "file": "tubeheads-2.gltf",
+        "bytes": 40053,
+        "sha256": "2c38c427cf7616ebbbe83828d17d67e7bf548f3e2e2416c32eec346e48e921b1",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "tubeheads-2.bin",
+          "bytes": 3797948,
+          "sha256": "7b45cb978e8cfd5a85c92a2d3e6465afc0d7b0fafc0d4e9cde3c9986c22535fb"
+        }
+      }
+    },
+    {
+      "id": "choir-1",
+      "name": "The Possessed",
+      "nation": "The Chained Choir",
+      "joints": 20,
+      "source": "3853b2d3a6800e4bef516073af13af47eace98e90871b3a6b99ac4aed6d7bfbd",
+      "mesh": "aeb719cce86747c1af615f8ba0a01da08425833cf00a0ceb4e53ebc65fadc2b7",
+      "pbr": {
+        "file": "choir-1.gltf",
+        "bytes": 40117,
+        "sha256": "f03273bd44b46d426ebeea5c13456466ec6a0bc11a6b82de0d5aaae615f5c57d",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "choir-1.bin",
+          "bytes": 4586108,
+          "sha256": "ffdbdde8059307ab3c43515321a2903deeeb1e26c64388b9a7423e0d63dd4f1b"
+        }
+      }
+    },
+    {
+      "id": "choir-2",
+      "name": "Choir Voices",
+      "nation": "The Chained Choir",
+      "joints": 20,
+      "source": "d5e49f9f76cbaeb6613d3445b920717805fc25b4939c04dcf3712eb6407b1269",
+      "mesh": "b8c81eba07c63d116b3fcde27c31f5bdcf341521ce9e7493a097e39d44cf2a1a",
+      "pbr": {
+        "file": "choir-2.gltf",
+        "bytes": 40069,
+        "sha256": "0cd9580ac2887d25fb10b3bc786255188090f5652b7d19b00d7b96742edb0633",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "choir-2.bin",
+          "bytes": 4051928,
+          "sha256": "ee1ecf0dd6a4367a9d5e4a716df7e829e68901ed675735bb96913fa47228289e"
+        }
+      }
+    },
+    {
+      "id": "coalition-1",
+      "name": "Big Spend Traders",
+      "nation": "Chickasaw-Muscogee Coalition",
+      "joints": 20,
+      "source": "9759f852ceb5bc1e14809e8fef94d711cc12787ba306f73bde44bae93cd13a81",
+      "mesh": "d290aa801c5983826e070166d4bb95379aa9440d84858c0c2de661bfecb02c65",
+      "pbr": {
+        "file": "coalition-1.gltf",
+        "bytes": 40043,
+        "sha256": "797e3d9bf6ad9d839ecdc8e52c719fbba09bac6986cfb6cdf4aefc562cf03e91",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "coalition-1.bin",
+          "bytes": 4253264,
+          "sha256": "5f5795f3a23feb2ce7e2a059ae7cb790908d2cbf922d150123177517bdf8628e"
+        }
+      }
+    },
+    {
+      "id": "coalition-2",
+      "name": "River Patrol",
+      "nation": "Chickasaw-Muscogee Coalition",
+      "joints": 20,
+      "source": "ab1cffe4ee871e13da7bc34f48e37e2f4c073883928a9bb9e8a509f069065f6e",
+      "mesh": "71ab5a39bf81b7f06aef3532d7e3e058cc80ad4a914f42d68f2b704c20d3c10c",
+      "pbr": {
+        "file": "coalition-2.gltf",
+        "bytes": 40127,
+        "sha256": "51be830068f4a3bd1500e6dcebce47dea961833a9651f3820b99cba9367175eb",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "coalition-2.bin",
+          "bytes": 4656596,
+          "sha256": "d9ff1126c3f9d72de7f44cdfdeee030793fc1c067ac593e7c7907bc75bfadd1c"
+        }
+      }
+    },
+    {
+      "id": "executives-1",
+      "name": "Vault Security",
+      "nation": "The Executives",
+      "joints": 20,
+      "source": "9d3e2bd7d9b64d1885c9ada589ee7bc6b697f0a7cab5071307e52f5bf32cc91f",
+      "mesh": "e3ddd813c6a5cc24b7f64efffcc054e5dc7df6a6a70b54cc884ba98dd720547b",
+      "pbr": {
+        "file": "executives-1.gltf",
+        "bytes": 150361,
+        "sha256": "69cf3e26fec98c0d70cc9a6aec72dae0de98e74537c42f6a6e47e96a8d3f334b",
+        "images": 9,
+        "info": 142,
+        "data": {
+          "file": "executives-1.bin",
+          "bytes": 14420344,
+          "sha256": "fdeb2caa23f68fbe5186e5edafe69282d26a642336a0713cee0716dca379e4a8"
+        }
+      }
+    },
+    {
+      "id": "executives-2",
+      "name": "Executive Research",
+      "nation": "The Executives",
+      "joints": 20,
+      "source": "3851431b4481d85eb5b6c80adf9d9bef8a7745e0097c0164a40c788cba6d80db",
+      "mesh": "1536c0782eb9e030444c6ffc58a253995bf10957e5f254ac9a081716905f8a77",
+      "pbr": {
+        "file": "executives-2.gltf",
+        "bytes": 40103,
+        "sha256": "33e0458f41ce2cac67ad6354b5e9e8f2166a60286689e4cb87da0008b156f905",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "executives-2.bin",
+          "bytes": 3777920,
+          "sha256": "daa00eb265020b9fecc7edb2023868ca828e53b56c9a42ca742300769bec8e9c"
+        }
+      }
+    },
+    {
+      "id": "lastpatrol-1",
+      "name": "National Guard Patrol",
+      "nation": "The Last Patrol",
+      "joints": 20,
+      "source": "c777df6eda3afabf9642aecdbc5804dc7b12da37c0e3b2b3531e41d463214aeb",
+      "mesh": "35810690230737ab379dd0e551934737ba60eea3f384116cd6180f0a0c994efa",
+      "pbr": {
+        "file": "lastpatrol-1.gltf",
+        "bytes": 40128,
+        "sha256": "2493669b76d09902bd59b0cf25d63a3def04b22a5929841a2b8dd73e341da25e",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lastpatrol-1.bin",
+          "bytes": 4656596,
+          "sha256": "a56e41df0c36d820f266f298c7dc32cac22167237e28ff3f4f2e888c48adab90"
+        }
+      }
+    },
+    {
+      "id": "lastpatrol-2",
+      "name": "Ghoul Infantry",
+      "nation": "The Last Patrol",
+      "joints": 20,
+      "source": "6854ea243cd59037604672247da9c0bf4e1954a46493fe0303a0d08f57d11e56",
+      "mesh": "f3b11054d89adb42a229cb443e23dcd9722342ef69e856685894c013dc5bfd1a",
+      "pbr": {
+        "file": "lastpatrol-2.gltf",
+        "bytes": 40117,
+        "sha256": "cb5d48d84c030ceba5f1027716df7a6eb53be9bc49efd0b484495a0536212754",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lastpatrol-2.bin",
+          "bytes": 4463144,
+          "sha256": "ae90dfada24acb74eea0f5eaf4372b25dafc78273403e17413c1aafef292a382"
+        }
+      }
+    },
+    {
+      "id": "patrolmen-1",
+      "name": "I-10 Patrolmen",
+      "nation": "The Patrolmen",
+      "joints": 20,
+      "source": "ee17fe827e7d3909b5d78fcc9f1905d053ecdc23a35b85dc2109635d22f70b32",
+      "mesh": "b1c8d27b8cd078ba34d6ee2611972fbdc7aa86799a601560ff8efdfcbdca3977",
+      "pbr": {
+        "file": "patrolmen-1.gltf",
+        "bytes": 40116,
+        "sha256": "00ad1f2c45a455a68048af56606bead829323800b0fc948f1235e36ed4a125dc",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "patrolmen-1.bin",
+          "bytes": 4463144,
+          "sha256": "a4c62170abce3bbd58aea0634adadc11a78edced7f6f1c3394d2b12de8b9f99d"
+        }
+      }
+    },
+    {
+      "id": "patrolmen-2",
+      "name": "Lafayette Militia",
+      "nation": "The Patrolmen",
+      "joints": 20,
+      "source": "4d223e2d1b36f4780e6f9f100c0b53e725d9a979d5fb7de70ce2b0e0294d0aa5",
+      "mesh": "ff4519f52fee798d220d11b9f7db00e642557779c4edff872d786051ed6a9362",
+      "pbr": {
+        "file": "patrolmen-2.gltf",
+        "bytes": 40117,
+        "sha256": "0d783530b7f4e18dc56030f044e4271416fd5db90f9b8b55c5648636a36775a6",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "patrolmen-2.bin",
+          "bytes": 4565744,
+          "sha256": "b036fbdb23c44c84a16de28746233f2c15987ad76028047176a2abc070db350c"
+        }
+      }
+    },
+    {
+      "id": "maws-1",
+      "name": "Gator Maws",
+      "nation": "Gator Maws",
+      "joints": 20,
+      "source": "0d31aa809b533e97fe98e3bd97fb9c64be837d15e083f2230f818d6f4c5a9b5b",
+      "mesh": "008bc83eef4185e37d3470cf54e6b97928a6edbc78b66cea63b063898aebbd4e",
+      "pbr": {
+        "file": "maws-1.gltf",
+        "bytes": 40116,
+        "sha256": "3549c97f0c649762b9b2742f53dd390f65fd5bb96cfb9741e7ea182177930d45",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "maws-1.bin",
+          "bytes": 4586108,
+          "sha256": "a043abf8eb5fcc4cddc48417bbca502b42351adad337fed1e2f55cea379dc26c"
+        }
+      }
+    },
+    {
+      "id": "maws-2",
+      "name": "Alexandria Hunters",
+      "nation": "Gator Maws",
+      "joints": 20,
+      "source": "84b8f23f9aa99a0c9bafb281594ba5a923b6370c738228b6a644e0477cec8dba",
+      "mesh": "7c2251c3132c5f963cc913560bae8e81850115fd61becdd6d6b7406bd0800545",
+      "pbr": {
+        "file": "maws-2.gltf",
+        "bytes": 40038,
+        "sha256": "b1566d9c3648961984b515507ba671653f6a8656e35da63b31650dccaf403be4",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "maws-2.bin",
+          "bytes": 4253264,
+          "sha256": "2d6bae5e6c9a05bb5155b5cb7d8271f5ae615ef63a3347ebd537513a548b38e2"
+        }
+      }
+    },
+    {
+      "id": "bayou-1",
+      "name": "Cannery Shipwrights",
+      "nation": "Bayou Motors",
+      "joints": 20,
+      "source": "9c8dedfdb4e12b1549c04ca212c9bcd2260ba78fa9de505b4dc5c3cd7a652ff7",
+      "mesh": "2a848f60633b29374b20da22664a6300c8045b58c9f5470a7afbb3f522157fc3",
+      "pbr": {
+        "file": "bayou-1.gltf",
+        "bytes": 41600,
+        "sha256": "0385331b1960c6824a50485f3c4258436816fa7e2e623051b07bd63bcb4145c8",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "bayou-1.bin",
+          "bytes": 4234184,
+          "sha256": "b897f26f4ae1b204f49d15802b6a02021cc00e60bc1a4eae2edc085ce7ffe97f"
+        }
+      }
+    },
+    {
+      "id": "bayou-2",
+      "name": "Gulf Traders",
+      "nation": "Bayou Motors",
+      "joints": 20,
+      "source": "e96d4b8bf369fddcdb2b3f88f11631027af09e51c46cb45fdda1d6657fff78c1",
+      "mesh": "b226ea1621db6bf7e8714aafa80a2fe58effa8253f9790ee1cf15d8727350453",
+      "pbr": {
+        "file": "bayou-2.gltf",
+        "bytes": 41646,
+        "sha256": "523ed02123044b374cc8de2d471e8763767ccc2d63a257478321cf6691d40148",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "bayou-2.bin",
+          "bytes": 4157072,
+          "sha256": "2cbc0758146659c756cd83ec95922279544e9cf3f4849583808e5081d1d84533"
+        }
+      }
+    },
+    {
+      "id": "cherokee-1",
+      "name": "Unusual Research",
+      "nation": "Cherokee Nation",
+      "joints": 20,
+      "source": "f3beead3895d81f14909d96268756c66ca941dd5bdadcb2fb3124fe5c2c47c00",
+      "mesh": "5405d09922624c362b510e07bce60b09727e7a8555dcfda20efc397b8f8fd74b",
+      "pbr": {
+        "file": "cherokee-1.gltf",
+        "bytes": 41666,
+        "sha256": "2201e0e2c0bf26909f6382467f1430a297b006e4a6a83698eccf6790696d8eca",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "cherokee-1.bin",
+          "bytes": 4128284,
+          "sha256": "1be6e11a83a2025d8e99e13f983e894346ccc9e144516c87e9e4081d31688b3a"
+        }
+      }
+    },
+    {
+      "id": "cherokee-2",
+      "name": "Tulsa Field Medics",
+      "nation": "Cherokee Nation",
+      "joints": 20,
+      "source": "708167d78020e7c79a3a2e033c28ed0e4a1ae226ac4702a6e813081683486a0e",
+      "mesh": "11a1d2a19c6d2c4c73a5da109b9f62ae526321b3ce6aedd9fc351a0d01bce724",
+      "pbr": {
+        "file": "cherokee-2.gltf",
+        "bytes": 40072,
+        "sha256": "723d7a07abeb7c8f5ae742b73d7c5b566db70f064e6c2961632d405b49025815",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "cherokee-2.bin",
+          "bytes": 4051928,
+          "sha256": "6153c9d513dde7a32eb06c5b8ec5952d944c3683920a25fefdd92dfb3086fdbd"
+        }
+      }
+    },
+    {
+      "id": "choctaw-1",
+      "name": "Choctaw Storytellers",
+      "nation": "Choctaw Nation",
+      "joints": 20,
+      "source": "ec15b50812969303f1a526cbf6b8c3e93b5b572c06a5fef68ac7eab8665e49e5",
+      "mesh": "1848a8640502d14ef32907fd4ea37b46fbc03a5250b22c4eff6a5fa78b8dcbcb",
+      "pbr": {
+        "file": "choctaw-1.gltf",
+        "bytes": 41667,
+        "sha256": "db8fd998da76772bb55d23de11178560a6ebbb46e0c685c26bd6ddaf3b1c3d6f",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "choctaw-1.bin",
+          "bytes": 5074028,
+          "sha256": "e0e8a7a5d7c33535cfbf3fcf1ae8beba78790f651f11283bbae6d854d734e3c0"
+        }
+      }
+    },
+    {
+      "id": "choctaw-2",
+      "name": "Poteau Settlers",
+      "nation": "Choctaw Nation",
+      "joints": 20,
+      "source": "8ac88876e7ec41c8d1d1f41d3b3350e70e31b5903253f0370e0a88385457ede2",
+      "mesh": "3a8dc1f9c2aecc2bd36a419dbc796d6bdd54f5c70ef4e5086e9ebd1223bda4cf",
+      "pbr": {
+        "file": "choctaw-2.gltf",
+        "bytes": 40041,
+        "sha256": "50ac21cfdc587de52bc691912983226aa4e6e900049cc955a8f1ecb1a015d86d",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "choctaw-2.bin",
+          "bytes": 4253264,
+          "sha256": "54f9e7b47245d326dcb98d490e9048514dcfec337d2ece22872f0ad2515b52ee"
+        }
+      }
+    },
+    {
+      "id": "desperados-1",
+      "name": "Shreveport Desperados",
+      "nation": "Desperados",
+      "joints": 20,
+      "source": "3d16549dfaaca818e7076a540100a7cbc0c0c64f82470e212cba4cf215f296df",
+      "mesh": "b4be2f02a8cce85932aedcbc4fdf80ad30f76de887a3f797794d281d242bf04d",
+      "pbr": {
+        "file": "desperados-1.gltf",
+        "bytes": 40116,
+        "sha256": "57827baa68d51fe26bacef9344043c741e5ecf5da6f882c4271db01cdecada7c",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "desperados-1.bin",
+          "bytes": 4523900,
+          "sha256": "6f4b68f0b5a0ac3479826b6a2cf852ac5500f19aee5ab19b7c73d80919b8c2a4"
+        }
+      }
+    },
+    {
+      "id": "desperados-2",
+      "name": "Cartel Couriers",
+      "nation": "Desperados",
+      "joints": 20,
+      "source": "b754b596e350900c26ae3b48d40add69c541cfb9ae69c22f13ff7d45ef022e92",
+      "mesh": "6b27cbf72be8bb9425b33ca54167c460e491703458743913f36112157d13f6c2",
+      "pbr": {
+        "file": "desperados-2.gltf",
+        "bytes": 40050,
+        "sha256": "ea6536423808206f3b30f92fb90a0ddc2a61b276b0df767df9503ea57a0786b1",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "desperados-2.bin",
+          "bytes": 4273628,
+          "sha256": "5430df83613b81a13875113b2f0a2afdf7cd3e0eaaf0afbb1c9bfcbc92568421"
+        }
+      }
+    },
+    {
+      "id": "rose-1",
+      "name": "Roswell Special Forces",
+      "nation": "Blue Rose Society",
+      "joints": 20,
+      "source": "4be12626539375f4ab5187247f158fe317d8d4fca42cb9eb85d4a8358f96cd4d",
+      "mesh": "0c87432f227da1bcdc6589ac508264d2fd47abb0c95eb4353f3f89d3e3e49941",
+      "pbr": {
+        "file": "rose-1.gltf",
+        "bytes": 112082,
+        "sha256": "39f62dc4eed87766981211e655a405ff115a3e0d8e6dc050aceeeab9b720caa1",
+        "images": 9,
+        "info": 90,
+        "data": {
+          "file": "rose-1.bin",
+          "bytes": 14152672,
+          "sha256": "fb0c740cc391434c0961d49f2855ffe64aabc49c819a9b439971562dd7c85b0a"
+        }
+      }
+    },
+    {
+      "id": "rose-2",
+      "name": "Bunker Research",
+      "nation": "Blue Rose Society",
+      "joints": 20,
+      "source": "b738f7c1ac1a86f75f65e6e3215ae1e391969fdc73eb75f984c8799ba0477331",
+      "mesh": "acf238f4b7047f2bfbf212c3232462335f4e2d0b9e5e1900e25392f7e506e72e",
+      "pbr": {
+        "file": "rose-2.gltf",
+        "bytes": 41662,
+        "sha256": "6eb195ddd18c83db7367f52e8579da8edfc5987decc1977548d2dfb8e1237107",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "rose-2.bin",
+          "bytes": 4128284,
+          "sha256": "89873d88150b7062d45976b4b87025b819809a059ed4640b2fd961cd7cb63557"
+        }
+      }
+    },
+    {
+      "id": "lanius-1",
+      "name": "Legion Vanguard",
+      "nation": "Lanius's Cohort",
+      "joints": 20,
+      "source": "62ea8327f481ea389643e849e44d1280c7fe53a92ae5bbdf56609e607c62da2b",
+      "mesh": "c4b75fe5d23719027623e02868b0a1e74a4ecba2d76560f4b8ca2c74d70416f2",
+      "pbr": {
+        "file": "lanius-1.gltf",
+        "bytes": 98073,
+        "sha256": "e7b1053d2997abb35465cf62c4dd298eb44fe6fe5766c9380abff15b93536dae",
+        "images": 9,
+        "info": 74,
+        "data": {
+          "file": "lanius-1.bin",
+          "bytes": 14023960,
+          "sha256": "43d1e6fe6e5e76029e8180bfb93af9136a0a1bd01ba5b6e9f7a2076d90767233"
+        }
+      }
+    },
+    {
+      "id": "lanius-2",
+      "name": "Cohort Scouts",
+      "nation": "Lanius's Cohort",
+      "joints": 20,
+      "source": "629d29263d965b3cd67a43313e5a9b577c4fbf566dbcf85fad20805229459187",
+      "mesh": "24cefb2625df0110ea3df9297e909b3ebcf1aebc1c725c733799cf5ed0c797cf",
+      "pbr": {
+        "file": "lanius-2.gltf",
+        "bytes": 40082,
+        "sha256": "6110558eafb77f0664a60d1f41722905dec7ba4ea414ef20cb272744087707f2",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "lanius-2.bin",
+          "bytes": 4185632,
+          "sha256": "b7b573216f7c88b96b767f2173e8a41174e77c13b87da1bb319bc67e1269fa6c"
+        }
+      }
+    },
+    {
+      "id": "baggers-1",
+      "name": "Boulder Observers",
+      "nation": "Baggers",
+      "joints": 20,
+      "source": "68c33d849cc55f982193796dc13a46558bb585e7991603fd09aa2791e6c92fe0",
+      "mesh": "80f645c236061856c547722b49fced1890b6378044a075da2c36b1a515d5ac11",
+      "pbr": {
+        "file": "baggers-1.gltf",
+        "bytes": 41665,
+        "sha256": "70c3d88cfd16176a1d978ba5c3cc47686fcdcfbd37ef484a82e3930757f3b4dc",
+        "images": 9,
+        "info": 12,
+        "data": {
+          "file": "baggers-1.bin",
+          "bytes": 4128284,
+          "sha256": "ab44118ea0d853499b930a770658b35c0f89faf96f88ea5272170f1f1e5d5d79"
+        }
+      }
+    },
+    {
+      "id": "baggers-2",
+      "name": "NCR Field Team",
+      "nation": "Baggers",
+      "joints": 20,
+      "source": "2d718ad90f85cbad82933b1894dea999dc76516388a23491f451a5484b370b46",
+      "mesh": "14ff327586f5313fcb99b034886bdb9d6fd1401909b6ce1f42d43881c633e7d0",
+      "pbr": {
+        "file": "baggers-2.gltf",
+        "bytes": 40087,
+        "sha256": "105754c89f0b86eb8051d3e27b0a7501ca70e9bf6801b721be6a2134006814d6",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "baggers-2.bin",
+          "bytes": 4256180,
+          "sha256": "409b5893d299e56913317331da074bd49fb631b38182f028f6fa3bb47b089f3e"
+        }
+      }
+    },
+    {
+      "id": "hand-1",
+      "name": "Hand Gang",
+      "nation": "Hand Warband",
+      "joints": 20,
+      "source": "b3f12b7a5532ca3510125473ae6811e1a10a4179f8c20cd85f209006e4a218e7",
+      "mesh": "c6ec8deb31d822f2a82ac0239b9209ddedf67c82f17a1dc4ea618b201edae54b",
+      "pbr": {
+        "file": "hand-1.gltf",
+        "bytes": 40110,
+        "sha256": "d7524dce8a91a58bebe225f78506f8f25817696390e8c67e99a53ade428a7192",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "hand-1.bin",
+          "bytes": 4523900,
+          "sha256": "5e7725fdf08217f4b63441ec92bf5ed43c0c1d85cb0c3598a3270959dfc0a44c"
+        }
+      }
+    },
+    {
+      "id": "hand-2",
+      "name": "I-20 Ambushers",
+      "nation": "Hand Warband",
+      "joints": 20,
+      "source": "d5f4419a883fc0c53b488f90f506699f487c95d673d887d0a1f5410830ab2926",
+      "mesh": "dd3c6ad34f0e0137b159d28f815de04e27c3ac4ceddf8a50d9c19093146cc192",
+      "pbr": {
+        "file": "hand-2.gltf",
+        "bytes": 40080,
+        "sha256": "20ad9f9d366c11225f5260b996b0babd62ebadec1c6d437d8c151a0159698fe1",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "hand-2.bin",
+          "bytes": 4185632,
+          "sha256": "9514dccf692fedef40f875bf972be1fbc03b4e55ce2f5d311014813bc7f4fca8"
+        }
+      }
+    },
+    {
+      "id": "crusher-1",
+      "name": "San Saba Mutineers",
+      "nation": "Crusher’s Army",
+      "joints": 20,
+      "source": "9020c7899512b2df24059b927f37b62914f67a2d0083186cbcd0277027e86c4c",
+      "mesh": "d8318b4dcd8c8d3f40eace5d7b988d5751fc5737b9ae4fd854d342f19c9b3932",
+      "pbr": {
+        "file": "crusher-1.gltf",
+        "bytes": 40018,
+        "sha256": "2e9701e00477480e0f9598a53c58e6250b42b0653fbf399aca355ccb9d621c32",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "crusher-1.bin",
+          "bytes": 3872804,
+          "sha256": "8fdd57b4f036cf8c10ed46d5ce81c9a977ba4e20994ed587a7baf535568c7cd5"
+        }
+      }
+    },
+    {
+      "id": "crusher-2",
+      "name": "Nightkin Scouts",
+      "nation": "Crusher’s Army",
+      "joints": 20,
+      "source": "7b84288db0bf2d45972cd4b6f5f3f68a29163bd3efa07225415c8aa8cd34a496",
+      "mesh": "9eae6800f709cb14c8a714c83a93f09c3a6dd5ad530aed4ee122186710831865",
+      "pbr": {
+        "file": "crusher-2.gltf",
+        "bytes": 40107,
+        "sha256": "c65d800f734d13e0d82d87a5580ab2a5e1c792515fcde719197936f7c4f46405",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "crusher-2.bin",
+          "bytes": 4059764,
+          "sha256": "f8d514dd4a85dcf9ab9ad1ba80bf42278d177ac7688cc362871ad3d6677586d4"
+        }
+      }
+    },
+    {
+      "id": "painted-1",
+      "name": "Painted Rock Hunters",
+      "nation": "Painted Rock",
+      "joints": 20,
+      "source": "c8f6c174314752d48c986c612be4891dc6a0068e98bd9dde67ce124726d4aff0",
+      "mesh": "3afbca192c87212d899a6f0153aca93bdd5931ab3b6126d9ce20dc6c7785d12f",
+      "pbr": {
+        "file": "painted-1.gltf",
+        "bytes": 40047,
+        "sha256": "11fe22d346e5d289bef118e2d98a6f70ba1c086efa2c5a89d1caf7162db51a02",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "painted-1.bin",
+          "bytes": 4273628,
+          "sha256": "da2d6c5d2eacbb81dbc0cdf7ab8950c7294d5afd27ae13cfedbb8207d89cb051"
+        }
+      }
+    },
+    {
+      "id": "painted-2",
+      "name": "Rock Warriors",
+      "nation": "Painted Rock",
+      "joints": 20,
+      "source": "b6bd39a3d8b2e7b500aa2eec232486fcc817dcf41e412a1672dd3e8fd98ca3db",
+      "mesh": "af9acbcad5ea9180dd22bf3d41f8f01f813f944b406da2b37db8f39eb5b0a1ec",
+      "pbr": {
+        "file": "painted-2.gltf",
+        "bytes": 98074,
+        "sha256": "6fa87e44cb5c64aa4d03f033d351180204ddec66b53a10425e37fce66f13dae8",
+        "images": 9,
+        "info": 74,
+        "data": {
+          "file": "painted-2.bin",
+          "bytes": 14023960,
+          "sha256": "91d368800f36518e4470473d0c234693432a26efbd0a71c7a699a2f02739cbcd"
+        }
+      }
+    },
+    {
+      "id": "soviet-1",
+      "name": "Liberation Army",
+      "nation": "Shreveport Soviet",
+      "joints": 20,
+      "source": "21eee4b21184e55eb937c0ee70c7943f3c67ea4772c4699cc74fc07bd12bfb20",
+      "mesh": "401ca536170fd42da5ca9b447d48e9e93b9ca0d62e2250d9296978fe913a414d",
+      "pbr": {
+        "file": "soviet-1.gltf",
+        "bytes": 40113,
+        "sha256": "77211858ac5c62b80275a9246f7b2f4cf463c40f9f958cce65042a0d86b942bc",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "soviet-1.bin",
+          "bytes": 4463144,
+          "sha256": "fdf7f6358ca881f9350dd15ea9b0625c946c6174ece5991fdceee059bb01d684"
+        }
+      }
+    },
+    {
+      "id": "soviet-2",
+      "name": "Texarkana Volunteers",
+      "nation": "Shreveport Soviet",
+      "joints": 20,
+      "source": "bcb19514701cd2f30ebf1a90498dcbe36544fc9f86131de57b2d527ba0e9813d",
+      "mesh": "c3a3dfdcc6ce7d50b2bf24b7f1d2022ecbca46dc3381747286423aa73ef49160",
+      "pbr": {
+        "file": "soviet-2.gltf",
+        "bytes": 40053,
+        "sha256": "2bec314f0fed6d87e4e5f3f0ebd60fc88315f35ac0fe0f364f469f04e606fbd5",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "soviet-2.bin",
+          "bytes": 4344176,
+          "sha256": "762f3ee0f6d44b1e822c396796da351a9569da2e50daf4f27180fa4452778496"
+        }
+      }
+    },
+    {
+      "id": "territories-1",
+      "name": "Territorial Garrison",
+      "nation": "Texan Louisiana Territories",
+      "joints": 20,
+      "source": "bbe9bb96cc6406af04928d5ae7e581d6ed62d44d9cd27cb7f351b0ccb2bdac59",
+      "mesh": "c8f794531b27a07fe0fb80dc46650e9d9233d9f10e8561c9d759eec83a63d34a",
+      "pbr": {
+        "file": "territories-1.gltf",
+        "bytes": 40129,
+        "sha256": "d7033d751b9de351da2f1cb17d3be080d2fcc3e0809cc388511cabc7b34f3b9c",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "territories-1.bin",
+          "bytes": 4656596,
+          "sha256": "3c46974f6936108b41518786a4c7367c53632047cc1f2bb08d95d7a85cc7b90d"
+        }
+      }
+    },
+    {
+      "id": "territories-2",
+      "name": "Louisiana Settlers",
+      "nation": "Texan Louisiana Territories",
+      "joints": 20,
+      "source": "a8a217176eca43b29a1c689ab8e05eff55941c73ba97958cc85e1c4b12a909d3",
+      "mesh": "16fa590f4bcd1061b0adcff8dec4f1b078eaa921dc456c59ad978591b9880979",
+      "pbr": {
+        "file": "territories-2.gltf",
+        "bytes": 40045,
+        "sha256": "f3b6191d71caadc9af096803b0d324f252361f8722307ed355eda8f4f1f6a790",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "territories-2.bin",
+          "bytes": 4253264,
+          "sha256": "3b45ef9572df47b73f6efcdb3c84f16673d7cb7ab07f9e61cb8a7ee9b3cd0dff"
+        }
+      }
+    },
+    {
+      "id": "enclave-1",
+      "name": "Enclave Patrol",
+      "nation": "Texan Enclave",
+      "joints": 20,
+      "source": "566c7f4d81be7ccd9abdfe3460551cf3ed1a9b37d5b04906e60b98c515d4f06c",
+      "mesh": "ef3799e8349708e7fb04c929d9662b39c7185b1c8e367da1ba6972c0bea0dfaa",
+      "pbr": {
+        "file": "enclave-1.gltf",
+        "bytes": 150358,
+        "sha256": "891e4f0b63d4ca04671403c031b0f52e22fdab162fbc8135cb5f62be1fa27f2b",
+        "images": 9,
+        "info": 142,
+        "data": {
+          "file": "enclave-1.bin",
+          "bytes": 14420344,
+          "sha256": "132a44f73037109402f45f3d8b5fc6247d8fb5797acc043a5d9f363dd220d63f"
+        }
+      }
+    },
+    {
+      "id": "enclave-2",
+      "name": "Pecos Garrison",
+      "nation": "Texan Enclave",
+      "joints": 20,
+      "source": "776f8ff8be39af0bf8c053e0e285bb8a03b21d937b16244d5e67514fc5f30151",
+      "mesh": "93387cb293f495193583d6cd1a0ba7272ee914647b6d10c963c28af3e015d620",
+      "pbr": {
+        "file": "enclave-2.gltf",
+        "bytes": 150368,
+        "sha256": "0a7328e673bdf190e6800ef287822929dca871e7acbf04afd5b4512f93db08e1",
+        "images": 9,
+        "info": 142,
+        "data": {
+          "file": "enclave-2.bin",
+          "bytes": 14420344,
+          "sha256": "23a05213d843fc502430cf7c4e20e91fb1bdce2ef122a5a168160a85f26ae771"
+        }
+      }
+    },
+    {
+      "id": "feast-1",
+      "name": "Turkeyclaws",
+      "nation": "The Final Feast",
+      "joints": 12,
+      "source": "db0cd9e3769217d96a1a767e16c822339d6ad239adea4bc3543ba0cb5ed6b5d7",
+      "mesh": "0dde958e7d7ab2894a6025d182ac0a27102889b1606d9d711e7261828dd33618",
+      "pbr": {
+        "file": "feast-1.gltf",
+        "bytes": 25994,
+        "sha256": "475f0016bea6a687dda242f9a10e20edc55d9dd9f3d46057ef9b1ce8878a3bca",
+        "images": 6,
+        "info": 12,
+        "data": {
+          "file": "feast-1.bin",
+          "bytes": 5412168,
+          "sha256": "4579c625c0252e7b523641fbc7901bc25d1930b4694682ef40281b70193f799d"
+        }
+      }
+    },
+    {
+      "id": "feast-2",
+      "name": "Harvest Carriers",
+      "nation": "The Final Feast",
+      "joints": 20,
+      "source": "e1318bf335fbf77154d36f2e8d92fd0eed96be09d5f3d98e6ee69d22de03099f",
+      "mesh": "1e11ae82ebc73dcb3cf040659fb1ad194bffb6700f96fc9bbaf0dd015d46b2f8",
+      "pbr": {
+        "file": "feast-2.gltf",
+        "bytes": 40069,
+        "sha256": "2868b5c9861194950d69a51c349aee42da39e6f8765d52ed2a7a152c73fd5883",
+        "images": 9,
+        "info": 10,
+        "data": {
+          "file": "feast-2.bin",
+          "bytes": 4051928,
+          "sha256": "522e0e939d70722fead62f25ed093cf761a1d17e95b2c64bd1186411b3004293"
+        }
+      }
+    }
+  ]
+}

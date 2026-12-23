@@ -1,0 +1,231 @@
+{
+  "version": "2.0.0-dev.3.10",
+  "errors": 0,
+  "warnings": 0,
+  "models": [
+    {
+      "id": "scout",
+      "name": "Feather scout",
+      "joints": 16,
+      "source": "90781215f02a9a36c2249402c9c27a231aec2b6521b29d0b65d19928640cfb30",
+      "mesh": "f90028273dd371f4778b24f3dfea743aa9bb650dd3c45f57b9cbe0c32bd63e63",
+      "pbr": {
+        "file": "scout.glb",
+        "bytes": 36282524,
+        "sha256": "7fb171035578c0c5500c929a5763aca37087b8448397cbcc2bed465305fce7ac",
+        "images": 9,
+        "info": 12
+      }
+    },
+    {
+      "id": "mohawk",
+      "name": "Ridge gunner",
+      "joints": 15,
+      "source": "f84fa9a3115fffe16de88389d6746a6f8e62e1914d99f587e5b3ffaccbbccf57",
+      "mesh": "108bf4de7309a78c95101477d0f2626bd4d0a81242c2fd5b6b961f59921cb6ce",
+      "pbr": {
+        "file": "mohawk.glb",
+        "bytes": 31257972,
+        "sha256": "eca57b9c713ace710a40b14751b5ad8ab2da832c6e5449180d5f469eae9b3c6a",
+        "images": 9,
+        "info": 18
+      }
+    },
+    {
+      "id": "rose",
+      "name": "Rose Assaultron",
+      "joints": 22,
+      "source": "47be5d3f9bc526bfdbd5c37b9b182e85b06ed917905d0ec33ef568a0eda39ca8",
+      "mesh": "e17cc9bc9e73f9d5c40e5fde8c18abcb3cd424ff06817a2f884be595ce698a6f",
+      "pbr": {
+        "file": "rose.glb",
+        "bytes": 29344924,
+        "sha256": "e5bdf3ea07f6fe2094cc66b33a3f3bef4d3a25195c657398f1e98f5e6b90679d",
+        "images": 6,
+        "info": 4
+      }
+    },
+    {
+      "id": "halo",
+      "name": "Halo commander",
+      "joints": 18,
+      "source": "4cb158d9c40352342a6448b4408126dda3ae88c7bcc900b34c26a39b2a8bbc9a",
+      "mesh": "ff974c63ebc8cc1a3f49dea2cb41dc7ea0374933665d6089906602fa11b643f2",
+      "pbr": {
+        "file": "halo.glb",
+        "bytes": 33927684,
+        "sha256": "8ced5144c58c0e384279350cc8a2bc4af6fff5e0dc88435710bb7c3cd14d8f7f",
+        "images": 9,
+        "info": 32
+      }
+    },
+    {
+      "id": "oracle",
+      "name": "Signal mystic",
+      "joints": 22,
+      "source": "618022b0f3ee54014f498dabe6f0190904cf49b0e9e0f70d58533d56e6c43397",
+      "mesh": "a4cb6c8d3e62e61f31bab64e078da3de8c60fb4ab7328349b248b8eab3bdbc92",
+      "pbr": {
+        "file": "oracle.glb",
+        "bytes": 47097504,
+        "sha256": "5e813430397c3b9b82d0798314c69477c883ac90e765acb49a0517ed6b7c6492",
+        "images": 9,
+        "info": 28
+      }
+    },
+    {
+      "id": "flint",
+      "name": "Red lens",
+      "joints": 17,
+      "source": "7c238ca99b8ef0b964706cb32b030ce4c3efc285b22516cea63c39b71d6abdbe",
+      "mesh": "c705ca79f91221beef8c082a33497f0bca7b6a39ac1dc6e74907d817d5452101",
+      "pbr": {
+        "file": "flint.glb",
+        "bytes": 27068324,
+        "sha256": "2cb6ff6f2b7a7e1350e409383b17faaa574dd5ac0052455049a3961d34dd2c3b",
+        "images": 9,
+        "info": 22
+      }
+    },
+    {
+      "id": "marshal",
+      "name": "Brass marshal",
+      "joints": 15,
+      "source": "bbf8d77ac7d7b1ad941edf431f7ff150f8f7e9bcbdd8dbbddc0a8c81b11e8502",
+      "mesh": "cbc19acfa1ef11b63e110272c71e3aed9f975538241f753f1f3c1eca545e5e05",
+      "pbr": {
+        "file": "marshal.glb",
+        "bytes": 26819436,
+        "sha256": "b56d1687a97e445bd6a96b4689767b5735d301480982104587e72963c0774833",
+        "images": 9,
+        "info": 16
+      }
+    },
+    {
+      "id": "ribbon",
+      "name": "Red scarf",
+      "joints": 17,
+      "source": "1a4127e33a7d15ab503f6fc7afe6bdda5b7c936b4abb66f8f1b0ada13e8dcc1f",
+      "mesh": "71f22451fbfe58b70215ac47df1263d5cb48d5889087b3a6a24eab0afa935c6e",
+      "pbr": {
+        "file": "ribbon.glb",
+        "bytes": 27596116,
+        "sha256": "070675d0454566cca2835a082fc66d4855748df04287c1ba87e29f0787a355bc",
+        "images": 9,
+        "info": 22
+      }
+    },
+    {
+      "id": "witch",
+      "name": "Geiger witch",
+      "joints": 19,
+      "source": "74a57f3cb32ab0c634a25e3c0d8842d50fcdf814f30c204ba1175de89d2ce053",
+      "mesh": "7da10ff0e27e6bbe0e3056b39a25ed93f95ec34e2e4155b2b850539f10c6cfd1",
+      "pbr": {
+        "file": "witch.glb",
+        "bytes": 27637292,
+        "sha256": "73f2073cd8251cb4e41c51fbe5217937b264b22ed31341debe24de8d60ea6036",
+        "images": 9,
+        "info": 20
+      }
+    },
+    {
+      "id": "duelist",
+      "name": "Filter duelist",
+      "joints": 15,
+      "source": "1906179ca410aec816374b28a142cf3b553a1335edf08e44505be0ee5491e3d6",
+      "mesh": "1d7daf3b0708d182e82609bcad4f2b6ebe34ee49bada6c5a7fe1346a29712449",
+      "pbr": {
+        "file": "duelist.glb",
+        "bytes": 31867852,
+        "sha256": "6b47d8e09cf6fdaae8c566e5a25d49a295b6c4268de3c120d3fd749502f02c51",
+        "images": 9,
+        "info": 20
+      }
+    },
+    {
+      "id": "ranger",
+      "name": "Vault ranger",
+      "joints": 15,
+      "source": "73e69d1fbe2d6b8488ae6e6b52032958b44c4c4a167b1168163c3b1ec5751fa6",
+      "mesh": "6f0377d32ff1d73831839ffe18657cb554c09e79293aa4a5175e2fb4ba9820cd",
+      "pbr": {
+        "file": "ranger.glb",
+        "bytes": 26095068,
+        "sha256": "81218416a437953127960df60643212d73afa7ea37ff73b8b2e3d77710b3ac9d",
+        "images": 9,
+        "info": 24
+      }
+    },
+    {
+      "id": "warden",
+      "name": "Ash warden",
+      "joints": 19,
+      "source": "e95e6ba9773e66e4ef4c9e3c48e9772bd736d2a48f8d358cba3b2f7f31723a86",
+      "mesh": "3c19a6717f50c92ddfe79d92d130cac749c4a6cf408e6f57d3d35e13c3bb952b",
+      "pbr": {
+        "file": "warden.glb",
+        "bytes": 26188864,
+        "sha256": "42a8fcd14e560ad101d42f3ca52253e98fcb6f2259e88316d889fc6edf592dac",
+        "images": 9,
+        "info": 16
+      }
+    },
+    {
+      "id": "t51",
+      "name": "T-51 pilot",
+      "joints": 29,
+      "source": "dcdbf8041367667e8945d66ac1fe5685da9476e7f7a3308b6b6cddbf6ec3d395",
+      "mesh": "66a8d8e180b0d7e0c32170ee9d9bbf7e4b2fa27176c0dcbc59c4695c46363c30",
+      "pbr": {
+        "file": "t51.glb",
+        "bytes": 30462632,
+        "sha256": "f8ff72713aa64030129ba5192af445dddc94ab046d613212c491c3cc4044681d",
+        "images": 9,
+        "info": 14
+      }
+    },
+    {
+      "id": "patrol",
+      "name": "Patrol armor",
+      "joints": 29,
+      "source": "d528309d9bdc8329cccd7d183e7cd3e88c401332ad7b09338ecdb7ff6ad703d3",
+      "mesh": "d7f2644afe8fb64e7bb3f1caa86d7f8f1ec9aa1d840499ed77b65391f7879299",
+      "pbr": {
+        "file": "patrol.glb",
+        "bytes": 24587412,
+        "sha256": "b28eb5630127ac2133ef8e1a082eac798bc9633cb934cdae8823530e8f5f7be6",
+        "images": 6,
+        "info": 86
+      }
+    },
+    {
+      "id": "foundry",
+      "name": "Foundry armor",
+      "joints": 29,
+      "source": "d1fda5c67d61ef9c5de789e7037a801e3581e307a688303914b39c71b60b1f1b",
+      "mesh": "a6b8d67d534f2e5caf79efb21e098f85f6689a67a1c20502f7c5eec50f6a3421",
+      "pbr": {
+        "file": "foundry.glb",
+        "bytes": 24487616,
+        "sha256": "7b46da4bf004f4735cf5b346474d1834e19e4274f54c6df221564c2d2ad54d01",
+        "images": 6,
+        "info": 70
+      }
+    },
+    {
+      "id": "recon",
+      "name": "Recon armor",
+      "joints": 29,
+      "source": "ad064d3261c35aef7da008e7fe5209d3594e7bad2f70a30a0db8727a40f5f3a4",
+      "mesh": "adaa2bd621f72b7d5a814175d0024c367dd5b9f932428237c0ab7e2734a436e2",
+      "pbr": {
+        "file": "recon.glb",
+        "bytes": 24888480,
+        "sha256": "ca911a45ea17a477c6ff421706a2e40e65fcfabf1c6c4e6b1d6a56ca7760f834",
+        "images": 6,
+        "info": 138
+      }
+    }
+  ]
+}
