@@ -109,6 +109,9 @@ export async function auditPress(hash){
   const {press,trial}=await read('flag-press-chromium');
   for(const record of [press,trial])exact(record,hash,'chromium');
   checksum(press.press);checksum(press.personal);
+  const unmarked=await readFile('dist/flag-press.html');
+  assert.equal(unmarked.length,press.size);
+  assert.equal(sum(unmarked),press.press,'Changed offline flag press');
   assert.notEqual(press.personal,hash);
   assert.equal(press.personal,trial.edition);
   assert.equal(press.unique,FACTIONS.length);

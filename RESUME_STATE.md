@@ -865,3 +865,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Added a read-only option for checking a separately downloaded file in Node. The verifier reads the HTML as data. Truncating the game to 1,000,000 bytes or flipping a single byte in the complete file both failed before the replay.
 - The ordered checks still run as part of the full release check. The 24,811,118-byte player download matched the 26 PNGs, 30 orders, 50 Dallas checkpoints and 6 late imports. The run replayed all 18,250 days, verified the dial, checked the terminal and compared every first patrol.
+
+## P7 · Ship the personal flag press separately
+
+- Rebuilt the optional flag editor from the released game and compared it byte for byte with the Chromium-tested blank copy. Verified its size and hash in the dial audit. The press opens by double-click and adds local PNGs to a personal game.
+- The four web routes, the default artwork and the campaign rules remain unchanged. No personal designs or test submissions are part of the public editor.
