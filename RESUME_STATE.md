@@ -659,3 +659,7 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Checked the regular, deployed and moving models against the published version 8 file. Followed the band, orbited it in photo mode, reloaded its appearance, swapped the finish and returned it to issued kit.
 - Replaced the engine reference frames and retained the motion report. The Iron Spur setup, assigned and metal looks have distinct hashes. Reloading and undoing the assignment restored the expected states.
+
+## P7 · Checked every starting nation on the public game
+
+- Opened all 39 starts across 326 screens and replayed the Eden restoration to day 39. The final hash was 65b7fd9bb89318e6. The campaign file used for this check was the version 8 public game.
