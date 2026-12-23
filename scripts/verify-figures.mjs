@@ -14,6 +14,7 @@ import {playBot} from '../src/sim/ai.mjs';
 import {tick} from '../src/sim/tick.mjs';
 
 const dest=process.argv[2]||'artifacts/phases/p7/models/';
+const portraits=process.argv[3];
 const hash=data=>createHash('sha256').update(data).digest('hex');
 const dir=await mkdtemp(join(tmpdir(),'texas-outfits-')),file=join(dir,'register.html');
 const late=newGame(2082,'tex_bos');
@@ -25,6 +26,7 @@ async function font(name,f){
 }
 try{
   await mkdir(dest,{recursive:true});
+  if(portraits)await mkdir(portraits,{recursive:true});
   const css=await font('Mono','ibm-plex-mono-500')+await font('Condensed','barlow-condensed-700');
   const lab=await inline('scripts/field-models.mjs');
   await writeFile(file,'<!doctype html><meta charset="utf-8"><style>'+css+'</style><script>'+lab+'</script>');
@@ -39,7 +41,7 @@ try{
       if(i%10===0)await page.evaluate(n=>beginSheet(n),1+i/10);
       for(const [position,b] of bandsOf(s).entries()){
         const p={id,position,angle:position?-.41:-.53,save:example?serialize(s):null};
-        const {image,...data}=await page.evaluate(p=>portrait(p),p);
+        const {image,webp,...data}=await page.evaluate(p=>portrait(p),p);
         assert.equal(data.band,b.name);assert.equal(data.ribbons,b.customs.length);
         assert.equal(data.emblem,!data.bird);
         assert.ok(data.programsOK&&!data.glError&&data.triangles>15000);
@@ -51,7 +53,10 @@ try{
         assert.ok(covered>12000&&covered<158000,'Blank or clipped '+b.name);
         await page.evaluate(p=>addPortrait(p),{index:i%10,title:b.name,slot:position,image,
           color:o.color,name:o.name+(example?'   /   Day 143':'')});
-        report.records.push({id,position,day:s.day,...data,covered,digest:hash(png)});
+        assert.match(webp,/^data:image\/webp;base64,/);
+        const encoded=Buffer.from(webp.split(',')[1],'base64');
+        if(portraits)await writeFile(join(portraits,(example?'dallas143':id)+'-'+position+'.webp'),encoded);
+        report.records.push({id,position,day:s.day,...data,covered,digest:hash(png),webp:hash(encoded)});
       }
       if(i%10===9){
         const name='roster-'+(1+Math.floor(i/10))+'.jpg';

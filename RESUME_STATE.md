@@ -481,3 +481,7 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The isolated 9,885,372-byte build with SHA-256 011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91 completed the Dallas run, six later scenarios and the separate storage-denied profile using file URLs. The final Dallas state was 102a8e583fd82ed4 on day 50.
 - All 50 comparisons, 67 screens and 1,070 controls passed at 1366 × 768. The 26 new images include the six handoff views. No console messages, GL errors, layout overflow or network requests were recorded. The minimum text contrast was 7.07.
+
+## P7 · Individual opening portraits
+
+- Rendered each of the two starting models at all 39 origins and both survivors from the day-143 Texas save. Each new WebP digest identifies the exact pose used for the matching PNG. The 78 opening views remain distinct and all four contact sheets match the earlier captures.

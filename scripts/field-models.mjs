@@ -26,8 +26,9 @@ window.portrait=({id,position=0,angle=-.5,save=null})=>{
   figure.rotation.y=angle;figure.userData.pose(.38);
   renderer.render(scene,camera);
   const image=renderer.domElement.toDataURL('image/png');
+  const webp=renderer.domElement.toDataURL('image/webp',.92);
   const seal=figure.getObjectByName('Faction emblem');
-  const result={image,role:spec.name,cover:spec.cover,variant:spec.key,band:band.name,ribbons:spec.ribbons.length,
+  const result={image,webp,role:spec.name,cover:spec.cover,variant:spec.key,band:band.name,ribbons:spec.ribbons.length,
     emblem:!!seal?.material?.map,bird:spec.bird,triangles:renderer.info.render.triangles,
     programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),glError:gl.getError()};
   scene.remove(figure);figure.traverse(m=>{m.geometry?.dispose();m.skeleton?.dispose()});
