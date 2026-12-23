@@ -1,12 +1,12 @@
 {
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "records": [
     {
       "id": "waco",
       "day": 7,
       "origin": "tex_bos",
-      "start": "87b32c87b4d04919",
-      "after": "66423d8a0d675dc7",
+      "start": "5a9740242274dc60",
+      "after": "b178126614790370",
       "sheet": ""
     },
     {
@@ -37,8 +37,8 @@
       "id": "houston",
       "day": 16,
       "origin": "tex_bos",
-      "start": "57248b348d2c2f79",
-      "after": "8611012a1338a81b",
+      "start": "f1fc620d75087a8b",
+      "after": "9f7f85449c03bdef",
       "sheet": "attack"
     },
     {
@@ -69,8 +69,8 @@
       "id": "needs",
       "day": 21,
       "origin": "tex_bos",
-      "start": "e2232f1362c6a838",
-      "after": "402b98d741748c08",
+      "start": "7f5524fbb1837b3f",
+      "after": "ad5805f6d47b2cfd",
       "sheet": "condition"
     },
     {
@@ -87,8 +87,8 @@
       "name": "phone-eden",
       "width": 390,
       "height": 844,
-      "colors": 4354,
-      "sha256": "6b6aebbb9498bf2c24643142b3bb5a17443bb8729b26302367a20d8fb97979a3",
+      "colors": 4380,
+      "sha256": "1137d7dac773e7bc7190c7ae1349b5ea3c23ca72f4634b8d48b2cdb0bad2a074",
       "overflow": [
         false,
         false,
@@ -99,8 +99,8 @@
       "name": "phone-paradise",
       "width": 390,
       "height": 844,
-      "colors": 5238,
-      "sha256": "2f33eafdcc79225a08ebf96a77881196d221ac34b2cc9c3c73f97dbde203104b",
+      "colors": 5253,
+      "sha256": "28dcd0fff320b36de6828f9f091d04c72d031fed5890bee1e0df9800b42da2a8",
       "overflow": [
         false,
         false,
@@ -111,8 +111,8 @@
       "name": "phone-shelter",
       "width": 390,
       "height": 844,
-      "colors": 4230,
-      "sha256": "3c0598a7a484d5beec0717f88b129f00c8617da332c20b52aa0e431b4bb4222e",
+      "colors": 4250,
+      "sha256": "6106bd01e313838ddbff8872aa62f4dedca407303a9536fd4dd601d0b46c3577",
       "overflow": [
         false,
         false,
@@ -123,8 +123,8 @@
       "name": "phone-vault",
       "width": 390,
       "height": 844,
-      "colors": 2544,
-      "sha256": "528a715d77de4d5d55d73111d8d9542154ca6043a8a1b4aa794c1d3aee438af3",
+      "colors": 2543,
+      "sha256": "f82dc941cfe21f677f1d107401230fec34123389b5aed3b5b9352e2ba3dc728e",
       "overflow": [
         false,
         false,
@@ -141,7 +141,7 @@
       "name": "ten-moments",
       "modal": "moments",
       "theme": "amber",
-      "controls": 18,
+      "controls": 19,
       "document": [
         1366,
         768
@@ -152,7 +152,7 @@
       "name": "preview waco",
       "modal": "moments",
       "theme": "amber",
-      "controls": 19,
+      "controls": 20,
       "document": [
         1366,
         768
@@ -174,7 +174,7 @@
       "name": "preview ambush",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -196,7 +196,7 @@
       "name": "preview crusher",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -218,7 +218,7 @@
       "name": "preview signal",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -240,7 +240,7 @@
       "name": "preview houston",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -262,7 +262,7 @@
       "name": "preview eden",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -284,7 +284,7 @@
       "name": "preview calix",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -306,7 +306,7 @@
       "name": "preview shale",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -328,7 +328,7 @@
       "name": "preview needs",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -350,7 +350,7 @@
       "name": "preview vault",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -372,7 +372,7 @@
       "name": "resume-moment",
       "modal": "moments",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -384,8 +384,8 @@
     "ten-moments": {
       "width": 1366,
       "height": 768,
-      "colors": 13385,
-      "sha256": "b7e2ddb3d3b54056739d2d864854b1187b73901d9b675be84e4befa6168ab138"
+      "colors": 13373,
+      "sha256": "174537f4085be02f4f3e9fed3772e44cd932845751ad3b10bac536e9b100fa4d"
     },
     "resume-moment": {
       "width": 1366,

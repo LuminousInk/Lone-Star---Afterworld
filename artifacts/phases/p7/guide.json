@@ -1,6 +1,22 @@
 {
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
-  "guide": "1ca2df17f1f457f97b952f8d84a5c92f2347fc5a391d97929c91ba6e806b4c85",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "guide": "9408c43d7f32e7bd17f281c1f231057c05c52662a4e04bc9b4d859f889895b66",
+  "positions": [
+    "314cb021b4f236f9",
+    "e1d8fd682e83a734",
+    "9f1b06c892951bf7",
+    "ee7a594add02e733"
+  ],
+  "starts": [
+    "5a9740242274dc60",
+    "5c23ccc21dc611de",
+    "d0fbc75792956c29",
+    "8780ac1d097470e5",
+    "f1fc620d75087a8b",
+    "3180f3d85e7dd062",
+    "05a021ee1304d11b",
+    "4468d0d49ac09ed9"
+  ],
   "layouts": [
     {
       "width": 1366,
@@ -42,6 +58,7 @@
   ],
   "errors": [],
   "warnings": [],
+  "lesson": "1f600c58ee5ca3a9",
   "pass": true,
   "requests": []
 }

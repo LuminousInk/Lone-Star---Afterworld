@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -10,7 +10,7 @@
       "view": {
         "region": "bigbend",
         "status": "vault-sealed",
-        "frames": 6,
+        "frames": 10,
         "yaw": 0.42,
         "pitch": 0.34,
         "visible": true,
@@ -32,7 +32,7 @@
       "view": {
         "region": "bigbend",
         "status": "vault-emptied",
-        "frames": 5,
+        "frames": 7,
         "yaw": -0.06,
         "pitch": 0.34,
         "visible": true,
@@ -54,7 +54,7 @@
       "view": {
         "region": "bigbend",
         "status": "vault-refuge",
-        "frames": 7,
+        "frames": 8,
         "yaw": -0.06,
         "pitch": 0.34,
         "visible": true,
@@ -76,7 +76,7 @@
       "view": {
         "region": "bigbend",
         "status": "vault-refuge",
-        "frames": 17,
+        "frames": 16,
         "yaw": -0.06,
         "pitch": 0.34,
         "visible": true,
@@ -98,7 +98,7 @@
       "view": {
         "region": "bigbend",
         "status": "vault-emptied",
-        "frames": 6,
+        "frames": 8,
         "yaw": -0.06,
         "pitch": 0.34,
         "visible": true,
@@ -228,32 +228,32 @@
     "sealed": {
       "width": 1366,
       "height": 768,
-      "colors": 3982,
-      "sha256": "e925c4c6ecadc7bc509f26a67e0ebf7924cb8f6ff554f07bcc4c8c3d342f268f"
+      "colors": 3979,
+      "sha256": "28cf1a590d0c33e5e49436810131666316b730e8711fa0f6e973bca159fe889a"
     },
     "collapse-preview": {
       "width": 1366,
       "height": 768,
-      "colors": 4037,
-      "sha256": "e888fb38cf8a14c08a22a8e457266044b8d13be8742c68f3c52540311014fc37"
+      "colors": 4032,
+      "sha256": "65aab062ff1db8e95cc42bae8fdc135b7244c80beb3850102fd0e17b8b248d53"
     },
     "shelter-preview": {
       "width": 1366,
       "height": 768,
-      "colors": 3989,
-      "sha256": "97277bbb1b94b8dff855170b859a4fc1c80bed10f75e43debf8f9a10d296ddd6"
+      "colors": 3993,
+      "sha256": "70c7655282a2aca3aa7a1468039bcd7991957f4fa457be7f036ec593c74057c6"
     },
     "refuge": {
       "width": 1366,
       "height": 768,
-      "colors": 3672,
-      "sha256": "05f79a23e416efc296c154cbf2c8832f35423f13283112cf0a286684db2bcbce"
+      "colors": 3657,
+      "sha256": "23e36e8b4264575eacfbb1a4b9144df9d8b70a2f2078c38e0df18ae97711e8c9"
     },
     "emptied": {
       "width": 1366,
       "height": 768,
-      "colors": 3712,
-      "sha256": "866a2dabd91ffa78bd5b3cdbeea53ef6fd7b3883f022af4a1d1f0fe043573162"
+      "colors": 3715,
+      "sha256": "737d03638fe08888f17cfa43539c7b44db02020ba99ab89338dfb1c48529fe1d"
     }
   },
   "pass": true

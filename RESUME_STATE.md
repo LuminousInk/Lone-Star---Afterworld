@@ -649,3 +649,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replayed the field controls in the version 8 game for photography, journey planning, council promises, field supplies and market negotiations. Verified the camera and model controls against the selected band and convoy.
 - Recorded all nine resolution and resize trials. Checked the final state, render dimensions, browser messages and offline resources in each report.
+
+## P7 · Campaign controls and offline field pack
+
+- Restored all ten campaign moments against their independently calculated outcomes in public version 8. Replayed the Austin needs and both Big Bend paths, checked the convoy scene and verified that the main campaign survives leaving a practice moment.
+- Checked the field pack against its checksum list. Opened all ten linked positions and the guided first week from the extracted HTML. Checked the companion guide at 1366, 768, 390, 320 and 844 pixels.
