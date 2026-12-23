@@ -1,4 +1,5 @@
 import {createHash} from 'node:crypto';
+import {join} from 'node:path';
 import {mkdir,writeFile,readFile} from 'node:fs/promises';
 import {openBrowser} from './browser.mjs';
 import {controls} from './pilot.mjs';
@@ -10,7 +11,7 @@ import {tick} from '../src/sim/tick.mjs';
 import {EDEN_STAGES} from '../src/sim/origins.mjs';
 import assert from 'node:assert/strict';
 
-const target=process.argv[2]||'dist/owb-texas-3d.html',dir=process.argv[3]||'artifacts/phases/p5/';
+const target=process.argv[2]||'dist/owb-texas-3d.html',dir=join(process.argv[3]||'artifacts/phases/p5','./');
 await mkdir(dir,{recursive:true});
 const {browser,page,errors,warnings,requests}=await openBrowser(target);
 const report={browser:browser.version(),sha256:createHash('sha256').update(await readFile(target)).digest('hex'),origin:'eden',seed:2077,stages:[],commands:[],errors,warnings,requests};

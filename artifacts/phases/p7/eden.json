@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "origin": "eden",
   "seed": 2077,
   "stages": [
@@ -230,7 +230,7 @@
       "name": "crusher",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -241,7 +241,7 @@
       "name": "Parley at Austin",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -252,7 +252,7 @@
       "name": "battlewagon",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -263,7 +263,7 @@
       "name": "opening_eden",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -274,7 +274,7 @@
       "name": "assembly",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -285,7 +285,7 @@
       "name": "storm",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -296,7 +296,7 @@
       "name": "rationing",
       "modal": "ideas",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -307,7 +307,7 @@
       "name": "clinics",
       "modal": "ideas",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -318,7 +318,7 @@
       "name": "paradise",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -329,7 +329,7 @@
       "name": "paradise-report",
       "modal": "eden",
       "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -352,24 +352,24 @@
     "paradise": {
       "width": 1366,
       "height": 768,
-      "colors": 14056,
-      "sha256": "59d5a3a3df13c384419510b2b36309cbb3a468fd3b5c745837eca861eae29fb5"
+      "colors": 17738,
+      "sha256": "e29b9059fa2227e890b82b8b6240ec5c078ae50a6c52dfec677da184f1ef30eb"
     },
     "paradise-report": {
       "width": 1366,
       "height": 768,
-      "colors": 3505,
-      "sha256": "8e94e12c892cf483c13bc4f89acce703fe2814210ca53e567f545c128917d2d2"
+      "colors": 6328,
+      "sha256": "ed4f568ba2405a312d583a5e9faaa663e8ded0f7f02ed3698e7f7f38839b5118"
     },
     "paradise-close": {
       "width": 1366,
       "height": 768,
-      "colors": 23574,
-      "sha256": "5fe64aad8a6bdb947a19384f67b5a29c8f8ff14be17dbcdbcacf4acf734f70cb"
+      "colors": 24031,
+      "sha256": "a11e81f2dd48d55e7570b4d78a01fd23868c1aa9623238bb75a09004191e03c4"
     }
   },
   "renderer": {
-    "frames": 28,
+    "frames": 29,
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
@@ -382,14 +382,14 @@
     "glError": 0,
     "calls": 139,
     "triangles": 743441,
-    "geometries": 160,
+    "geometries": 149,
     "textures": 51,
     "camera": {
-      "distance": 0.09600000008779346,
-      "pitch": 4.200000000834272,
-      "yaw": -0.13999999999727086
+      "distance": 0.0960000003339085,
+      "pitch": 4.20000000317302,
+      "yaw": -0.13999999998962076
     },
-    "shaders": 41,
+    "shaders": 40,
     "programsOK": true,
     "flora": {
       "oaks": 903,

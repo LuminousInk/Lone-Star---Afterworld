@@ -1,7 +1,7 @@
 {
   "engine": "chromium",
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "seed": 2077,
   "baseline": "98981acb5588d1e8",
   "changes": [
@@ -39,25 +39,25 @@
       "id": "t51",
       "hash": "b0385578d5c7c3f7",
       "model": "tex_bos/0//0/1/1/1/1/1/0/1@t51",
-      "triangles": 200332
+      "triangles": 247828
     },
     {
       "id": "patrol",
       "hash": "6caba10f13c29c0b",
       "model": "tex_bos/0//0/1/1/1/1/1/0/1@patrol",
-      "triangles": 183392
+      "triangles": 216404
     },
     {
       "id": "foundry",
       "hash": "7da32d45398c412a",
       "model": "tex_bos/0//0/1/1/1/1/1/0/1@foundry",
-      "triangles": 179306
+      "triangles": 214414
     },
     {
       "id": "recon",
       "hash": "dfa97e659ba372e8",
       "model": "tex_bos/0//0/1/1/1/1/1/0/1@recon",
-      "triangles": 186276
+      "triangles": 220028
     },
     {
       "id": "flint",
@@ -105,7 +105,7 @@
       "id": "",
       "hash": "98981acb5588d1e8",
       "model": "tex_bos/0//0/1/1/1/1/1/0/1",
-      "triangles": 68480
+      "triangles": 209844
     }
   ],
   "reloaded": [
@@ -135,29 +135,29 @@
       "id": "t51",
       "width": 1366,
       "height": 768,
-      "colors": 3086,
-      "sha256": "9b7c3ab4916a8219d325c57b86292817cb9ae73fe2a01e8566c1f011ccf7d3fa"
+      "colors": 12166,
+      "sha256": "03d43c4360d90fcfcdcbc0dd98b6f8b619083e170ba314295b8f1c2b5f54bb9a"
     },
     {
       "id": "recon",
       "width": 1366,
       "height": 768,
-      "colors": 2851,
-      "sha256": "af65f24e2ed1bacae87caa30d998194ae1ab101769e50b8ba1485cb4808bf960"
+      "colors": 11774,
+      "sha256": "3be3ce2a8b675020a46da1d8cb997a101f31eef68d42c1fe4c44073c64200d85"
     },
     {
       "id": "marshal",
       "width": 1366,
       "height": 768,
-      "colors": 2489,
-      "sha256": "ed5720324f04a151785fbdce8cece48f673ed0e2e8df245b7ddb46db4e3c6cff"
+      "colors": 11521,
+      "sha256": "747de2bfa7f3456f79714c646bab007dca40f02f2dfee24e2307039f9b8b09b5"
     },
     {
       "id": "warden",
       "width": 1366,
       "height": 768,
-      "colors": 2687,
-      "sha256": "f66d46556037dcad2e98466caaaa1c938e658fec879aa663df5f75ec59fccff3"
+      "colors": 11610,
+      "sha256": "7e25eb0091ede8a7191b5ef3c5f7777b54ab80ef1ea5502a9546b06da8d6f657"
     }
   ],
   "errors": [],

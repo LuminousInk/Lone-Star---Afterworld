@@ -835,3 +835,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - All three engines passed 92 selector actions each, with 140 full screens in total. Measured a further 2,088 terminal layouts and 17,892 controls at 36 sizes. Releasing the inspection screen left no large viewer textures held in four consecutive changes.
 - Turned the model, issued and returned five rifles, tried all rates while paused and running and continued the same save (f608ec46487e88c2). The crisis at the end of day six stopped the clock on day seven (6d95097f0e34a510). Documented what each date means.
+
+## P7 · Recheck loadouts and restore Junction from the two-file trial
+
+- Equipped all 16 looks in the game. Reloaded each of the four armor choices and the Ash warden, then switched back to the as-issued Dallas uniform and recovered 98981acb5588d1e8.
+- Captured three 1600 × 900 views of the moving patrol with the game's own camera. The independent Eden run reached Paradise at 65b7fd9bb89318e6. Verified its five milestone hashes and 17 commands against the previous release. The report writer originally assumed that an output folder ended in a separator. Verified and collected the four files from the adjacent paths and normalized the output folder for the repeat run.
