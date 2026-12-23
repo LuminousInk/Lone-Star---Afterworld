@@ -1,0 +1,1258 @@
+{
+  "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "engine": "chromium",
+  "browser": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "positions": [
+    {
+      "id": "tex_bos",
+      "keys": [
+        "tex_bos/0//0/1/1/1/1/1/0/1",
+        "tex_bos/1//1/0/1/1/1/1/0/0"
+      ],
+      "frame": 2,
+      "triangles": 290020,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "dc01f9c93314f178ffc8c82d7a6e719627632217acbd7b6022bb69328b4cdc65",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 54802,
+          "tones": 1682,
+          "north": 30,
+          "south": 400,
+          "west": 89,
+          "east": 332
+        },
+        {
+          "pixels": 33282,
+          "tones": 1174,
+          "north": 42,
+          "south": 400,
+          "west": 406,
+          "east": 580
+        }
+      ]
+    },
+    {
+      "id": "lon_star",
+      "keys": [
+        "lon_star/2//0/0/1/0/1/1/0/1",
+        "lon_star/3//1/0/1/0/1/1/0/1"
+      ],
+      "frame": 3,
+      "triangles": 148244,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "d4899ca96e8d194560d616cd66fe886ed3d3ffbfbe8e5df937725d647965bf0c",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41994,
+          "tones": 1163,
+          "north": 42,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 36818,
+          "tones": 898,
+          "north": 41,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "alamo",
+      "keys": [
+        "alamo/4//0/1/1/1/1/1/0/0",
+        "alamo/5//1/0/1/0/1/1/1/0"
+      ],
+      "frame": 4,
+      "triangles": 257370,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "f7507133a81cfb100023e542026ba2129460cba1adb9c6b63d427177e3428e3f",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 53600,
+          "tones": 1330,
+          "north": 35,
+          "south": 400,
+          "west": 85,
+          "east": 335
+        },
+        {
+          "pixels": 37326,
+          "tones": 1082,
+          "north": 41,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "austin",
+      "keys": [
+        "austin/6//0/0/1/0/1/1/1/1",
+        "austin/7//1/0/1/0/1/1/0/1"
+      ],
+      "frame": 5,
+      "triangles": 124852,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "bcfda2f16419e97e55056ec51b49f87b34ec2cd6431c449195a2dcc39ec9d31a",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 46589,
+          "tones": 1038,
+          "north": 48,
+          "south": 400,
+          "west": 75,
+          "east": 347
+        },
+        {
+          "pixels": 50698,
+          "tones": 1164,
+          "north": 36,
+          "south": 400,
+          "west": 369,
+          "east": 619
+        }
+      ]
+    },
+    {
+      "id": "shale",
+      "keys": [
+        "shale/8//0/0/1/0/1/1/0/1",
+        "shale/9//1/0/1/1/1/1/1/1"
+      ],
+      "frame": 6,
+      "triangles": 122916,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "e457013adce0115e6ba9f39e9a7638ebb047de06a56d481eb813ec57e06d68db",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 46598,
+          "tones": 1035,
+          "north": 48,
+          "south": 400,
+          "west": 75,
+          "east": 347
+        },
+        {
+          "pixels": 37326,
+          "tones": 1029,
+          "north": 41,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "eden",
+      "keys": [
+        "eden/3//0/0/1/0/1/1/0/0",
+        "eden/5//1/0/1/0/1/1/1/0"
+      ],
+      "frame": 7,
+      "triangles": 144424,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "6f3379e7d80a9da29d2d5afc9f0d30c863de657adc12b326871b8a34efc92478",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37324,
+          "tones": 1022,
+          "north": 42,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 37326,
+          "tones": 1040,
+          "north": 41,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "houston",
+      "keys": [
+        "houston/2/cap/0/0/1/0/1/1/0/1",
+        "houston/1/pressure/1/0/1/1/1/1/1/0"
+      ],
+      "frame": 8,
+      "triangles": 129000,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "054d8688a23a84ddfa5d7dcbf7f3640188328653b0a2f4673e391c884004f466",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41472,
+          "tones": 993,
+          "north": 44,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 34178,
+          "tones": 1444,
+          "north": 43,
+          "south": 400,
+          "west": 406,
+          "east": 580
+        }
+      ]
+    },
+    {
+      "id": "ironmongers",
+      "keys": [
+        "ironmongers/8/hardhat/0/0/1/0/1/1/0/1",
+        "ironmongers/6/welding/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 9,
+      "triangles": 114384,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "520feeac759686ea0280188d6113fd62e64ed1fe3972c07203475966174b6668",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 47430,
+          "tones": 1308,
+          "north": 38,
+          "south": 400,
+          "west": 75,
+          "east": 347
+        },
+        {
+          "pixels": 46411,
+          "tones": 1272,
+          "north": 41,
+          "south": 400,
+          "west": 370,
+          "east": 613
+        }
+      ]
+    },
+    {
+      "id": "taa",
+      "keys": [
+        "taa/2//0/0/1/0/1/1/0/1",
+        "taa/3/guard/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 10,
+      "triangles": 149440,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "4df4326356d68604c71df34040850398685453c4b390d574e85a2cc19e1853d7",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41994,
+          "tones": 842,
+          "north": 42,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 36481,
+          "tones": 828,
+          "north": 45,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "assassin",
+      "keys": [
+        "assassin/7/derby/0/0/1/0/1/1/0/1",
+        "assassin/7/cage/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 11,
+      "triangles": 142384,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "8e12a9a913a50613a047dda8055f1b0f3a5af3c69d65d7552bf70040459d0511",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37398,
+          "tones": 1430,
+          "north": 45,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 36896,
+          "tones": 1231,
+          "north": 45,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "carbon",
+      "keys": [
+        "carbon/2/hardhat/0/0/1/0/1/1/0/1",
+        "carbon/3/cap/1/0/1/0/1/1/0/0"
+      ],
+      "frame": 12,
+      "triangles": 145784,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "b291cd9f62f6a311fb225e8f84be670c0908664a473148a2766c3963dd713d1c",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41512,
+          "tones": 1014,
+          "north": 42,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 36332,
+          "tones": 746,
+          "north": 44,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "cypher",
+      "keys": [
+        "cypher/3/welding/0/0/1/0/1/1/0/1",
+        "cypher/2/wrap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 13,
+      "triangles": 129400,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "f10425c99e52fd00e1584be02524c8fd082d43b591099bf492e75ad4a7a30518",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37356,
+          "tones": 842,
+          "north": 45,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40555,
+          "tones": 982,
+          "north": 41,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "los",
+      "keys": [
+        "los/5//0/0/1/0/1/1/1/0",
+        "los/1//1/0/1/1/1/1/1/0"
+      ],
+      "frame": 14,
+      "triangles": 147592,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "1300d0dbebcbcdcc82ace662767e41c85ffc894d6cb19a6af1cb61d6b1e37f9e",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 38020,
+          "tones": 1124,
+          "north": 42,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 33282,
+          "tones": 1206,
+          "north": 42,
+          "south": 400,
+          "west": 406,
+          "east": 580
+        }
+      ]
+    },
+    {
+      "id": "lubbock",
+      "keys": [
+        "lubbock/3/guard/0/0/1/0/1/1/0/1",
+        "lubbock/2/cap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 15,
+      "triangles": 146756,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "cd35903ac257feb37d62a1242e2ce3b06162406eac0dfd6d4833d562ed614da8",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 36975,
+          "tones": 962,
+          "north": 45,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40514,
+          "tones": 982,
+          "north": 43,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "pecos",
+      "keys": [
+        "pecos/2//0/0/1/0/1/1/0/1",
+        "pecos/2/wrap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 16,
+      "triangles": 143452,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "283b994dca2d323373757960f7db79ed23dff7e76dcb7572d776883a25adc29d",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41994,
+          "tones": 807,
+          "north": 42,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 40555,
+          "tones": 963,
+          "north": 41,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "carthage",
+      "keys": [
+        "carthage/3/guard/0/0/1/0/1/1/0/1",
+        "carthage/1/hardhat/1/0/1/1/1/1/0/1"
+      ],
+      "frame": 17,
+      "triangles": 142784,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "8f196a81c3b1a7a890b6c2fd5b63f6b39d490f14d331748c6b8f8ae1267b0e0d",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 36975,
+          "tones": 799,
+          "north": 45,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 33470,
+          "tones": 1135,
+          "north": 43,
+          "south": 400,
+          "west": 406,
+          "east": 580
+        }
+      ]
+    },
+    {
+      "id": "lodge",
+      "keys": [
+        "lodge/3/beret/0/0/1/0/1/1/0/0",
+        "lodge/5//1/0/1/0/1/1/1/0"
+      ],
+      "frame": 18,
+      "triangles": 141208,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "da439025864bbdd542060f0b7afc1986fa7c4ea63b6f37773e3ef6c2ddd055d0",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37049,
+          "tones": 1026,
+          "north": 40,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 37326,
+          "tones": 1035,
+          "north": 41,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "pursuant",
+      "keys": [
+        "pursuant/2/wrap/0/0/1/0/1/1/0/1",
+        "pursuant/7//1/0/1/0/1/1/0/1"
+      ],
+      "frame": 19,
+      "triangles": 137268,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "392a0bf9d921d836fa69bb57e9e165bdc12e0cdb8e164851657c2fe67b2f3f02",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41382,
+          "tones": 828,
+          "north": 42,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 41501,
+          "tones": 844,
+          "north": 41,
+          "south": 400,
+          "west": 392,
+          "east": 595
+        }
+      ]
+    },
+    {
+      "id": "tubeheads",
+      "keys": [
+        "tubeheads/1/receiver/0/0/1/1/1/1/1/0",
+        "tubeheads/2/broadcast/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 20,
+      "triangles": 127228,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "51889b520f746c8dcfd848656b31af623ae49c11f2c9e7a5838ae0185d3c6e94",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 34543,
+          "tones": 1248,
+          "north": 36,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 41641,
+          "tones": 1054,
+          "north": 29,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "choir",
+      "keys": [
+        "choir/3/wrap/0/0/1/0/1/1/0/1",
+        "choir/5//1/0/1/0/1/1/1/0"
+      ],
+      "frame": 21,
+      "triangles": 143112,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "0e6edb93080616a694b5f4a7d984e42609a0e6447a9e388b821e18de9413757d",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 36756,
+          "tones": 1106,
+          "north": 43,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 37326,
+          "tones": 1070,
+          "north": 41,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "coalition",
+      "keys": [
+        "coalition/2/cap/0/0/1/0/1/1/0/1",
+        "coalition/3/guard/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 22,
+      "triangles": 146756,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "0856de59d0edae9e347441c82a2b1aa84fa39f64fb567431f2d9141c1289bde4",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41472,
+          "tones": 783,
+          "north": 44,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 36481,
+          "tones": 807,
+          "north": 45,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "executives",
+      "keys": [
+        "executives/4//0/1/1/1/1/1/0/0",
+        "executives/1/pressure/1/0/1/1/1/1/1/0"
+      ],
+      "frame": 23,
+      "triangles": 253046,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "d4a75ea5d38049702c5b9f7027880e372bb5205dbb742e29c3445ad7d50619ab",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 52138,
+          "tones": 1206,
+          "north": 35,
+          "south": 400,
+          "west": 91,
+          "east": 329
+        },
+        {
+          "pixels": 34178,
+          "tones": 1390,
+          "north": 43,
+          "south": 400,
+          "west": 406,
+          "east": 580
+        }
+      ]
+    },
+    {
+      "id": "lastpatrol",
+      "keys": [
+        "lastpatrol/3/guard/0/0/1/0/1/1/0/0",
+        "lastpatrol/3/beret/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 24,
+      "triangles": 151016,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "252b3ee2fedc29cd2bc9038fd923d837db1dada85d38e37f53af095f4abb155a",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 36975,
+          "tones": 962,
+          "north": 45,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 36534,
+          "tones": 883,
+          "north": 39,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "patrolmen",
+      "keys": [
+        "patrolmen/3/beret/0/0/1/0/1/1/0/1",
+        "patrolmen/3/cap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 25,
+      "triangles": 150744,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "658272d8a7fd151518cb57dc12dfa5c12f712cef3eddbbb94436698eb7c93069",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37049,
+          "tones": 959,
+          "north": 40,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 36332,
+          "tones": 886,
+          "north": 44,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "maws",
+      "keys": [
+        "maws/3/wrap/0/0/1/0/1/1/0/1",
+        "maws/2/cap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 26,
+      "triangles": 146708,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "ed54b3dea89fe3c13108909b8bd236f844c31e4d5bb41787f3dab887241743c4",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 36756,
+          "tones": 901,
+          "north": 43,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40514,
+          "tones": 971,
+          "north": 43,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "bayou",
+      "keys": [
+        "bayou/2/hardhat/0/0/1/0/1/1/0/1",
+        "bayou/1/cap/1/0/1/1/1/1/0/1"
+      ],
+      "frame": 27,
+      "triangles": 136572,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "27af279049ec40cec011fc0966ba864dc1a0a95948cdf45fbc55a3f705f1c5eb",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41512,
+          "tones": 1176,
+          "north": 42,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 33426,
+          "tones": 1170,
+          "north": 44,
+          "south": 400,
+          "west": 406,
+          "east": 580
+        }
+      ]
+    },
+    {
+      "id": "cherokee",
+      "keys": [
+        "cherokee/1/receiver/0/0/1/1/1/1/1/0",
+        "cherokee/5//1/0/1/0/1/1/1/0"
+      ],
+      "frame": 28,
+      "triangles": 132628,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "ab05a09cf3049a04748e706d112ad02db85a387e00ea8f82d09f120efc2ff190",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 34543,
+          "tones": 1103,
+          "north": 36,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 37326,
+          "tones": 991,
+          "north": 41,
+          "south": 400,
+          "west": 406,
+          "east": 586
+        }
+      ]
+    },
+    {
+      "id": "choctaw",
+      "keys": [
+        "choctaw/1//0/0/1/1/1/1/1/0",
+        "choctaw/2/cap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 29,
+      "triangles": 151188,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "29847ca1dc9b3e1d0900bf22963df56f85a2261296364cfac2b41fce6d3e8428",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 33922,
+          "tones": 995,
+          "north": 42,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40514,
+          "tones": 956,
+          "north": 43,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "desperados",
+      "keys": [
+        "desperados/3//0/0/1/0/1/1/0/1",
+        "desperados/2/wrap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 30,
+      "triangles": 145784,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "cc68ecb4fd9ee5821649cda0549da8f8142b1de6ec9e0580d81d26158579f7e1",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37324,
+          "tones": 742,
+          "north": 42,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40555,
+          "tones": 1005,
+          "north": 41,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "rose",
+      "keys": [
+        "rose/4//0/1/1/1/1/1/0/1",
+        "rose/1/receiver/1/0/1/1/1/1/1/0"
+      ],
+      "frame": 31,
+      "triangles": 256646,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "97963d8eaf31818bec7d4187302a939c61ebec4b4cf1a65f933a8931425ff8d0",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 53600,
+          "tones": 1355,
+          "north": 35,
+          "south": 400,
+          "west": 85,
+          "east": 335
+        },
+        {
+          "pixels": 33924,
+          "tones": 1180,
+          "north": 33,
+          "south": 400,
+          "west": 406,
+          "east": 580
+        }
+      ]
+    },
+    {
+      "id": "lanius",
+      "keys": [
+        "lanius/0//0/1/1/1/1/1/0/1",
+        "lanius/7/wrap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 32,
+      "triangles": 257188,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "93bad7d32eee6499f7f356b37987cbbd8e643d9076d2e83362f5f85dd85650a6",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 53970,
+          "tones": 1412,
+          "north": 37,
+          "south": 400,
+          "west": 83,
+          "east": 338
+        },
+        {
+          "pixels": 40955,
+          "tones": 944,
+          "north": 41,
+          "south": 400,
+          "west": 392,
+          "east": 595
+        }
+      ]
+    },
+    {
+      "id": "baggers",
+      "keys": [
+        "baggers/1/receiver/0/0/1/1/1/1/1/0",
+        "baggers/7/guard/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 33,
+      "triangles": 135080,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "7a2ab89bb532996c27d9d02084ff36d3e9d545cd7bfdbe0fc328fbca31ccd673",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 34543,
+          "tones": 1053,
+          "north": 36,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 41057,
+          "tones": 848,
+          "north": 44,
+          "south": 400,
+          "west": 392,
+          "east": 595
+        }
+      ]
+    },
+    {
+      "id": "hand",
+      "keys": [
+        "hand/3//0/0/1/0/1/1/0/1",
+        "hand/7/wrap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 34,
+      "triangles": 144368,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "d50a35f5a7bd2d8a2bc6a169cd815e0ef10e60e1e98a92fd114c345d3a31a07a",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37324,
+          "tones": 782,
+          "north": 42,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40955,
+          "tones": 809,
+          "north": 41,
+          "south": 400,
+          "west": 392,
+          "east": 595
+        }
+      ]
+    },
+    {
+      "id": "crusher",
+      "keys": [
+        "crusher/8/guard/0/0/1/0/1/1/0/1",
+        "crusher/7//1/0/1/0/1/1/0/1"
+      ],
+      "frame": 35,
+      "triangles": 128884,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "e05c900f7b53aadd14fa83b621813a4028a3ef7c561afbe1b3d8b4fc124235c7",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 47497,
+          "tones": 1146,
+          "north": 41,
+          "south": 400,
+          "west": 75,
+          "east": 347
+        },
+        {
+          "pixels": 50698,
+          "tones": 1193,
+          "north": 36,
+          "south": 400,
+          "west": 369,
+          "east": 619
+        }
+      ]
+    },
+    {
+      "id": "painted",
+      "keys": [
+        "painted/2/wrap/0/0/1/0/1/1/0/1",
+        "painted/0//1/1/1/1/1/1/0/1"
+      ],
+      "frame": 36,
+      "triangles": 258604,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "d9323c89ffb67d54ea0b286be2879bbd88a11f70ce22883d8f51b1c552deba6e",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 41382,
+          "tones": 799,
+          "north": 42,
+          "south": 400,
+          "west": 101,
+          "east": 321
+        },
+        {
+          "pixels": 54716,
+          "tones": 1482,
+          "north": 38,
+          "south": 400,
+          "west": 388,
+          "east": 640
+        }
+      ]
+    },
+    {
+      "id": "soviet",
+      "keys": [
+        "soviet/3/beret/0/0/1/0/1/1/0/1",
+        "soviet/2/guard/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 37,
+      "triangles": 145076,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "3d9f7acd9cf803c38b9a17cb206b639006fa06c502d7f6399387fc51407f0bb0",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 37049,
+          "tones": 910,
+          "north": 40,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40658,
+          "tones": 1087,
+          "north": 44,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "territories",
+      "keys": [
+        "territories/3/guard/0/0/1/0/1/1/0/0",
+        "territories/2/cap/1/0/1/0/1/1/0/1"
+      ],
+      "frame": 38,
+      "triangles": 146756,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "9622ae89979af42f5fbc859d458fba2006ae1420ae61df2776c0c5affd030d95",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 36975,
+          "tones": 986,
+          "north": 45,
+          "south": 400,
+          "west": 116,
+          "east": 308
+        },
+        {
+          "pixels": 40514,
+          "tones": 983,
+          "north": 43,
+          "south": 400,
+          "west": 393,
+          "east": 593
+        }
+      ]
+    },
+    {
+      "id": "enclave",
+      "keys": [
+        "enclave/4//0/1/1/1/1/1/0/1",
+        "enclave/0//1/1/1/1/1/1/0/1"
+      ],
+      "frame": 39,
+      "triangles": 388636,
+      "bones": 34,
+      "skins": 4,
+      "sha256": "23126d94c4352e7492e7a139bdf600e68ce5832127afde416ddc21b00b9b917c",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 52138,
+          "tones": 1233,
+          "north": 35,
+          "south": 400,
+          "west": 91,
+          "east": 329
+        },
+        {
+          "pixels": 52441,
+          "tones": 1409,
+          "north": 35,
+          "south": 400,
+          "west": 388,
+          "east": 628
+        }
+      ]
+    },
+    {
+      "id": "feast",
+      "keys": [
+        "feast/2//0/0/0/0/0/0/0/0",
+        "feast/5//1/0/1/0/1/1/1/0"
+      ],
+      "frame": 40,
+      "triangles": 153330,
+      "bones": 28,
+      "skins": 2,
+      "sha256": "616e50055738d0eee9e9168d17ab766f4806bbb794735253d6467d1acc75fe5b",
+      "width": 720,
+      "height": 527,
+      "views": [
+        {
+          "pixels": 48936,
+          "tones": 1774,
+          "north": 86,
+          "south": 400,
+          "west": 55,
+          "east": 359
+        },
+        {
+          "pixels": 32319,
+          "tones": 838,
+          "north": 63,
+          "south": 400,
+          "west": 360,
+          "east": 565
+        }
+      ]
+    }
+  ]
+}

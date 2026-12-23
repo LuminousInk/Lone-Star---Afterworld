@@ -1,0 +1,55 @@
+{
+  "engine": "firefox",
+  "version": "142.0.1",
+  "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "atlas": "d32496d1a5d93d510b1c499e6341e0cc843f2ed5bec54b826b9fa3b214fbe789",
+  "routes": "dc3e68028fa9c6f347430b25bf294d8fde613a65abdf449758fc60d7ebb1a93b",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "sizes": {
+    "1366x768": {
+      "closed": 1366,
+      "expanded": 1366,
+      "controls": 159,
+      "bad": [],
+      "clipped": []
+    },
+    "1081x700": {
+      "closed": 1081,
+      "expanded": 1081,
+      "controls": 159,
+      "bad": [],
+      "clipped": []
+    },
+    "767x800": {
+      "closed": 767,
+      "expanded": 767,
+      "controls": 159,
+      "bad": [],
+      "clipped": []
+    },
+    "620x720": {
+      "closed": 620,
+      "expanded": 620,
+      "controls": 159,
+      "bad": [],
+      "clipped": []
+    },
+    "390x844": {
+      "closed": 390,
+      "expanded": 390,
+      "controls": 159,
+      "bad": [],
+      "clipped": []
+    },
+    "320x568": {
+      "closed": 320,
+      "expanded": 320,
+      "controls": 159,
+      "bad": [],
+      "clipped": []
+    }
+  },
+  "transitions": 115
+}

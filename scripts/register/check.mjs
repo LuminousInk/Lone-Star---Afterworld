@@ -119,9 +119,10 @@ export async function checkRegister(sha256){
   await checkFittings(sha256);
   const page=await readFile('dist/models.html','utf8');
   const standalone=await readFile('dist/studio.html'),studio=digest(standalone);
-  for(const body of [page,standalone,await readFile('dist/owb-texas-3d.html')])assert(body.includes(tabIcon));
+  const atlas=await readFile('dist/first-patrols.html');
+  for(const body of [page,standalone,atlas,await readFile('dist/owb-texas-3d.html')])assert(body.includes(tabIcon));
   const expected=artistIndex(await compareData(page,sha256));
-  const files={'/':sha256,'/models.html':digest(page),'/studio.html':studio};
+  const files={'/':sha256,'/models.html':digest(page),'/studio.html':studio,'/first-patrols.html':digest(atlas)};
   const site=await evidence('site');
   assert.deepEqual(site.paths,files,'The tested local files must match the published archive');
   assert.equal(site.access,'public');
@@ -159,7 +160,8 @@ export async function checkRegister(sha256){
       const s=newGame(links.seed,'tex_bos');
       assert(issue(s,{type:'SetLook',bandId:'tex_bos-1',look:'t51',ink:false}).ok);
       assert.equal(links.outfit,stateHash(s));assert.equal(links.restored,links.outfit);
+      assert.deepEqual(links.patrols,{count:40,preview:'austin',save:links.outfit});
     }
   }
-  console.log('Verified all',expected.size,'collection options, 80 band portraits and the three browser handoffs.');
+  console.log('Verified all',expected.size,'collection options, 80 band portraits and all four public files across three engines.');
 }

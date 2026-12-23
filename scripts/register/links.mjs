@@ -1,6 +1,6 @@
-// Test the three files through the same relative paths they use on Sites.
+// Test the four files through the same relative paths they use on Sites.
 // Only this test binds a socket. The server accepts loopback requests for
-// the three release bodies, never for a filesystem path supplied by a page.
+// the four release bodies, never for a filesystem path supplied by a page.
 import {tabIcon} from '../tab-icon.mjs';
 import {launch,nonblank} from '../browser.mjs';
 import {createServer} from 'node:http';
@@ -9,12 +9,14 @@ import {join} from 'node:path';
 import {once} from 'node:events';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
+import {FACTIONS} from '../../src/sim/canon_texas.mjs';
 import {newGame,deserialize} from '../../src/sim/state.mjs';
 import {issue} from '../../src/sim/commands.mjs';
 import {stateHash} from '../../src/sim/hash.mjs';
 const [out='.work/links',engine='chromium',studio='dist/studio.html',game='dist/owb-texas-3d.html',
-  collection='dist/models.html']=process.argv.slice(2);
-const routes=new Map([['/',await readFile(game)],['/models.html',await readFile(collection)],['/studio.html',await readFile(studio)]]);
+  collection='dist/models.html',atlas='dist/first-patrols.html']=process.argv.slice(2);
+const routes=new Map([['/',await readFile(game)],['/models.html',await readFile(collection)],['/studio.html',await readFile(studio)],
+  ['/first-patrols.html',await readFile(atlas)]]);
 for(const [path,file] of routes)assert(file.includes(tabIcon),path+' lacks the embedded browser icon');
 const digests=Object.fromEntries([...routes].map(([path,body])=>[path,createHash('sha256').update(body).digest('hex')]));
 await mkdir(out,{recursive:true});
@@ -109,6 +111,17 @@ try{
   await press('learn:exit');assert.equal(new URL(p.url()).hash,'');
   await p.reload();assert(await $('[data-do="continue"]').isVisible());
   assert.equal(await p.evaluate(()=>__OWB_3D__.state()),null);report.menuAfterReload=true;
+  await go('/first-patrols.html#austin');
+  const targets=await p.locator('a[data-game]').evaluateAll(links=>links.map(a=>a.href));
+  assert.deepEqual(targets,['learn',...FACTIONS.map(id=>'nations-'+id)].map(hash=>address+'/#'+hash));
+  await $('#austin .show').click();
+  await wait(()=>window.__OWB_3D__?.ui().preview==='austin');
+  assert.equal(await $('.radio-mark').getAttribute('data-ensign'),'austin');
+  assert.equal(await $('#dial').getAttribute('aria-valuenow'),'4');
+  assert.equal(await p.evaluate(()=>__OWB_3D__.state()),null);
+  report.patrols={count:targets.length,preview:'austin',save:await p.evaluate(()=>JSON.parse(localStorage.getItem('owb-3d.save.v1.auto')).hash)};
+  assert.equal(report.patrols.save,report.outfit);
+  console.log('First patrols opened Austin without disturbing Dallas.');
   for(const k of ['errors','warnings','blocked'])assert.deepEqual(report[k],[]);
   await writeFile(join(out,'links.json'),JSON.stringify(report,null,2)+'\n');
   console.log('First week, Eden selection and collection links OK in',engine);

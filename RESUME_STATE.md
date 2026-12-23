@@ -741,3 +741,10 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The illustrated starting register links all 39 positions to their campaign preview and to the separate OWB wiki flag records. Reproduced the register from the scenario and verified 39 unique preview targets and 39 unique file records.
 - The release audit now measures both live figures, screens, rig types, poses, probe sets and film timing. The Feast requires 11 joints for a bird and the actual human loadout for its companion. The upgrade test starts in the original desktop roster before switching to the dial.
 - The single-file build passed 230 tests with no failures or skips. The data audit found 78 founding bands, 126 locations, 332 routes and ten playable decisions. The separate clean-directory browser playthrough is underway.
+
+## Present both founding bands and compare their first patrols
+
+- Verified 39 live WebGL duos in the same canvas, including the two armored Enclave units and the different animation rig on the Feast. The 78 silhouettes passed the individual visibility and color checks. The contact sheet uses these exact viewer frames and the campaign standards.
+- Built an independent illustrated starting guide with search, deployment locations, both bands, optional discovery reports and one OWB flag record per nation. Replayed the first 78 expeditions and 37 salvage orders with seed 2077. Assassin City and the Cherokee Nation stop for a council instead. Verified arrival saves and the reported inventory against the simulation.
+- All 39 cards, both foldouts and all 159 controls fit at six widths in Chromium, Firefox and WebKit. The 4,534,494-byte companion needs no connection for reading. The four-file loopback test now also checks a direct jump to Austin from the guide and retention of a separate Dallas save. Run it with the complete build before publication.
+- In the first full P7 attempt the runner timed out waiting for the visible band drawer to settle on day 21, while several software renderers shared the CPU. The original timeout and checks are unchanged. Rerunning the same isolated file from the start before promoting the new game.

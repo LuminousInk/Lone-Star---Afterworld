@@ -54,3 +54,23 @@ The first check renders every flag in two sizes and repeats the worn version. Th
 The companies check leaves the viewer open while the dial moves through all 39 starting positions. It checks the actual band names, equipment, joints, silhouettes and margins on both sides of one WebGL canvas, then turns the dial back to Dallas. It hides the background layers during the transparent captures so the sky and skyline cannot be counted as figures.
 
 The optional recording needs FFmpeg and ffprobe. It captures the real browser controls, ZzFX cues and 3D frames one at a time. It advances the presentation clock between frames so slow software rendering can complete each picture. The video demonstrates the controls. Playback speed does not measure device performance.
+
+## Compare first patrols
+
+[Open the illustrated register](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/first-patrols.html) or save [the complete HTML](../dist/first-patrols.html). For a specific example, [Austin](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/first-patrols.html#austin) has two bands that use the same amount of fuel. The Nightkin reach Killeen one day earlier. For most nations, it makes more sense to look at how much water the band will have left.
+
+Each card reports a real playthrough on seed 2077. The script sends each band from the same initial position to the first destination suggested to band 01. It checks the predicted time and fuel consumption against the actual trip and reloads the position on arrival. It tries a three-day salvage order for band 01. At two of the 39 stops a council requires a decision first. These entries end at that decision. The results change with different orders or another seed.
+
+The guide is a companion. The game itself never needs it. On the web, **See on dial** opens the same site. In a downloaded copy, it opens the public game in the browser. Match the two-digit number using the dial to find the nation offline. Your current saves stay in their original browser.
+
+To build the guide, run these commands from the repository root with Chrome for Testing available. Use the same engine setup as the nation dial for the checks.
+
+```sh
+node scripts/opening/atlas.mjs .work/atlas
+for engine in chromium firefox webkit
+do
+  node scripts/opening/proofread.mjs .work/atlas "$engine"
+done
+```
+
+The build combines the two Blender portraits, original flag and geographic position for each starting band pair. It writes a self-contained guide, a reproducible scouting log, images and three small verification records. The `layout` option reuses local scouting and art files for CSS development. A fresh build needs no previous output. In the release checks, the scouting script runs again directly from the simulation and compares the complete record with all three browser digests.

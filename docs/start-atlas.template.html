@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline';font-src data:;base-uri 'none';form-action 'none'">
+<title>First patrols · A Texas starting guide</title>
+@@ICON@@
+<style>
+@@FONTS@@
+:root{--ink:#171c19;--paper:#f3ecda;--amber:#ffc667;--ochre:#843815;--rule:#b9ad95;--sand:#e8dec7;color:var(--ink);font:18px/1.34 f3,sans-serif;background:var(--sand)}
+*{box-sizing:border-box}
+body,header,h1,h2,figure,p,ol{margin:0}
+body{overflow-wrap:anywhere}
+[hidden]{display:none!important}
+a{color:inherit;text-underline-offset:.15em}
+a:hover{color:var(--ochre)}
+a:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid #0088ac;outline-offset:2px}
+svg,img{display:block}
+.wrap{width:min(calc(100% - 60px),1180px);margin:auto}
+header{background:radial-gradient(65% 90% at 30% 120%,#56301c77,transparent),#151917;color:var(--paper);border-bottom:4px solid #ce7b33}
+header .wrap{padding:26px 0 30px;display:grid;grid-template-columns:1.05fr 1fr;align-items:end;gap:1rem 3rem}
+header .note{max-width:535px;font-size:1.06rem}
+.mark,.tag,small,output,i,.line span,footer{font:normal .7rem/1.38 f1,monospace}
+.mark,.tag,.line span{text-transform:uppercase;letter-spacing:.08em}
+.mark{color:var(--amber);display:flex;align-items:center;gap:12px}
+.mark svg{width:21px}
+h1,h2{font:400 clamp(40px,6.6vw,86px)/1.09 f0,sans-serif;text-transform:uppercase;letter-spacing:.012em}
+h1{margin-top:.17em}
+h2{font-size:clamp(29px,2.35vw,33px);line-height:1.13;margin-block:6px 4px;text-wrap:balance}
+.nav{display:flex;gap:1.3rem;flex-wrap:wrap;margin-top:14px;font:1.05rem/1 f2,sans-serif}
+.nav a{color:var(--amber)}
+.nav a:hover{color:white}
+.external:after{content:"";display:inline-block;width:.46em;height:.46em;vertical-align:.22em;border-style:solid;border-color:currentColor;border-width:.1em .1em 0 0;margin:0 .14em 0 .37em;background:linear-gradient(-45deg,transparent 42%,currentColor 42% 58%,transparent 58%)}
+form,.search{display:flex;align-items:center;gap:14px}
+form{padding:24px 0 10px}
+.search{position:relative;flex:1;min-width:130px}
+.search svg{width:18px;position:absolute;left:13px;pointer-events:none}
+input,select,button{font:1rem/1.2 f3,sans-serif;padding:0 12px;height:46px;border:1px solid #897962;border-radius:0;min-width:0;color:var(--ink);background:var(--paper)}
+input{width:100%;padding-left:42px}
+input::placeholder{color:#56554e;opacity:1}
+select{padding-right:24px}
+button{font-family:f2,sans-serif;background:transparent}
+button,select,summary{cursor:pointer}
+button:hover{background:var(--paper)}
+output{margin-left:auto;min-width:6.5em;text-align:right}
+.status strong{font-size:1em}
+.status{color:#554732;font-size:.88rem;margin-bottom:20px}
+main{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 22px;align-items:start}
+article{min-width:0;scroll-margin-top:16px;background:var(--paper);border-bottom:3px solid var(--ink);box-shadow:0 4px 8px #2013070c}
+article:target{outline:3px solid var(--ochre)}
+figure{position:relative;background:var(--ink);color:var(--amber)}
+figure img{width:100%;height:auto}
+figure:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0b100dd9,transparent 25%)}
+figure span{position:absolute;top:0;left:14px;padding:8px 7px 6px;color:var(--ink);background:var(--amber);text-align:center;font:1.55rem/1 f0,sans-serif;z-index:1}
+figure span i{display:block;letter-spacing:.09em;margin-top:4px;font-size:.65rem}
+figure svg{position:absolute;width:25%;bottom:3%;right:3%;z-index:1;filter:drop-shadow(0 2px 3px #12111184)}
+.body,.foot{padding:18px 20px}
+.body{padding-bottom:0}
+.tag{color:var(--ochre)}
+.by{color:#493f31;font-size:.94rem}
+.premise{margin-top:12px}
+.line,summary,.foot,.foot a,li,.foot a.show{display:flex;align-items:center;gap:9px}
+b,strong,.line b,summary,.foot a.show{font:normal 1.07em/1.16 f2,sans-serif}
+.line{background:var(--ink);color:var(--paper);margin:17px 0 5px;padding:12px;flex-wrap:wrap;gap:3px 10px}
+.line span{font-size:.61rem;color:var(--amber);flex-basis:100%}
+.line b{flex:1}
+.line i{margin-left:auto}
+details{border-bottom:1px solid var(--rule)}
+summary{list-style:none;min-height:46px;justify-content:space-between;font-size:1.04rem}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:1.2rem/1 f1,monospace;color:var(--ochre)}
+details[open] summary:after{content:"−"}
+details[open] summary,summary:hover{color:var(--ochre)}
+.paper p{margin:0 0 14px}
+ol{list-style:none;padding:0;counter-reset:band}
+li{align-items:baseline;gap:0 8px;flex-wrap:wrap;font-size:.94rem;margin-bottom:10px;counter-increment:band}
+li:before{content:counter(band,decimal-leading-zero);color:var(--ochre);font:.7rem/1 f1,monospace}
+li b{flex:1}
+li span{flex-basis:100%;color:#534937;font-size:.94em;padding-left:25px}
+.foot{justify-content:space-between}
+.foot a{font-size:.9rem;min-height:44px}
+.foot img{width:52px;height:auto}
+.foot a.show{background:#793717;color:#fff4db;padding:6px 14px;text-decoration:none;font-size:1rem}
+.foot a.show:hover{background:#431e0e}
+.foot a.show span{font:1.05rem/1 f1,monospace}
+footer{border-top:1px solid #897962;padding:14px 0 30px;margin-top:36px!important;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+#empty{min-height:160px;padding-top:32px}
+@media(max-width:1080px){
+  main{grid-template-columns:repeat(2,minmax(0,1fr))}
+  header .wrap{gap:20px}
+  header .note{font-size:.99rem}
+}
+@media(max-width:765px){
+  .wrap{width:min(94%,620px)}
+  header .wrap{display:block;padding:20px 0}
+  .mark{font-size:.63rem}
+  h1{font-size:min(13vw,68px);margin-bottom:.15em}
+  .body,.foot{padding-inline:14px}
+  .foot img{width:39px}
+  .foot a.show{padding-inline:10px}
+  form{flex-wrap:wrap;gap:9px;padding-top:16px}
+  .search{flex:0 0 100%}
+  main{gap:16px}
+  .nav{gap:8px 20px}
+}
+@media(max-width:619px){
+ .wrap{width:min(calc(100% - 26px),446px)}
+ main{grid-template-columns:1fr;gap:24px}
+ .status{font-size:.83rem}
+ .foot img{width:49px}
+ .foot a.show{padding-inline:13px}
+ .mark{letter-spacing:.04em;gap:8px;font-size:.6rem}
+ select{padding:0 4px}
+ button{padding:0 8px}
+ output{min-width:0}
+}
+@media print{
+ @page{size:A4;margin:10mm}
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white}
+ header,form,footer,.status,article details{display:none}
+ main{display:block}
+ .wrap{width:100%}
+ article{break-inside:avoid;box-shadow:none;display:grid;grid-template-columns:82mm auto;grid-template-rows:auto auto;margin:0 0 4mm;height:84mm;border:1px solid var(--ink)}
+ figure{grid-row:1/3;align-self:stretch}
+ figure img{object-fit:cover;width:100%;height:100%}
+ .body{padding:10px 14px 0;font-size:15px}
+ h2{font-size:26px}
+ .tag{font-size:11px}
+ .by,.line,.foot a{font-size:14px}
+ .premise,.line{margin-top:7px}
+ .line{padding:7px}
+ .foot{padding:0 14px 6px}
+ .foot a.show{font-size:14px}
+}
+</style>
+</head>
+<body id="top">
+<svg aria-hidden="true" style="position:absolute;width:0;height:0"><defs><path id="texas" d="@@MARK@@" fill="#111918" stroke="#fbe7be" stroke-width="1.7"/></defs></svg>
+<header><div class="wrap">
+<div><div class="mark"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M10 0 12.5 7 20 7 14 11.5 16 19 10 14.5 4 19 6 11.5 0 7 7.5 7Z"/></svg>Afterworld × OWB Texas &nbsp;/&nbsp; field guide</div>
+<h1>First patrols</h1></div>
+<div class="note">Pick a nation, then choose who goes into the dust. The other band stays home. These trips start on day 1 with seed 2077 and no other orders.
+<div class="nav"><a data-game href="@@GAME@@#learn" class="external">Play the Eden tutorial</a><a href="#austin">Compare Austin’s scouts</a></div></div>
+</div></header>
+<div class="wrap">
+<form role="search">
+<label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><input type="search" placeholder="Nation, leader, band or destination" aria-label="Find a start" autocomplete="off"></label>
+<select aria-label="Group"><option value="">All nations</option>@@GROUPS@@</select>
+<button type="reset">Clear</button>
+<output aria-live="polite">39 / 39</output>
+</form>
+<p class="status">The marker shows your starting area. Each flag is the game’s original design. <strong>Wiki flag</strong> opens the corresponding OWB image record. Only outbound links need internet.</p>
+<p id="empty" hidden>No matching starts. Try a town name or clear your filters.</p>
+<main>@@LIST@@</main>
+</div>
+<footer class="wrap"><span>Routes tested on seed 2077 &nbsp;/&nbsp; @@CHECK@@</span><a href="#top">Return to top ↑</a></footer>
+<pre hidden>@@LICENSES@@</pre>
+<script>
+// Local copies point at the public game. A hosted copy stays on the
+// same origin so the player keeps their own browser storage.
+if(location.protocol==='https:'||location.protocol==='http:'){
+  for(const a of document.querySelectorAll('a[data-game]'))a.href='./'+a.hash;
+}
+const $=q=>document.querySelector(q), filter=$('select'), search=$('input');
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’'"]/g,'').trim();
+const rows=[...document.querySelectorAll('article')].map(item=>[item,plain(item.textContent)]);
+function apply(){
+  let visible=0;
+  const terms=plain(search.value).split(/\s+/);
+  for(const [el,text] of rows){
+    const show=(!filter.value||el.dataset.group===filter.value)&&terms.every(word=>text.includes(word));
+    el.hidden=!show;
+    if(show)visible++;
+  }
+  $('output').textContent=visible+' / '+rows.length;
+  $('#empty').hidden=!!visible;
+}
+search.oninput=filter.onchange=apply;
+$('form').onsubmit=e=>e.preventDefault();
+$('form').onreset=()=>requestAnimationFrame(apply);
+function visit(){
+  if(location.hash.length<2)return;
+  const card=document.getElementById(location.hash.slice(1));
+  if(!card||!card.matches('article'))return;
+  if(card.hidden){search.value='';filter.value='';apply()}
+  card.querySelector('details').open=true;
+  card.scrollIntoView();
+}
+window.addEventListener('hashchange',visit);
+$('a[href="#austin"]').addEventListener('click',()=>requestAnimationFrame(visit));
+window.addEventListener('load',()=>{apply();visit()});
+</script>
+</body>
+</html>

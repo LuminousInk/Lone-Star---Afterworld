@@ -68,7 +68,9 @@ The [first roster sheet](artifacts/phases/p7/models/roster-1.jpg) includes the f
 
 ## Choosing a campaign
 
-[Pick from all 39 positions](docs/NATIONS.md) · [See both starting bands for every nation](artifacts/frontier/interface/starting-bands.jpg) · [How the dial works](docs/PROLOGUE.md)
+[Illustrated first patrols](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/first-patrols.html) · [Pick from all 39 positions](docs/NATIONS.md) · [See both starting bands for every nation](artifacts/frontier/interface/starting-bands.jpg) · [How the dial works](docs/PROLOGUE.md)
+
+The [offline patrol guide](dist/first-patrols.html) compares both bands at the same first destination on seed 2077. Open **Compare the two bands** to see which crew gets there first and how much water they carry. **See the first discovery** includes spoilers. The pictured flags are original campaign artwork. Choose **Wiki flag** for the separate OWB image record. Only outbound links need internet.
 
 Select **39 nations → Browse** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The map links 126 locations by 332 routes. Your first settlement is the only place surveyed at the start. Named stops indicate up to four directions from your active band. Dots are other possible destinations.
 
