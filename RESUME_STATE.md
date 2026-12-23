@@ -489,3 +489,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 ## P7 · Compact panels on the current surface
 
 - The current build passed 790 desktop layout fixtures, 6,678 fixtures at six smaller sizes and the controls for the quiet map, vote, band transfer and motion inspector. The gait test reached a different pose after a single step with the campaign unchanged.
+
+## P7 · Restoration replay and private site refresh
+
+- Replayed the five stages of Eden under seed 2077. The day-39 hash is 65b7fd9bb89318e6. The three renderer captures and actual orders travel with the report.
+- The owner-only Site published version 5 from the offline build recorded above. Both the saved commit and the deployment matched the verified archive. Access remained limited to the owner.
