@@ -570,3 +570,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The owner asked for public access. The existing ChatGPT Site now serves the campaign, 3D register and standalone studio. The provider returned a successful deployment. The version’s source and deployment matched, and both the access policy and active setting were public. The project guidance now distinguishes static distribution from server-side processing.
 - Public game https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/ with #learn for practice, /models.html for the full collection and /studio.html for the sixteen field figures. No account data, play history or personal saves were uploaded.
 - The archive was limited to the hosting manifest and three HTML files. A local tour tested 23 rendered models and 24 layouts. File hashes are retained in artifacts/phases/p7/register/site.json. Browser-based verification used identical local files.
+
+## Advisor campaign • annual observations and paired campaigns
+
+- Six fixed-seed runs reproduced all 50 annual decisions, results and state hashes, including the market and band statistics. The release pair, runs 2 and 6, peaked at 254.059 and 285.524 ms per simulated year. No winner took more than 18 of the 50 verdicts.
+- Retained all 300 individual timings. Nine exceeded 300 ms, including four in run 3, four in run 4 and one in run 5. Peak across the six trials was 733.617 ms. Each observation is elapsed CPU-runner wall time and excludes rendering.
+- A separate controller comparison recruited all thirteen characters across 39 starts. That strategy won 21 seeded campaigns, compared with 17 for its paired baseline.
