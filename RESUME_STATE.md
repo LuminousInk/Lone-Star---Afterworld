@@ -476,3 +476,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Compared day-by-day portable restores against continuous play for all 39 nations, including the unsigned seed boundaries. All final days, outcomes and hashes matched the pre-update record. The 8,831 restores covered 8,182 active days, 346 meetings and 5,695 travel states.
 - A workspace restart interrupted the separate browser trial on day 17. Restarted that trial with a fresh temporary directory and the same verified build. No results are carried from the interrupted campaign into the release.
+
+## P7 · Stable WebGL surface and baggage check
+
+- The isolated 9,885,372-byte build with SHA-256 011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91 completed the Dallas run, six later scenarios and the separate storage-denied profile using file URLs. The final Dallas state was 102a8e583fd82ed4 on day 50.
+- All 50 comparisons, 67 screens and 1,070 controls passed at 1366 × 768. The 26 new images include the six handoff views. No console messages, GL errors, layout overflow or network requests were recorded. The minimum text contrast was 7.07.
