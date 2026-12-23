@@ -42,6 +42,7 @@ council decision, press Escape and select Return to title.
      and V for the camera. H hides the controls. Shift-drag to orbit.
      Press V again to return to the map, then Next day twice.
      Open Manage > Bands to choose Iron Spur’s first Custom.
+     The tanker delivers 10 water. Waco keeps 56 scrap and 34 caps.
 
 02   BLOOD ON I-20                         Lone Star · Day 7
      Cho Bang can pay the Hand Gang or send an armed escort.

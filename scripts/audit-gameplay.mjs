@@ -8,7 +8,7 @@ import {pathToFileURL} from 'node:url';
 import {newGame,serialize,deserialize} from '../src/sim/state.mjs';
 import {FACTIONS,REGIONS,REGION_IDS,SEATS,BACKCOUNTRY} from '../src/sim/canon_texas.mjs';
 import {bandsOf,capital,townsOf,townAt} from '../src/sim/world.mjs';
-import {NEEDS,CUSTOMS,GEAR_KEYS} from '../src/sim/constants.mjs';
+import {NEEDS,CUSTOMS,GEAR_KEYS,inventory} from '../src/sim/constants.mjs';
 import {needWeights,reportedRaid,mood} from '../src/sim/bands.mjs';
 import {playMoment,MOMENTS} from '../src/sim/moments.mjs';
 import {issue} from '../src/sim/commands.mjs';
@@ -97,7 +97,12 @@ function details(s,id){
   const [a,b]=bandsOf(s);
   if(id==='waco'){
     assert.equal(b.order.type,'Convoy');assert.equal(b.order.cargo.water,100);
+    const before=structuredClone(s.regions.waco.cache);
+    assert.deepEqual(before,inventory([3.2,24,56,34]));
+    assert.equal(b.order.leaveCache,true);
     assert.ok(tick(s)&&tick(s));assert.equal(a.offers.length,3);
+    const after=structuredClone(s.regions.waco.cache);
+    assert.deepEqual(after,inventory([1.3,34,56,34]));
     const offers=a.offers.map(custom=>{
       const x=restore(s);
       send(x,{type:'Custom',bandId:a.id,custom});
@@ -105,7 +110,7 @@ function details(s,id){
       return {custom,name:CUSTOMS[custom].name,hash:verify(x)};
     });
     assert.equal(new Set(offers.map(o=>o.hash)).size,3);
-    return {day:s.day,offers};
+    return {day:s.day,offers,cache:{before,after}};
   }
   if(id==='eden'){
     assert.equal(s.factions.eden.eden,3);

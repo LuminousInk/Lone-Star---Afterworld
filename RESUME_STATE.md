@@ -466,3 +466,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The 1,366 × 768 engine trial held the visible surface steady through an orbit, returned to north, approached the band and settled at native size. The standalone game also passed all nine quality and orientation trials including the 4× anti-aliasing setting.
 - The older field fixture counted transforms that carried entire meshes. This missed workers walking inside a stationary skinned mesh. The new check compares deformed boot coordinates in world space and verifies articulation at the ankle across two poses. All 84 restored field sites passed in ten categories. The minimum boot displacement was 0.0135 board units and the minimum change in ankle angle was 0.470 radians.
 - Checked 252 camp positions for land, grade and spacing and 372 near and distant model pairs. The separate engine fixtures record software-rendering timings. Campaign performance on a physical GPU has not been measured.
+
+## V5 · Simulation, embedded assets and first field order
+
+- All 181 tests passed, including the file-only WebGL2 contract, rendering, touch projection, the band and settlement rules, camera motion and the convoy regression. Two decision audits returned the same records for all ten playable moments.
+- The Waco audit now checks every item in local storage on days seven and nine. The water rises from 24 to 34. Food drops from 3.2 to 1.3 because two crews draw rations there. The railhead retains 56 scrap and 34 caps. The guide now explains how to leave the cache for others and when to clear the checkbox.

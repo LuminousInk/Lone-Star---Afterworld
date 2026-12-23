@@ -1,5 +1,5 @@
 {
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
   "opening": {
     "locations": 126,
     "roads": 332,
@@ -14,26 +14,54 @@
       "origin": "tex_bos",
       "day": 7,
       "seed": 2077,
-      "hash": "87b32c87b4d04919",
+      "hash": "5a9740242274dc60",
       "result": {
         "day": 9,
         "offers": [
           {
             "custom": "scout",
             "name": "Trail Finders",
-            "hash": "d2a8a6ec5ed2ed55"
+            "hash": "0b727684f7b45154"
           },
           {
             "custom": "scav",
             "name": "Rad-Hardened Scavengers",
-            "hash": "003d3bdbc0edff83"
+            "hash": "93bde642bfa1d23c"
           },
           {
             "custom": "sentinel",
             "name": "Crossing Watch",
-            "hash": "a10b5798c7bff775"
+            "hash": "08f7c0792b242f06"
           }
-        ]
+        ],
+        "cache": {
+          "before": {
+            "rations": 32,
+            "water": 240,
+            "scrap": 560,
+            "caps": 340,
+            "scrapRifles": 0,
+            "laserRifles": 0,
+            "powerArmor": 0,
+            "scrapBikes": 0,
+            "ammo": 0,
+            "fuel": 0,
+            "medStims": 0
+          },
+          "after": {
+            "rations": 13,
+            "water": 340,
+            "scrap": 560,
+            "caps": 340,
+            "scrapRifles": 0,
+            "laserRifles": 0,
+            "powerArmor": 0,
+            "scrapBikes": 0,
+            "ammo": 0,
+            "fuel": 0,
+            "medStims": 0
+          }
+        }
       }
     },
     {
@@ -231,15 +259,15 @@
       "origin": "tex_bos",
       "day": 16,
       "seed": 2077,
-      "hash": "57248b348d2c2f79",
+      "hash": "f1fc620d75087a8b",
       "result": {
         "cost": {
           "people": 1,
           "ammo": 4,
           "fuel": 2
         },
-        "attack": "8611012a1338a81b",
-        "hold": "7135c6e3e008223b"
+        "attack": "9f7f85449c03bdef",
+        "hold": "8673b83609984f3d"
       }
     },
     {
@@ -386,7 +414,7 @@
       "origin": "tex_bos",
       "day": 21,
       "seed": 2081,
-      "hash": "e2232f1362c6a838",
+      "hash": "7f5524fbb1837b3f",
       "result": {
         "raid": "houston",
         "weights": {
@@ -400,7 +428,7 @@
         },
         "before": "Inspired",
         "after": "Dominated",
-        "hash": "9780f3cbe48f36af"
+        "hash": "33cf7b40f415248c"
       }
     },
     {

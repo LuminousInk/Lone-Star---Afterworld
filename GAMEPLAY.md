@@ -10,7 +10,7 @@ These are the actual outcomes in the supplied positions. Further orders, differe
 
 | Moment | What to try | What happens here |
 | --- | --- | --- |
-| 01 · Water to Waco | Follow the Tech-Scribes with **F**. Advance two days, then inspect Iron Spur. | The convoy carries 10 water. On day 9 Iron Spur can choose Trail Finders, Rad-Hardened Scavengers or Crossing Watch. Each gives the band a different permanent benefit. |
+| 01 · Water to Waco | Follow the Tech-Scribes with **F**. Advance two days, then inspect Iron Spur. | By day 9 the convoy has delivered 10 water, leaving 56 scrap and 34 caps at Waco. Iron Spur can choose Trail Finders, Rad-Hardened Scavengers or Crossing Watch. Each gives the band a different permanent benefit. |
 | 02 · Blood on I-20 | Send the escort, then replay and pay the toll. | The escort spends eight ammo crates, clears Sweetwater and adds 20 Pride to each band. Paying costs 16 caps, brings 16 water and schedules a second toll for day 22. |
 | 03 · Crusher’s ultimatum | Back Keats or hear Crusher out. | With Keats, Nightkin Trust falls from 71.7 to 56.7, Shale becomes hostile and an assembly is due on day 22. With Crusher, Nightkin Trust rises to 93.7, Civic Trust drops from 100 to 86 and Shale stays out of the war. |
 | 04 · Houston Space Center | Share the uplink or give Törni priority. | Sharing consumes 12 scrap and improves Houston relations. Priority puts four laser rifles in your capital. Check the Scribes’ Trust in both cases. |

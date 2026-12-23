@@ -1,5 +1,6 @@
 // These trials use Chromium's file chooser. Compare every choice against
 // an independent simulation and check that alternative decisions diverge.
+import {inventory} from '../src/sim/constants.mjs';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {resolve} from 'node:path';
@@ -54,6 +55,8 @@ try{
          assert.equal(await hash(),stateHash(s));
        }
      }else if(n===0){
+       trial.cache={before:await page.evaluate(()=>__OWB_3D__.state().regions.waco.cache)};
+       assert.deepEqual(trial.cache.before,s.regions.waco.cache);
        await click('[data-band="tex_bos-2"]');await page.keyboard.press('f');await page.keyboard.press('v');
        await wait(()=>{const v=__OWB_3D__.stats();return v.camera.distance<.617&&v.pixelRatio>=1});
        const st=assertRenderer(await stats());assert.equal(st.models.vehicles[0].load,'water');
@@ -66,6 +69,9 @@ try{
      await next();assert.ok(tick(s));trial.after=await hash();assert.equal(trial.after,stateHash(s));
      if(n===0){
        await next();assert.ok(tick(s));trial.offers=await hash();assert.equal(trial.offers,stateHash(s));
+       trial.cache.after=await page.evaluate(()=>__OWB_3D__.state().regions.waco.cache);
+       assert.deepEqual(trial.cache.after,s.regions.waco.cache);
+       assert.deepEqual(trial.cache.after,inventory([1.3,34,56,34]));
        await click('[data-inspect="tex_bos-1"]');await check('Iron Spur customs');
        assert.equal(await page.locator('.custom-choices button').count(),3);
        await act('close');
