@@ -471,3 +471,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - All 181 tests passed, including the file-only WebGL2 contract, rendering, touch projection, the band and settlement rules, camera motion and the convoy regression. Two decision audits returned the same records for all ten playable moments.
 - The Waco audit now checks every item in local storage on days seven and nine. The water rises from 24 to 34. Food drops from 3.2 to 1.3 because two crews draw rations there. The railhead retains 56 scrap and 34 caps. The guide now explains how to leave the cache for others and when to clear the checkbox.
+
+## V5 · Every starting government survived the save comparison
+
+- Compared day-by-day portable restores against continuous play for all 39 nations, including the unsigned seed boundaries. All final days, outcomes and hashes matched the pre-update record. The 8,831 restores covered 8,182 active days, 346 meetings and 5,695 travel states.
+- A workspace restart interrupted the separate browser trial on day 17. Restarted that trial with a fresh temporary directory and the same verified build. No results are carried from the interrupted campaign into the release.
