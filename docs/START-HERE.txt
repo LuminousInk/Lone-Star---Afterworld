@@ -8,6 +8,14 @@ use the game you already have and skip to the import steps below.
 
 Open play/owb-texas-3d.html in a browser with WebGL2 enabled.
 
+CHOOSING A NATION
+
+In the field pack, open play/first-patrols.html to compare both bands
+in each nation. See on dial opens your copy of the game. Turn the dial
+or use Browse, then Choose nation, Begin campaign and Guide me.
+The 39 flags use the campaign's own insignia. Wiki flag is an optional
+link to the OWB file record and needs internet access.
+
 FIRST CAMPAIGN
 
 Choose Play tutorial, or Tutorial if you already have a campaign.

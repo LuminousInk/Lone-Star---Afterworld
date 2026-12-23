@@ -11,7 +11,7 @@ The left screen shows Texas. The smaller green display selects a government. Gol
 5. **Choose nation** returns to the title. **Settings** changes the world seed below the artwork. **3D models** lets you change the first band's outfit. This keeps the second band's actual uniform and both bands' original abilities.
 6. **Begin campaign** opens your chosen start. Pick **Guide me** for a live introduction. **Play tutorial** opens a separate week of practice in Eden. **Load game** accepts a saved campaign, and **Continue** returns to the latest campaign if a local save exists.
 
-To share a starting position, use `#nations-eden` for the dial on Eden or `#nation-eden` for the title with Eden selected. Both work with the offline HTML too. These links only change the selection before starting a game. See [Opening artwork and checks](PROLOGUE.md) for how the portraits, dial and flags are made.
+To share a starting position, use `#nations-eden` for the dial on Eden or `#nation-eden` for the title with Eden selected. Both work with the offline HTML too. These links only change the selection before starting a game. Use [First patrols](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/first-patrols.html) to compare the two bands on their first trip.
 
 ## In the field
 
@@ -30,6 +30,8 @@ The three brass frames show armor, scrap rifles and laser rifles carried by the 
 With seed 2077 in Dallas, Iron Spur starts with ten scrap rifles and twelve in stock. Transferring five to the band brings strength from 279 to 294. Return those five to restore the opening inventory.
 
 ## Implementation and reproduction
+
+See [Opening artwork and checks](PROLOGUE.md) for how the portraits, dial and flags are made.
 
 The case is HTML and CSS. The model is the live, poseable Three.js figure. Controls use standard buttons, labels, radio inputs and selects. The day and seed counters are text. Interface sounds use the bundled ZzFX module and never consume a simulation random number. Reduced motion, high contrast, an audio switch and a scanline switch are available.
 

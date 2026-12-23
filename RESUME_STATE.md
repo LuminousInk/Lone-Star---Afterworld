@@ -783,3 +783,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Tuned the dial through Dallas, Abilene, the Alamo, Austin, Fort Stockton and Junction. Decoded all 216 screen images, 11 ZzFX cues and 13.5 seconds of the new recording. Opened both models together and compared them in motion before returning to the dial.
 - In Chromium, Firefox and WebKit the first patrols guide opened Austin with the Dallas outfit still saved as b0385578d5c7c3f7. Repeated the upgrade from an older edition with separate manual, automatic and moment slots. The three original hashes survived. The old export also imported successfully.
 - Repeated the optional PNG press and clean personal copy test for 1ac99f19. All 39 input designs stayed distinct, both texture sizes carried the mark, and the opening Dallas state was 98981acb5588d1e8 after the Waco preview.
+
+## P7 · Start a nation directly from the portable comparison guide
+
+- The website uses the same origin for the campaign and all 40 actions in First patrols. The separate downloadable guide can only point at the web game. Added a starter ZIP and included a local comparison guide in the field pack so the 39 nation links and Eden lesson open the HTML beside the guide.
+- Opened the two local files in a temporary folder with spaces in its name. At 390 × 844, confirmed all 40 relative links, searched for Eden, tapped See on dial, verified the flag, position 06 and the untouched campaign state. Checked the new field guide link at five widths from 320 to 1366. The wiki records remain optional external links.
+- The new field pack check also compares the portable guide with the original after substitution of the target paths. Checked both local links in the terminal handbook and the personal flag import record. Testing the actual extracted archives follows the clean campaign run.

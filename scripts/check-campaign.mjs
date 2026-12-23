@@ -10,6 +10,7 @@ import {stateHash} from '../src/sim/hash.mjs';
 import {playMoment} from '../src/sim/moments.mjs';
 import {motivationTerms,reportedRaid,needWeights} from '../src/sim/bands.mjs';
 import {audit} from './audit-gameplay.mjs';
+import {portableHash} from './opening/portable.mjs';
 
 const send=(s,cmd)=>assert.ok(issue(s,cmd).ok,cmd.type+' on day '+s.day);
 export function checkPressure(s,record,weather){
@@ -50,6 +51,8 @@ export async function checkCampaign(report){
   assert.deepEqual(decisions,await audit());
   const guide=await read('guide');
   assert.match(guide.guide,/^[0-9a-f]{64}$/);
+  const atlas=await portableHash();
+  assert.deepEqual(guide.patrols,{atlas,game:report.sha256,links:40,preview:'eden'});
   assert.deepEqual(guide.links,decisions.moments.map(m=>m.id));
   assert.equal(guide.lesson,stateHash(newGame(2077,'eden')));
   assert.deepEqual(guide.layouts.map(t=>t.width),[1366,768,390,320,844]);
@@ -97,5 +100,5 @@ export async function checkCampaign(report){
   assert.deepEqual(convoy.models.traffic,['austin-1','tex_bos-2']);
   assert.equal(convoy.models.moving,convoy.models.traffic.length);
   assert.ok(convoy.roads.wrecks>=30&&convoy.roads.poles>=30&&convoy.flora.snags>=800);
-  console.log('Replayed 10 campaign moments, both Big Bend outcomes, the Austin needs and the main save. Confirmed the ten field guide links.');
+  console.log('Replayed 10 campaign moments, both Big Bend outcomes, the Austin needs and the main save. Confirmed the comparison guide, 39 local starts, Eden tutorial and ten playable moments.');
 }

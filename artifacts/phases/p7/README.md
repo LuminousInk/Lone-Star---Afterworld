@@ -66,7 +66,7 @@ The [compact landscape view](../../frontier/interface/look-compact.png) keeps bo
 - The tests use Playwright with software WebGL on Linux. The touch layout is emulated. Chromium and Firefox run in offline mode. Playwright WebKit blocks local files in that mode, so the test instead rejects network routes and checks for zero external requests. The packaged game also blocks network connections with its content security policy.
 - [Votes and equipment](vote.json) checks the actual changes in Trust and Standing against the preview, cancels without spending, enacts a vote and tries the cooldown. Moving five rifles to the band and returning them restored the exact state after the vote.
 - [Band controls](bands.json) verifies keyboard focus, return from a Need and all three Custom choices at both 390 and 320 pixels. The [pose test](rig-preview.json) checks Watch, March, single-frame stepping and reduced motion with no campaign time spent.
-- The [field guide trial](guide.json) checks the game file against the build, expands the ten outcomes at five screen sizes, opens all ten Play links and the dedicated Eden lesson from the local guide. The test reads each selection back from the game.
+- The [field guide trial](guide.json) checks the game file against the build, expands the ten outcomes at five screen sizes, opens all ten Play links and the dedicated Eden lesson from the local guide. The comparison guide beside the game has 40 local destinations. Its phone test searches for Eden, opens position 06 and confirms no campaign has begun. The test reads each selection back from the game.
 - The [settlement geometry trial](settlements.json) checks 372 near and distant pairs, camp spacing, land and terrain grade. At each of the 84 restored field sites, a worker’s deformed boot positions and ankle angles change between two samples. The [camera fixture](motion.json) records the presentation surface and the offscreen map size separately while orbiting and following.
 - The [rendering mode trial](field/display.json) records the visible canvas size and the internal resolution while the map rotates and settles. The trial covers all three quality modes on desktop and both phone orientations.
 - A separate script replays the commands and exchanges in the field trials, including two outcomes for a band promise, a supply route, the Greenville work site, an Austin trade charter and photographs.
@@ -162,6 +162,9 @@ node scripts/promises.mjs
 node scripts/verify-promises.mjs .work/recheck/promises
 python3 scripts/pack-field.py --promises .work/recheck
 node scripts/crew/fittings.mjs dist/owb-texas-3d.html .work/recheck/fitting chromium
+python3 scripts/pack-field.py --patrols
+python3 -m zipfile -e .work/pack/texas-starts.zip .work/pack/patrols
+node scripts/opening/portable.mjs .work/pack/patrols
 python3 scripts/pack-field.py
 python3 -m zipfile -e .work/pack/texas-field-pack.zip .work/pack/extracted
 node scripts/verify-guide.mjs .work/pack/extracted

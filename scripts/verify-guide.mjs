@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {openBrowser} from './browser.mjs';
+import {checkCompanion} from './opening/portable.mjs';
 import {MOMENTS} from '../src/sim/moments.mjs';
 import {deserialize} from '../src/sim/state.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
@@ -21,7 +22,11 @@ const proof=async key=>JSON.parse(await readFile('artifacts/phases/p7/'+key+'.js
 const photos=await proof('register/portraits');
 assert.equal(Object.keys(photos.images).length,16);
 assert.equal(await sha(join(folder,'Portraits.jpg')),photos.sha256);
-assert.equal(await readFile(join(folder,'TERMINAL.md'),'utf8'),(await readFile('docs/TERMINAL.md','utf8')).split('## Implementation')[0]);
+const source=(await readFile('docs/TERMINAL.md','utf8')).split('## Implementation')[0];
+const terminal=await readFile(join(folder,'TERMINAL.md'),'utf8');
+assert.equal(terminal,source.replace(/https:\/\/[^/]+\.chatgpt\.site\/#nations/g,'play/owb-texas-3d.html#nations')
+  .replace(/https:\/\/[^/]+\.chatgpt\.site\/first-patrols\.html/g,'play/first-patrols.html'));
+const patrols=limit==='links'?await checkCompanion(resolve(folder,'play')):null;
 const campaign=await proof('advisors/thirteen-promises');
 const carnet=await proof('advisors/promises-pack');
 assert.equal(campaign.manifest.game,digest);
@@ -46,7 +51,7 @@ for(const [file,hash] of starts){
   assert.equal(stateHash(deserialize(await readFile(join(folder,'saves',file),'utf8'))),hash);
 }
 const {page,browser,errors,warnings,requests}=await openBrowser(guide);
-const report={sha256:digest,guide:await sha(guide),positions,starts:[...starts.values()],layouts:[],links:[],errors,warnings};
+const report={sha256:digest,guide:await sha(guide),patrols,positions,starts:[...starts.values()],layouts:[],links:[],errors,warnings};
 try {
   await mkdir(out,{recursive:true});
   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(photo=>photo.decode()))});
@@ -61,6 +66,7 @@ try {
   const urls=await page.locator('.entry a').evaluateAll(items=>items.map(e=>e.href));
   assert.equal(await page.locator('.launch').evaluate(e=>e.href),href);
   assert.equal(await page.locator('.tutorial').evaluate(e=>e.href),href+'#learn');
+  assert.equal(await page.locator('.patrols').evaluate(e=>e.href),new URL('first-patrols.html',href).href);
   assert.deepEqual(urls,MOMENTS.map(({id})=>href+'#play-'+id));
   for(const [width,height] of [[1366,768],[768,1024],[390,844],[320,568],[844,390]]){
     await page.setViewportSize({width,height});
@@ -81,7 +87,7 @@ try {
       failures:[...document.querySelectorAll('h1,h2,h3,a,summary,article,p,img')].filter(e=>{
         const b=e.getBoundingClientRect();
         return b.left<-.5||b.right>innerWidth+.5||e.scrollWidth>e.clientWidth+2&&e.clientWidth||
-          e.matches('nav a,.play,summary')&&b.height<44;
+          e.matches('nav a,.play,.patrols,summary')&&b.height<44;
       }).map(e=>e.localName+' '+e.textContent.slice(0,25))
     }));
     assert.equal(trial.overflow,0);assert.deepEqual(trial.failures,[]);
@@ -114,7 +120,7 @@ try {
     assert.deepEqual(requests.map(url=>url.split('#')[0]),Array(11).fill(href));
     assert.deepEqual([...errors,...warnings],[]);
   }
-  report.pass=report.links.length===MOMENTS.length&&!!report.lesson;
+  report.pass=report.links.length===MOMENTS.length&&!!report.lesson&&report.patrols?.game===digest;
   report.requests=requests.filter(url=>url.split('#')[0]!==href);
   console.log('Pass',report.links.length,'links followed,',report.layouts.length,'layouts. SHA-256',report.guide);
   await writeFile(join(out,'guide.json'),JSON.stringify(report,null,2)+'\n');

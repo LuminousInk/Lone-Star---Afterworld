@@ -114,6 +114,35 @@ def field_guide(game_hash):
     return html.encode("utf-8")
 
 
+def patrol_guide(build):
+    """Keep every See on dial link on the same disk as the packaged game."""
+    path = ROOT / "dist/first-patrols.html"
+    receipt = read(PHASE / "opening/patrols-chromium.json")
+    require(receipt["game"] == build, "Rerun the first patrols")
+    content = checked(path, receipt["atlas"]).decode("utf-8")
+    prefix = 'href="https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#'
+    require(content.count(prefix) == 40 and content.count('>Wiki flag</span></a>') == 39,
+            "Check the nation and tutorial links")
+    return content.replace(prefix, 'href="' + GAME + '#').encode("utf-8")
+
+
+def patrol_pack(out):
+    report = read(GATE / "report.json")
+    require(report["pass"] and report["offline"] and report["transport"] == "file:", "Playthrough failed")
+    build = report["sha256"]
+    content = checked(ROOT / "dist" / GAME, build)
+    out.mkdir(exist_ok=True, parents=True)
+    archive(out / "texas-starts.zip", {GAME: content, "first-patrols.html": patrol_guide(build)})
+
+
+def terminal_handbook():
+    text = (ROOT / "docs/TERMINAL.md").read_text("utf-8").split("## Implementation")[0]
+    text = re.sub(r"https://[^/]+\.chatgpt\.site/#nations", "play/" + GAME + "#nations", text)
+    text = re.sub(r"https://[^/]+\.chatgpt\.site/first-patrols\.html", "play/first-patrols.html", text)
+    require("PROLOGUE.md" not in text and "https://" not in text, "Check the offline terminal links")
+    return text.encode("utf-8")
+
+
 def main(out):
     report = read(GATE / "report.json")
     require(report["pass"] and report["offline"] and report["transport"] == "file:", "Playthrough failed")
@@ -145,7 +174,8 @@ def main(out):
                  "in the field guide. Export your current campaign before importing a position.\n")
     game = {**saves, **challenge, "play/" + GAME: payload, "GAMEPLAY.md": guide.encode(),
             "ADVISORS.md": advisors.encode(),
-            "TERMINAL.md": (ROOT / "docs/TERMINAL.md").read_text("utf-8").split("## Implementation")[0].encode(),
+            "TERMINAL.md": terminal_handbook(),
+            "play/first-patrols.html": patrol_guide(expected),
             "Portraits.jpg": checked(ROOT / "artifacts/frontier/crew-portraits.jpg",
                                      read(PHASE / "register/portraits.json")["sha256"]),
             "Roster.jpg": checked(ROOT / "artifacts/frontier/crew-register.jpg",
@@ -211,7 +241,9 @@ def promises(out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--promises":
+    if len(sys.argv) > 1 and sys.argv[1] == "--patrols":
+        patrol_pack(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".work/pack")
+    elif len(sys.argv) > 1 and sys.argv[1] == "--promises":
         promises(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".work/pack")
     else:
         main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".work/pack")

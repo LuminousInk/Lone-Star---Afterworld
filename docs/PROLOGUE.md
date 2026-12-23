@@ -61,7 +61,7 @@ The optional recording needs FFmpeg and ffprobe. It captures the real browser co
 
 Each card reports a real playthrough on seed 2077. The script sends each band from the same initial position to the first destination suggested to band 01. It checks the predicted time and fuel consumption against the actual trip and reloads the position on arrival. It tries a three-day salvage order for band 01. At two of the 39 stops a council requires a decision first. These entries end at that decision. The results change with different orders or another seed.
 
-The guide is a companion. The game itself never needs it. On the web, **See on dial** opens the same site. In a downloaded copy, it opens the public game in the browser. Match the two-digit number using the dial to find the nation offline. Your current saves stay in their original browser.
+The guide is a companion. The game itself never needs it. On the web, **See on dial** opens the same site. Inside the field pack or the two-file starter ZIP, it opens the game in the same folder. If you downloaded only the guide, it opens the public game. Your current saves stay in their original browser.
 
 To build the guide, run these commands from the repository root with Chrome for Testing available. Use the same engine setup as the nation dial for the checks.
 

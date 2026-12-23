@@ -8,6 +8,7 @@ import {portraits} from '../terminal/resources.mjs';
 import {lineup} from './lineup.mjs';
 import {handbook} from './handbook.mjs';
 import {newGame} from '../../src/sim/state.mjs';
+import {stateHash} from '../../src/sim/hash.mjs';
 import {bandsOf} from '../../src/sim/world.mjs';
 import {equipmentStyle} from '../../src/render/figures/kit.mjs';
 const sum=data=>createHash('sha256').update(data).digest('hex');
@@ -104,7 +105,28 @@ export function checkCompanies(report,hash){
     }
   }
 }
+export async function auditPress(hash){
+  const {press,trial}=await read('flag-press-chromium');
+  for(const record of [press,trial])exact(record,hash,'chromium');
+  checksum(press.press);checksum(press.personal);
+  assert.notEqual(press.personal,hash);
+  assert.equal(press.personal,trial.edition);
+  assert.equal(press.unique,FACTIONS.length);
+  assert.deepEqual(Object.keys(press.sizes),['1366x768','1024x600','768x1024','568x320','390x844','320x568']);
+  for(const size of Object.values(press.sizes)){
+    assert.equal(size.exceeds,0);assert.deepEqual(size.missing,[]);assert.equal(size.keys,9);
+  }
+  assert.equal(trial.hash,stateHash(newGame(2077,'tex_bos')));
+  assert.ok(trial.receiver>0&&trial.map>0);
+  assert.ok(trial.renderer.programsOK&&trial.renderer.triangles>10000);
+  assert.equal(trial.renderer.glError,0);
+  for(const width of [768,256]){
+    assert.deepEqual(trial.textures.find(t=>t.width===width&&t.mark[0]===22),
+      {width,height:width*5/8,mark:[22,81,87,255]});
+  }
+}
 export async function auditOpening(hash){
+  await auditPress(hash);
   checkCompanies(await read('pairs'),hash);
   assert.equal(await readFile('docs/NATIONS.md','utf8'),await handbook());
   const paths=await read('flags');

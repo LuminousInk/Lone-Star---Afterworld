@@ -70,7 +70,9 @@ The [first roster sheet](artifacts/phases/p7/models/roster-1.jpg) includes the f
 
 [Illustrated first patrols](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/first-patrols.html) · [Pick from all 39 positions](docs/NATIONS.md) · [See both starting bands for every nation](artifacts/frontier/interface/starting-bands.jpg) · [How the dial works](docs/PROLOGUE.md)
 
-The [offline patrol guide](dist/first-patrols.html) compares both bands at the same first destination on seed 2077. Open **Compare the two bands** to see which crew gets there first and how much water they carry. **See the first discovery** includes spoilers. The pictured flags are original campaign artwork. Choose **Wiki flag** for the separate OWB image record. Only outbound links need internet.
+The [patrol guide](dist/first-patrols.html) compares both bands at the same first destination on seed 2077. Open **Compare the two bands** to see which crew gets there first and how much water they carry. **See the first discovery** includes spoilers. The pictured flags are original campaign artwork. Choose **Wiki flag** for the separate OWB image record. These wiki links need internet.
+
+In the field pack, **Compare all 39 nations** opens the local guide. Its **See on dial** links stay on your computer. Extract the two HTML files together. If you downloaded the guide alone, **See on dial** opens the public game. You can [supply your own flags](docs/PROLOGUE.md#personal-flags) in a separate offline copy.
 
 Select **39 nations → Browse** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The map links 126 locations by 332 routes. Your first settlement is the only place surveyed at the start. Named stops indicate up to four directions from your active band. Dots are other possible destinations.
 
@@ -189,7 +191,8 @@ Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium e
 - `node scripts/audit-gameplay.mjs` verifies the actual consequences of the decisions in the gameplay guide.
 - `node scripts/verify-touch.mjs` runs the portrait and landscape touch campaign. `node scripts/verify-touch-layout.mjs` measures smaller layouts.
 - `node scripts/check-release.mjs` uses Node alone to check the released HTML and PNG checksums. It replays the recorded browser orders, late-game saves and all 50 simulated years without rewriting the reports.
-- `python3 scripts/pack-field.py` creates a player pack with the illustrated field guide, a saves-only ZIP and an archive of the six required PNGs. Run the example generator and browser checks first. The packer checks game, save and picture hashes and reopens every archive to compare the contents.
+- `python3 scripts/pack-field.py --patrols` builds `texas-starts.zip` with the game and the comparison guide. Open **first-patrols.html** in the extracted folder to see both bands before choosing a nation.
+- `python3 scripts/pack-field.py` creates a player pack with both illustrated guides, a saves-only ZIP and an archive of the six required PNGs. Run the example generator and browser checks first. The packer checks game, save and picture hashes and reopens every archive to compare the contents.
 - `node scripts/verify-guide.mjs .work/pack/extracted` checks five layouts, expanded and collapsed text, the practice link and all ten local campaign links after extraction.
 - `node scripts/capture-opening.mjs` records a portrait walkthrough from the 39-nation menu to the Vault Watch in Brady. It captures real touch events in Chromium emulation and marks each tap. Both recording scripts use a controlled animation clock and require FFmpeg.
 - `node scripts/capture-opening.mjs .work/week lesson` follows Mara through recruitment, service, teaching the medics and the first vote. It opens **Manage → Advisors** and records her 3D inspection in the saved practice game.
