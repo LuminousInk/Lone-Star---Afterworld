@@ -36,6 +36,8 @@ export async function compareData(page,game){
     const bytes=Buffer.from(image.split(',')[1],'base64');
     assert.equal(bytes.toString('ascii',8,12),'WEBP');
     assert.equal(digest(bytes),r.webp);
+    const key=(item.day===143?'dallas143':r.id)+'-'+index+'.webp';
+    assert.ok(bytes.equals(await readFile('artifacts/phases/p7/models/portraits/'+key)),key);
     if(!item.day)images.add(r.webp);
     delete band.image;delete band.cover;delete band.equipment;
   }

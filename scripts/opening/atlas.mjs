@@ -10,7 +10,7 @@ import {tabIcon} from '../tab-icon.mjs';
 import {ORIGINS,REGIONS} from '../../src/sim/canon_texas.mjs';
 import {lineup} from './lineup.mjs';
 import {routes} from './scouting.mjs';
-const [out='.work/atlas',draft='']=process.argv.slice(2);
+const [out='.work/atlas',draft='',gameFile='dist/owb-texas-3d.html']=process.argv.slice(2);
 const game='https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/';
 const enc=b=>b.toString('base64');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
@@ -65,7 +65,7 @@ if(draft==='plates'){console.log('Rendered',Object.keys(plate).length,'plates');
 const boundary=JSON.parse(await read('vendor/texas.geojson')).geometry.coordinates[0];
 const map=([lon,lat])=>[60+(lon+100)*8.6,58+(31.1-lat)*10].map(x=>+x.toFixed(2));
 const outline='M'+boundary.map(r=>map(r).join(' ')).join('L')+'Z';
-const receipt=await readFile('dist/owb-texas-3d.html').then(sha);
+const receipt=await readFile(gameFile).then(sha);
 function location(region){
   const [x,y]=map([region.lon,region.lat]);
   return '<svg viewBox="0 0 120 116" aria-hidden="true"><use href="#texas"/><circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="#fbd37e" stroke-width="1.8"/><circle cx="'+x+'" cy="'+y+'" r="5" fill="#fbd37e" stroke="#1a1712" stroke-width="1.7"/></svg>';

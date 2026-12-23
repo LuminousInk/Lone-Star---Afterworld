@@ -870,3 +870,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Rebuilt the optional flag editor from the released game and compared it byte for byte with the Chromium-tested blank copy. Verified its size and hash in the dial audit. The press opens by double-click and adds local PNGs to a personal game.
 - The four web routes, the default artwork and the campaign rules remain unchanged. No personal designs or test submissions are part of the public editor.
+
+## P7 · Reproduce every offline file in a single build
+
+- Bundled the 80 source WebPs for the model register. Matched each one to its figure, day and recorded hash, including both day 143 variants. The verifier compares the compressed bytes again inside the register.
+- Added npm run check:build and npm run build:all. Both stage all five HTML outputs in a temporary directory. The read-only build reproduced the four web routes and the separate offline editor byte for byte, including the 39 illustrated patrols from Chrome for Testing.

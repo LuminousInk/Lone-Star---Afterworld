@@ -171,7 +171,9 @@ The new release checks run against the packed HTML, copied into an empty tempora
 - `node scripts/sweep-advisors.mjs` compares campaign years with and without recruitment. Its output includes ordinary stopping games with repeated save and load.
 - [Model browser build and tests](MODELS.md#field-register) cover the separate HTML collection.
 
-Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium executable. In a checkout, run `npm ci`, then `npm run build`. The build embeds all scripts, shaders, geography, fonts, illustrations, sounds and notices. Set `CHROMIUM` to an executable that permits local files if needed.
+To rebuild the game from source, run `npm ci`, then `npm run build`. The build embeds all scripts, shaders, geography, fonts, illustrations, sounds and notices. For the illustrated starting guide and browser tests, set `CHROMIUM` to a WebGL2 browser that permits local files. The released guide used Chrome for Testing 141.0.7390.54 on Linux. Other browser versions can encode the guide’s images differently.
+
+- `npm run check:build` rebuilds the game, studio, model collection, flag press and starting guide in a temporary folder and compares every byte with `dist`. Use `npm run build:all` to write all five files to `dist`. The 80 verified [band portraits](artifacts/phases/p7/models/portraits) are included in the repository.
 
 - `npm run gate0` builds and tests the small prototype.
 - `npm test` runs deterministic simulation tests and the file-based browser contract suite.

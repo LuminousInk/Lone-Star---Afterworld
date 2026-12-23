@@ -42,12 +42,14 @@ Select an image for a live 3D view. The captures below come from the browser. So
 
 ### Rebuilding the register
 
-To regenerate the portraits and the register after building the game, run these commands from the project root.
+The [80 source portraits](artifacts/phases/p7/models/portraits) include the two Dallas uniforms from day 143. Each has its own checksum in the [model report](artifacts/phases/p7/models/report.json). Run `npm run check:build` to reproduce the five downloads with those portraits. Use `npm run build:all` to replace the five files in `dist` after a change.
+
+To render the portraits again, use these commands from the project root after building the game. They replace the model report and portraits. Keep the report and images together when reviewing changes.
 
 ```sh
-node scripts/verify-figures.mjs artifacts/phases/p7/models/ .work/frontier/verify/register-portraits
+node scripts/verify-figures.mjs artifacts/phases/p7/models/ artifacts/phases/p7/models/portraits
 node scripts/crew/viewer.mjs dist/studio.html
-node scripts/register/build.mjs
+node scripts/register/build.mjs artifacts/phases/p7/models/portraits
 node scripts/register/roster.mjs .work/roster
 node scripts/register/verify.mjs .work/register chromium
 node scripts/register/verify.mjs .work/inventory chromium inventory
