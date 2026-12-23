@@ -10,7 +10,8 @@ import {looks} from '../../src/sim/appearances.mjs';
 const temp=await mkdtemp(join(tmpdir(),'portraits-'));
 const out=process.argv[2]||'src/ui/art/outfits.webp';
 const helper=await inline('scripts/crew/stamps-view.mjs');
-const pose={scout:['farther'],mohawk:[],rose:[],halo:['closer'],oracle:[]};
+const pose={scout:['farther'],mohawk:[],rose:[],halo:['closer'],oracle:[],t51:['paint'],patrol:[],foundry:[],recon:[],
+  flint:[],marshal:[],ribbon:[],witch:['closer'],duelist:[],ranger:[],warden:[]};
 assert.deepEqual(Object.keys(looks),Object.keys(pose));
 const file=join(temp,'stamps.html');
 await writeFile(file,`<!doctype html><meta charset="utf-8">

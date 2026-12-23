@@ -35,8 +35,8 @@ export function meter(n,cls=''){
 }
 export function portrait(b,cls=''){
   if(validLook(b.look)){
-    const i=Object.keys(looks).indexOf(b.look);
-    return '<span aria-hidden="true" class="portrait outfit '+cls+'" style="background-position:'+i*25+'% center"></span>';
+    const ids=Object.keys(looks),i=ids.indexOf(b.look);
+    return '<span aria-hidden="true" class="portrait outfit '+cls+'" style="background-size:'+ids.length*100+'% 100%;background-position:'+i*100/(ids.length-1)+'% center"></span>';
   }
   if(b.id==='feast-1')return '<span aria-hidden="true" class="portrait bird '+cls+'"></span>';
   const x=portraitIndex(b);

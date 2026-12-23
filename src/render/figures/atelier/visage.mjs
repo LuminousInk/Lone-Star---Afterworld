@@ -80,6 +80,17 @@ export function features(k,look,tone){
       c.lerp(crease,.67*fall(y+6.49,.24)*exp(-((a/2.64)**6)));
       c.lerp(blush,.39*fall(y+4.12,1.48)*fall(a,1.24));
       c.lerp(shadow,.58*fall(y+4.41,.357)*fall(a-.91,.59));
+      if(look==='warden'){
+        const trail=fall(y+3.13,2.57)*fall(a-4.04-.17*sin(2.71*y),.47+.12*sin(y*2));
+        c.lerp(new T.Color(0x7c2421),.94*trail);
+        c.lerp(shadow,.38*fall(y+.62,1.26)*fall(a-3.77,1.72));
+      }
+      if(look==='ranger'){
+        const dust=.39+.28*sin(8.76*p.x+4.26*y)+.15*cos(16*y)+.12*sin(p.x*71.23);
+        const grime=fall(p.x+4.33,1.83)*fall(y+4.87-.54*(p.x+4.33),2.39);
+        c.lerp(crease,Math.max(0,dust)*grime*.93);
+        c.lerp(cut,.59*fall(y+4.13+.47*(p.x+4.53),.23)*fall(p.x+4.33,1.99));
+      }
       if(halo){
         const scar=fall(p.x+4.62+.24*y+.16*sin(y*1.5),.19)*fall(y+3.15,4.74);
         c.lerp(cut,scar*.42);

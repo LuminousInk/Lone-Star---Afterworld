@@ -1,4 +1,4 @@
-import {looks} from '../render/figures/atelier/index.mjs';
+import {looks,originals,suits} from '../sim/appearances.mjs';
 import {printModel} from './model-print.mjs';
 import {stage} from '../render/figures/atelier/stage.mjs';
 const notes={
@@ -6,8 +6,20 @@ const notes={
   mohawk:['Ridge gunner','Armored sleeves and a raised crest frame the respirator. The induction rifle rests across both hands.'],
   rose:['Rose Assaultron','A rose sits below the single optic. Each claw has three hinged fingers. Choose Art to return to the illustrated pose.'],
   halo:['Halo commander','A spiked brass frame follows the collar of the powered suit. A wax seal holds a strip of weathered parchment to the shoulder.'],
-  oracle:['Signal mystic','A copper veil and an openwork crown conceal the eyes. The cabled staff moves with the gauntlet.']
+  oracle:['Signal mystic','A copper veil and an openwork crown conceal the eyes. The cabled staff moves with the gauntlet.'],
+  t51:['T-51 pilot','A mint shell with a striped shoulder guard. The brass knee hubs turn with the greaves and the rear pistons slide as the pilot walks.'],
+  patrol:['Patrol armor','An enamel star marks the breastplate. Turn the frame to inspect the cooling grille behind the harness.'],
+  foundry:['Foundry armor','Heat shields protect the upper arms. The orange paint carries warning stripes on the visor and collar.'],
+  recon:['Recon armor','A narrow visor and a raised radio mast distinguish this dark green suit.'],
+  flint:['Red lens','Her hat is broad enough to shade both red lenses. A cutaway duster leaves her holster within reach.'],
+  marshal:['Brass marshal','A polished pair of mechanical arms, a short revolver and spurred boots. Turn her sideways to see the elbow bearings.'],
+  ribbon:['Red scarf','A red scarf and a single plume stand out above her green riding coat. Two coat tails swing independently.'],
+  witch:['Geiger witch','Three lenses read a sealed sample. The bent brim has a green lining and a lattice of purple cord.'],
+  duelist:['Filter duelist','Two blades ride behind her belt. Follow the hose from the mask to the collar and the pressure bottle at her back.'],
+  ranger:['Vault ranger','A copper guard protects a patched blue jumpsuit. The wrist display and the coils on her salvaged rifle still glow.'],
+  warden:['Ash warden','Both gauntlets brace the charged mace. Her skirt lifts with the leading knee as she walks.']
 };
+const section=id=>Object.hasOwn(originals,id)?'Crew':Object.hasOwn(suits,id)?'Armor':'Travelers';
 const glyphs={
   before:'M15 4l-8 8 8 8',after:'M9 4l8 8-8 8',close:'M5 5l14 14M5 19L19 5',
   home:'M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5M12 8v8M8 12h8',
@@ -24,8 +36,9 @@ function icon(glyph){
 const button=(key,label,glyph='',tip=label)=>'<button type="button" data-ward="'+key+'" title="'+tip+'" aria-label="'+tip+'">'+(glyph?icon(glyph):'')+label+'</button>';
 const number=i=>String(i+1).padStart(2,'0');
 
-export function wardrobe({start='rose',list=Object.keys(looks),metal=false,setup=false,apply,band='',leave}={}){
+export function wardrobe({start='rose',list=Object.keys(looks),metal,setup=false,apply,band='',leave}={}){
   if(document.querySelector('dialog.wardrobe'))return;
+  const groups=[...new Set(list.map(section))];
   const root=document.createElement('dialog');root.className='wardrobe';root.setAttribute('aria-label','Survivor models');
   root.innerHTML=`<div class="ward-shell">
     <div class="ward-head"><div class="ward-logo"><span>✦</span> TEXAS <i>/</i> FIELD MODELS</div>
@@ -39,19 +52,27 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal=false,setup
       <div class="ward-hint">Drag to rotate &nbsp; · &nbsp; Pinch or scroll to zoom</div>
     </div>
     <div class="ward-controls">
-      <div class="ward-navigator">${button('before','','before','Previous model')}<div aria-live="polite"><span class="ward-code"></span><h2></h2></div>${button('after','','after','Next model')}</div>
+      <div class="ward-navigator">${button('before','','before','Previous model')}<div aria-live="polite"><span class="ward-code"></span><h2></h2>
+        ${list.length>1?`<select class="ward-picker" aria-label="Choose a model">${groups.map(name=>`<optgroup label="${name}">${list.filter(id=>section(id)===name).map(id=>`<option value="${id}">${looks[id]}</option>`).join('')}</optgroup>`).join('')}</select>`:''}</div>${button('after','','after','Next model')}</div>
       <p class="ward-notes"></p>
       <div class="ward-option"><strong>Motion</strong><div>${button('idle','Watch')}${button('march','March')}</div></div>
       <div class="ward-option"><strong>Finish</strong><div>${button('ink','Ink')}${button('metal','Metal')}</div></div>
-      <div class="ward-index">${list.map((id,i)=>`<button type="button" data-ward="item" data-model="${id}"><span>${number(i)}</span>${looks[id]}</button>`).join('')}</div>
+      ${groups.length>1?`<div class="ward-groups" role="group" aria-label="Model collections">${groups.map(g=>`<button type="button" data-ward="group" data-group="${g}">${g}</button>`).join('')}</div>`:''}
+      <div class="ward-index${groups.length>1?' ward-grid':''}" ${list.length===1?'hidden':''}>${list.map((id,i)=>`<button type="button" data-ward="item" data-model="${id}"><span>${number(i)}</span>${looks[id]}</button>`).join('')}</div>
       <p class="ward-spec"></p>
       ${apply?'<div class="ward-apply"><small></small>'+button('wear',setup?'Use at start':'Assign model')+button('standard','Standard kit')+'</div>':''}
     </div>
   </div>`;
   const one=q=>root.querySelector(q),act=a=>one('[data-ward="'+a+'"]');
   const press=(el,b)=>el.setAttribute('aria-pressed',String(!!b));
-  const canvas=one('canvas');
-  let index=Math.max(0,list.indexOf(start)),view,key='',disposed=false;
+  const canvas=one('canvas'),picker=one('.ward-picker');
+  function reveal(name){
+    for(const b of root.querySelectorAll('[data-group]'))press(b,b.dataset.group===name);
+    for(const b of root.querySelectorAll('[data-model]'))b.hidden=section(b.dataset.model)!==name;
+  }
+  if(list.length===1)root.classList.add('ward-single');
+  if(picker)picker.addEventListener('change',()=>command('item',picker.value));
+  let index=Math.max(0,list.indexOf(start)),view,key='',disposed=false,chosenFinish=metal!==undefined;
   if(apply)one('.ward-apply small').textContent=band;
   function render(s){
     if(!s.id)return;
@@ -59,6 +80,8 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal=false,setup
       key=s.id;one('h2').textContent=notes[key][0];one('.ward-notes').textContent=notes[key][1];
       one('.ward-code').textContent='MODEL '+number(index)+'   /   '+number(list.length-1);
       one('.ward-spec').textContent=s.triangles.toLocaleString('en-US')+' triangles   /   '+s.joints+' joints';
+      reveal(section(key));
+      if(picker)picker.value=key;
       for(const el of root.querySelectorAll('[data-model]'))press(el,el.dataset.model===key);
     }
     act('reference').hidden=key!=='rose';
@@ -81,10 +104,12 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal=false,setup
     if(!view)return;
     if(name==='camera')return printModel(root,view,notes[key][0]);
     if(name==='wear'||name==='standard')return finish(name==='wear'?list[index]:'');
+    if(name==='group'){reveal(id);return}
     if(name==='before'||name==='after'||name==='item'){
       index=name==='item'?list.indexOf(id):(index+(name==='before'?-1:1)+list.length)%list.length;
       if(list[index]!==key){
         view.select(list[index]);
+        if(!chosenFinish&&view.stats().material!==Number(key!=='rose'))view.act('paint');
         // Link directly to one figure in the standalone viewer.
         if(!leave&&!apply&&history.replaceState){
           try{history.replaceState(null,'','#'+list[index])}catch{}
@@ -96,16 +121,18 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal=false,setup
     if(name==='idle'||name==='march'){
       if(view.stats().walking!==(name==='march'))view.act('walk');
     }else if(name==='ink'||name==='metal'){
+      chosenFinish=true;
       if(view.stats().material!==Number(name==='metal'))view.act('paint');
     }else view.act(name);
   }
   root.addEventListener('click',e=>{
     e.stopPropagation();
-    const b=e.target.closest('[data-ward]');if(b)command(b.dataset.ward,b.dataset.model);
+    const b=e.target.closest('[data-ward]');if(b)command(b.dataset.ward,b.dataset.model||b.dataset.group);
   });
   root.addEventListener('keydown',e=>{
     e.stopPropagation();
     if(e.key==='Escape'&&leave){e.preventDefault();finish();return}
+    if(e.target.tagName==='SELECT')return;
     if(e.target.tagName==='BUTTON'&&[' ','Enter'].includes(e.key))return;
     const name=({ArrowLeft:'left',ArrowRight:'right',ArrowUp:'closer',ArrowDown:'farther',' ':'play',
       Home:'home','0':'reference','1':'all','2':'upper','3':'face',',':'before','.':'after',r:'turn',m:'paint',p:'camera'})[e.key];
@@ -115,7 +142,7 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal=false,setup
   document.body.append(root);root.showModal();
   try{
     view=stage(canvas,render);view.select(list[index]);
-    if(metal)view.act('paint');
+    if(metal??(key!=='rose'))view.act('paint');
     canvas.focus({preventScroll:true});
   }catch(err){
     const message=document.createElement('p');
@@ -136,7 +163,7 @@ export function chooseModel(b,initial,{execute,render,toast,locked,setup}){
     toast(look?looks[look]+' · First band of your next new campaign.':'Standard equipment will appear on your first band.');
   };
   wardrobe({start:initial||previous?.look||'rose',setup:!!setup,
-    band:b?.name||'First band of a new campaign',metal:!initial&&!!previous?.look&&!previous.ink,
+    band:b?.name||'First band of a new campaign',metal:!initial&&previous?.look?!previous.ink:undefined,
     apply:setup?stage:b&&!locked?(look,ink)=>{
       const result=execute({type:'SetLook',bandId:b.id,look,ink});
       if(result.ok){changed=true;toast(b.name+(look?(ink?' · Ink model assigned.':' · Metal model assigned.'):' · Standard kit restored.'))}

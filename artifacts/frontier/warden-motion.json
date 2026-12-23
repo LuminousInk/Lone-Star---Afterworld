@@ -1,0 +1,209 @@
+{
+  "units": "cm",
+  "height": [
+    19,
+    79
+  ],
+  "heightIncrement": 0.4,
+  "angleIncrement": 0.5,
+  "inspection": {
+    "Watch": {
+      "frames": 161,
+      "tests": 228492,
+      "closest": 3.0911,
+      "worst": {
+        "frame": 38,
+        "side": "R",
+        "mesh": "Thigh.R • shell",
+        "position": [
+          -20.2734,
+          74.1353,
+          3.8365
+        ]
+      },
+      "byPart": {
+        "Thigh": {
+          "gap": 3.0911,
+          "point": [
+            -20.2734,
+            74.1353,
+            3.8365
+          ],
+          "frame": 38,
+          "side": "R"
+        },
+        "Shin": {
+          "gap": 3.5952,
+          "point": [
+            -21.2018,
+            51.6648,
+            4.0247
+          ],
+          "frame": 26,
+          "side": "R"
+        }
+      },
+      "hemHeight": 6.6337,
+      "lowAt": {
+        "side": "L",
+        "frame": 18,
+        "i": 2908
+      },
+      "gripError": 0
+    },
+    "March": {
+      "frames": 193,
+      "tests": 358266,
+      "closest": 2.0808,
+      "worst": {
+        "frame": 74,
+        "side": "L",
+        "mesh": "Thigh.L • shell",
+        "position": [
+          18.0497,
+          60.6303,
+          14.4594
+        ]
+      },
+      "byPart": {
+        "Thigh": {
+          "gap": 2.0808,
+          "point": [
+            18.0497,
+            60.6303,
+            14.4594
+          ],
+          "frame": 74,
+          "side": "L"
+        },
+        "Shin": {
+          "gap": 2.12,
+          "point": [
+            18.8928,
+            51.3868,
+            15.3608
+          ],
+          "frame": 73,
+          "side": "L"
+        },
+        "Foot": {
+          "gap": 2.212,
+          "point": [
+            -17.1783,
+            19.2431,
+            -24.2374
+          ],
+          "frame": 86,
+          "side": "R"
+        }
+      },
+      "hemHeight": 2.4762,
+      "lowAt": {
+        "side": "L",
+        "frame": 33,
+        "i": 3213
+      },
+      "gripError": 0
+    }
+  },
+  "map": {
+    "Watch": {
+      "frames": 161,
+      "tests": 75229,
+      "closest": 3.4924,
+      "worst": {
+        "frame": 39,
+        "side": "R",
+        "mesh": "Shin.R • shell",
+        "position": [
+          -21.119,
+          51.872,
+          3.3845
+        ]
+      },
+      "byPart": {
+        "Thigh": {
+          "gap": 3.576,
+          "point": [
+            -20.0209,
+            74.161,
+            4.8979
+          ],
+          "frame": 30,
+          "side": "R"
+        },
+        "Shin": {
+          "gap": 3.4924,
+          "point": [
+            -21.119,
+            51.872,
+            3.3845
+          ],
+          "frame": 39,
+          "side": "R"
+        }
+      },
+      "hemHeight": 7.1249,
+      "lowAt": {
+        "side": "L",
+        "frame": 18,
+        "i": 2151
+      },
+      "gripError": 0
+    },
+    "March": {
+      "frames": 193,
+      "tests": 122809,
+      "closest": 2.1184,
+      "worst": {
+        "frame": 73,
+        "side": "L",
+        "mesh": "Shin.L • shell",
+        "position": [
+          18.8932,
+          51.3873,
+          15.3628
+        ]
+      },
+      "byPart": {
+        "Thigh": {
+          "gap": 2.1201,
+          "point": [
+            18.1806,
+            60.4726,
+            14.0593
+          ],
+          "frame": 74,
+          "side": "L"
+        },
+        "Shin": {
+          "gap": 2.1184,
+          "point": [
+            18.8932,
+            51.3873,
+            15.3628
+          ],
+          "frame": 73,
+          "side": "L"
+        },
+        "Foot": {
+          "gap": 2.2145,
+          "point": [
+            -17.1785,
+            19.2716,
+            -24.2341
+          ],
+          "frame": 86,
+          "side": "R"
+        }
+      },
+      "hemHeight": 2.9149,
+      "lowAt": {
+        "side": "L",
+        "frame": 34,
+        "i": 2293
+      },
+      "gripError": 0
+    }
+  }
+}

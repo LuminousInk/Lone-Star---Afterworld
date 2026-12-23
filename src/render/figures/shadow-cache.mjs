@@ -1,7 +1,7 @@
 import * as T from '../../../vendor/three.module.min.js';
 import {bakeFigureShadow} from './occlusion.mjs';
 
-// The five fixed outfits are baked by the art tools. Store two 4-bit samples
+// The fixed outfits are baked by the art tools. Store two 4-bit samples
 // per byte and compress repeated pairs on the seams. The format has only
 // literal and repeated runs. It needs no browser codec or worker.
 export function unpackShadows(packed,n){

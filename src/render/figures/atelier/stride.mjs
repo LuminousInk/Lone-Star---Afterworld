@@ -54,9 +54,10 @@ export function plant(hips,feet,phase,w,amp,heavy){
     leg.support??=boot(ankle);
     const {z,lift,pitch}=step(phase/TAU+.2875+(s>0?.5:0),amp);
     const spacing=heavy?1.91:0;
+    const rest=leg.rest;
     const tilt=lerp(0,pitch,w);
-    const target=new T.Vector3(s*(lerp(s<0?13.53:18.36,11.67,w)+spacing),
-      leg.support(tilt)+.009+lerp(0,lift,w),lerp(s<0?4.76:-8.11,z,w));
+    const target=new T.Vector3(s*(lerp(rest?.[0]??(s<0?13.53:18.36),11.67,w)+spacing),
+      leg.support(tilt)+.009+lerp(0,lift,w),lerp(rest?.[1]??(s<0?4.76:-8.11),z,w));
     const origin=thigh.position.clone().applyQuaternion(hips.quaternion);
     origin.x+=hips.position.x;origin.z+=hips.position.z;
     const a=shin.position.length(),b=ankle.position.length();
@@ -72,7 +73,7 @@ export function plant(hips,feet,phase,w,amp,heavy){
     const axis=target.clone().sub(origin),d=axis.length();axis.normalize();
     const t=(d*d+a*a-b*b)/(2*d);
     const offset=Math.sqrt(Math.max(0,a*a-t*t));
-    const turn=yaw(s*lerp(s>0?.146:.243,.105,w));
+    const turn=yaw(s*lerp(leg.rest?.[2]??(s>0?.146:.243),.105,w));
     const pole=forward.clone().applyQuaternion(turn);
     pole.addScaledVector(axis,-axis.dot(pole)).normalize();
     const knee=origin.clone().addScaledVector(axis,t).addScaledVector(pole,offset);

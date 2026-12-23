@@ -4,7 +4,9 @@ import {icon,crest} from './icons.mjs';
 
 export function titleScreen(u,recent){
   const o=ORIGINS[u.origin];
-  const short={rose:'Rose',mohawk:'Gunner',oracle:'Mystic',halo:'Halo',scout:'Scout'};
+  const short={rose:'Rose',mohawk:'Gunner',oracle:'Mystic',halo:'Halo',scout:'Scout',
+    t51:'T-51',patrol:'Patrol',foundry:'Foundry',recon:'Recon',flint:'Lens',ribbon:'Scarf',marshal:'Marshal',
+    ranger:'Ranger',witch:'Witch',duelist:'Duelist',warden:'Warden'};
   const label=u.outfit?short[u.outfit.look]+' · '+(u.outfit.ink?'Ink':'Metal'):'3D models';
   const leader=o.leader.replace('Adjutant General ','Gen. ');
   return `<section class="title-screen" aria-label="Campaign setup">

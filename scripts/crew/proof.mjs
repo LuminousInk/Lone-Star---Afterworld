@@ -1,16 +1,22 @@
 // File-only proof of every outfit, including portrait and landscape.
+import {guests,suits} from '../../src/sim/appearances.mjs';
 import {openBrowser,nonblank} from '../browser.mjs';
-import {mkdtemp,rm,copyFile,mkdir,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {mkdtemp,rm,copyFile,mkdir,writeFile,readFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {strict as assert} from 'node:assert';
-const [html='.work/crew/texas-models.html',out='.work/crew/browser']=process.argv.slice(2);
+const [html='.work/crew/texas-models.html',out='.work/crew/browser',engine='chromium']=process.argv.slice(2);
 const temp=await mkdtemp(join(tmpdir(),'crew-check-'));
 const local=join(temp,'models.html');
 const records=[];
 await mkdir(out,{recursive:true});
 await copyFile(html,local);
-const {page,browser,errors,warnings,requests}=await openBrowser(local);
+const digest=async path=>createHash('sha256').update(await readFile(path)).digest('hex');
+const sha256=await digest(local);
+assert.equal(sha256,await digest(html));
+const {page,browser,errors,warnings,requests}=await openBrowser(local,{engine});
+page.setDefaultTimeout(120000);
 const act=name=>page.locator('[data-ward="'+name+'"]');
 const stats=()=>page.evaluate(()=>window.modelStats());
 async function settle(){
@@ -55,12 +61,33 @@ try{
   for(const id of ['scout','mohawk','halo','oracle','rose']){
     await page.locator('[data-model="'+id+'"]').click();await shot(id,id);
   }
+  const extended=await page.locator('[data-ward="group"]').count();
+  if(extended){
+    for(const [group,models] of [['Armor',suits],['Travelers',guests]]){
+      await page.locator('[data-group="'+group+'"]').click();
+      for(const id of Object.keys(models)){
+        await page.locator('[data-model="'+id+'"]').click();
+        await act('metal').click();
+        await shot(id,id);
+        assert.equal((await stats()).material,1);
+      }
+    }
+    await page.locator('[data-group="Crew"]').click();
+    await page.locator('[data-model="rose"]').click();await act('reference').click();
+  }
   for(const [w,h,tag] of [[390,844,'portrait'],[320,568,'compact'],[844,390,'landscape']]){
     await page.setViewportSize({width:w,height:h});
     await shot(tag,'rose');
   }
   await act('after').click();await shot('landscape-commander','halo');
   await page.setViewportSize({width:390,height:844});await act('after').click();await shot('portrait-mystic','oracle');
+  if(extended){
+    await page.locator('.ward-picker').selectOption('ranger');
+    await shot('portrait-ranger','ranger');
+    await act('before').click();await shot('portrait-duelist','duelist');
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(warnings,[]);assert.deepEqual(requests,[]);
-  await writeFile(join(out,'results.json'),JSON.stringify({fileOnly:true,records,errors,warnings,requests},null,2)+'\n');
+  assert.equal(sha256,await digest(local));
+  assert.equal(sha256,await digest(html));
+  await writeFile(join(out,'results.json'),JSON.stringify({fileOnly:true,sha256,engine,browser:browser.version(),records,errors,warnings,requests},null,2)+'\n');
 }finally{await browser.close();await rm(temp,{recursive:true,force:true})}

@@ -126,7 +126,7 @@ kbd{font:500 12px var(--mono);background:#0005;border:1px solid var(--strong);pa
 .roster-row>button:first-child{display:flex;align-items:center;gap:11px;flex:1;min-width:0;padding:10px 0}
 .roster-row:hover{background-color:rgba(var(--accent-rgb),.12)}
 .portrait{display:block;flex-shrink:0;width:61px;aspect-ratio:1;background-image:var(--bands);background-size:500% 200%;box-shadow:0 0 0 1px var(--rule)}
-.portrait.outfit{background-image:var(--outfits);background-size:500% 100%}
+.portrait.outfit{background-image:var(--outfits)}
 .roster-row .portrait{width:41px}
 .roster-row.selected .portrait{box-shadow:0 0 0 1px var(--accent)}
 .roster-row.selected strong{color:var(--lit)}

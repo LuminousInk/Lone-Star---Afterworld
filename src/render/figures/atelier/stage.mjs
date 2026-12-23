@@ -7,7 +7,8 @@ import {applyVisibility} from '../visibility.mjs';
 import {equipmentFinish} from '../finish.mjs';
 import {studioLights} from '../studio.mjs';
 
-const origins={scout:-.33,mohawk:.29,rose:0,halo:.13,oracle:-.47};
+const origins={scout:-.33,mohawk:.29,rose:0,halo:.13,oracle:-.47,
+  t51:-.494,patrol:-.47,foundry:-.52,recon:-.45,flint:-.27,marshal:-.29,ribbon:.12,witch:-.41,duelist:-.49,ranger:-.39,warden:-.35};
 const clamp=T.MathUtils.clamp;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Independent of the simulation, including its PRNGs. The catalogue and
@@ -82,9 +83,10 @@ export function stage(canvas,onChange){
     const full=crop===0,close=crop===2;
     const span=art?Math.max(reference.height,reference.width/aspect):
       full?Math.max(size.y*(walking?1.16:1.093),size.x*1.16/aspect):
-      close?Math.max(56,46/aspect):Math.max(104,92/aspect);
+      close?(id==='witch'?Math.max(77,76/aspect):Math.max(56,46/aspect)):
+      id==='witch'?Math.max(131,108/aspect):Math.max(104,92/aspect);
     const dist=art?600:.506*span/Math.tan(cam.fov*PI/360)/zoom;
-    const y=art?reference.y:full?body.y:close?(id==='rose'?165:walking?162:166):(id==='rose'?137:143);
+    const y=art?reference.y:full?body.y:close?(id==='rose'?165:id==='witch'?173:walking?162:166):(id==='rose'?137:id==='witch'?149:143);
     const f=close?(id==='rose'?4:3):0;
     const x=art?reference.x:full?body.x:Math.sin(angle)*f,z=close?Math.cos(angle)*f:0;
     const target=clamp(y+offset,7,183);

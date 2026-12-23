@@ -78,10 +78,11 @@ export function portraitStudio(){
         if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))renderer.setSize(w,h,false);
         camera.aspect=w/h;camera.updateProjectionMatrix();
         const hero=zoom===0,{bird,look}=figure.userData.style;
-        const dist=look?(hero?Math.max(look==='oracle'?516:474,(look==='rose'?306:327)/camera.aspect):
+        const dist=look==='witch'?(hero?Math.max(545,368/camera.aspect):zoom===1?Math.max(312,251/camera.aspect):Math.max(181,163/camera.aspect)):
+          look?(hero?Math.max(look==='oracle'?516:474,(look==='rose'?306:327)/camera.aspect):
           zoom===1?Math.max(271,201/camera.aspect):Math.max(126,114/camera.aspect)):bird?(hero?Math.max(481,404/camera.aspect):zoom===1?Math.max(252,206/camera.aspect):Math.max(136,112/camera.aspect)):
           hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,263/camera.aspect):Math.max(111,101/camera.aspect);
-        const target=look?(hero?(look==='oracle'?102:91):zoom===1?135:166):bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
+        const target=look==='witch'?[102,143,174][zoom]:look?(hero?(look==='oracle'?102:91):zoom===1?135:166):bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
         const forward=bird?[-4,20,34][zoom]:!look&&zoom===1?10:0;
         const x=look==='rose'&&hero?-10:forward*Math.sin(rotation),z=forward*Math.cos(rotation);
         camera.position.set(x,target+dist*Math.sin(tilt),z+dist*Math.cos(tilt));camera.lookAt(x,target,z);

@@ -10,6 +10,8 @@ export const chest=d=>baseHeight(d)+.095*fieldScale(d);
 export function cameraRange(object,aspect){
   if(object.userData.axles)return Math.max(.61,.42/aspect);
   const look=object.userData.survivor?.look;
+  if(look==='witch')return Math.max(.122,.115/aspect);
+  if(look==='flint'||look==='ribbon')return Math.max(.108,.104/aspect);
   const width=look==='oracle'?.109:look==='rose'?.103:.081;
   return Math.max(look==='oracle'?.121:look==='scout'?.107:.096,width/aspect);
 }

@@ -1,4 +1,4 @@
-import {powerArmor} from '../../src/render/figures/atelier/power/suit.mjs';
+import {makeLook} from '../../src/render/figures/atelier/index.mjs';
 import {T,Forge} from '../../src/render/figures/atelier/forge.mjs';
 import {profiles} from '../../src/render/figures/atelier/power/castings.mjs';
 import {helmet} from '../../src/render/figures/atelier/power/helmets.mjs';
@@ -23,8 +23,8 @@ function head(id){
   const k=new Forge();helmet(k,profiles[id]);return k.bake(mat,id);
 }
 window.study=({id,angle=-.57,tilt=.092,mode='helmet',w=600,h=600,t=0,march=0})=>{
-  const o=mode==='helmet'?head(id):powerArmor(id,mat,true);
-  const [target,span]=({helmet:[164,54],upper:[133,118],head:[164,52],reference:[122,135],full:[90,207],pack:[130,88],gauntlet:[96,71]})[mode];
+  const o=mode==='helmet'?head(id):makeLook(id,mat,true);
+  const [target,span]=({western:[94,212],face:[160,72],witch:[105,235],waist:[123,139],helmet:[164,54],upper:[133,118],head:[164,52],reference:[122,135],full:[90,207],pack:[130,88],gauntlet:[96,71]})[mode];
   bakeFigureShadow(o);
   o.userData.pose?.(t,march);o.rotation.y=angle;scene.add(o);
   const dist=.5*span/Math.tan(12*Math.PI/180);

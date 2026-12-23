@@ -38,6 +38,11 @@ export function rig(mat,fine,style){
       shin:joint('Shin.'+side,'Thigh.'+side,[s*10.59,49,2.6]),
       ankle:joint('Foot.'+side,'Shin.'+side,[s*11.71,10,0])});
   }
+  let balance=null;
+  function stance(right,left,shift=1.43,lean=.031,yaw=-.088){
+    feet[0].rest=right;feet[1].rest=left;
+    balance={shift,lean,yaw};
+  }
   const arms=[];
   function arm(side,shoulder,elbow,wrist,upper,lower,glove){
     const prefix=side<0?'R':'L';
@@ -49,10 +54,10 @@ export function rig(mat,fine,style){
   function pose(t=0,walking=0){
     const w=Math.min(1,Math.max(0,walking)),phase=t*TAU/cadence,cycle=w*phase+(1-w)*t*PI/2;
     const u=sin(phase),breath=sin(cycle);
-    const amp=heavy?.81:1;
+    const amp=heavy?.81:style.look==='warden'?.61:1;
     const turn=.11,idle=1-w,scout=style.look==='scout';
-    hips.position.set(idle*1.43-1.78*w*cos(phase),92,.24*w*u);
-    hips.rotation.set(.009+.018*w,-idle*.088+-turn*u*w,.031*idle-w*.034*u);
+    hips.position.set(idle*(balance?.shift??1.43)-1.78*w*cos(phase),92,.24*w*u);
+    hips.rotation.set(.009+.018*w,idle*(balance?.yaw??-.088)-turn*u*w,(balance?.lean??.031)*idle-w*.034*u);
     chest.rotation.set(.026+.012*breath+.024*w,.088*idle-.034*cos(cycle)+turn*1.76*w*u,-.07*idle+.023*w*u);
     head.rotation.set(.003-.022*breath+w*.033*sin(2*phase),.115+.119*sin(cycle)*amp+.073*w*u,.018+.012*breath);
     plant(hips,feet,phase,w,amp,heavy);
@@ -71,5 +76,5 @@ export function rig(mat,fine,style){
     model.updateMatrixWorld();
   }
   model.userData={pose,style};
-  return {model,sculpt,joint,panel,arm,bones,pose,effects};
+  return {model,sculpt,joint,panel,arm,bones,pose,effects,stance};
 }

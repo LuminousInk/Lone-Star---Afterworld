@@ -1,9 +1,10 @@
 // Standalone, offline model viewer. No game data or remote dependencies.
+import {validLook} from '../../src/sim/appearances.mjs';
 import {inline} from '../bundle.mjs';
 import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
 const [file='.work/crew/texas-models.html',...ids]=process.argv.slice(2);
-if(ids.some(id=>!/^(rose|scout|mohawk|halo|oracle)$/.test(id)))throw Error('Unknown model');
+if(ids.some(id=>!validLook(id))||new Set(ids).size!==ids.length)throw Error('Unknown model');
 let faces='';
 for(const name of (await readdir('vendor/fonts')).sort()){
   const [,face,weight]=name.match(/(.+)-(\d+)\.woff2/);
