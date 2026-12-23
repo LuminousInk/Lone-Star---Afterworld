@@ -1,0 +1,347 @@
+{
+  "pack": "four-travelers",
+  "blender": "5.3.1",
+  "records": [
+    {
+      "model": {
+        "file": "ranger.glb",
+        "name": "Vault ranger",
+        "vertices": 195220,
+        "triangles": 200492,
+        "joints": 15,
+        "materials": 22,
+        "bytes": 13689264,
+        "sha256": "73e69d1fbe2d6b8488ae6e6b52032958b44c4c4a167b1168163c3b1ec5751fa6"
+      },
+      "gltf": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "animation": {
+        "Watch": {
+          "start": 0.0,
+          "end": 120.0,
+          "change": 0.1539476290345192,
+          "seam": 0.0,
+          "low": 0.00020199216669425368,
+          "high": 1.7979247570037842
+        },
+        "March": {
+          "start": 0.0,
+          "end": 36.0,
+          "change": 0.6988689005374908,
+          "seam": 9.051923469951487e-18,
+          "low": 1.92574443644844e-05,
+          "high": 1.7935991287231445
+        }
+      },
+      "poses": {
+        "inspection": {
+          "triangles": 200528,
+          "joints": 15,
+          "meshes": 16,
+          "clips": {
+            "Watch": {
+              "tested": 81,
+              "minHeight": 0.0202,
+              "maxSupportGap": 0.0202,
+              "loop": true
+            },
+            "March": {
+              "tested": 97,
+              "minHeight": 0.00889,
+              "maxSupportGap": 0.0202,
+              "loop": true
+            }
+          }
+        },
+        "map": {
+          "triangles": 55246,
+          "joints": 15,
+          "meshes": 16,
+          "clips": {
+            "Watch": {
+              "tested": 13,
+              "minHeight": 0.02117,
+              "maxSupportGap": 0.02117,
+              "loop": true
+            },
+            "March": {
+              "tested": 13,
+              "minHeight": 0.00891,
+              "maxSupportGap": 0.02117,
+              "loop": true
+            }
+          }
+        }
+      },
+      "restored_error_m": 0.0,
+      "preview": "93085b87eb01332a02762fb3af06f4a996b125123c084b86a25c5c748496dfaf",
+      "blend": "07a2d95ee2afee787ad87958390f6730bed10d8bb82fa59442fdae7ae628f1c1",
+      "package": {
+        "name": "ranger.zip",
+        "bytes": 15201152,
+        "sha256": "8c90309cb26b793a6c0315c31dad6b110fd3f75de1f571e6cc2d951cf33b4eba"
+      }
+    },
+    {
+      "model": {
+        "file": "witch.glb",
+        "name": "Geiger witch",
+        "vertices": 217371,
+        "triangles": 232544,
+        "joints": 19,
+        "materials": 21,
+        "bytes": 15231268,
+        "sha256": "74a57f3cb32ab0c634a25e3c0d8842d50fcdf814f30c204ba1175de89d2ce053"
+      },
+      "gltf": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "animation": {
+        "Watch": {
+          "start": 0.0,
+          "end": 120.0,
+          "change": 0.15841993689537048,
+          "seam": 0.0,
+          "low": 0.00020217214478179812,
+          "high": 2.01177716255188
+        },
+        "March": {
+          "start": 0.0,
+          "end": 36.0,
+          "change": 0.6988689005374908,
+          "seam": 9.051923469951487e-18,
+          "low": 1.92574443644844e-05,
+          "high": 2.033034086227417
+        }
+      },
+      "poses": {
+        "inspection": {
+          "triangles": 232580,
+          "joints": 19,
+          "meshes": 20,
+          "clips": {
+            "Watch": {
+              "tested": 81,
+              "minHeight": 0.0202,
+              "maxSupportGap": 0.0202,
+              "loop": true
+            },
+            "March": {
+              "tested": 97,
+              "minHeight": 0.00889,
+              "maxSupportGap": 0.0202,
+              "loop": true
+            }
+          }
+        },
+        "map": {
+          "triangles": 72780,
+          "joints": 19,
+          "meshes": 20,
+          "clips": {
+            "Watch": {
+              "tested": 13,
+              "minHeight": 0.02117,
+              "maxSupportGap": 0.02117,
+              "loop": true
+            },
+            "March": {
+              "tested": 13,
+              "minHeight": 0.00891,
+              "maxSupportGap": 0.02117,
+              "loop": true
+            }
+          }
+        }
+      },
+      "restored_error_m": 0.0,
+      "preview": "eec45057bd771c235e5cde647c736e2c6f03d29f4ed96f7d1ab325c1cebe8402",
+      "blend": "ccaeffc9caa09eb9a60fe88ffcfd0369f92cf225f5f40ce77c1c0c8f7f499fd4",
+      "package": {
+        "name": "witch.zip",
+        "bytes": 17393693,
+        "sha256": "9a45d327f1f9bccd15a1e6ac91aaf7e0370d7d6ccce23547097926d1c9778706"
+      }
+    },
+    {
+      "model": {
+        "file": "duelist.glb",
+        "name": "Filter duelist",
+        "vertices": 279981,
+        "triangles": 315808,
+        "joints": 15,
+        "materials": 19,
+        "bytes": 19461972,
+        "sha256": "1906179ca410aec816374b28a142cf3b553a1335edf08e44505be0ee5491e3d6"
+      },
+      "gltf": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "animation": {
+        "Watch": {
+          "start": 0.0,
+          "end": 120.0,
+          "change": 0.08669409155845642,
+          "seam": 0.0,
+          "low": 0.0002021059044636786,
+          "high": 1.8923125267028809
+        },
+        "March": {
+          "start": 0.0,
+          "end": 36.0,
+          "change": 0.6988689005374908,
+          "seam": 9.051923469951487e-18,
+          "low": 1.92574443644844e-05,
+          "high": 1.8830289840698242
+        }
+      },
+      "poses": {
+        "inspection": {
+          "triangles": 315844,
+          "joints": 15,
+          "meshes": 16,
+          "clips": {
+            "Watch": {
+              "tested": 81,
+              "minHeight": 0.0202,
+              "maxSupportGap": 0.0202,
+              "loop": true
+            },
+            "March": {
+              "tested": 97,
+              "minHeight": 0.00889,
+              "maxSupportGap": 0.0202,
+              "loop": true
+            }
+          }
+        },
+        "map": {
+          "triangles": 71370,
+          "joints": 15,
+          "meshes": 16,
+          "clips": {
+            "Watch": {
+              "tested": 13,
+              "minHeight": 0.02117,
+              "maxSupportGap": 0.02117,
+              "loop": true
+            },
+            "March": {
+              "tested": 13,
+              "minHeight": 0.00891,
+              "maxSupportGap": 0.02117,
+              "loop": true
+            }
+          }
+        }
+      },
+      "restored_error_m": 0.0,
+      "preview": "4497f515f9f3a327072123dd5fcfca3ff9f811068d1cc767dec14fc57ca9752a",
+      "blend": "0565ceeb02c77362fe273b8761cfebad158515b8b1a48825d0371a2f5ea745c8",
+      "package": {
+        "name": "duelist.zip",
+        "bytes": 21549988,
+        "sha256": "30fb68dde551048514dd1a91459c6058d8f19bf059db09715cc1e0a41061ecea"
+      }
+    },
+    {
+      "model": {
+        "file": "warden.glb",
+        "name": "Ash warden",
+        "vertices": 195487,
+        "triangles": 210848,
+        "joints": 19,
+        "materials": 18,
+        "bytes": 13782744,
+        "sha256": "e95e6ba9773e66e4ef4c9e3c48e9772bd736d2a48f8d358cba3b2f7f31723a86"
+      },
+      "gltf": {
+        "errors": 0,
+        "warnings": 0,
+        "infos": 0,
+        "hints": 0
+      },
+      "animation": {
+        "Watch": {
+          "start": 0.0,
+          "end": 120.0,
+          "change": 0.10822343826293945,
+          "seam": 0.0,
+          "low": 0.00020293965644668788,
+          "high": 1.812441349029541
+        },
+        "March": {
+          "start": 0.0,
+          "end": 36.0,
+          "change": 0.40517252683639526,
+          "seam": 9.051923469951487e-18,
+          "low": 8.92304815351963e-05,
+          "high": 1.8015217781066895
+        }
+      },
+      "poses": {
+        "inspection": {
+          "triangles": 210884,
+          "joints": 19,
+          "meshes": 20,
+          "clips": {
+            "Watch": {
+              "tested": 81,
+              "minHeight": 0.02028,
+              "maxSupportGap": 0.02028,
+              "loop": true
+            },
+            "March": {
+              "tested": 97,
+              "minHeight": 0.0089,
+              "maxSupportGap": 0.03379,
+              "loop": true
+            }
+          }
+        },
+        "map": {
+          "triangles": 77962,
+          "joints": 19,
+          "meshes": 20,
+          "clips": {
+            "Watch": {
+              "tested": 13,
+              "minHeight": 0.02128,
+              "maxSupportGap": 0.02128,
+              "loop": true
+            },
+            "March": {
+              "tested": 13,
+              "minHeight": 0.00893,
+              "maxSupportGap": 0.02128,
+              "loop": true
+            }
+          }
+        }
+      },
+      "restored_error_m": 0.0,
+      "preview": "ed01654d2058a33793c35985e7e21828b1cdb4994510eecd94c2b4d8a928448a",
+      "blend": "eea773014fcfe23c705c85571ec1f664e720736c43b6bab65adc8fc7620db025",
+      "package": {
+        "name": "warden.zip",
+        "bytes": 16033803,
+        "sha256": "2a1ab6551b2d1db8f69c7cc12cad9e474fd45cafa128a686d76c908797020e70"
+      }
+    }
+  ],
+  "archive": {
+    "name": "four-travelers.zip",
+    "bytes": 27120691,
+    "sha256": "c560168b774a0e9d3bf4d0fc9007f6ca980164531235f21b43d25bdccff1da1d"
+  }
+}

@@ -518,3 +518,7 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Published the public studio at /studio.html with 16 rigged looks. ChatGPT Sites version 6 kept the version 5 game at the root. Verified the studio file with 26 checks per engine on Chromium, Firefox and WebKit.
 - Added 13 optional recruits drawn from supplied designs. Achievements and radio calls open two paths to contracts. Three offices govern service bonuses, trust and instruction. Original guest stories remain separate from nation history.
 - All 181 tests passed against the simulation changes, including thirteen advisor cases. The campaign browser build still needs its advisor screens and release checks.
+
+## Traveling crew exports
+
+- Validated the Ash Warden, Geiger Witch, Filter Duelist and Vault Ranger exports with the Khronos validator and Blender 5.3.1. Saved the studio portraits and package hashes. The four GLB files retain 15 or 19 joints per rig and both clips.
