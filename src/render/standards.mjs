@@ -184,7 +184,7 @@ export function drawStandard(g,id,width,aged=false){
 }
 
 // Seeded wear remains in material space when the flag changes shape.
-function fatigue(g,w,id){
+export function fatigue(g,w,id){
   let seed=8531;
   for(const ch of id)seed=(seed*33+ch.charCodeAt(0))>>>0;
   const random=()=>{seed=Math.imul(seed,1664525)+1013904223>>>0;return seed/4294967296};

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Texas · Flag press</title>
+<!--ICON-->
+<!--STYLE-->
+</head>
+<body>
+<main class="casing">
+  <div class="fasteners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <header><h1>Flag press</h1><p>OWB Texas</p></header>
+  <div class="machine">
+    <section aria-label="Cloth proof">
+      <div id="proof">
+        <div class="edge"><output id="tag"></output><output id="source"></output></div>
+        <canvas width="768" height="480" aria-label="Preview of your flag"></canvas>
+        <h2 id="who"></h2>
+        <div class="mode">
+          <button aria-pressed="true" id="worn">On the dial</button>
+          <button aria-pressed="false" id="clean">On the map</button>
+        </div>
+      </div>
+      <div class="selector">
+        <button aria-label="Previous nation" id="prev">‹</button>
+        <select id="nation" aria-label="Nation"></select>
+        <button aria-label="Next nation" id="next">›</button>
+      </div>
+    </section>
+    <section class="controls" aria-label="Custom designs">
+      <div class="meter">
+        <div class="counter">Your flags <output id="total">00 / 39</output></div>
+        <p id="feedback" role="status">Pick a nation and add your own PNG. The other flags stay as they are.</p>
+      </div>
+      <input type="file" id="onefile" hidden accept="image/png,.png">
+      <input type="file" id="manyfiles" hidden multiple accept="image/png,.png">
+      <button id="single">Use a PNG</button>
+      <button id="reset" disabled>Restore this flag</button>
+      <button id="batch">Add a set by tag</button>
+      <p class="tip">Use the three letters above each flag for a set, like TBH.png and EDN.png. Artwork fills the 8 × 5 cloth.</p>
+      <button class="save" id="save" disabled>Save my game</button>
+    </section>
+  </div>
+  <footer>Works offline. Only use artwork you own or have permission to use. Your files stay on this device.</footer>
+</main>
+<noscript>Enable JavaScript to preview and save your flags.</noscript>
+<!--PROGRAM-->
+</body></html>

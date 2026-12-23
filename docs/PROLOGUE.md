@@ -74,3 +74,23 @@ done
 ```
 
 The build combines the two Blender portraits, original flag and geographic position for each starting band pair. It writes a self-contained guide, a reproducible scouting log, images and three small verification records. The `layout` option reuses local scouting and art files for CSS development. A fresh build needs no previous output. In the release checks, the scouting script runs again directly from the simulation and compares the complete record with all three browser digests.
+
+## Personal flags
+
+The regular game includes the 39 original campaign standards. The [nation register](NATIONS.md) gives each nation's three-letter tag and links to its wiki records. The optional flag press builds a separate playable copy with artwork you supply. It works locally and has no upload service.
+
+1. Open **flag-press.html** and select a nation. **Use a PNG** accepts an image for just that nation. The artwork fills 8 × 5 cloth and transparent areas show the unbleached fabric.
+2. To supply multiple designs at once, name your PNGs with the three-letter tags shown over the preview. Use **Add a set by tag** and choose the files. The press takes the first match for each tag. Each file can be up to 8 MiB and 4096 pixels per side.
+3. Switch between **On the dial** and **On the map** to check how the stitching affects the edges. **Restore this flag** undoes one substitution. Closing the press clears its temporary choices.
+4. Choose **Save my game** and open `owb-texas-personal.html`. This file contains a complete game. To continue an existing campaign, export its save and import it into the new copy. The designs travel with the HTML, so keep it along with your save.
+
+Use artwork you own or have permission to use. There are no changes to the bands, equipment, national badges on uniforms, or simulation rules. The two views show the flat textures. In the game, each texture moves with its 3D flag.
+
+Build the optional tool separately from the release. The first check makes 39 different test designs, exercises invalid files and inspects the resulting PNGs. The second opens the new game alone in a temporary directory, checks both canvas textures and compares the opening state against the ordinary game.
+
+```sh
+npm run build
+node scripts/opening/press/build.mjs .work/press
+node scripts/opening/press/proof.mjs .work/press chromium
+node scripts/opening/press/play.mjs .work/press chromium
+```
