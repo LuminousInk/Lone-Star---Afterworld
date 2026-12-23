@@ -16,8 +16,8 @@
   "files": [
     "owb-texas-3d.html"
   ],
-  "bytes": 9885372,
-  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "bytes": 11249070,
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
   "browser": "141.0.7390.54",
   "transport": "file:",
   "errors": [],
@@ -463,27 +463,27 @@
   "gl": [
     {
       "name": "dallas",
-      "frames": 6,
+      "frames": 4,
       "detail": "auto",
       "samples": 0,
-      "pixelRatio": 0.5,
-      "renderWidth": 683,
-      "renderHeight": 384,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 148,
-      "triangles": 428706,
-      "geometries": 65,
+      "calls": 146,
+      "triangles": 429404,
+      "geometries": 57,
       "textures": 36,
       "camera": {
-        "distance": 4.588976428921156,
-        "pitch": 47.22036078372414,
+        "distance": 4.598947945702147,
+        "pitch": 47,
         "yaw": 0
       },
-      "shaders": 29,
+      "shaders": 27,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -527,7 +527,7 @@
     },
     {
       "name": "overview",
-      "frames": 21,
+      "frames": 19,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -540,14 +540,14 @@
       "glError": 0,
       "calls": 34,
       "triangles": 132002,
-      "geometries": 66,
+      "geometries": 58,
       "textures": 36,
       "camera": {
-        "distance": 19.799999999745722,
-        "pitch": 63.999999999715605,
+        "distance": 19.799999999998242,
+        "pitch": 63.99999999999803,
         "yaw": 0
       },
-      "shaders": 29,
+      "shaders": 27,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -591,7 +591,7 @@
     },
     {
       "name": "ground",
-      "frames": 35,
+      "frames": 31,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -604,14 +604,14 @@
       "glError": 0,
       "calls": 111,
       "triangles": 647537,
-      "geometries": 108,
+      "geometries": 101,
       "textures": 47,
       "camera": {
-        "distance": 0.09600000000129454,
-        "pitch": 4.200000000012301,
-        "yaw": -0.5326990816985713
+        "distance": 0.09600000002247534,
+        "pitch": 4.200000000212947,
+        "yaw": -0.532699081696075
       },
-      "shaders": 39,
+      "shaders": 37,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -689,12 +689,12 @@
       "glError": 0,
       "calls": 155,
       "triangles": 472499,
-      "geometries": 123,
+      "geometries": 115,
       "textures": 45,
       "camera": {
-        "distance": 0.6100035828463225,
-        "pitch": 9.20003718240931,
-        "yaw": 0.6299993803031683
+        "distance": 0.6100000000826377,
+        "pitch": 9.200000000857838,
+        "yaw": 0.6299999999857043
       },
       "shaders": 39,
       "programsOK": true,
@@ -735,10 +735,10 @@
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.000003873223510086898,
-            "laneOffset": 0.00033835146465009273,
+            "clearance": 0.000008551752375268729,
+            "laneOffset": 0.00034308515878448396,
             "axles": 3,
-            "rotation": 13.312505527404383
+            "rotation": 14.051017888281072
           }
         ],
         "objects": 5,
@@ -753,8 +753,8 @@
             "fine": false,
             "stand": true,
             "escorts": 0,
-            "scale": 0.0004008419488333125,
-            "offset": 0.0007190814958395186
+            "scale": 0.00040083897566547966,
+            "offset": 0.000718560000512819
           }
         ],
         "closeups": 1,
@@ -770,7 +770,7 @@
     },
     {
       "name": "migration",
-      "frames": 26,
+      "frames": 25,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -782,7 +782,7 @@
       "revision": "170",
       "glError": 0,
       "calls": 216,
-      "triangles": 565536,
+      "triangles": 567504,
       "geometries": 116,
       "textures": 43,
       "camera": {
@@ -853,17 +853,17 @@
         "vehicles": [
           {
             "load": "belongings",
-            "clearance": 0.000002981611834040887,
-            "laneOffset": 0.033177414828153985,
+            "clearance": 0.000007041458207318607,
+            "laneOffset": 0.014490939855411729,
             "axles": 3,
-            "rotation": -6.230497663654076
+            "rotation": -60.219439146144104
           },
           {
             "load": "supplies",
-            "clearance": 0.000006985168942319486,
-            "laneOffset": 0.005230931920259237,
+            "clearance": 0.0000018580158094028132,
+            "laneOffset": 0.013651772339945944,
             "axles": 3,
-            "rotation": 203.75862907618978
+            "rotation": 196.60859994299756
           }
         ],
         "objects": 9,
@@ -884,7 +884,7 @@
     },
     {
       "name": "fort-stockton-victory",
-      "frames": 44,
+      "frames": 41,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -1158,7 +1158,7 @@
     },
     {
       "name": "dallas-falls",
-      "frames": 48,
+      "frames": 45,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -1514,7 +1514,7 @@
     },
     {
       "name": "austin-defeat",
-      "frames": 52,
+      "frames": 49,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -2300,7 +2300,7 @@
       "name": "00-campaign-setup",
       "modal": "",
       "theme": "amber",
-      "controls": 6,
+      "controls": 7,
       "document": [
         1366,
         768
@@ -2311,7 +2311,7 @@
       "name": "green",
       "modal": "settings",
       "theme": "green",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -2322,7 +2322,7 @@
       "name": "high contrast",
       "modal": "settings",
       "theme": "contrast",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -2333,7 +2333,7 @@
       "name": "amber",
       "modal": "settings",
       "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -2344,7 +2344,7 @@
       "name": "resolution battery",
       "modal": "settings",
       "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -2355,7 +2355,7 @@
       "name": "resolution full",
       "modal": "settings",
       "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -2366,7 +2366,7 @@
       "name": "resolution auto",
       "modal": "settings",
       "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -2994,158 +2994,158 @@
     "00-campaign-setup": {
       "width": 1366,
       "height": 768,
-      "colors": 35148,
-      "sha256": "126e6000e32d308006a11727facd5d177f985921b1a042b84810b826d0ac6606"
+      "colors": 35151,
+      "sha256": "8eecef7991c28046816b1341e2286627c0d97b22b844ef7c1f48f6674b6d22e3"
     },
     "dallas": {
       "width": 1366,
       "height": 768,
-      "colors": 8678,
-      "sha256": "be05b2a4def27c3157d9e5ea15a266776a63ba07ae3d1197a859122ff235302e"
+      "colors": 8630,
+      "sha256": "6edb18011c78cecd41dfcf32586ea31184c0034152fa2c250da966c43dce65b2"
     },
     "01-shrouded-texas-3d": {
       "width": 1366,
       "height": 768,
-      "colors": 7706,
-      "sha256": "5be2f3d7149b6eb18fb73a0106382a41f6d2fe31e257e679cbbb8deeac12a9ee"
+      "colors": 7656,
+      "sha256": "b5be507d430bff5553c24101bd9a93615706797e72a5a4333a68a7f0e0c270af"
     },
     "iron-spur-on-location": {
       "width": 1366,
       "height": 768,
-      "colors": 26825,
-      "sha256": "e0d2bd0a10830ad1ade404a4107f5c56ac97e15646b03f05e54a4472039d2ea1"
+      "colors": 26816,
+      "sha256": "88e1e82a926cf4c72bbc7406e78d77344c0d37bc28018669933207dba233e93d"
     },
     "equipment-ledger": {
       "width": 1366,
       "height": 768,
-      "colors": 2574,
-      "sha256": "aba61b8e1b0e91cff913157db0dd9c07bd373510b69451939d237c9ee1bffa42"
+      "colors": 2577,
+      "sha256": "3bf01f5a1d176ff716d973fbc28f7ca1b369937b0841e8bf01ef1d96002fb6c3"
     },
     "04-owb-crisis-modal": {
       "width": 1366,
       "height": 768,
-      "colors": 9092,
-      "sha256": "787ffde4743669a22359a6723e3e1f76695b2d47fbdf3f40a34c72a2c6349d87"
+      "colors": 9079,
+      "sha256": "433eecea53ca0eaecd51fa814f495c647af115847a310bdd07d63ad173003e11"
     },
     "convoy-on-the-road": {
       "width": 1366,
       "height": 768,
-      "colors": 22821,
-      "sha256": "8568b9fbd31754c4ed3f0eaf08f87cf4994cfea62415588f474641c6775cabe9"
+      "colors": 22846,
+      "sha256": "0012b54f37daea21e99ee89ab66b9fd052d8a698c9c10b5f7bbb18ccbb931d83"
     },
     "02-band-inspector-norms-needs": {
       "width": 1366,
       "height": 768,
-      "colors": 3152,
-      "sha256": "e1d5b6c999373ddaac91bad719991990c0e5e50f48d916141b107537adb0d9b2"
+      "colors": 3153,
+      "sha256": "c679eccaa21614531a05374f106913735ea6de4adb45c69f25c07e9644cf6b52"
     },
     "03-dynamic-ideas-tree": {
       "width": 1366,
       "height": 768,
-      "colors": 3755,
-      "sha256": "a0cfc702e082e48693813aed81d9a0970d307c56e884845eedb293a77fd9d080"
+      "colors": 3533,
+      "sha256": "cefaa04b49119e59326b24f758b74016abc68b37d57f2452c58da4c7e3bbdb0c"
     },
     "laws-green": {
       "width": 1366,
       "height": 768,
-      "colors": 1784,
-      "sha256": "fb24623fbd275fd00018b78eccbf261c8fe4bfbdd75ad4b3871ca6c15a85e458"
+      "colors": 1786,
+      "sha256": "f5d5023d664feb87347b6c8813f88b2b81973128606f1db4666b7b0f3f9323ab"
     },
     "war-council": {
       "width": 1366,
       "height": 768,
-      "colors": 9733,
-      "sha256": "168cebf7f46eb6176d989aba09c104fe42b2980b96eae3190ce702354f420423"
+      "colors": 9739,
+      "sha256": "34e6dcda76732988e0b85e6ed149545e78db6c3863e7a2efe218d48924796f24"
     },
     "austin-raid": {
       "width": 1366,
       "height": 768,
-      "colors": 2721,
-      "sha256": "b3c3be60bb9284a632cbd4dfb326ebe667953f875a8e97f1bc413e9eac8bebc7"
+      "colors": 2745,
+      "sha256": "29ff6ae13178b499b6857db777909fbe1733fe092e0ef73e96092bd8c2b702cb"
     },
     "storm-shelter": {
       "width": 1366,
       "height": 768,
-      "colors": 2713,
-      "sha256": "9c75cc167df496b5f72495872990f19cdd07fc246c601d4509c07d6b9a98f35c"
+      "colors": 2737,
+      "sha256": "4ea1cdf93ea094b7f34728fbfdd1f8d8cf882c2c53ee676d849dc0fce74596c1"
     },
     "band-migration": {
       "width": 1366,
       "height": 768,
-      "colors": 3962,
-      "sha256": "a794a15a8f6619d880202801ab9144a0c1a210a2982011f45edf0299474e29f6"
+      "colors": 4542,
+      "sha256": "626f166b0404453f2220b3164401f58041bef5866b9f341fca193938745b95a3"
     },
     "union-mandate": {
       "width": 1366,
       "height": 768,
-      "colors": 1878,
-      "sha256": "dddb217a334dd26f8cac8803336ce159137ef6a79b772d0ec0e601404ebb7d27"
+      "colors": 1880,
+      "sha256": "ecf4c5acd9da8fe195d9a2a31eb14c0a84ca6d7973c438383811f365169f2087"
     },
     "05-3d-convoys-combat-endscreen": {
       "width": 1366,
       "height": 768,
-      "colors": 9943,
-      "sha256": "7425aa58ee8a486f52db108887981b9356ffd68181d6020e8d7b8e569df04ac5"
+      "colors": 9935,
+      "sha256": "5f7bd0115f725821845e0a683d90b61f7afc75160ad3e9f5ce76ba5201637403"
     },
     "council-record": {
       "width": 1366,
       "height": 768,
-      "colors": 1885,
-      "sha256": "957163d652881e3d7afb5049b207fe77e1a7d9d601595e0e6ff2633eeb100a10"
+      "colors": 1896,
+      "sha256": "c865c10f4c5a2aff550ba2f77e934db8d0554ac36fe05d4abeabb5ca947c5d59"
     },
     "06-calix-dominion-demand": {
       "width": 1366,
       "height": 768,
-      "colors": 10923,
-      "sha256": "8d872366f597abb0e15c9098a75b4e6050f53347b99933016df3f3d6c225526a"
+      "colors": 10924,
+      "sha256": "9d21886e326c03967771de576293374bbfb346c67fb2dd641059b8c0d6955078"
     },
     "dominated-mood": {
       "width": 1366,
       "height": 768,
-      "colors": 3508,
-      "sha256": "dd6e7e0095573791d5c5be5323044323a95faee265e445f869e7a5d02b89f995"
+      "colors": 3504,
+      "sha256": "4f660924520759e8fd3921f4704f52f1445bf323f11c31edbcd8ab7cd7a056d2"
     },
     "armor-turntable": {
       "width": 1366,
       "height": 768,
-      "colors": 7020,
-      "sha256": "09edef214f0406ab1b7db7b1ab912ceb862ff737b401861ddb0bfb162aef8c55"
+      "colors": 6999,
+      "sha256": "47b6bac6987091352c1e60d49275f11c07a4526e5b84ec4e6c7416d642f9d9f0"
     },
     "shale-coalition": {
       "width": 1366,
       "height": 768,
-      "colors": 12027,
-      "sha256": "248442aa9e19c70ee6b6bb6166b5146da359a6252aa1158bdc34c43638f89a1a"
+      "colors": 12020,
+      "sha256": "90ee33b885a90f01dca89b2060732d086f3e098835c0c5b4561c2afb041b95b5"
     },
     "fort-stockton-victory": {
       "width": 1366,
       "height": 768,
-      "colors": 11839,
-      "sha256": "082da38c965136c146d654897fb4943d2f1691e9a09a8e23248f77c20876a812"
+      "colors": 11831,
+      "sha256": "dd66816f95f0bd7ff10a55cb48a02d73fbb967dde40e9e18355f3c6d3584406d"
     },
     "dallas-falls": {
       "width": 1366,
       "height": 768,
-      "colors": 11978,
-      "sha256": "2dbb17c0ba695a197079c200fc2e5a6850067e118c3a9e3b50a6a2522efcb531"
+      "colors": 11999,
+      "sha256": "869818b0de6b54ed38ac6890cab6072251d024781ce03ecc15d331c18c65c936"
     },
     "austin-defeat": {
       "width": 1366,
       "height": 768,
-      "colors": 11036,
-      "sha256": "70583fad2a65dd29cc038c34d9992c81b39265c35ef6cce746fe3d64f93c93e6"
+      "colors": 11058,
+      "sha256": "1b2fbb73b25eff1af89210c7aafd642909b3b7481b54f5a69318150e7e280794"
     },
     "eden-year-365": {
       "width": 1366,
       "height": 768,
-      "colors": 11151,
-      "sha256": "5cb0921dd9c4ff888dca7e2d9b392e546a09324bbc05521c6f06b9b1a2112fe5"
+      "colors": 11144,
+      "sha256": "8c0f46f71a2d3738929cbfc8452f8038a73504c86dea707c13fd37d8476d6ab6"
     },
     "eden-year-overview": {
       "width": 1366,
       "height": 768,
-      "colors": 11699,
-      "sha256": "1b4a5676ec6545f6fba8461ab971a8c67520613f0ec7b9c45274a5528f544e1f"
+      "colors": 11646,
+      "sha256": "bbf8f96978cb001a2e310b48b87d2ab6b9537033cacc0ccf4ac85a0c6334b271"
     }
   },
   "audio": {
@@ -3607,7 +3607,7 @@
   ],
   "turntable": {
     "initialAngle": -0.42,
-    "frames": 39,
+    "frames": 35,
     "visible": true,
     "rotation": 0.4060000000000001,
     "tilt": 0.017,
@@ -3617,7 +3617,7 @@
       "skins": 2,
       "running": true,
       "walking": false,
-      "elapsed": 1.3466999999999822
+      "elapsed": 1.4249999999999998
     },
     "model": "tex_bos/0//0/1/1/1/1/1/1/1/scav3/scout2/drill3/sentinel3/guard1",
     "ink": false,
@@ -3663,7 +3663,7 @@
         "name": "empty slots on reload",
         "modal": "load",
         "theme": "amber",
-        "controls": 12,
+        "controls": 13,
         "document": [
           1366,
           768
@@ -3693,7 +3693,7 @@
     "rejectedDamagedSave": true
   },
   "summary": {
-    "controls": 1070,
+    "controls": 1078,
     "screens": 67,
     "pictures": 26,
     "hashChecks": 50,

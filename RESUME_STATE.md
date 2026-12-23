@@ -558,3 +558,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Tested the same three staged HTML files in Chromium, Firefox and WebKit through a local web server. Each engine loaded Marshal Calder, switched to the T-51, started and resumed Dallas, chose Eden, inspected Viridian and returned from practice. No unexpected requests, console errors or warnings occurred.
 - Replaced an isolated copy of the previous public game with the new file in the same Chromium profile. Its manual save was made on the road. Autosave, manual, separate moment and exported JSON all matched the reference states. The continued campaign appointed Mara without resetting the journey.
 - Game digest 796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df. Deployment is a separate step.
+
+## Advisor campaign • standalone campaign and clean-folder run
+
+- Stored the 11,249,070-byte playable HTML and 26 screenshots from a fresh folder, including the six requested 1366 × 768 PNGs. SHA-256 796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df. All 196 tests passed.
+- Chromium 141 with SwiftShader completed 1,078 controls on 67 screens without overflow, warnings, errors, unexpected requests or GL errors. Rechecked all image hashes and independently replayed 30 orders, 50 Dallas states and six imported late games. Dallas formed the Republic on day 50. A second profile exercised blocked storage.
+- The optional viewer and model register are packaged separately. The advisor trial, annual timing samples and additional device and field checks accompany their respective phases.
