@@ -130,6 +130,7 @@ function presentation(u,id,o){
   return `<div class="dossier-glass broadcast">
     ${morning(id,u.outfit)}
     ${signal(id)}
+    <button type="button" class="visual-mode" data-do="muster:open" aria-label="View 3D models of both starting bands">${icon('cube')} View 3D</button>
     <div class="nation-info" role="status" aria-atomic="true">
       <span class="call-sign">${esc(o.specialty)}</span>
       <h3 class="${o.name.length>19?'long-name':''}" data-legend="${esc(o.name)}">${esc(o.name)}</h3>
@@ -143,7 +144,6 @@ export function catalog(s,u){
   if(u.browse)return shell('All nations','','flag',index(u),'catalog show-list',
     `<button data-do="nationList" class="back-to-list">${icon('back')} Back</button>`);
   const {id,o}=nationPage(u);
-  const tools=u.muster?'':`<button type="button" class="visual-mode" data-do="muster:open" aria-label="Inspect both starting bands in 3D">${icon('cube')} View 3D</button>`;
   return shell('Choose a nation','','flag',`
     <div class="nation-preview" style="--signal:${o.color}">
       ${u.muster?bandReview(u,id,o):presentation(u,id,o)}
@@ -155,7 +155,7 @@ export function catalog(s,u){
           <span class="stencil confirmation" data-legend="Choose nation">Choose <span>nation</span></span>
         </button>
       </div>
-    </div>`,'catalog receiver'+(u.muster?' inspecting':''),tools);
+    </div>`,'catalog receiver'+(u.muster?' inspecting':''));
 }
 
 // Archive search is a separate mode. Exiting it always gives the dial

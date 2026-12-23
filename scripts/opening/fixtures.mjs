@@ -62,6 +62,18 @@ function measure(ids=[]){
     const title=root.querySelector('.nation-info'),badge=root.querySelector('.radio-mark');
     if(badge&&title.getBoundingClientRect().top<badge.getBoundingClientRect().bottom-1)bad('emblem',title);
     if(title&&title.getBoundingClientRect().bottom>title.parentElement.getBoundingClientRect().bottom+1)bad('copy',title);
+    const viewer=root.querySelector('.broadcast .visual-mode');
+    if(title){
+      const glass=title.parentElement.getBoundingClientRect();
+      const key=viewer.getBoundingClientRect();
+      const overlaps=e=>{
+        const box=e.getBoundingClientRect();
+        return key.x<box.right&&key.right>box.x&&key.bottom>box.y&&key.y<box.bottom;
+      };
+      if(key.width<70||key.height<36||parseFloat(getComputedStyle(viewer).fontSize)<14)bad('hidden viewer label',viewer);
+      if(overlaps(badge)||overlaps(title)||overlaps(root.querySelector('.panel-tools')))bad('covered viewer',viewer);
+      if(glass.width<1119&&glass.width>glass.height*1.371&&key.top<glass.y+glass.height*.5)bad('key over portrait',viewer);
+    }
     const model=root.querySelector('.muster-studio .figure-stage');
     if(model){
       const dock=root.querySelector('.maneuvers');

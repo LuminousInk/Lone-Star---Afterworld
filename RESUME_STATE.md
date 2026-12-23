@@ -729,3 +729,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Recorded three new isolated measurements of the same 50 seeds and 365 days, including ordinary replay, terminal save checks and early-end observation. The non-timing output is identical across all three. Runs 11 and 13 meet the 300 ms budget for every seed. Run 12 took 331.695 ms on seed 2081. The timing ledger retains that miss.
 - All 18,250 observed days per sweep ran. The five winners are Lone Star 18, Unity of Austin 11, Alamo 8, Shale 7 and the Texan Brotherhood 6. Each seed saw at least 16 customs, seven discoveries and four crises.
 - Rendered all 78 founding uniforms and the two Dallas veteran portraits again with the current viewer. The source fixture digest changed. All individual images and all four contact sheets exactly matched the previous cut, with no browser, network or shader errors.
+
+## Move the live-view control off the helmets on short screens
+
+- The compact icon overran its control in touch Firefox. On a short landscape screen it also covered part of the forward helmet. Give the button a permanent View 3D label and move it to the lower corner of the glass on narrow, wide compositions. The manual explains how the dial, viewer and search work.
+- Reassert the label size, placement and separation from the title and close key. Firefox repeated 168 representative views across eight sizes, including all 35 original failures, with zero overflows. Chromium checked another 88 views. Expanded hand contact checks use the actual power-armor geometry builder for every one of the eight heavy starts. All 20 armed and unarmed examples passed.
+- The layout and manual changes do not affect game simulations. The new single-file candidate measures 24,810,929 bytes. Rerun the complete release suite before promotion.

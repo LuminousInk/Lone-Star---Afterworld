@@ -299,7 +299,7 @@ function help(s,u){
   const item=manual[Number(u.tab)]||manual[0];
   return shell('Field manual','','book-cover',`
     ${tabs(manual.map((m,i)=>[String(i),m[0]]),String(manual.indexOf(item)))}
-    ${!s&&item===manual[0]?'<div class="manual-section"><h3>Choose a nation</h3><p>Select the green display to browse nations. Swipe across it, scroll or press ↑ and ↓ to cycle through them. The number under the artwork is your world seed. Change it in Settings.</p></div>':''}
+    ${!s&&item===manual[0]?'<div class="manual-section"><h3>Choose a nation</h3><p>Tap the artwork or green screen. Turn the dial, swipe or press ← and →. Browse finds a nation by name. View 3D shows both bands. Press Choose nation to return to the title. Change the world seed in Settings.</p></div>':''}
     ${[1,3,5].map(i=>'<div class="manual-section"><h3>'+item[i]+'</h3><p>'+item[i+1]+'</p></div>').join('')}
     ${s&&!s.result&&item===manual[0]?'<div class="manual-coach">'+btn(u.guide?'guide:off':'guide:on',u.guide?'End tutorial':'Start campaign tutorial','book-cover')+'</div>':''}
     <div class="bottom-row">${btn('archive','Texas field archive','book-cover','link')}${btn('close','Understood','check','primary')}</div>`,'manual');

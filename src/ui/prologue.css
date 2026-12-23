@@ -308,7 +308,16 @@
 }
 .visual-mode{display:inline-flex}
 .visual-mode:hover,.catalog .back-to-list:hover{background:#3a2e20;border-color:#ffde98}
-.radio-mark .visual-mode{margin-top:.64em}
+.broadcast .visual-mode{
+ position:absolute;z-index:1;right:calc(var(--gap) + 52px);top:var(--gap);
+ border-color:#b59b68;min-height:39px;padding:7px 12px
+}
+/* On a compact wide screen, leave the faces clear of the viewer key. */
+@container (aspect-ratio >= 1.37) and (width < 1120px){
+ .broadcast .visual-mode{
+  top:auto;bottom:max(var(--gap),5cqh);right:max(var(--gap),3.1cqw);background:#100f0ce8
+ }
+}
 .radio-mark{min-width:min(14cqw,16cqh)}
 .dossier-glass.muster-studio{
  background:linear-gradient(0deg,#0b1010 4%,#0d1115eb 25%,#120a08ad 67%,#0b1011ee),var(--texas) center /cover;
@@ -341,7 +350,7 @@
  .catalog.show-list .nation-preview{display:none}
  .catalog.show-list .back-to-list{color:var(--monitor);box-shadow:var(--crt-rim)}
  .catalog .dossier-glass.muster-studio{height:100%;min-height:385px;padding:11px 10px}
- .radio-mark .visual-mode{font-size:15px;padding:6px 8px;margin-top:4px;min-height:37px}
+ .broadcast .visual-mode{font-size:16px;padding:6px 10px;min-height:39px}
  .radio-mark{margin-left:0}
  .muster-caption{justify-content:center;flex-direction:column;text-align:center}
  .muster-title{gap:7px}
@@ -365,10 +374,6 @@
  .muster-title{margin-right:49px}
  .muster-title h3{font-size:17px;overflow-wrap:anywhere}
  .muster-tabs button{overflow-wrap:anywhere}
-}
-@media(max-width:985px) and (min-width:511px){
- #overlay .receiver:not(.inspecting) .visual-mode{font-size:0;width:39px;gap:0}
- #overlay .receiver:not(.inspecting) .visual-mode .ico{font-size:20px;flex:none}
 }
 @media(max-width:625px) and (max-height:500px) and (min-width:511px){
  .receiver .issue-orders .plate-key{min-height:41px;font-size:16px}
