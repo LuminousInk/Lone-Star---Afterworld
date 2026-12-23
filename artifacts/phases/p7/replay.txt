@@ -1,22 +1,27 @@
-Matched 27 images, 5 fonts, terrain relief, 3D head geometry and shadow data inside the HTML.
+Verified 24811118 bytes with SHA-256 1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0
+Matched 138 images, 6 fonts, terrain relief, 3D head geometry and shadow data inside the HTML.
 Bundle and 26 PNG checksums match.
 Replayed 30 orders, 50 Dallas checkpoints and 6 late-game imports.
 Replayed 18250 days and all first-verdict and year-end hashes.
+Confirmed the TX-77 selector for all 39 nations in three engines, plus equipment, clock controls and a portable state replay.
+Confirmed 39 paired starts, all flags, 109 interactive views and 7155 opening layouts.
+Replayed every first patrol, council stop, saved arrival and listed salvage order.
 Confirmed all 39 opening decisions, all five Eden stages and the 39 portable-save verdicts.
 Verified the orbit and ground camera, 252 camp sites and 84 moving workers.
 Checked 95 rig records against the combined editor export digest.
 Verified the 16 studio meshes in 78 offline captures.
 Confirmed 80 uniform records, 4 roster sheets, 17 supplemental PNGs and 10 recorded 3D scenes.
 Confirmed 8 examples, including both outcomes of 5 councils and both payment agreements.
-Replayed 10 campaign moments, both Big Bend outcomes, the Austin needs and the main save. Confirmed the ten field guide links.
+Replayed 10 campaign moments, both Big Bend outcomes, the Austin needs and the main save. Confirmed the comparison guide, 39 local starts, Eden tutorial and ten playable moments.
+Confirmed the TX-77 selector for all 39 nations in three engines, plus equipment, clock controls and a portable state replay.
 Replayed first surveys, law preview and equipment transfers. Verified the rig and band controls, touch reload and 6678 responsive layouts.
 Replayed promises, provisioning, Greenville, the Austin charter, both camera assignments and the nine display trials.
 Checked the contacts, costs, initial effects and promises in the advisor handbook.
-Matched three slots and a portable save made by the previous public game, including a journey in progress.
+Matched three slots and a portable save made by public version 5, including a journey in progress.
 Matched all 20 taps from the Eden lesson through the 3D advisor inspection.
 Replayed 21 advisor checkpoints and 31 practice steps, including separate saves in all three browsers.
 Matched 50 paired campaign years, including 50 saved advisor outcomes across 39 nations.
 Replayed sixteen outfit changes, all four armor reloads and the return to standard kit.
 All sixteen models fit at 57 sizes in both modes across three browser engines.
-Verified all 587 collection options, 80 band portraits and the three browser handoffs.
+Verified all 587 collection options, 80 band portraits and all four public files across three engines.
 Replayed thirteen promises, an Austin water trade and four portable checkpoints through day 155.

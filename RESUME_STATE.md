@@ -966,3 +966,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - An isolated touch profile selected Eden, opened the map and managed the vault. Dragging from a pin gave no order. Pinching reduced camera distance from 5.35 to 1.98 and changed both yaw and tilt. The player then placed the order, took the two-day journey and saved in Brady. Reloading in landscape and taking a ground-level view both preserved f916b1605d79fe02.
 - All ten 390 × 844 screens and three 844 × 390 screens fit. Checked the final landscape map, order tray and street view visually. The independent interface test also passed 6,678 fixture layouts and the three-engine opening routes. Touch emulation ran on Linux.
+
+## P7 · Repeat the full release verification
+
+- The independent release command passed on the final game and updated reports. It verified all 26 mandatory and additional game images, 17 supplemental PNGs, Dallas and six imported checkpoints, all 50 simulation years, the 39 openings and portable campaigns, the guide, the equipment and the full model register.
+- The 27-line transcript also covers ten moments, both vault choices, advisor service, three browser engines, 50 paired years with and without recruitment, and the radio campaign that kept all thirteen promises. Verified all five HTML digests again. A second check of the active public Site found the same version 9 deployment with public access and matching source revision.
