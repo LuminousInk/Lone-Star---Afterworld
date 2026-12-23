@@ -8,6 +8,8 @@
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -66,10 +68,12 @@
     },
     {
       "name": "iron-spur",
-      "frames": 10,
+      "frames": 9,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -78,13 +82,13 @@
       "calls": 111,
       "triangles": 647537,
       "geometries": 95,
-      "textures": 46,
+      "textures": 47,
       "camera": {
         "distance": 0.0960044303405239,
         "pitch": 4.2000421000387265,
         "yaw": -0.5326985577115289
       },
-      "shaders": 35,
+      "shaders": 37,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -149,16 +153,18 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 26717,
-        "sha256": "2e429fb25aab801d464a9820d75b6d96a48883908eb47dc0ce9d65cf5d98d81c"
+        "colors": 26706,
+        "sha256": "e5237ef298ebbce04e61fc75a5f8099317ee01310783c15727eb172f08ff2855"
       }
     },
     {
       "name": "march",
-      "frames": 14,
+      "frames": 13,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -167,13 +173,13 @@
       "calls": 148,
       "triangles": 430172,
       "geometries": 97,
-      "textures": 46,
+      "textures": 47,
       "camera": {
         "distance": 4.6,
         "pitch": 47,
         "yaw": 0
       },
-      "shaders": 36,
+      "shaders": 38,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -219,10 +225,12 @@
     },
     {
       "name": "convoy",
-      "frames": 24,
+      "frames": 23,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -231,13 +239,13 @@
       "calls": 206,
       "triangles": 538748,
       "geometries": 99,
-      "textures": 45,
+      "textures": 46,
       "camera": {
         "distance": 4.6,
         "pitch": 47,
         "yaw": 0
       },
-      "shaders": 37,
+      "shaders": 39,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -276,10 +284,10 @@
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.000007294217454434371,
-            "laneOffset": 0.04426810377250145,
+            "clearance": 0.000007294638502602924,
+            "laneOffset": 0.04426879607069961,
             "axles": 3,
-            "rotation": 3.665083059621246
+            "rotation": 3.6650775861651046
           }
         ],
         "objects": 5,
@@ -306,6 +314,8 @@
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -314,13 +324,13 @@
       "calls": 139,
       "triangles": 420871,
       "geometries": 110,
-      "textures": 45,
+      "textures": 46,
       "camera": {
-        "distance": 0.6100000001225859,
-        "pitch": 9.20000000116134,
-        "yaw": 0.6299999999806444
+        "distance": 0.6100000001053989,
+        "pitch": 9.200000000998516,
+        "yaw": 0.6299999999833581
       },
-      "shaders": 38,
+      "shaders": 40,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -359,10 +369,10 @@
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.00000918343756661777,
-            "laneOffset": 0.0003740164167742555,
+            "clearance": 0.000009078100543263856,
+            "laneOffset": 0.00034883370902274985,
             "axles": 3,
-            "rotation": 12.94222340595809
+            "rotation": 12.947873912742386
           }
         ],
         "objects": 5,
@@ -385,16 +395,18 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 22757,
-        "sha256": "0e808bb5907a2856d2ac32792334e4c3cba34630158ac1377dd608c52847e325"
+        "colors": 22746,
+        "sha256": "0b9c2cd6af99707c6913b25c35f8aa8a78cfd3dea241879bc6357f2304412967"
       }
     },
     {
       "name": "supply-return",
-      "frames": 39,
+      "frames": 36,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -403,13 +415,13 @@
       "calls": 135,
       "triangles": 358477,
       "geometries": 110,
-      "textures": 45,
+      "textures": 46,
       "camera": {
-        "distance": 0.61,
-        "pitch": 9.2,
-        "yaw": 0.63
+        "distance": 0.610000000000023,
+        "pitch": 9.200000000000216,
+        "yaw": 0.6299999999999963
       },
-      "shaders": 37,
+      "shaders": 39,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -448,10 +460,10 @@
         "vehicles": [
           {
             "load": "supplies",
-            "clearance": 0.00000721730815261834,
-            "laneOffset": 0.000011291155177905274,
+            "clearance": 0.000006851518621509012,
+            "laneOffset": 0.00004518997771173781,
             "axles": 3,
-            "rotation": -14.003501554486181
+            "rotation": -13.610640482858312
           }
         ],
         "objects": 5,
@@ -474,16 +486,18 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 23388,
-        "sha256": "6c3514454302c870a05f2bf9d109ff49558bf81907718a76809e23632db48d55"
+        "colors": 23414,
+        "sha256": "6e3b64d8862496242aab83a9505bb364ea2efe9925af76b5bd580de37b78b175"
       }
     },
     {
       "name": "vault-of-eden",
-      "frames": 44,
+      "frames": 42,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -492,13 +506,13 @@
       "calls": 168,
       "triangles": 640777,
       "geometries": 139,
-      "textures": 46,
+      "textures": 47,
       "camera": {
         "distance": 2.35,
         "pitch": 35,
         "yaw": 0
       },
-      "shaders": 37,
+      "shaders": 39,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -563,16 +577,18 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 11995,
-        "sha256": "410cf839c328d3d5a90057f533f91de9c8e6978c24a5507c8cea6609d83570ec"
+        "colors": 11950,
+        "sha256": "225d0acbff3b1b85f06864bddf79513820626a7cdcfcce9bdc11861b1c0f7032"
       }
     },
     {
       "name": "restored-eden-fixture",
-      "frames": 52,
+      "frames": 49,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -581,13 +597,13 @@
       "calls": 198,
       "triangles": 712759,
       "geometries": 146,
-      "textures": 52,
+      "textures": 53,
       "camera": {
         "distance": 2.35,
         "pitch": 35,
         "yaw": 0
       },
-      "shaders": 37,
+      "shaders": 39,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -676,8 +692,8 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 12369,
-        "sha256": "b6407458c086c05841bf3fdbc1bd9ebbda875f453f10a5beb1d4f7113cff4d4a"
+        "colors": 12331,
+        "sha256": "a740dbf68a02474ae53c80228fe41efe64341dd84bbcbca09228d2791040dddf"
       }
     }
   ],

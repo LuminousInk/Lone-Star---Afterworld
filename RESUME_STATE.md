@@ -654,3 +654,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Restored all ten campaign moments against their independently calculated outcomes in public version 8. Replayed the Austin needs and both Big Bend paths, checked the convoy scene and verified that the main campaign survives leaving a practice moment.
 - Checked the field pack against its checksum list. Opened all ten linked positions and the guided first week from the extracted HTML. Checked the companion guide at 1366, 768, 390, 320 and 844 pixels.
+
+## P7 · Field equipment and camera
+
+- Checked the regular, deployed and moving models against the published version 8 file. Followed the band, orbited it in photo mode, reloaded its appearance, swapped the finish and returned it to issued kit.
+- Replaced the engine reference frames and retained the motion report. The Iron Spur setup, assigned and metal looks have distinct hashes. Reloading and undoing the assignment restored the expected states.
