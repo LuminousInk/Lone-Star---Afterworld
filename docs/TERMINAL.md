@@ -18,7 +18,7 @@ To share a starting position, use `#nations-eden` for the dial on Eden or `#nati
 The map has two narrow control strips. Resources and map options are at the top. The selected band and its destination are at the bottom. Select **Manage** for the full list of actions.
 
 - **G** opens Equipment. On a wide screen, the pictured item on the lower strip opens it too.
-- **Space** plays or pauses. **Enter** advances one day. Tap the speed button to cycle, scroll over it to change the rate or press **1**, **2** or **4**. A crisis stops the clock.
+- **Space** plays or pauses. **Enter** advances one day. Tap the speed button to cycle, scroll over it to change the rate or press **1**, **2** or **4**. A crisis stops the clock. The date on its report tells you when it happened. The counter shows the day waiting for your orders. For example, the report from the end of day 6 in Dallas stops the counter on day 7.
 - **B** opens Bands. Select one of the seven needs to learn why it matters and which actions can help. Drag the model to turn it. **V** switches to the photo view and clears the metal case from the picture.
 
 ## Equipment

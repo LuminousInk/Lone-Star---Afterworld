@@ -1,0 +1,157 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "fixtures": 58,
+  "controls": 17892,
+  "checked": 2088,
+  "viewports": {
+    "1920x1080": {
+      "count": 58,
+      "failures": []
+    },
+    "2560x1080": {
+      "count": 58,
+      "failures": []
+    },
+    "1580x740": {
+      "count": 58,
+      "failures": []
+    },
+    "1440x900": {
+      "count": 58,
+      "failures": []
+    },
+    "1366x768": {
+      "count": 58,
+      "failures": []
+    },
+    "1280x800": {
+      "count": 58,
+      "failures": []
+    },
+    "1180x540": {
+      "count": 58,
+      "failures": []
+    },
+    "1152x864": {
+      "count": 58,
+      "failures": []
+    },
+    "1100x680": {
+      "count": 58,
+      "failures": []
+    },
+    "1024x600": {
+      "count": 58,
+      "failures": []
+    },
+    "1020x580": {
+      "count": 58,
+      "failures": []
+    },
+    "990x730": {
+      "count": 58,
+      "failures": []
+    },
+    "960x540": {
+      "count": 58,
+      "failures": []
+    },
+    "951x740": {
+      "count": 58,
+      "failures": []
+    },
+    "920x413": {
+      "count": 58,
+      "failures": []
+    },
+    "844x390": {
+      "count": 58,
+      "failures": []
+    },
+    "912x1368": {
+      "count": 58,
+      "failures": []
+    },
+    "802x600": {
+      "count": 58,
+      "failures": []
+    },
+    "800x600": {
+      "count": 58,
+      "failures": []
+    },
+    "768x605": {
+      "count": 58,
+      "failures": []
+    },
+    "761x560": {
+      "count": 58,
+      "failures": []
+    },
+    "760x773": {
+      "count": 58,
+      "failures": []
+    },
+    "700x560": {
+      "count": 58,
+      "failures": []
+    },
+    "640x480": {
+      "count": 58,
+      "failures": []
+    },
+    "640x512": {
+      "count": 58,
+      "failures": []
+    },
+    "568x568": {
+      "count": 58,
+      "failures": []
+    },
+    "518x734": {
+      "count": 58,
+      "failures": []
+    },
+    "412x915": {
+      "count": 58,
+      "failures": []
+    },
+    "390x844": {
+      "count": 58,
+      "failures": []
+    },
+    "375x667": {
+      "count": 58,
+      "failures": []
+    },
+    "360x640": {
+      "count": 58,
+      "failures": []
+    },
+    "343x570": {
+      "count": 58,
+      "failures": []
+    },
+    "320x630": {
+      "count": 58,
+      "failures": []
+    },
+    "320x568": {
+      "count": 58,
+      "failures": []
+    },
+    "700x352": {
+      "count": 58,
+      "failures": []
+    },
+    "540x320": {
+      "count": 58,
+      "failures": []
+    }
+  },
+  "sameBuild": true
+}

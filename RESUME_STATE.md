@@ -830,3 +830,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Committed the standalone studio and starting guide next to the single-file game. The atlas replay matched both expeditions, the council outcomes and the salvage checks for all 39 starts. The guide embedded in the starter still points to the neighboring HTML file.
 - Reopened the exported files to check the rigs and animation channels in 95 models. The separate studio test captured all 16 selectable figures across 78 screens on Chromium, Firefox and WebKit, including the narrow phone and short landscape layouts.
+
+## P7 · Exercise physical controls and the running clock
+
+- All three engines passed 92 selector actions each, with 140 full screens in total. Measured a further 2,088 terminal layouts and 17,892 controls at 36 sizes. Releasing the inspection screen left no large viewer textures held in four consecutive changes.
+- Turned the model, issued and returned five rifles, tried all rates while paused and running and continued the same save (f608ec46487e88c2). The crisis at the end of day six stopped the clock on day seven (6d95097f0e34a510). Documented what each date means.

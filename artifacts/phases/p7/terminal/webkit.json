@@ -1,0 +1,294 @@
+{
+  "engine": "webkit",
+  "browser": "26.0",
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "controls": 92,
+  "stations": [
+    "tex_bos",
+    "lon_star",
+    "alamo",
+    "austin",
+    "shale",
+    "eden",
+    "houston",
+    "ironmongers",
+    "taa",
+    "assassin",
+    "carbon",
+    "cypher",
+    "los",
+    "lubbock",
+    "pecos",
+    "carthage",
+    "lodge",
+    "pursuant",
+    "tubeheads",
+    "choir",
+    "coalition",
+    "executives",
+    "lastpatrol",
+    "patrolmen",
+    "maws",
+    "bayou",
+    "cherokee",
+    "choctaw",
+    "desperados",
+    "rose",
+    "lanius",
+    "baggers",
+    "hand",
+    "crusher",
+    "painted",
+    "soviet",
+    "territories",
+    "enclave",
+    "feast"
+  ],
+  "views": {
+    "dallas-menu": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-0": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-1": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-2": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-3": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-4": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-5": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-6": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-7": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-8": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-9": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-10": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-11": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-12": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-13": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-14": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-15": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-16": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-17": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-18": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-19": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-20": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-21": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-22": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-23": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-24": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-25": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-26": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-27": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-28": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-29": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-30": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-31": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-32": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-33": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-34": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-35": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-36": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-37": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-38": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "pocket": {
+      "width": 390,
+      "height": 844,
+      "actions": 7
+    },
+    "landscape": {
+      "width": 568,
+      "height": 320,
+      "actions": 7
+    },
+    "prefs-green": {
+      "width": 1366,
+      "height": 768,
+      "actions": 23
+    },
+    "prefs-contrast": {
+      "width": 1366,
+      "height": 768,
+      "actions": 23
+    },
+    "prefs-amber": {
+      "width": 1366,
+      "height": 768,
+      "actions": 23
+    }
+  },
+  "pictures": {
+    "dallas-menu": "4eb59bd9cfb487117aee7cecf8c675adeb2e0cf6389869955644ec611fd4e616",
+    "pocket": "1e644a1b7de7d7b7c529f14acfd0a129b43741335b12db4fb239d8fff6270f2c",
+    "landscape": "9e04a3a51b005b29b5329ba8c36c3ad06c7fabfb2ca72f3e321562aa9d3a9ab5",
+    "prefs-amber": "eee9aee9b84833d9613ead65feda479150491578d5cb26cd65aa8c159f733aea"
+  },
+  "mode": "cover",
+  "spring": {
+    "pressed": 1,
+    "released": 0
+  },
+  "keyboard": true,
+  "wheel": true,
+  "swipe": "pointer",
+  "instructions": true,
+  "maxSeed": 4294967295,
+  "settings": true
+}

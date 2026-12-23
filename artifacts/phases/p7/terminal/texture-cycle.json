@@ -1,0 +1,92 @@
+{
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "cycles": [
+    {
+      "id": "t51",
+      "contexts": 1,
+      "pending": 0,
+      "allocations": [
+        {
+          "levels": 1,
+          "format": 32856,
+          "width": 2048,
+          "height": 2048,
+          "released": true
+        },
+        {
+          "levels": 11,
+          "format": 32856,
+          "width": 1024,
+          "height": 1024,
+          "released": true
+        }
+      ]
+    },
+    {
+      "id": "scout",
+      "contexts": 1,
+      "pending": 0,
+      "allocations": [
+        {
+          "levels": 1,
+          "format": 32856,
+          "width": 2048,
+          "height": 2048,
+          "released": true
+        },
+        {
+          "levels": 11,
+          "format": 32856,
+          "width": 1024,
+          "height": 1024,
+          "released": true
+        }
+      ]
+    },
+    {
+      "id": "rose",
+      "contexts": 1,
+      "pending": 0,
+      "allocations": [
+        {
+          "levels": 1,
+          "format": 32856,
+          "width": 2048,
+          "height": 2048,
+          "released": true
+        },
+        {
+          "levels": 11,
+          "format": 32856,
+          "width": 1024,
+          "height": 1024,
+          "released": true
+        }
+      ]
+    },
+    {
+      "id": "t51",
+      "contexts": 1,
+      "pending": 0,
+      "allocations": [
+        {
+          "levels": 1,
+          "format": 32856,
+          "width": 2048,
+          "height": 2048,
+          "released": true
+        },
+        {
+          "levels": 11,
+          "format": 32856,
+          "width": 1024,
+          "height": 1024,
+          "released": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "browser": "141.0.7390.54"
+}

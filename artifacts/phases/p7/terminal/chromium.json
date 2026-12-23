@@ -1,0 +1,462 @@
+{
+  "engine": "chromium",
+  "browser": "141.0.7390.54",
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "controls": 92,
+  "stations": [
+    "tex_bos",
+    "lon_star",
+    "alamo",
+    "austin",
+    "shale",
+    "eden",
+    "houston",
+    "ironmongers",
+    "taa",
+    "assassin",
+    "carbon",
+    "cypher",
+    "los",
+    "lubbock",
+    "pecos",
+    "carthage",
+    "lodge",
+    "pursuant",
+    "tubeheads",
+    "choir",
+    "coalition",
+    "executives",
+    "lastpatrol",
+    "patrolmen",
+    "maws",
+    "bayou",
+    "cherokee",
+    "choctaw",
+    "desperados",
+    "rose",
+    "lanius",
+    "baggers",
+    "hand",
+    "crusher",
+    "painted",
+    "soviet",
+    "territories",
+    "enclave",
+    "feast"
+  ],
+  "views": {
+    "dallas-menu": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-0": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-1": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-2": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-3": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-4": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-5": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-6": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-7": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-8": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-9": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-10": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-11": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-12": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-13": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-14": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-15": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-16": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-17": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-18": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-19": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-20": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-21": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-22": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-23": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-24": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-25": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-26": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-27": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-28": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-29": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-30": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-31": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-32": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-33": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-34": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-35": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-36": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-37": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "station-38": {
+      "width": 1366,
+      "height": 768,
+      "actions": 7
+    },
+    "pocket": {
+      "width": 390,
+      "height": 844,
+      "actions": 7
+    },
+    "landscape": {
+      "width": 568,
+      "height": 320,
+      "actions": 7
+    },
+    "prefs-green": {
+      "width": 1366,
+      "height": 768,
+      "actions": 23
+    },
+    "prefs-contrast": {
+      "width": 1366,
+      "height": 768,
+      "actions": 23
+    },
+    "prefs-amber": {
+      "width": 1366,
+      "height": 768,
+      "actions": 23
+    },
+    "campaign": {
+      "width": 1366,
+      "height": 768,
+      "actions": 13
+    },
+    "ledger": {
+      "width": 1366,
+      "height": 768,
+      "actions": 43
+    },
+    "rifles": {
+      "width": 1366,
+      "height": 768,
+      "actions": 43
+    },
+    "restored": {
+      "width": 1366,
+      "height": 768,
+      "actions": 13
+    },
+    "crisis-stop": {
+      "width": 1366,
+      "height": 768,
+      "actions": 15
+    }
+  },
+  "pictures": {
+    "dallas-menu": "d0035399d4ce97b2b2d478c72c46f27af279b3f4e0f3e37b4e4c0de1e5cd5166",
+    "pocket": "44cff40ce29a525898d3d7ff8bfc2a1b759eb2a37f4585e4f3d8fbc95ad1b19e",
+    "landscape": "d958ebfa914f411f51fc35de9bca05c2931cc213581f1d61f529ac681f34e5e9",
+    "prefs-amber": "ee590941856e624bbd7cda6eae517465b143a947880e3c447e770be4ff26c381",
+    "campaign": "ebb009b1b031ffeabf0fb94b59a5279892df3d4ba07adcf699a126a4411a2605",
+    "ledger": "aa80f2ce22c7acdd30c3a6ac01dbcf6de4c386cce17d27dc5698f4933ee5506d",
+    "rifles": "507eb5894f074b1baf9b760496085167b3e3568094ff2d8d7f87063ab3c481ee",
+    "crisis-stop": "831977d68aa635c3400f0e30695c90a782b8e3be47d6c03e164d4ffc5d5a0490"
+  },
+  "mode": "all",
+  "spring": {
+    "pressed": 1,
+    "released": 0
+  },
+  "keyboard": true,
+  "wheel": true,
+  "swipe": "touch",
+  "instructions": true,
+  "maxSeed": 4294967295,
+  "settings": true,
+  "armory": {
+    "selections": [
+      "scrapRifles",
+      "laserRifles",
+      "powerArmor",
+      "scrapBikes",
+      "ammo",
+      "fuel",
+      "medStims"
+    ],
+    "movements": [
+      {
+        "store": 7,
+        "held": 15,
+        "item": "scrapRifles",
+        "strength": 294,
+        "band": "tex_bos-1",
+        "leader": "Edward J. Rusk",
+        "hash": "266c78a277c280cb",
+        "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+        "webgl2": true,
+        "glError": 0,
+        "programsOK": true
+      },
+      {
+        "store": 12,
+        "held": 10,
+        "item": "scrapRifles",
+        "strength": 279,
+        "band": "tex_bos-1",
+        "leader": "Edward J. Rusk",
+        "hash": "98981acb5588d1e8",
+        "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+        "webgl2": true,
+        "glError": 0,
+        "programsOK": true
+      }
+    ],
+    "crew": [
+      {
+        "store": 12,
+        "held": 10,
+        "item": "scrapRifles",
+        "strength": 279,
+        "band": "tex_bos-1",
+        "leader": "Edward J. Rusk",
+        "hash": "98981acb5588d1e8",
+        "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+        "webgl2": true,
+        "glError": 0,
+        "programsOK": true
+      },
+      {
+        "store": 12,
+        "held": 12,
+        "item": "scrapRifles",
+        "strength": 91,
+        "band": "tex_bos-2",
+        "leader": "Edward J. Rusk",
+        "hash": "98981acb5588d1e8",
+        "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+        "webgl2": true,
+        "glError": 0,
+        "programsOK": true
+      }
+    ],
+    "initial": "98981acb5588d1e8",
+    "turned": true
+  },
+  "transport": {
+    "initial": "98981acb5588d1e8",
+    "manual": {
+      "state": "paused",
+      "indicator": "Paused",
+      "counter": "002",
+      "speed": 0,
+      "day": 2
+    },
+    "modes": [
+      2,
+      4,
+      1
+    ],
+    "spin": {
+      "first": {
+        "speed": 1,
+        "day": 2,
+        "hash": "d691af41329e9867",
+        "indicator": "Running",
+        "counter": "002"
+      },
+      "moving": {
+        "speed": 1,
+        "day": 3,
+        "hash": "f608ec46487e88c2",
+        "indicator": "Running",
+        "counter": "003"
+      },
+      "twice": {
+        "speed": 2,
+        "day": 3,
+        "hash": "f608ec46487e88c2",
+        "indicator": "Running",
+        "counter": "003"
+      },
+      "fast": {
+        "speed": 4,
+        "day": 3,
+        "hash": "f608ec46487e88c2",
+        "indicator": "Running",
+        "counter": "003"
+      },
+      "parked": {
+        "speed": 0,
+        "day": 3,
+        "hash": "f608ec46487e88c2",
+        "indicator": "Paused",
+        "counter": "003"
+      },
+      "last": {
+        "speed": 0,
+        "day": 3,
+        "hash": "f608ec46487e88c2",
+        "indicator": "Paused",
+        "counter": "003"
+      }
+    },
+    "saved": "f608ec46487e88c2",
+    "reloaded": "f608ec46487e88c2",
+    "stop": {
+      "state": "paused",
+      "indicator": "Paused",
+      "counter": "007",
+      "speed": 0,
+      "day": 7,
+      "crisis": "orthodoxy",
+      "hash": "6d95097f0e34a510"
+    }
+  }
+}

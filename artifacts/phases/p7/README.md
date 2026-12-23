@@ -12,6 +12,12 @@ The game passed 230 tests. The isolated browser run checked 1,133 controls and 6
 
 The [short dial film](opening/dial.json) uses pointer movements and 3D frames from the browser. The [portrait reel](opening/pocket.json) holds one screenshot per nation for two seconds and verifies that all 39 MP4 chapters show the right selection. See [the capture instructions](../../../docs/PROLOGUE.md) for both methods. The [campaign flags](opening/flags.json) are drawn from the game's insignia. [First patrols](../../../docs/NATIONS.md) links to the separate OWB wiki records.
 
+## Physical controls
+
+[Chromium](terminal/chromium.json), [Firefox](terminal/firefox.json) and [WebKit](terminal/webkit.json) checked 92 selector actions apiece, including arrow-key wraparound, swipe input, the red key travel and switching to reduced motion. Compare the [title](../../frontier/interface/terminal-dallas-menu.jpg), [phone](../../frontier/interface/terminal-pocket.jpg) and [short landscape view](../../frontier/interface/terminal-landscape.jpg). The [rail test](terminal/rail-layouts.json) checked 17,892 controls across 2,088 layouts and 36 sizes. The [texture check](terminal/texture-cycle.json) confirms that closing the viewer released its large textures on all four visits.
+
+Chromium then opened the [campaign](../../frontier/interface/terminal-campaign.jpg) and [inventory](../../frontier/interface/terminal-ledger.jpg), rotated a figure, inspected each item and transferred five rifles in both directions. It changed speed without advancing a paused campaign. Continuing a save restored the same hash. The [crisis report](../../frontier/interface/terminal-crisis-stop.jpg) from the end of day 6 stopped the clock before day 7 could advance.
+
 ## Browser playthrough
 
 The browser opened a new temporary folder containing only the HTML. Screenshots and save downloads went elsewhere. The test checked that the original and isolated HTML bytes were unchanged at the end. Each captured screen was checked for visible controls outside the viewport, overflowing panels, missing icons, missing disabled reasons, overlapping HUD regions and palette contrast. Palette tests cover 13 foreground/background pairs. They do not certify contrast at every pixel of the artwork.
