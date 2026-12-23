@@ -1,0 +1,774 @@
+{
+  "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "engine": "webkit",
+  "browser": "26.0",
+  "scope": "physical",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "assets": [],
+  "checks": [
+    {
+      "name": "1366x768-cover",
+      "controls": 7,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-receiver",
+      "controls": 13,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-both",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-uniform",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-second",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-detail",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-lawmen",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-list",
+      "controls": 29,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-garden",
+      "controls": 13,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-selected",
+      "controls": 7,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "390x844-cover",
+      "controls": 7,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-receiver",
+      "controls": 13,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-both",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-uniform",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-second",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-detail",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-lawmen",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-list",
+      "controls": 22,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-garden",
+      "controls": 13,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-selected",
+      "controls": 7,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "568x320-cover",
+      "controls": 7,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-receiver",
+      "controls": 13,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-both",
+      "controls": 24,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-uniform",
+      "controls": 24,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-second",
+      "controls": 24,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-detail",
+      "controls": 24,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-lawmen",
+      "controls": 24,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-list",
+      "controls": 17,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-garden",
+      "controls": 13,
+      "scroll": [
+        568,
+        320
+      ]
+    },
+    {
+      "name": "568x320-selected",
+      "controls": 7,
+      "scroll": [
+        568,
+        320
+      ]
+    }
+  ],
+  "photos": {
+    "1366x768-cover": {
+      "width": 1366,
+      "height": 768,
+      "colors": 29038,
+      "sha256": "35043cfd9f983e5ba474185cd602cb8b75b541e7e2c3caac8d5712064c06482e"
+    },
+    "1366x768-receiver": {
+      "width": 1366,
+      "height": 768,
+      "colors": 31085,
+      "sha256": "40355633aca950afcb394e73f217072c69b53f3413a47b7e2d9226cfca0135de"
+    },
+    "1366x768-both": {
+      "width": 1366,
+      "height": 768,
+      "colors": 16606,
+      "sha256": "06f6ad38daa3875fc12d2e9a755105ea47004455763aae79f9081a38352b8f51"
+    },
+    "1366x768-uniform": {
+      "width": 1366,
+      "height": 768,
+      "colors": 17424,
+      "sha256": "2da76e996d1089a6520cd78500824fb21f095323488a3f2b51c5f104e7a3d805"
+    },
+    "1366x768-second": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15543,
+      "sha256": "70d6ae58fb786f4cdfd2a82aa197db9dafdfc6375c0b3271dc3795b50160023c"
+    },
+    "1366x768-detail": {
+      "width": 1366,
+      "height": 768,
+      "colors": 21243,
+      "sha256": "78078ef6d2e84ce926be98a0f65b3c8f4891df5ed98723340e3796fae04e4701"
+    },
+    "1366x768-lawmen": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15621,
+      "sha256": "63985f4038b3d7f3c253077f29844df3505baff20829a8004465bbad61400209"
+    },
+    "1366x768-list": {
+      "width": 1366,
+      "height": 768,
+      "colors": 7453,
+      "sha256": "31e69da08c11473cfa8e937cab1ac9b20a30f1d007270831ab28b1fe71e63a51"
+    },
+    "1366x768-garden": {
+      "width": 1366,
+      "height": 768,
+      "colors": 31642,
+      "sha256": "6779feb48dc4271ae48bc1eb1d16bd11b3789f6186c2b174797a1b374e924f86"
+    },
+    "1366x768-selected": {
+      "width": 1366,
+      "height": 768,
+      "colors": 29404,
+      "sha256": "6ebc48e9911a4577e4f66c39a86e051b9b33210a250c9e1c797907f6767f0716"
+    },
+    "390x844-cover": {
+      "width": 390,
+      "height": 844,
+      "colors": 11587,
+      "sha256": "59010c230ca42506f2a4c750cfb036fab55f010678ca542e75c8f3b2d178c891"
+    },
+    "390x844-receiver": {
+      "width": 390,
+      "height": 844,
+      "colors": 10994,
+      "sha256": "51ac51fa5cc48b2fc27104e2432391089997d81fb47bd3286737939629f9950e"
+    },
+    "390x844-both": {
+      "width": 390,
+      "height": 844,
+      "colors": 7888,
+      "sha256": "5a9229f320fbd6252f173c3d34538568a12a8e8675b0e3bcd5b039f697697ee5"
+    },
+    "390x844-uniform": {
+      "width": 390,
+      "height": 844,
+      "colors": 8869,
+      "sha256": "db3406f50063d1a2ba0cc45eb0401d50db8692cce7a14150315f4572f4687cb9"
+    },
+    "390x844-second": {
+      "width": 390,
+      "height": 844,
+      "colors": 8146,
+      "sha256": "ee49785f76b884b3187b75bf55725daa7e16e1e76a99f8d4b78891dfc22417d2"
+    },
+    "390x844-detail": {
+      "width": 390,
+      "height": 844,
+      "colors": 10272,
+      "sha256": "e93cbbf4b061875f0a36d5e54461620b7ee33f83f50d66ece0c2d194eb9f6522"
+    },
+    "390x844-lawmen": {
+      "width": 390,
+      "height": 844,
+      "colors": 7692,
+      "sha256": "3e1f22d6c8262a095a0c84ce6c44dce7bda851053d5cfbc26f7bec77f956b47c"
+    },
+    "390x844-list": {
+      "width": 390,
+      "height": 844,
+      "colors": 4052,
+      "sha256": "61f0e4c5ae1386b97d337e586a86c6a55bf7d6b2b715a3722f1d83382e0e36d1"
+    },
+    "390x844-garden": {
+      "width": 390,
+      "height": 844,
+      "colors": 11101,
+      "sha256": "eb556d26b25434c19daa3a92a65ad688b22f2d6078be062316449683ab3ba7ce"
+    },
+    "390x844-selected": {
+      "width": 390,
+      "height": 844,
+      "colors": 11677,
+      "sha256": "858d2f9ac67e83bd9714581d3e75479402df4eed6980bf3f0e9bad7ee5f33e39"
+    },
+    "568x320-cover": {
+      "width": 568,
+      "height": 320,
+      "colors": 7556,
+      "sha256": "ff2b45ac81609a6be99af6bc8e1794bf893acc0139d29fba8ec320793109ba6d"
+    },
+    "568x320-receiver": {
+      "width": 568,
+      "height": 320,
+      "colors": 7109,
+      "sha256": "bb7871f196bd974003d2f5252ac5cc29095554a7529051ad120eb20684ff34b4"
+    },
+    "568x320-both": {
+      "width": 568,
+      "height": 320,
+      "colors": 4434,
+      "sha256": "47e4907435966f5f8391e814a7633b2ba7bd85ddc786f4593232d2387f96c03b"
+    },
+    "568x320-uniform": {
+      "width": 568,
+      "height": 320,
+      "colors": 4735,
+      "sha256": "64b63a93a21099487f8b248684bd2a0516b0e7a10caa132ad29dabe738d8ad60"
+    },
+    "568x320-second": {
+      "width": 568,
+      "height": 320,
+      "colors": 4519,
+      "sha256": "6f1bb7d08af3bbaba5c4f63cde4be9de7eb58d20b7d3c8edcde8eb9544699d42"
+    },
+    "568x320-detail": {
+      "width": 568,
+      "height": 320,
+      "colors": 5305,
+      "sha256": "12f4bd7f080cde0bed4c7268424bc18a83933bc41ef796f305ca1b3784c9cd98"
+    },
+    "568x320-lawmen": {
+      "width": 568,
+      "height": 320,
+      "colors": 4331,
+      "sha256": "c58766c45b99a446ae5c73d817ae862742ea642a8d1274519ff05d19191d109d"
+    },
+    "568x320-list": {
+      "width": 568,
+      "height": 320,
+      "colors": 3506,
+      "sha256": "283de5ee27435ecd8636553f15aa5e61b4474753368f3a77e557bfe648fee6b1"
+    },
+    "568x320-garden": {
+      "width": 568,
+      "height": 320,
+      "colors": 7181,
+      "sha256": "3ac4d8da19e49192c8f7d6a5f7b0b1fca7956dcf89a255e49107dc760e32571e"
+    },
+    "568x320-selected": {
+      "width": 568,
+      "height": 320,
+      "colors": 7541,
+      "sha256": "5dbaf7be0cb890a1aa7890a8919f96fa02e8875daebdb2c44a5d3009c12564ac"
+    }
+  },
+  "rigs": {
+    "1366x768-both": {
+      "visible": 2,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        13598,
+        8343
+      ],
+      "tones": [
+        1423,
+        1013
+      ],
+      "still": "da133f909872498d046d4c37ab149a464e611443385dcabba10812bdd42ba58a"
+    },
+    "1366x768-uniform": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        13727,
+        17149
+      ],
+      "tones": [
+        1232,
+        1469
+      ],
+      "still": "7f9d76ac4e9c7d4abb0b91e9474d27328b6602f96bea9106e4ae878c23478cab"
+    },
+    "1366x768-second": {
+      "visible": 1,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 79312,
+      "zoom": 1,
+      "counts": [
+        7684,
+        9786
+      ],
+      "tones": [
+        936,
+        970
+      ],
+      "still": "d984a7e7fcc91bf0889cf98f98e0b79744802bab3146800affe251b3f3146791"
+    },
+    "1366x768-paired-again": {
+      "visible": 2,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        13610,
+        8348
+      ],
+      "tones": [
+        1397,
+        980
+      ],
+      "still": "8367f727ab64802b13907fafdc44cef07dc649c8f54a052747c764cebc6c8168"
+    },
+    "1366x768-first-again": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        13727,
+        17149
+      ],
+      "tones": [
+        1232,
+        1469
+      ],
+      "still": "7f9d76ac4e9c7d4abb0b91e9474d27328b6602f96bea9106e4ae878c23478cab"
+    },
+    "1366x768-detail": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 2,
+      "counts": [
+        22593,
+        20343
+      ],
+      "tones": [
+        1114,
+        1210
+      ],
+      "still": "cdbdb0ac1926b28ce792db4188133e84120c1caff318f3d1995f78226cbc6ebf"
+    },
+    "1366x768-lawmen": {
+      "visible": 2,
+      "model": "lon_star/2//0/0/1/0/1/1/0/1",
+      "partner": "lon_star/3//1/0/1/0/1/1/0/1",
+      "triangles": 148244,
+      "zoom": 0,
+      "counts": [
+        10543,
+        9072
+      ],
+      "tones": [
+        921,
+        804
+      ],
+      "still": "cf35ba2147e8714ac673319497a60cbe44bb317bd4d66ddb307a2db94dca03ef"
+    },
+    "390x844-both": {
+      "visible": 2,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        4080,
+        2572
+      ],
+      "tones": [
+        895,
+        562
+      ],
+      "still": "3ee42bb07f761ec97b11d1b966e4ccbd70225a147155a31514a3045a59651f71"
+    },
+    "390x844-uniform": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        4874,
+        5845
+      ],
+      "tones": [
+        875,
+        1024
+      ],
+      "still": "d23faa552528c4af421565448fcb133372b1d7cc0a4786b5f8d4ce8aa0b3c39d"
+    },
+    "390x844-second": {
+      "visible": 1,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 79312,
+      "zoom": 1,
+      "counts": [
+        2696,
+        3451
+      ],
+      "tones": [
+        582,
+        652
+      ],
+      "still": "c702dda5ff1913a1d3c411464eb006dbab639082093d492eda688423048eceec"
+    },
+    "390x844-paired-again": {
+      "visible": 2,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        4080,
+        2585
+      ],
+      "tones": [
+        893,
+        541
+      ],
+      "still": "29fd2e169ae75dd5fa383d93525432f41120dab4d97410ceb5da0235a57fd26b"
+    },
+    "390x844-first-again": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        4874,
+        5845
+      ],
+      "tones": [
+        875,
+        1024
+      ],
+      "still": "d23faa552528c4af421565448fcb133372b1d7cc0a4786b5f8d4ce8aa0b3c39d"
+    },
+    "390x844-detail": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208944,
+      "zoom": 2,
+      "counts": [
+        9528,
+        8227
+      ],
+      "tones": [
+        907,
+        964
+      ],
+      "still": "389f5e6809487dbd6dec6ffc11395a48ae42b16eca4e6c25662968af48de2729"
+    },
+    "390x844-lawmen": {
+      "visible": 2,
+      "model": "lon_star/2//0/0/1/0/1/1/0/1",
+      "partner": "lon_star/3//1/0/1/0/1/1/0/1",
+      "triangles": 148244,
+      "zoom": 0,
+      "counts": [
+        3169,
+        2797
+      ],
+      "tones": [
+        565,
+        453
+      ],
+      "still": "6d44d741bcf4960d9ed37b61f2065e6a8473356e3f17297f2d3d758a4b8e58c3"
+    },
+    "568x320-both": {
+      "visible": 2,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        1692,
+        1044
+      ],
+      "tones": [
+        565,
+        376
+      ],
+      "still": "6adfbcaf25fde7a3e62b38bd259e68ae146d20b85bf6f54c342baee90a8346ab"
+    },
+    "568x320-uniform": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        1950,
+        2430
+      ],
+      "tones": [
+        578,
+        729
+      ],
+      "still": "d2306b88b19a3403a54008333619c832923f2c617596eb17ac8e60337b72232f"
+    },
+    "568x320-second": {
+      "visible": 1,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 79312,
+      "zoom": 1,
+      "counts": [
+        1064,
+        1408
+      ],
+      "tones": [
+        387,
+        454
+      ],
+      "still": "de1d8dcdc9d6a123a1f9d5e60bac7a3b7d7c7109451d94ac5844170ab1b1d64e"
+    },
+    "568x320-paired-again": {
+      "visible": 2,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        1696,
+        1040
+      ],
+      "tones": [
+        559,
+        362
+      ],
+      "still": "04a7383ef87d3b5a8e3c6eaf50139d1d0b552a8805a4316cb409263714a8965e"
+    },
+    "568x320-first-again": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        1950,
+        2430
+      ],
+      "tones": [
+        578,
+        729
+      ],
+      "still": "d2306b88b19a3403a54008333619c832923f2c617596eb17ac8e60337b72232f"
+    },
+    "568x320-detail": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 2,
+      "counts": [
+        3177,
+        2835
+      ],
+      "tones": [
+        594,
+        652
+      ],
+      "still": "bceaa23283ca58a33ed68f2ad6104008ce1cc71e1d5852acab3ee1a0789b3f63"
+    },
+    "568x320-lawmen": {
+      "visible": 2,
+      "model": "lon_star/2//0/0/1/0/1/1/0/1",
+      "partner": "lon_star/3//1/0/1/0/1/1/0/1",
+      "triangles": 148244,
+      "zoom": 0,
+      "counts": [
+        1302,
+        1150
+      ],
+      "tones": [
+        356,
+        321
+      ],
+      "still": "a5c688774ff7429a7efe449db962e435b89809bffc925f7b55bce5dad6afc838"
+    }
+  },
+  "wheel": "DOM event on touch WebKit",
+  "shortcut": true
+}

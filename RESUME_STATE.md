@@ -748,3 +748,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Built an independent illustrated starting guide with search, deployment locations, both bands, optional discovery reports and one OWB flag record per nation. Replayed the first 78 expeditions and 37 salvage orders with seed 2077. Assassin City and the Cherokee Nation stop for a council instead. Verified arrival saves and the reported inventory against the simulation.
 - All 39 cards, both foldouts and all 159 controls fit at six widths in Chromium, Firefox and WebKit. The 4,534,494-byte companion needs no connection for reading. The four-file loopback test now also checks a direct jump to Austin from the guide and retention of a separate Dallas save. Run it with the complete build before publication.
 - In the first full P7 attempt the runner timed out waiting for the visible band drawer to settle on day 21, while several software renderers shared the CPU. The original timeout and checks are unchanged. Rerunning the same isolated file from the start before promoting the new game.
+
+## P7 · Dial controls and paired WebGL models
+
+- Verified the isolated v9 game in Chromium 141, Firefox 142 and WebKit 26. The combined 109 recorded views and 49 rig checks have no browser errors, warnings or remote file requests. Every nation change from a close inspection returned to both models. WebKit includes the short 568 × 320 landscape view.
+- Firefox now tests dragging in a mouse context and handheld taps in a second touch context. In that engine enabling touch emulation suppresses the synthetic mouse move events. Chromium and Firefox took wheel input and the touch WebKit test dispatched a DOM wheel event. No changes to the game were needed.
+- All 15 Chromium viewport tests passed for 159 states each, covering 27,890 controls. Firefox and WebKit layout runs and the final film remain separate checks.

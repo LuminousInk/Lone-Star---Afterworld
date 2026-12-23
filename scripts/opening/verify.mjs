@@ -17,7 +17,12 @@ const file=join(dir,'Lone Star.html');
 await mkdir(out,{recursive:true});
 await copyFile(source,file);
 const sha=v=>createHash('sha256').update(v).digest('hex');
-const {browser,page,errors,warnings,requests}=await openBrowser(file,{touch:true,engine});
+// Firefox suppresses pointerdown and pointermove for a synthetic mouse
+// when hasTouch is enabled. Use a real mouse context for the drag checks
+// and a second, touch-enabled page for taps on that engine.
+const touch=engine!=='firefox';
+const {browser,page,errors,warnings,requests}=await openBrowser(file,{touch,engine});
+const activate=button=>touch?button.tap():button.click();
 const report={game:sha(await readFile(file)),engine,browser:browser.version(),scope,
   errors,warnings,requests,assets:[],checks:[],photos:{},rigs:{}};
 const el=s=>page.locator(s);
@@ -148,6 +153,36 @@ async function wheel(surface,deltaY){
     await page.mouse.wheel(0,deltaY);report.wheel='mouse';
   }
 }
+async function verifyFirefoxTouch(){
+  const handset=await openBrowser(file,{touch:true,engine});
+  const p=handset.page;
+  const tap=sel=>p.locator(sel).first().tap();
+  const current=()=>p.evaluate(()=>__OWB_3D__.ui());
+  const travel=[];
+  try{
+    await p.emulateMedia({reducedMotion:'reduce'});
+    for(const size of dimensions.split(',')){
+      const [width,height]=size.split('x').map(Number);
+      await p.setViewportSize({width,height});
+      const start=(await current()).origin;
+      await tap('.screen-control');
+      assert.equal((await current()).modal,'nations');
+      await tap('[data-do="tune:next"]');
+      const next=(await current()).preview;
+      assert.equal(next,FACTIONS[(FACTIONS.indexOf(start)+1)%FACTIONS.length]);
+      await tap('[data-do="nationList"]');
+      await p.locator('#nation-search').fill('eden');
+      await tap('[data-preview="eden"]');
+      assert.equal((await current()).preview,'eden');
+      await tap('[data-do="select:eden"]');
+      assert.equal((await current()).origin,'eden');
+      assert.equal(await p.evaluate(()=>__OWB_3D__.state()),null);
+      travel.push({size,start,next,selected:'eden'});
+    }
+    assert.deepEqual([...handset.errors,...handset.warnings,...handset.requests],[]);
+    return travel;
+  }finally{await handset.browser.close()}
+}
 async function coverInput(){
   // The illustrated glass is also a label for the green nation key.
   // Pulling it must cycle nations without triggering the click release.
@@ -162,7 +197,7 @@ async function coverInput(){
   await wheel('.screen-control',-120);
   await page.waitForFunction(()=>__OWB_3D__.ui().origin==='tex_bos');
   await input('ArrowDown');assert.equal((await ui()).origin,'lon_star');
-  await stage.tap();
+  await activate(stage);
   await origin('lon_star');
   await el('#dial').focus();
   await input('ArrowLeft');await origin('tex_bos');
@@ -204,7 +239,7 @@ async function filter(){
   await el('#nation-search').fill('torni');
   await input('Enter');await origin('alamo');
   await input('/');await el('#nation-search').fill('eden');
-  await el('[data-preview="eden"]').tap();await origin('eden');
+  await activate(el('[data-preview="eden"]'));await origin('eden');
   await check('garden');
   await act('tune:next');await origin('houston');
   await act('tune:prev');await origin('eden');
@@ -242,6 +277,7 @@ try{
     assert.ok(!(await ui()).modal);
     assert.equal(await page.evaluate(()=>window.__OWB_3D__.state()),null);
     report.shortcut=true;
+    if(!touch)report.touch=await verifyFirefoxTouch();
   }
   assert.deepEqual([...errors,...warnings,...requests],[]);
   await writeFile(join(out,'receiver.json'),JSON.stringify(report,null,2)+'\n');

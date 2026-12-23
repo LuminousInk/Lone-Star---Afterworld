@@ -35,6 +35,13 @@ export function checkReceiver(record,hash,engine){
     assert.equal(designs.size,FACTIONS.length);
   }
   const sizes=['1366x768','390x844'];
+  if(engine==='firefox'){
+    assert.deepEqual(record.touch.map(r=>r.size),sizes);
+    for(const item of record.touch){
+      assert.equal(item.next,FACTIONS[(FACTIONS.indexOf(item.start)+1)%FACTIONS.length]);
+      assert.equal(item.selected,'eden');
+    }
+  }
   for(const size of sizes){
     const [w,h]=size.split('x').map(Number);
     for(const tag of ['cover','receiver','both','uniform','second','detail','lawmen','list','garden','selected']){

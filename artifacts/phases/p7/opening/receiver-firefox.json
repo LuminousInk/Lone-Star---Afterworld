@@ -1,0 +1,536 @@
+{
+  "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "engine": "firefox",
+  "browser": "142.0.1",
+  "scope": "physical",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "assets": [],
+  "checks": [
+    {
+      "name": "1366x768-cover",
+      "controls": 7,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-receiver",
+      "controls": 13,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-both",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-uniform",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-second",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-detail",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-lawmen",
+      "controls": 24,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-list",
+      "controls": 29,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-garden",
+      "controls": 13,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "1366x768-selected",
+      "controls": 7,
+      "scroll": [
+        1366,
+        768
+      ]
+    },
+    {
+      "name": "390x844-cover",
+      "controls": 7,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-receiver",
+      "controls": 13,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-both",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-uniform",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-second",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-detail",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-lawmen",
+      "controls": 24,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-list",
+      "controls": 22,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-garden",
+      "controls": 13,
+      "scroll": [
+        390,
+        844
+      ]
+    },
+    {
+      "name": "390x844-selected",
+      "controls": 7,
+      "scroll": [
+        390,
+        844
+      ]
+    }
+  ],
+  "photos": {
+    "1366x768-cover": {
+      "width": 1366,
+      "height": 768,
+      "colors": 29050,
+      "sha256": "403f8471fa45c0c8926e09a48d3c26a4744315fbdd6e9db57958fa704885d31b"
+    },
+    "1366x768-receiver": {
+      "width": 1366,
+      "height": 768,
+      "colors": 31601,
+      "sha256": "76ca8cf639a46f832d747193901cfdacf07277a0b89ee925c80c2900260ccc23"
+    },
+    "1366x768-both": {
+      "width": 1366,
+      "height": 768,
+      "colors": 16942,
+      "sha256": "8a75108fbfd87d5c4f84c178a682e02ab92b6d294c001e4e3227aaf3332873c9"
+    },
+    "1366x768-uniform": {
+      "width": 1366,
+      "height": 768,
+      "colors": 17654,
+      "sha256": "ba4d7f0ee845fb7b17ce0b4bd393c55ee013a97f1efe68a99115e3b18d663ee8"
+    },
+    "1366x768-second": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15807,
+      "sha256": "89f92e64b8ce56c6e63cbcb968ff7c9a10c550ce69a850351a7d4ec3d25559c9"
+    },
+    "1366x768-detail": {
+      "width": 1366,
+      "height": 768,
+      "colors": 21546,
+      "sha256": "809fe712ba414aa738d8f1d8ca685ed013c4fce5f1be49f7b1c0255ff9bc06d5"
+    },
+    "1366x768-lawmen": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15751,
+      "sha256": "90151ff0fbc579e083acc12cb18b66111ebb8c0c664136bd72215d32bdd9cae3"
+    },
+    "1366x768-list": {
+      "width": 1366,
+      "height": 768,
+      "colors": 7504,
+      "sha256": "a3c5e0af8b148cb72ace19d3a7fd26f9f06f8d7a0f748c9d9d70dff0e434c627"
+    },
+    "1366x768-garden": {
+      "width": 1366,
+      "height": 768,
+      "colors": 32346,
+      "sha256": "1421a63ce45a73c7601fabbac9a7c5b099fefdc614eb690a782b02090e2fc62c"
+    },
+    "1366x768-selected": {
+      "width": 1366,
+      "height": 768,
+      "colors": 29444,
+      "sha256": "3c78b3299c19a529fba5e2d361c45af1321f3b271c61f19adde286f51c6be157"
+    },
+    "390x844-cover": {
+      "width": 390,
+      "height": 844,
+      "colors": 12071,
+      "sha256": "de3b723c687c5ea6beee6a4d8a4790d63db7b1e4f8590035364d6554ba63d3ff"
+    },
+    "390x844-receiver": {
+      "width": 390,
+      "height": 844,
+      "colors": 11045,
+      "sha256": "6c536ac41b4cf9754e95e784edc59e6c241eb202e005831a4c6278fb5a482e33"
+    },
+    "390x844-both": {
+      "width": 390,
+      "height": 844,
+      "colors": 7988,
+      "sha256": "0552284552bbe53f46552800a8337e413c744ed3fc9bea9254c875c1b2a65d45"
+    },
+    "390x844-uniform": {
+      "width": 390,
+      "height": 844,
+      "colors": 8967,
+      "sha256": "140ae210bbc4633573e915fbe19ce7d3c0b1dd0655b4ab7dfca9baeaa8fca6f5"
+    },
+    "390x844-second": {
+      "width": 390,
+      "height": 844,
+      "colors": 8268,
+      "sha256": "cdebf661b89345f2c147a9bc843053309c576e9386fe403b2cda803ed32d1e97"
+    },
+    "390x844-detail": {
+      "width": 390,
+      "height": 844,
+      "colors": 10401,
+      "sha256": "d7b42b5d1c3e4137bb838191f573243723b372bccef6be2afa187d92be7a8d28"
+    },
+    "390x844-lawmen": {
+      "width": 390,
+      "height": 844,
+      "colors": 7776,
+      "sha256": "face42bdf393cd999833f0a57156ee30bc124ee7602f9d2f33b6ff01b877ee49"
+    },
+    "390x844-list": {
+      "width": 390,
+      "height": 844,
+      "colors": 4110,
+      "sha256": "dad4611ceacd3b88a9a96e6c28a995f4c1c5fd1a83ea160b8f66036a77f3cbd1"
+    },
+    "390x844-garden": {
+      "width": 390,
+      "height": 844,
+      "colors": 11275,
+      "sha256": "cc42cf09a5129d54f47ca630059bea418a122c1fef4dc6e0da5881cee2b0ea3e"
+    },
+    "390x844-selected": {
+      "width": 390,
+      "height": 844,
+      "colors": 11829,
+      "sha256": "590ed0acdceeacfbceb9ad4078d2cd732a2b976c58a97091dae74aca188196ab"
+    }
+  },
+  "rigs": {
+    "1366x768-both": {
+      "visible": 2,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        13595,
+        8345
+      ],
+      "tones": [
+        1396,
+        1007
+      ],
+      "still": "4de2a28842d4066856758d70aeed57e3f40cee9f428abc9c545d29ee66b8e21a"
+    },
+    "1366x768-uniform": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        13728,
+        17151
+      ],
+      "tones": [
+        1244,
+        1470
+      ],
+      "still": "7e29b28675a484a432b3691af2f09ad77da6bc163bff23cfb617ef9cac4d42c0"
+    },
+    "1366x768-second": {
+      "visible": 1,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 79312,
+      "zoom": 1,
+      "counts": [
+        7676,
+        9789
+      ],
+      "tones": [
+        933,
+        961
+      ],
+      "still": "171fc07d8bf534bb64b474feba5c6043c94cb5f877dcfa234095df80a58d3ac8"
+    },
+    "1366x768-paired-again": {
+      "visible": 2,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        13608,
+        8357
+      ],
+      "tones": [
+        1403,
+        985
+      ],
+      "still": "4b92945b76294f28ea79ff0859845c7447929b6eac8f1874724d194845b8bb7b"
+    },
+    "1366x768-first-again": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        13728,
+        17151
+      ],
+      "tones": [
+        1244,
+        1470
+      ],
+      "still": "7e29b28675a484a432b3691af2f09ad77da6bc163bff23cfb617ef9cac4d42c0"
+    },
+    "1366x768-detail": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 2,
+      "counts": [
+        22584,
+        20345
+      ],
+      "tones": [
+        1123,
+        1200
+      ],
+      "still": "e7743327844bb58567a224623b1d0beefa3fdec6a8a710108c6991ca85a49587"
+    },
+    "1366x768-lawmen": {
+      "visible": 2,
+      "model": "lon_star/2//0/0/1/0/1/1/0/1",
+      "partner": "lon_star/3//1/0/1/0/1/1/0/1",
+      "triangles": 208980,
+      "zoom": 0,
+      "counts": [
+        10544,
+        9089
+      ],
+      "tones": [
+        907,
+        810
+      ],
+      "still": "28e643a8142acef906897baf1bb202c3f8417407d9499c0b03105fe3e858455f"
+    },
+    "390x844-both": {
+      "visible": 2,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        4080,
+        2572
+      ],
+      "tones": [
+        896,
+        566
+      ],
+      "still": "c69891a2a36839f6fe1b711fb0f0e9a7cbbc2a3e60b499e6e952aee3bc68396f"
+    },
+    "390x844-uniform": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        4874,
+        5845
+      ],
+      "tones": [
+        887,
+        1029
+      ],
+      "still": "741b799354232a5e8e9080f0ca24a72fc5425bd44b9b37d3007415ed6a8e661e"
+    },
+    "390x844-second": {
+      "visible": 1,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 79312,
+      "zoom": 1,
+      "counts": [
+        2696,
+        3451
+      ],
+      "tones": [
+        587,
+        653
+      ],
+      "still": "6ba7caa8eb80a6955e3b6375f7747ac698cbc5b57eec13fe60da4ea430f2ea58"
+    },
+    "390x844-paired-again": {
+      "visible": 2,
+      "model": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 290020,
+      "zoom": 0,
+      "counts": [
+        4080,
+        2585
+      ],
+      "tones": [
+        878,
+        556
+      ],
+      "still": "da188bd1550dc286243e4182dd3491bc10511b04392d34d8bc583876cbe54b22"
+    },
+    "390x844-first-again": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 1,
+      "counts": [
+        4874,
+        5845
+      ],
+      "tones": [
+        887,
+        1029
+      ],
+      "still": "741b799354232a5e8e9080f0ca24a72fc5425bd44b9b37d3007415ed6a8e661e"
+    },
+    "390x844-detail": {
+      "visible": 1,
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "partner": "tex_bos/1//1/0/1/1/1/1/0/0",
+      "triangles": 208980,
+      "zoom": 2,
+      "counts": [
+        9528,
+        8227
+      ],
+      "tones": [
+        899,
+        976
+      ],
+      "still": "4cf4f05246be06914cf0ce11db82cac7a4e59ef42f1f87c87dcdcb1e1f2f499c"
+    },
+    "390x844-lawmen": {
+      "visible": 2,
+      "model": "lon_star/2//0/0/1/0/1/1/0/1",
+      "partner": "lon_star/3//1/0/1/0/1/1/0/1",
+      "triangles": 148244,
+      "zoom": 0,
+      "counts": [
+        3168,
+        2797
+      ],
+      "tones": [
+        559,
+        461
+      ],
+      "still": "83576532cc8bc109683d0fcaef3be888af068f3bdc35a154f3fa24487844c7e2"
+    }
+  },
+  "wheel": "mouse",
+  "shortcut": true,
+  "touch": [
+    {
+      "size": "1366x768",
+      "start": "tex_bos",
+      "next": "lon_star",
+      "selected": "eden"
+    },
+    {
+      "size": "390x844",
+      "start": "eden",
+      "next": "houston",
+      "selected": "eden"
+    }
+  ]
+}

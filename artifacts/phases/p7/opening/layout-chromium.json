@@ -1,0 +1,118 @@
+{
+  "engine": "chromium",
+  "browser": "141.0.7390.54",
+  "sha256": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "probes": 2385,
+  "controls": 27890,
+  "failures": 0,
+  "screens": {
+    "1366x768": {
+      "fixtures": 159,
+      "controls": 1872,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "1440x900": {
+      "fixtures": 159,
+      "controls": 1872,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "1280x720": {
+      "fixtures": 159,
+      "controls": 1872,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "1024x600": {
+      "fixtures": 159,
+      "controls": 1872,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "844x390": {
+      "fixtures": 159,
+      "controls": 1854,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "768x1024": {
+      "fixtures": 159,
+      "controls": 1860,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "740x360": {
+      "fixtures": 159,
+      "controls": 1854,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "640x480": {
+      "fixtures": 159,
+      "controls": 1854,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "568x320": {
+      "fixtures": 159,
+      "controls": 1852,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "540x320": {
+      "fixtures": 159,
+      "controls": 1852,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "430x932": {
+      "fixtures": 159,
+      "controls": 1858,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "390x844": {
+      "fixtures": 159,
+      "controls": 1857,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "375x667": {
+      "fixtures": 159,
+      "controls": 1854,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "360x640": {
+      "fixtures": 159,
+      "controls": 1854,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    },
+    "320x568": {
+      "fixtures": 159,
+      "controls": 1853,
+      "maxX": 0,
+      "maxY": 0,
+      "failures": []
+    }
+  }
+}
