@@ -1,11 +1,12 @@
 {
   "website": "https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/",
   "access": "public",
-  "version": 8,
-  "checkedUTC": "2026-12-23 05:40:32 UTC",
+  "version": 9,
+  "checkedUTC": "2026-12-23 13:54:52 UTC",
   "paths": {
-    "/": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
-    "/models.html": "fecbe64978553aa8cffb490c0f26a809404adc38aa0888dcff3f99525f238081",
-    "/studio.html": "1ba6a3435089d0310b93df1ca732e5c547afcdf687dba4a34599d65d826ba90a"
+    "/": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+    "/models.html": "41982ad36a9834ec0b02a40c18b5386dfd14968dda1a9b223a0eebcb7303857b",
+    "/studio.html": "ee531039ff0bb0e68cde811598512f357d9b2e4f322b017ed463b06ae16e6767",
+    "/first-patrols.html": "59ba002e09c8ad63c576c25bdcd437d93045d92c5955b8b4efe57502e856db3a"
   }
 }

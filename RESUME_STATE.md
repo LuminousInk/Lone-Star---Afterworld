@@ -855,3 +855,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The production collection opened 23 3D scenes and passed 24 layout checks per engine on Chromium, Firefox and WebKit. Validated each WebGL program and checked the captures of the starting squad, gear, tanker and locations.
 - Compared the offline game, studio, model register and guide with all four local web routes. Verified the clean folder report, required PNGs, all three selector and starting-guide runs, browser upgrades and both annual results before staging the Site.
+
+## P7 · Deploy the paired selector on the public ChatGPT Site
+
+- Version 9 of https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/ was active by 13:54:52 UTC on 23 December 2026. Sites confirmed successful deployment with a matching version, source and deployment ID. Both access records were public. The archive contains only the hosting manifest, game, model collection, character studio and starting guide.
+- Verified the four HTML digests against the tested local files. All four paths were exercised together on a local web server with the same URL structure. Live status is from the Sites service. Full collection and supplementary replay evidence will follow.
