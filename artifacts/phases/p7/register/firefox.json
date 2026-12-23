@@ -1,8 +1,8 @@
 {
   "engine": "firefox",
   "browser": "142.0.1",
-  "sha256": "6b4c472e116233cca38f073885d7aab6c8e35ff0a953af5456a817c66388661a",
-  "build": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "sha256": "fecbe64978553aa8cffb490c0f26a809404adc38aa0888dcff3f99525f238081",
+  "build": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "mode": "tour",
   "names": [],
   "models": [
@@ -25,7 +25,7 @@
       "draws": 16,
       "programsOK": true,
       "gl": 0,
-      "frames": 6,
+      "frames": 5,
       "warning": false
     },
     {
@@ -47,7 +47,7 @@
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 11,
+      "frames": 9,
       "warning": false
     },
     {
@@ -58,7 +58,7 @@
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 25,
+      "frames": 18,
       "warning": false
     },
     {
@@ -69,7 +69,7 @@
       "draws": 14,
       "programsOK": true,
       "gl": 0,
-      "frames": 29,
+      "frames": 22,
       "warning": false
     },
     {
@@ -80,7 +80,7 @@
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 37,
+      "frames": 29,
       "warning": false
     },
     {
@@ -234,7 +234,7 @@
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 60,
+      "frames": 49,
       "warning": false
     },
     {

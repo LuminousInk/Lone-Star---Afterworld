@@ -629,3 +629,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replayed the same fifty 365-day campaigns four times. All 200 first outcomes and final states matched, as did every simulated statistic. The winners were Lone Star 18, Austin 11, Alamo 8, Shale 7 and the Texan Brotherhood 6. Every year saw at least 16 Customs, seven discoveries and four crises.
 - Recorded every timing in the release log. Two samples in run 7 and three in run 8 missed the 300 ms wall-clock target. Both of the next complete sweeps passed every seed. Their slowest years were 270.043 ms and 280.820 ms. Timings are from Node on shared CPU, independently of WebGL.
+
+## Public version 8 · Compact model controls
+
+- Checked 16 models in 78 offline captures and 95 model exports with their animation channels. Each engine also checked 23 scenes and 24 register layouts. Deployed the three static HTML files after comparing the archive bytes and trial records.
+- ChatGPT Sites confirmed that version 8 succeeded with public access at https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/. The public project retained its URL and save origin. The game, model register and studio digests match the release. Browser journeys ran on those bytes in isolated files and a local replica of the three paths.
