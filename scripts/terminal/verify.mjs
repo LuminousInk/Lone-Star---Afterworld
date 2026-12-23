@@ -93,7 +93,7 @@ export async function checkTerminal(sha,dir='artifacts/phases/p7/terminal'){
   assert.equal(fit.sha256,sha);assert.equal(fit.sameBuild,true);
   assert.deepEqual([fit.errors,fit.warnings,fit.requests],[[],[],[]]);
   assert.deepEqual(Object.keys(fit.viewports),terminalScreens);
-  assert.equal(fit.fixtures,FACTIONS.length+17);
+  assert.equal(fit.fixtures,FACTIONS.length+19);
   assert.equal(fit.checked,fit.fixtures*terminalScreens.length);
   for(const v of Object.values(fit.viewports)){
     assert.equal(v.count,fit.fixtures);

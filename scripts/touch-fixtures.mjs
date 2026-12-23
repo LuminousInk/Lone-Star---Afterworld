@@ -60,6 +60,10 @@ function check(name){
   const report=(e,why,n=0)=>issues.push([describe(e),why,Math.ceil(n),e.textContent.trim().slice(0,45)]);
   if(scroll.scrollWidth>scroll.clientWidth+1)report(scroll,'page-wide',scroll.scrollWidth-scroll.clientWidth);
   if(scroll.scrollHeight>scroll.clientHeight+1&&(!scrollable||!['scroll','auto'].includes(getComputedStyle(scroll).overflowY)))report(scroll,'unreachable',scroll.scrollHeight-scroll.clientHeight);
+  if(name.startsWith('tools-')){
+    const tools=main.querySelector('.map-tools');
+    if(tools.scrollHeight>tools.clientHeight)report(tools,'key travel',tools.scrollHeight-tools.clientHeight);
+  }
   if(title){
     for(const type of title.querySelectorAll('.nation-switch strong,.title-dossier p')){
       if(type.clientWidth&&type.scrollWidth>type.clientWidth+1)report(type,'inscription',type.scrollWidth-type.clientWidth);

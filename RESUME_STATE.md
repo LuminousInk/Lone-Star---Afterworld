@@ -675,3 +675,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Replaced the title controls, supply rail and equipment panel with an original steel console. The plate, keycaps and ten inspection wells use embedded images. All menus operate the existing campaign. There is no tape player.
 - Restored the outdoor scans, rendered the stock illustrations with Cycles and added scored paint, oxidation and cloth to the 3D surfaces. The title screen leaves the model map unallocated. The viewer now shares the source pixels and releases its own texture when closed. A four-visit test found one more outstanding texture per visit before the fix and zero at every close afterward.
 - Re-rendered 80 band uniforms and photographed the sixteen detailed outfits. Added the portrait index and terminal guide to the field pack. The 3D viewer and equipment triggers have nine specific offline tests. The candidate game, studio and model collection match their separately built copies. P6 and P7 checks follow.
+
+## P7 • room for the pressed map switch
+
+- After 205 tests passed, the first full desktop playthrough found two pixels of vertical scroll during Map switch travel. Reserved that space within the key surround. Kept the travel distance and original control labels.
+- Both Dallas and Eden now open Map in the layout check. The first ten checks passed on five desktop, portrait and landscape viewports. Repeat the whole check on 36 sizes and the clean-directory playthrough on the revised bytes.

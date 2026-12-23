@@ -41,6 +41,9 @@ body:has(.hud-top) .vignette:after{
 .hud-top .resources:is(:hover,[aria-expanded=true]) .resource:not(.bad),
 .hud-top .resources:is(:hover,[aria-expanded=true]) .resource small{color:var(--monitor)}
 .hud-top .top-tools,.hud-top .map-tools{gap:9px}
+/* Reserve the full downward travel of Map inside its metal surround.
+   Equal top and bottom space keeps the neighboring keys centered. */
+.hud-top .map-tools{padding-block:2px}
 .hud-top :is(.view-options,.map-tools>.square,.top-tools>.square){
   height:38px;min-height:38px
 }
