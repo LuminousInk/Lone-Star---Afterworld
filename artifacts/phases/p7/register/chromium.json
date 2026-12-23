@@ -1,8 +1,8 @@
 {
   "engine": "chromium",
   "browser": "141.0.7390.54",
-  "sha256": "fecbe64978553aa8cffb490c0f26a809404adc38aa0888dcff3f99525f238081",
-  "build": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "41982ad36a9834ec0b02a40c18b5386dfd14968dda1a9b223a0eebcb7303857b",
+  "build": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "mode": "tour",
   "names": [],
   "models": [
@@ -21,7 +21,7 @@
       "kind": "legends",
       "id": "t51",
       "mode": "",
-      "triangles": 199468,
+      "triangles": 246964,
       "draws": 16,
       "programsOK": true,
       "gl": 0,
@@ -43,22 +43,22 @@
       "kind": "bands",
       "id": "tex_bos",
       "mode": "0",
-      "triangles": 68480,
+      "triangles": 209844,
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 8,
+      "frames": 6,
       "warning": false
     },
     {
       "kind": "bands",
       "id": "dallas143",
       "mode": "0",
-      "triangles": 69896,
+      "triangles": 211260,
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 25,
+      "frames": 24,
       "warning": false
     },
     {
@@ -69,7 +69,7 @@
       "draws": 14,
       "programsOK": true,
       "gl": 0,
-      "frames": 33,
+      "frames": 34,
       "warning": false
     },
     {
@@ -80,14 +80,14 @@
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 40,
+      "frames": 41,
       "warning": false
     },
     {
       "kind": "places",
       "id": "junction",
       "mode": "built-eden",
-      "triangles": 39328,
+      "triangles": 40608,
       "draws": 12,
       "programsOK": true,
       "gl": 0,
@@ -98,7 +98,7 @@
       "kind": "places",
       "id": "hood",
       "mode": "original",
-      "triangles": 18318,
+      "triangles": 19598,
       "draws": 6,
       "programsOK": true,
       "gl": 0,
@@ -109,7 +109,7 @@
       "kind": "places",
       "id": "space",
       "mode": "original",
-      "triangles": 16974,
+      "triangles": 18254,
       "draws": 8,
       "programsOK": true,
       "gl": 0,
@@ -120,7 +120,7 @@
       "kind": "places",
       "id": "bigbend",
       "mode": "vault-refuge",
-      "triangles": 26762,
+      "triangles": 28042,
       "draws": 13,
       "programsOK": true,
       "gl": 0,
@@ -131,7 +131,7 @@
       "kind": "places",
       "id": "dallas",
       "mode": "built-tex_bos",
-      "triangles": 63144,
+      "triangles": 64424,
       "draws": 11,
       "programsOK": true,
       "gl": 0,
@@ -142,7 +142,7 @@
       "kind": "places",
       "id": "mount_pleasant",
       "mode": "intact",
-      "triangles": 15918,
+      "triangles": 17198,
       "draws": 6,
       "programsOK": true,
       "gl": 0,
@@ -153,7 +153,7 @@
       "kind": "places",
       "id": "mount_pleasant",
       "mode": "stripped",
-      "triangles": 15798,
+      "triangles": 17078,
       "draws": 7,
       "programsOK": true,
       "gl": 0,
@@ -164,7 +164,7 @@
       "kind": "places",
       "id": "mount_pleasant",
       "mode": "restored",
-      "triangles": 17762,
+      "triangles": 19042,
       "draws": 7,
       "programsOK": true,
       "gl": 0,
@@ -175,7 +175,7 @@
       "kind": "convoys",
       "id": "lon_star",
       "mode": "water",
-      "triangles": 62636,
+      "triangles": 63916,
       "draws": 28,
       "programsOK": true,
       "gl": 0,
@@ -186,7 +186,7 @@
       "kind": "convoys",
       "id": "tex_bos",
       "mode": "ammo",
-      "triangles": 55584,
+      "triangles": 56864,
       "draws": 26,
       "programsOK": true,
       "gl": 0,
@@ -197,7 +197,7 @@
       "kind": "convoys",
       "id": "eden",
       "mode": "rations",
-      "triangles": 55584,
+      "triangles": 56864,
       "draws": 26,
       "programsOK": true,
       "gl": 0,
@@ -234,14 +234,14 @@
       "draws": 7,
       "programsOK": true,
       "gl": 0,
-      "frames": 57,
+      "frames": 60,
       "warning": false
     },
     {
       "kind": "places",
       "id": "bigbend",
       "mode": "vault-sealed",
-      "triangles": 25386,
+      "triangles": 26666,
       "draws": 11,
       "programsOK": true,
       "gl": 0,
@@ -252,7 +252,7 @@
       "kind": "convoys",
       "id": "eden",
       "mode": "water",
-      "triangles": 62636,
+      "triangles": 63916,
       "draws": 28,
       "programsOK": true,
       "gl": 0,
@@ -264,92 +264,92 @@
     "marshal": {
       "width": 1366,
       "height": 768,
-      "colors": 7192,
-      "sha256": "b6f77cc9080af5e28b7099539cf6ca3eae7038d6ebf60b6d4055b9cac64049a5"
+      "colors": 11796,
+      "sha256": "980c95ed6cb0898558729dd0e4305722e445a005dcfbf90925537421bd83a909"
     },
     "armor": {
       "width": 1366,
       "height": 768,
-      "colors": 15189,
-      "sha256": "9acd7d7656080de38e1f68baba222bc378a5544614b5782703c1c195c82d67dd"
+      "colors": 18841,
+      "sha256": "056dab6f9043a352549f7d0c72a7343f8c571a4313c649283f6a427ee7c10496"
     },
     "rose": {
       "width": 1366,
       "height": 768,
-      "colors": 4889,
-      "sha256": "9414bcbfff9a39f0b34f8e91696085e7983060c9968b23fb8515c9117eadc41e"
+      "colors": 9297,
+      "sha256": "df9b1a19070bb977ddc5b884b11250a01e875621b0a12319312a2b75f8ef5c07"
     },
     "dallas": {
       "width": 1366,
       "height": 768,
-      "colors": 6083,
-      "sha256": "9ffd0af6c1e151d63d885ca984719a44a22186343ca34f41fc4a0d0411db0235"
+      "colors": 11738,
+      "sha256": "78bb6620a03d262d0c37497d8d31db586f4eebabdcb8f0bf19e4e34e1d60b097"
     },
     "veteran": {
       "width": 1366,
       "height": 768,
-      "colors": 6132,
-      "sha256": "35c19e40f6dcbbb2638b403491ada614d0acffe2fbd684269a77ca754f2eab7a"
+      "colors": 11866,
+      "sha256": "b748898470bf706784c6fedba3820c98946d8585baaad9ec91a2c737978727b2"
     },
     "junction": {
       "width": 1366,
       "height": 768,
-      "colors": 10719,
-      "sha256": "e91de7e036876ee9adde05df81b46e28a776649f32fdccf22f8b346ce7c216a1"
+      "colors": 15422,
+      "sha256": "3191d7eb086aed131bf6888b32152b39601d4c8992eb8cfd6eb942ce95be658a"
     },
     "site-hood": {
       "width": 1366,
       "height": 768,
-      "colors": 7721,
-      "sha256": "42be2dbab7426bba9e7a9cc800f27c5521db5b344b33c837594d0d2b9265ac48"
+      "colors": 12089,
+      "sha256": "2f770850604ec66f6523ef38d06a26f7e4baab5e7593e5afb3c37e8574b04d26"
     },
     "site-space": {
       "width": 1366,
       "height": 768,
-      "colors": 6825,
-      "sha256": "f405c818ceccac9fac201de8ae49b30ea1ae752e2e4b4f73267acbc72d12f3a6"
+      "colors": 11056,
+      "sha256": "b8febe1b303c8fbfa13f00a12d59cf58bfd9138bdfac02abb2aace343df69b6f"
     },
     "site-bigbend": {
       "width": 1366,
       "height": 768,
-      "colors": 8396,
-      "sha256": "38e3719b66aa62ab7926407b4f3a43df14e797419ea57de141eb5c05769bad3f"
+      "colors": 13364,
+      "sha256": "e4a3962f38c26e208f918b88759a7961c2ab4ff80e72032e57a16a2958cb469f"
     },
     "site-dallas": {
       "width": 1366,
       "height": 768,
-      "colors": 8898,
-      "sha256": "6c686dd01a436644bc8b09ddd05a7fbf108488f08807cc25297680792da29a29"
+      "colors": 13158,
+      "sha256": "0e978853143c927a0ea99e62d28045f6d62ffa81e03fe1b57b4a7743cbc95b30"
     },
     "restored": {
       "width": 1366,
       "height": 768,
-      "colors": 8011,
-      "sha256": "368d6502b30d8c7a6368a34f17ae7e8d1da452dfe3ae23b51163b9947075a38f"
+      "colors": 12677,
+      "sha256": "8a8c358a1fb28aaa8b5599a7e880607498e97f5605e1aafb43cb9924b5c4961f"
     },
     "tanker": {
       "width": 1366,
       "height": 768,
-      "colors": 7664,
-      "sha256": "7304bff6771ab0b85a0f339e4fb4aaafac0dddb053606aaea4570977aa71ad88"
+      "colors": 12081,
+      "sha256": "24780332d56a5fe3d6c8bb35d11d7ece0f032ab4561ee745731b5e9981c103e7"
     },
     "phone-witch": {
       "width": 390,
       "height": 844,
-      "colors": 4506,
-      "sha256": "5123553f2b4daa3a08a26c0bd2ffa9fc25a6abbea97c442e87b6313761f25e3b"
+      "colors": 6453,
+      "sha256": "cf3fcc1f04f85c24ba902e5bea3a05e5e547ec045ea501eae8be51b92151bafc"
     },
     "compact-rose": {
       "width": 320,
       "height": 568,
-      "colors": 1880,
-      "sha256": "43cfd5386062d47dc1ab9ea3be83547642d17cc3f0deb2a95050c0e9ff1bfac6"
+      "colors": 3465,
+      "sha256": "add1de74faf60e2d0c077f1dd7ae66152e33388bab7fe45603c385fe773f56f1"
     },
     "wide-vault": {
       "width": 844,
       "height": 390,
-      "colors": 3242,
-      "sha256": "a0ea95f48ae60249e5957921d5af24e3fb92008b82b51f9cbbe9f9a3ae724312"
+      "colors": 5659,
+      "sha256": "34ee4d10a1012d7d496de8ba9d9d7ca8af5e9daee23713e7a6c6e452bcc1584b"
     }
   },
   "layouts": [

@@ -850,3 +850,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The portable Thirteen Promises set reproduced all four files. The in-game run checked thirteen hires, three appointments, two lessons and one saved rotation across 34 screens. The Field Medics' water trade in Austin fulfilled the last promise to Rita on day 48. Archived saves matched both before and after extraction.
 - Checked the route forecast with current cargo and with replenished stores. Replayed the council sequence through 34d32f6e0bdbc1f9. The desktop fixture passed all 790 cases and each of the six small screen sizes passed 1,113 cases.
+
+## P7 · Check the model collection and align the four public files
+
+- The production collection opened 23 3D scenes and passed 24 layout checks per engine on Chromium, Firefox and WebKit. Validated each WebGL program and checked the captures of the starting squad, gear, tanker and locations.
+- Compared the offline game, studio, model register and guide with all four local web routes. Verified the clean folder report, required PNGs, all three selector and starting-guide runs, browser upgrades and both annual results before staging the Site.
