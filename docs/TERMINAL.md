@@ -44,11 +44,18 @@ The terrain maps belong in `vendor/terrain`, the new hardware WebPs in `src/ui/a
 
 The characters and moving objects share a procedural 1024×1024 data texture with mipmaps. The channels hold clustered dirt, paint grain, pores and signed scratch depth. A broad bevel, chipped lacquer, linen and glass respond differently to light. The surface coordinates travel with the model as it walks or turns. The campaign's four random streams never participate in material generation. The downloadable GLB and Blender assets use their own materials. The WebGL shader runs in the game, studio and register.
 
+To photograph all sixteen characters again, run the following commands. Chromium renders a 480×480 headshot of each model. The heads are reduced to 256×256 for a single 4096×256 WebP in the game. The printable sheet uses the full size photographs. Review `.work/hd/contact-sheet/roster.jpg` before copying `.work/hd/outfits.webp` into `src/ui/art/`.
+
+```sh
+node scripts/crew/stamps.mjs .work/hd/outfits.webp .work/hd/heads
+node scripts/register/roster.mjs .work/hd/contact-sheet .work/hd/heads
+```
+
 The browser checks copy the game into a new temporary directory. They operate the real controls, compare pictured quantities and combat values against the simulation, turn the model and check that a saved game and a fresh replay agree. Examples below assume the browser prerequisites from the main README.
 
 ```sh
 npm run build
-node --test tests/ui.terminal.test.mjs
+node --test tests/ui.terminal.test.mjs tests/render.materials.test.mjs
 node scripts/terminal/check.mjs dist/owb-texas-3d.html .work/steel-check chromium all
 node scripts/terminal/check.mjs dist/owb-texas-3d.html .work/steel-webkit webkit cover
 node scripts/terminal/check.mjs dist/owb-texas-3d.html .work/steel-firefox firefox cover

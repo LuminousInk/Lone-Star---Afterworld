@@ -28,7 +28,8 @@ async function dimensions(dir,name,alpha){
   return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff];
 }
 
-test('The shipped case, ink and seven renders have their full native resolution',async()=>{
+test('The case, ink, equipment renders and sixteen model portraits ship at full resolution',async()=>{
+  assert.deepEqual(await dimensions('src/ui/art','outfits'),[4096,256]);
   const folder='src/ui/art/terminal';
   const sizes={enamel:[2048,2048],resin:[1024,1024],screw:[192,192],red:[384,384],
     down:[384,384],vent:[512,256],abrasion:[1792,896],bloom:[384,480]};
