@@ -427,3 +427,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Ran the campaign model test on a clean local copy of the standalone HTML. The copy and original still matched at the end. Rose kept her Ink finish through camera movement and reload. The Metal assignment produced a different hash. Reassigning Ink and then restoring standard equipment reproduced the earlier hashes.
 - The renderer fixture passed terrain and moving-band raycasts, shroud reveal, 126 map anchors and the outbound and return journey of the six-wheel convoy. The water tank and supply bed changed with the load.
 - The field roster test rendered 78 starting uniforms plus the day 143 Dallas pair. The opening renders had 78 different pixel hashes. The test checked coverage, shaders, insignia, 11 headgear designs and Custom ribbons. Replaced all four roster sheets and the model-selection and ground-camera images.
+
+## Frontier recheck · P7 nation register
+
+- Opened all 39 starts in the packed game. Checked 326 views, including Eden’s two miniatures and an 86,654-triangle model for The Final Feast. All 39 councils reached day 7 and their responses produced the same hashes in the UI and the separate simulation. The 34 non-core starts recorded an opening policy.
+- Compared the opening roster, home regions, chosen policies and post-council hashes against fresh campaigns. For Eden, replayed the 17 orders and checked the places seen, restoration progress and save round trip after each of the five discoveries. The restored vault on day 39 still has hash `65b7fd9bb89318e6`.
