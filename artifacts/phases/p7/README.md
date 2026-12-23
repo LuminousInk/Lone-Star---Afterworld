@@ -112,18 +112,20 @@ The [P6 benchmark](../../sim-sweep-50.json) and [P7 rerun](annual.json) cover th
 
 The [full timing log](timing-samples.json) includes the slower attempts. The 300 ms per year target is sensitive to shared CPU load. Of the 150 simulated years in the latest three trials, 149 finished under budget. Seed 2081 in trial 12 took 331.695 ms. The full record, including seven development runs before the table below, has 963 of 1,000 years under budget. All twenty sets matched on every field other than elapsed time. The release check compares the digest of the simulation rows with only elapsed time removed.
 
+The table uses the average of the 25th and 26th times after sorting each set of 50. The raw JSON reports use the lower of those times for the median field. In trial 13, the two middle values were 103.834 ms and 106.456 ms.
+
 | Release trial | Median per year | Slowest year | Years at or above 300 ms |
 | --- | ---: | ---: | ---: |
-| 1 | 98.271 ms | 287.208 ms | 0 |
-| 2 | 99.790 ms | 254.059 ms | 0 |
-| 3 | 150.865 ms | 733.617 ms | 4 |
-| 4 | 148.685 ms | 647.492 ms | 4 |
-| 5 | 103.467 ms | 394.824 ms | 1 |
-| 6 | 99.958 ms | 285.524 ms | 0 |
-| 7 | 102.224 ms | 439.833 ms | 2 |
-| 8 | 99.442 ms | 424.407 ms | 3 |
-| 9 | 114.257 ms | 270.043 ms | 0 |
-| 10 | 101.352 ms | 280.820 ms | 0 |
+| 1 | 98.736 ms | 287.208 ms | 0 |
+| 2 | 99.889 ms | 254.059 ms | 0 |
+| 3 | 151.160 ms | 733.617 ms | 4 |
+| 4 | 148.950 ms | 647.492 ms | 4 |
+| 5 | 103.767 ms | 394.824 ms | 1 |
+| 6 | 101.097 ms | 285.524 ms | 0 |
+| 7 | 102.614 ms | 439.833 ms | 2 |
+| 8 | 100.549 ms | 424.407 ms | 3 |
+| 9 | 114.576 ms | 270.043 ms | 0 |
+| 10 | 101.368 ms | 280.820 ms | 0 |
 | 11 | 104.285 ms | 230.116 ms | 0 |
 | 12 | 104.221 ms | 331.695 ms | 1 |
 | 13 | 105.145 ms | 217.536 ms | 0 |

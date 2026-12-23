@@ -936,3 +936,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Recorded a new 390 × 844 Chromium touch session using the released game. Measured the additional Browse tap, selected Eden, surveyed Brady and opened the ground camera for a photograph. The 13 touch locations fit and all six recorded states matched. The preview spent nothing and taking the picture preserved f916b1605d79fe02.
 - The silent 1,473,002-byte clip decoded as 380 frames at 20 fps. Matched the video digest, checked eight shots visually and corrected the old count in the guide. The recording uses emulated touch and a controlled clock.
+
+## P7 · Use a consistent median in the timing history
+
+- The first ten entries used the lower middle time, while the last three used the average of both middle times. Recomputed the printed table from all 650 observations using the same two-value average. Documented the lower percentile field in the raw reports. Verified every maximum and count of over-budget samples.
+- All source measurements, campaign results, failure counts and release files are unchanged.
