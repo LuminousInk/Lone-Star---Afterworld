@@ -85,9 +85,22 @@ try{
   assert.equal(await el('.wardrobe h2').textContent(),'Geiger witch');
   await el('[data-ward="march"]').click();await el('[data-ward="upper"]').click();
   await wait(()=>document.querySelector('.ward-ticker')?.textContent.includes('MARCH'));
-  await panelShot('advisor-3d');await page.keyboard.press('Escape');
+  await panelShot('advisor-3d');
+  const context=await page.evaluateHandle(()=>document.querySelector('.wardrobe canvas').getContext('webgl2'));
+  await page.keyboard.press('Escape');
   await wait(()=>!document.querySelector('dialog.wardrobe'));
   await sync('inspect without equipping');
+  for(const [id,title] of [['ranger','Vault ranger'],['rose','Rose Assaultron']]){
+    await profile(id);await act('advisorView');
+    await wait(()=>+document.querySelector('.wardrobe canvas')?.dataset.frame>0);
+    assert.equal(await el('.wardrobe h2').textContent(),title);
+    assert(await page.evaluate(gl=>gl===document.querySelector('.wardrobe canvas').getContext('webgl2')
+      &&!gl.isContextLost()&&gl.drawingBufferWidth>100&&gl.getError()===gl.NO_ERROR,context));
+    await el('[data-ward="close"]').click();
+    await wait(()=>!document.querySelector('dialog.wardrobe'));
+    await sync('reopen '+id);
+  }
+  await context.dispose();
   await act('close');
   console.log('13 character sheets and 3D inspection');
   await issueUI(route('eden-1','brady'));await advance(2);

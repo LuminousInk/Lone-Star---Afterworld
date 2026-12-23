@@ -201,6 +201,9 @@ export function stage(canvas,onChange){
   return {select,act,stats,picture,release,dispose(){
     closed=true;cancelAnimationFrame(raf);events.abort();resize.disconnect();
     clear();floor.geometry.dispose();floor.material.dispose();paints.forEach(m=>m.dispose());
-    key.shadow.dispose();renderer.dispose();renderer.forceContextLoss();
+    key.shadow.dispose();renderer.resetState();renderer.dispose();
+    // Leave the context alive for the next inspection, with a minimal back buffer.
+    canvas.width=canvas.height=1;
+    delete canvas.dataset.frame;
   }};
 }

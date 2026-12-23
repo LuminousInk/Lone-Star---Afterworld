@@ -18,6 +18,8 @@ dialog.wardrobe [hidden]{display:none}
 .ward-head .ward-logo{font:600 20px/1 barlow-condensed,sans-serif;letter-spacing:.15em;display:flex;align-items:center;gap:13px}
 .ward-logo span,.ward-logo i{color:var(--g);font-style:normal}
 .ward-logo span{font-size:29px}
+.ward-head .ward-collection{color:var(--g);height:100%;text-decoration:none}
+.ward-head .ward-collection:hover,.ward-head .ward-collection:focus-visible{color:var(--type);text-decoration:underline;text-underline-offset:4px}
 .ward-head .ward-ticker,.ward-spec,.ward-code,.ward-hint,.ward-index span{font:500 12px/1.25 ibm-plex-mono,monospace;letter-spacing:.06em}
 .ward-head .ward-ticker{margin-left:auto;color:var(--light)}
 .ward-view{position:relative;isolation:isolate;min-width:0;min-height:0;

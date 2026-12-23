@@ -1,6 +1,7 @@
 import {inline} from './bundle.mjs';
 import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
-const target='dist/owb-texas-3d.html';
+import {dirname} from 'node:path';
+const target=process.argv[2]||'dist/owb-texas-3d.html';
 const data=async (p,type)=>'data:'+type+';base64,'+(await readFile(p)).toString('base64');
 let fonts='';
 for(const file of (await readdir('vendor/fonts')).sort()){
@@ -29,5 +30,5 @@ const html=`<!doctype html>
 <script type="text/plain" id="third-party-notices">${notices.replaceAll('<','&lt;')}</script>
 <script>${js}</script>
 </body></html>`;
-await mkdir('dist',{recursive:true});await writeFile(target,html);
+await mkdir(dirname(target),{recursive:true});await writeFile(target,html);
 console.log(target+' · '+Buffer.byteLength(html).toLocaleString('en-US')+' bytes · offline');

@@ -534,3 +534,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Learn to play or #learn starts Eden in an isolated exercise. The first week uses real movement, needs, appointments, research and a two-way crisis. Keep playing writes a separate Practice slot. #nation-<id> selects a starting nation without starting a campaign.
 - Verified both paid and promise routes and both council choices in simulation tests. Chromium completed both guided routes and 31 checks against a regular campaign, preserving existing saves. Tested 126 layouts at 10 sizes from 320 × 568 to 1366 × 768 with no scrolling or spill in Chromium, Firefox and WebKit. Full release tests in progress.
 - Two independent 50-seed sweeps matched earlier yearly hashes. All 100 timings were under 300 ms per campaign, with maxima of 287.208 and 254.059 ms.
+
+## Repeated 3D inspections and first-week replay
+
+- The viewer keeps one inspection canvas, clears its GPU resources on close and reuses the context. The Firefox test opened three different travelers, checked that the context survived both reopens, then finished all 21 save and campaign checks and 51 layout checks without a warning.
+- The hosted title and model studio now link to the selected figure in the companion catalog. The offline file stays self-contained. A second build path supports testing a release candidate in parallel with its predecessor.
+- Added a read-only replay of the two teaching routes and the recruitment campaign. Shared the deterministic 50-pair trial between the independent release check and the evidence writer.

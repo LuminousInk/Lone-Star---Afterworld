@@ -36,12 +36,19 @@ function icon(glyph){
 const button=(key,label,glyph='',tip=label)=>'<button type="button" data-ward="'+key+'" title="'+tip+'" aria-label="'+tip+'">'+(glyph?icon(glyph):'')+label+'</button>';
 const number=i=>String(i+1).padStart(2,'0');
 
+// Inspections share one context. Each session owns its scene and input handlers.
+let inspectionCanvas;
 export function wardrobe({start='rose',list=Object.keys(looks),metal,setup=false,apply,band='',leave}={}){
   if(document.querySelector('dialog.wardrobe'))return;
   const groups=[...new Set(list.map(section))];
+  const hosted=(setup||!leave)&&/^https?:$/.test(location.protocol)
+    &&/\/(index\.html|studio\.html)?$/.test(location.pathname);
+  const brand=hosted
+    ?'<a class="ward-logo ward-collection" aria-label="Browse all models, places and convoys"><span>✦</span> ALL MODELS <i>↗</i></a>'
+    :'<div class="ward-logo"><span>✦</span> TEXAS <i>/</i> FIELD MODELS</div>';
   const root=document.createElement('dialog');root.className='wardrobe';root.setAttribute('aria-label','Survivor models');
   root.innerHTML=`<div class="ward-shell">
-    <div class="ward-head"><div class="ward-logo"><span>✦</span> TEXAS <i>/</i> FIELD MODELS</div>
+    <div class="ward-head">${brand}
       <span class="ward-ticker"></span>
       ${leave?button('close','','close','Close model viewer'):''}</div>
     <div class="ward-view">
@@ -65,7 +72,9 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal,setup=false
   </div>`;
   const one=q=>root.querySelector(q),act=a=>one('[data-ward="'+a+'"]');
   const press=(el,b)=>el.setAttribute('aria-pressed',String(!!b));
-  const canvas=one('canvas'),picker=one('.ward-picker');
+  const placeholder=one('canvas'),picker=one('.ward-picker');
+  const canvas=inspectionCanvas??=placeholder;
+  if(canvas!==placeholder)placeholder.replaceWith(canvas);
   function reveal(name){
     for(const b of root.querySelectorAll('[data-group]'))press(b,b.dataset.group===name);
     for(const b of root.querySelectorAll('[data-model]'))b.hidden=section(b.dataset.model)!==name;
@@ -82,6 +91,7 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal,setup=false
       one('.ward-spec').textContent=s.triangles.toLocaleString('en-US')+' triangles   /   '+s.joints+' joints';
       reveal(section(key));
       if(picker)picker.value=key;
+      if(hosted)one('.ward-collection').href='./models.html#legends/'+key;
       for(const el of root.querySelectorAll('[data-model]'))press(el,el.dataset.model===key);
     }
     act('reference').hidden=key!=='rose';
@@ -95,7 +105,7 @@ export function wardrobe({start='rose',list=Object.keys(looks),metal,setup=false
   const finish=(selected)=>{
     if(disposed)return;
     const ink=!!selected&&view?.stats().material===0;
-    disposed=true;view?.dispose();root.close();root.remove();
+    disposed=true;view?.dispose();root.close();canvas.remove();root.remove();
     if(selected!==undefined)apply?.(selected,ink);
     leave?.();
   };
