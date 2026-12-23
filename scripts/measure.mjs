@@ -57,8 +57,8 @@ export function inspectViewport(){
     theme:document.body.dataset.theme,modal:document.querySelector('#overlay')?.dataset.modal||'',
     contrast:ratios,problems,unresolvedIcons,missingReasons,external,controlCount:descendants(controls.join(',')).filter(visible).length};
 }
-export function assertViewport(result,name){
-  assert.equal(result.width,1366);assert.equal(result.height,768);
+export function assertViewport(result,name,width=1366,height=768){
+  assert.equal(result.width,width);assert.equal(result.height,height);
   for(const key of ['problems','unresolvedIcons','missingReasons','external'])
     assert.deepEqual(result[key],[],name+' '+key+' '+JSON.stringify(result[key]));
   for(const [key,value] of Object.entries(result.contrast))

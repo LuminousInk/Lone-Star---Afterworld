@@ -1,0 +1,506 @@
+{
+  "engine": "141.0.7390.54",
+  "size": "1366x768",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "frames": [
+    {
+      "name": "idle",
+      "frames": [
+        {
+          "ms": 4581,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        },
+        {
+          "ms": 2285,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        },
+        {
+          "ms": 2097,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        },
+        {
+          "ms": 2521,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0
+        }
+      ]
+    },
+    {
+      "name": "orbit",
+      "frames": [
+        {
+          "ms": 201,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 148,
+          "triangles": 431490,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.22469369720902543
+        },
+        {
+          "ms": 1644,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 150,
+          "triangles": 464136,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.4188624572812414
+        },
+        {
+          "ms": 1384,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 152,
+          "triangles": 478952,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.6872721948196125
+        },
+        {
+          "ms": 1580,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 153,
+          "triangles": 478086,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.920418835194592
+        },
+        {
+          "ms": 1409,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 154,
+          "triangles": 476638,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 1.1524549459780917
+        },
+        {
+          "ms": 1510,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 156,
+          "triangles": 478521,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 1.3844560832036015
+        }
+      ]
+    },
+    {
+      "name": "return",
+      "frames": [
+        {
+          "ms": 5076,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 149,
+          "triangles": 430834,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.05094003750134646
+        },
+        {
+          "ms": 1474,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 147,
+          "triangles": 429406,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.0016042385265880865
+        },
+        {
+          "ms": 1730,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.00005052177769051484
+        },
+        {
+          "ms": 2971,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 0.0000015910664023500141
+        },
+        {
+          "ms": 2076,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 5.010695213842993e-8
+        },
+        {
+          "ms": 2209,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 1.5780024321389613e-9
+        },
+        {
+          "ms": 2593,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 146,
+          "triangles": 429404,
+          "range": 4.6,
+          "pitch": 47,
+          "yaw": 4.9695532646989216e-11
+        }
+      ]
+    },
+    {
+      "name": "approach",
+      "frames": [
+        {
+          "ms": 3192,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 112,
+          "triangles": 647539,
+          "range": 0.10046701843735514,
+          "pitch": 4.242448576624956,
+          "yaw": -0.5321707565167711
+        },
+        {
+          "ms": 2633,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 683,
+          "renderHeight": 384,
+          "calls": 112,
+          "triangles": 647539,
+          "range": 0.09614067840205251,
+          "pitch": 4.20133681962874,
+          "yaw": -0.5326824433204854
+        },
+        {
+          "ms": 2187,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.0960044303405239,
+          "pitch": 4.2000421000387265,
+          "yaw": -0.5326985577115289
+        },
+        {
+          "ms": 4849,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.0960001395233161,
+          "pitch": 4.2000013258432345,
+          "yaw": -0.532699065196961
+        },
+        {
+          "ms": 5741,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.09600000439396376,
+          "pitch": 4.200000041754363,
+          "yaw": -0.5326990811790395
+        },
+        {
+          "ms": 5322,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.09600000013837771,
+          "pitch": 4.200000001314957,
+          "yaw": -0.5326990816823581
+        },
+        {
+          "ms": 5085,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.09600000000435789,
+          "pitch": 4.2000000000414115,
+          "yaw": -0.532699081698209
+        }
+      ]
+    },
+    {
+      "name": "close",
+      "frames": [
+        {
+          "ms": 9418,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.0960000000001179,
+          "pitch": 4.20000000000112,
+          "yaw": -0.5326990816987105
+        },
+        {
+          "ms": 4814,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.09600000000000372,
+          "pitch": 4.200000000000036,
+          "yaw": -0.5326990816987239
+        },
+        {
+          "ms": 5102,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 647537,
+          "range": 0.09600000000000011,
+          "pitch": 4.200000000000001,
+          "yaw": -0.5326990816987244
+        }
+      ]
+    }
+  ],
+  "initial": {
+    "frames": 4,
+    "detail": "auto",
+    "samples": 0,
+    "pixelRatio": 1,
+    "renderWidth": 1366,
+    "renderHeight": 768,
+    "lighting": "sunset",
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 146,
+    "triangles": 429404,
+    "geometries": 55,
+    "textures": 35,
+    "camera": {
+      "distance": 4.6,
+      "pitch": 47,
+      "yaw": 0
+    },
+    "shaders": 25,
+    "programsOK": true,
+    "flora": {
+      "oaks": 903,
+      "pines": 206,
+      "cacti": 578,
+      "outcrops": 1611,
+      "grasses": 14352,
+      "snags": 834
+    },
+    "roads": {
+      "wrecks": 34,
+      "poles": 37,
+      "barriers": 14,
+      "markers": 14
+    },
+    "pieces": 3,
+    "models": {
+      "sites": [
+        {
+          "id": "dallas",
+          "aftermath": "",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 3,
+      "preview": [],
+      "arcs": 0,
+      "alarms": 0,
+      "details": [],
+      "closeups": 0,
+      "traffic": [],
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": -1
+  },
+  "final": {
+    "frames": 40,
+    "detail": "auto",
+    "samples": 0,
+    "pixelRatio": 1,
+    "renderWidth": 1366,
+    "renderHeight": 768,
+    "lighting": "sunset",
+    "webgl2": true,
+    "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "revision": "170",
+    "glError": 0,
+    "calls": 111,
+    "triangles": 647537,
+    "geometries": 114,
+    "textures": 47,
+    "camera": {
+      "distance": 0.096,
+      "pitch": 4.2,
+      "yaw": -0.5326990816987244
+    },
+    "shaders": 38,
+    "programsOK": true,
+    "flora": {
+      "oaks": 903,
+      "pines": 206,
+      "cacti": 578,
+      "outcrops": 1611,
+      "grasses": 14352,
+      "snags": 834
+    },
+    "roads": {
+      "wrecks": 34,
+      "poles": 37,
+      "barriers": 14,
+      "markers": 14
+    },
+    "pieces": 3,
+    "models": {
+      "sites": [
+        {
+          "id": "dallas",
+          "aftermath": "",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        }
+      ],
+      "vehicles": [],
+      "objects": 3,
+      "preview": [],
+      "arcs": 0,
+      "alarms": 0,
+      "details": [
+        {
+          "id": "tex_bos-1",
+          "look": "",
+          "ink": false,
+          "fine": true,
+          "stand": false,
+          "escorts": 2,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        },
+        {
+          "id": "tex_bos-2",
+          "look": "",
+          "ink": false,
+          "fine": false,
+          "stand": false,
+          "escorts": 0,
+          "scale": 0.00022236,
+          "offset": 0.00009000000000000674
+        }
+      ],
+      "closeups": 2,
+      "traffic": [],
+      "moving": 0,
+      "trucks": 0
+    },
+    "shroud": 1,
+    "eden": -1
+  },
+  "pass": true
+}

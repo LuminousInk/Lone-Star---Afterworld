@@ -1,0 +1,588 @@
+{
+  "camps": 252,
+  "campSpacing": 0.20923569849823484,
+  "maxGrade": 0.00255259833916327,
+  "near": 372,
+  "distant": 372,
+  "structures": {
+    "camp": 34,
+    "ruin": 8,
+    "field": 252,
+    "settlement": 78
+  },
+  "types": {
+    "grain": 12,
+    "pump": 10,
+    "ford": 10,
+    "range": 13,
+    "yard": 8,
+    "pass": 7,
+    "spring": 10,
+    "relay": 5,
+    "mill": 6,
+    "coast": 3
+  },
+  "origins": [
+    "tex_bos",
+    "lon_star",
+    "alamo",
+    "austin",
+    "shale",
+    "eden",
+    "houston",
+    "ironmongers",
+    "taa",
+    "assassin",
+    "carbon",
+    "cypher",
+    "los",
+    "lubbock",
+    "pecos",
+    "carthage",
+    "lodge",
+    "pursuant",
+    "tubeheads",
+    "choir",
+    "coalition",
+    "executives",
+    "lastpatrol",
+    "patrolmen",
+    "maws",
+    "bayou",
+    "cherokee",
+    "choctaw",
+    "desperados",
+    "rose",
+    "lanius",
+    "baggers",
+    "hand",
+    "crusher",
+    "painted",
+    "soviet",
+    "territories",
+    "enclave",
+    "feast"
+  ],
+  "moving": [
+    "coast",
+    "ford",
+    "grain",
+    "mill",
+    "pass",
+    "pump",
+    "range",
+    "relay",
+    "spring",
+    "yard"
+  ],
+  "workers": [
+    {
+      "id": "dumas",
+      "site": "grain",
+      "distance": 0.014864738287858418,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "perryton",
+      "site": "pump",
+      "distance": 0.014814636803725266,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "canadian",
+      "site": "ford",
+      "distance": 0.014804066503042175,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "hereford",
+      "site": "range",
+      "distance": 0.014803569816906352,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "clarendon",
+      "site": "range",
+      "distance": 0.014813250782577845,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "shamrock",
+      "site": "yard",
+      "distance": 0.014814911075096703,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "muleshoe",
+      "site": "range",
+      "distance": 0.01480350915908136,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "plainview",
+      "site": "grain",
+      "distance": 0.014804427138358922,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "matador",
+      "site": "pass",
+      "distance": 0.01480334765938899,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "vernon",
+      "site": "grain",
+      "distance": 0.014803674552760604,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "seymour",
+      "site": "ford",
+      "distance": 0.014803370367989064,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "levelland",
+      "site": "grain",
+      "distance": 0.014803578758012265,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "seminole",
+      "site": "pump",
+      "distance": 0.014804683906726247,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "lamesa",
+      "site": "grain",
+      "distance": 0.014805008853352173,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "snyder",
+      "site": "pump",
+      "distance": 0.014804280615313178,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "big_spring",
+      "site": "spring",
+      "distance": 0.014812370886741784,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "post",
+      "site": "pass",
+      "distance": 0.014818086841835025,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "aspermont",
+      "site": "pass",
+      "distance": 0.014803345277560078,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "stamford",
+      "site": "range",
+      "distance": 0.014822141562888903,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "van_horn",
+      "site": "yard",
+      "distance": 0.014808011451715026,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "fort_hancock",
+      "site": "ford",
+      "distance": 0.014807632075241136,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "marfa",
+      "site": "relay",
+      "distance": 0.01443556227613033,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "fort_davis",
+      "site": "pass",
+      "distance": 0.0135233247995217,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "presidio",
+      "site": "ford",
+      "distance": 0.014816320022243033,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "balmorhea",
+      "site": "spring",
+      "distance": 0.014807154203846899,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "sanderson",
+      "site": "pass",
+      "distance": 0.014907549320077092,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "iraan",
+      "site": "pump",
+      "distance": 0.014803343018194054,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "ozona",
+      "site": "range",
+      "distance": 0.014805426918967421,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "andrews",
+      "site": "pump",
+      "distance": 0.014817285374715333,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "big_lake",
+      "site": "pump",
+      "distance": 0.014805802007692609,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "san_angelo",
+      "site": "ford",
+      "distance": 0.014805086966225182,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "ballinger",
+      "site": "yard",
+      "distance": 0.014805543335983724,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "brady",
+      "site": "range",
+      "distance": 0.014803788723395545,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "sonora",
+      "site": "pass",
+      "distance": 0.014805796107918915,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "rocksprings",
+      "site": "spring",
+      "distance": 0.014903962852107927,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "graham",
+      "site": "range",
+      "distance": 0.014803501742479318,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "mineral_wells",
+      "site": "spring",
+      "distance": 0.014803342787833051,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "stephenville",
+      "site": "range",
+      "distance": 0.014809200026158882,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "gainesville",
+      "site": "yard",
+      "distance": 0.014803723699329792,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "sherman",
+      "site": "relay",
+      "distance": 0.014803975075025748,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "greenville",
+      "site": "relay",
+      "distance": 0.014805616095161964,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "sulphur_springs",
+      "site": "spring",
+      "distance": 0.014804755885439592,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "mount_pleasant",
+      "site": "mill",
+      "distance": 0.01480365352489549,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "tyler",
+      "site": "mill",
+      "distance": 0.014805064071925257,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "marshall",
+      "site": "yard",
+      "distance": 0.014803622224406926,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "palestine",
+      "site": "yard",
+      "distance": 0.014836880650576664,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "corsicana",
+      "site": "pump",
+      "distance": 0.014803397763387589,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "center",
+      "site": "mill",
+      "distance": 0.014813236573184752,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "jasper",
+      "site": "mill",
+      "distance": 0.014803739738132236,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "crockett",
+      "site": "mill",
+      "distance": 0.014803486325494223,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "livingston",
+      "site": "spring",
+      "distance": 0.014803345629138468,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "huntsville",
+      "site": "relay",
+      "distance": 0.014803379423083088,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "waxahachie",
+      "site": "grain",
+      "distance": 0.014835673370054108,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "hillsboro",
+      "site": "grain",
+      "distance": 0.014803962056303022,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "mexia",
+      "site": "pump",
+      "distance": 0.014807727764246935,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "temple",
+      "site": "yard",
+      "distance": 0.014805073152075587,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "lampasas",
+      "site": "spring",
+      "distance": 0.014805412213335468,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "llano",
+      "site": "pass",
+      "distance": 0.01480404478563142,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "fredericksburg",
+      "site": "grain",
+      "distance": 0.014803449878668749,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "kerrville",
+      "site": "ford",
+      "distance": 0.014803350064552629,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "san_marcos",
+      "site": "spring",
+      "distance": 0.014816678427573492,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "bastrop",
+      "site": "mill",
+      "distance": 0.01480342929596025,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "bryan",
+      "site": "grain",
+      "distance": 0.014803367831868017,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "brenham",
+      "site": "range",
+      "distance": 0.014803791374310184,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "la_grange",
+      "site": "ford",
+      "distance": 0.014807673543181575,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "bay_city",
+      "site": "grain",
+      "distance": 0.014803417436148596,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "freeport",
+      "site": "coast",
+      "distance": 0.014803781754140722,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "port_lavaca",
+      "site": "coast",
+      "distance": 0.014803406664224307,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "liberty",
+      "site": "ford",
+      "distance": 0.014803736343336845,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "eagle_pass",
+      "site": "ford",
+      "distance": 0.014805505648783853,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "uvalde",
+      "site": "spring",
+      "distance": 0.014803454361382161,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "carrizo_springs",
+      "site": "spring",
+      "distance": 0.014803797075197167,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "cotulla",
+      "site": "yard",
+      "distance": 0.014822297161506843,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "pearsall",
+      "site": "grain",
+      "distance": 0.014803343841405624,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "pleasanton",
+      "site": "range",
+      "distance": 0.014807312049699421,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "cuero",
+      "site": "range",
+      "distance": 0.014803974880217358,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "beeville",
+      "site": "relay",
+      "distance": 0.014806060406396057,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "zapata",
+      "site": "coast",
+      "distance": 0.014804107094676208,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "hebbronville",
+      "site": "range",
+      "distance": 0.014870035819933031,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "alice",
+      "site": "pump",
+      "distance": 0.014803344507869746,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "falfurrias",
+      "site": "range",
+      "distance": 0.014804053652506633,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "raymondville",
+      "site": "grain",
+      "distance": 0.014804088480504582,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "rio_grande_city",
+      "site": "ford",
+      "distance": 0.014805755667576803,
+      "rotation": 0.47018963459844054
+    },
+    {
+      "id": "monahans",
+      "site": "pump",
+      "distance": 0.014803464243795007,
+      "rotation": 0.47018963459844054
+    }
+  ],
+  "maxHeight": 0.414851737452141,
+  "errors": [],
+  "warnings": [],
+  "requests": []
+}

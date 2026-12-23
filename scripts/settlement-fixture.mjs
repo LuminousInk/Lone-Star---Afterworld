@@ -11,7 +11,7 @@ function check(ok,id,problem){
 }
 const points=[],clock={value:0};
 const result={camps:0,campSpacing:10,maxGrade:0,near:0,distant:0,structures:{},types:{},
-  origins:[],moving:[],maxHeight:0};
+  origins:[],moving:[],workers:[],maxHeight:0};
 const seen=new Set();
 for(const id of REGION_IDS){
   const stop=berths[id];
@@ -41,7 +41,8 @@ function test(id,t,status='intact'){
   const bounds=new Box3(),vertex=new Vector3();
   function inspect(d,time){
     clock.value=time;item.userData.updatePlace(time,focus,d);item.updateMatrixWorld(true);
-    let parts=0,points=0,motion=0;
+    let parts=0,points=0;
+    const feet=[];
     item.traverseVisible(o=>{
       if(!o.geometry)return;
       const pos=o.geometry.attributes.position;
@@ -51,26 +52,46 @@ function test(id,t,status='intact'){
         if(o.instanceColor)check(o.instanceColor.array.every(Number.isFinite),id,'bad vertex color');
         o.computeBoundingBox();
         bounds.copy(o.boundingBox);
-        const m=o.instanceMatrix.array;
-        for(let i=0;i<m.length;i+=16)motion+=m[i]*.17+m[i+12]*2+m[i+13]+m[i+14];
+      }else if(o.isSkinnedMesh){
+        // The worker walks inside one stationary skin. Evaluate the deformed
+        // boot vertices, independently of lanterns, flags and machine shafts.
+        const {skinIndex,skinWeight}=o.geometry.attributes;
+        const ankles=new Set();
+        bounds.makeEmpty();
+        for(let i=0;i<pos.count;i++){
+          const p=o.getVertexPosition(i,vertex);
+          check(Number.isFinite(p.lengthSq()),id,'nonfinite skin');
+          bounds.expandByPoint(p);
+          const joint=skinIndex.getX(i),bone=o.skeleton.bones[joint];
+          if(!bone?.name.includes('Ankle')||ankles.has(joint)||skinWeight.getX(i)<=0)continue;
+          ankles.add(joint);
+          feet.push({pos:p.clone().applyMatrix4(o.matrixWorld),angle:bone.quaternion.clone()});
+        }
       }else{
         o.geometry.computeBoundingBox();bounds.copy(o.geometry.boundingBox);
       }
       check(o.matrixWorld.elements.every(Number.isFinite),id,'world transform');
-      motion+=o.matrixWorld.elements[0]+o.matrixWorld.elements[10];
       bounds.applyMatrix4(o.matrixWorld);bounds.getSize(vertex);
       check(Number.isFinite(vertex.length())&&vertex.length()<2.5,id,'invalid bounds');
       result.maxHeight=Math.max(result.maxHeight,bounds.max.y-focus.y);
       parts+=o.count??1;points+=pos.count;
     });
     check(points>0&&parts>0,id,'empty model');
-    return {parts,motion};
+    return {parts,feet};
   }
   const broad=inspect(9,0);
   check(!item.userData.place.close,id,'missing distant view');result.distant++;
   const near=inspect(.7,0),move=inspect(.7,1.73);
   check(item.userData.place.close&&near.parts>broad.parts,id,'missing detail layer');result.near++;
-  if(!t&&site&&status==='restored'&&Math.abs(near.motion-move.motion)>.000001)seen.add(site);
+  if(!t&&site&&status==='restored'){
+    check(near.feet.length===2&&move.feet.length===2,id,'expected both worker feet');
+    const distance=Math.max(...move.feet.map((foot,i)=>near.feet[i].pos.distanceTo(foot.pos)));
+    const rotation=Math.max(...move.feet.map((foot,i)=>near.feet[i].angle.angleTo(foot.angle)));
+    check(distance>.000001,id,'worker has not travelled');
+    check(rotation>.0001,id,'worker has not articulated its ankles');
+    result.workers.push({id,site,distance,rotation});
+    seen.add(site);
+  }
   const again=inspect(9,4.1);
   check(again.parts===broad.parts,id,'stale near layer');
   return near.parts;
@@ -89,5 +110,5 @@ for(const owner of FACTIONS){
   result.origins.push(owner);
 }
 result.moving=[...seen].sort();
-check(result.moving.length===10,'field sites','missing traffic');
+check(result.moving.length===10&&result.workers.length===84,'field sites','missing traffic');
 window.report=result;

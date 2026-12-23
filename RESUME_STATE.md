@@ -460,3 +460,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Passed both visible-control routes on Chrome for Testing 141, Firefox 142 and WebKit 26. A 1,366 × 768 keyboard campaign reached Waco and a 390 × 844 touch campaign reached Brady on day three. Both states matched independent simulation orders in all three engines. Each engine decoded all 27 embedded images and loaded five fonts.
 - Each of the 24 captures had visible map data in 32 of 32 tiles. No canvas dimensions changed while the camera moved, and no errors, browser warnings or external requests were recorded. Synthetic tests at both sizes reject a labels-only screen. WebKit used explicit blocking of network URLs so local file loading remained available.
 - The reports cover the new 9,885,372-byte HTML. Its SHA-256 is 011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91. The full offline campaign and packaging checks are separate.
+
+## V5 · P7 close camera, camps and workers
+
+- The 1,366 × 768 engine trial held the visible surface steady through an orbit, returned to north, approached the band and settled at native size. The standalone game also passed all nine quality and orientation trials including the 4× anti-aliasing setting.
+- The older field fixture counted transforms that carried entire meshes. This missed workers walking inside a stationary skinned mesh. The new check compares deformed boot coordinates in world space and verifies articulation at the ankle across two poses. All 84 restored field sites passed in ten categories. The minimum boot displacement was 0.0135 board units and the minimum change in ankle angle was 0.470 radians.
+- Checked 252 camp positions for land, grade and spacing and 372 near and distant model pairs. The separate engine fixtures record software-rendering timings. Campaign performance on a physical GPU has not been measured.

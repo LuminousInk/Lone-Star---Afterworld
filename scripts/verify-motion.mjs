@@ -30,7 +30,7 @@ try{
           if(s.frames===last)continue;
           last=s.frames;
           const end=performance.now(),canvas=document.querySelector('canvas');
-          run.push({ms:Math.round(end-stamp),width:canvas.width,height:canvas.height,calls:s.calls,triangles:s.triangles,range:s.camera.distance,pitch:s.camera.pitch,yaw:s.camera.yaw});
+          run.push({ms:Math.round(end-stamp),width:canvas.width,height:canvas.height,renderWidth:s.renderWidth,renderHeight:s.renderHeight,calls:s.calls,triangles:s.triangles,range:s.camera.distance,pitch:s.camera.pitch,yaw:s.camera.yaw});
           stamp=end;
         }
         return run;
@@ -63,9 +63,11 @@ try{
     const end=result.final=assertRenderer(await stats());
     assert.ok(end.camera.distance<.14);
     assert.ok(result.frames.find(m=>m.name==='orbit').frames.at(-1).yaw>.01);
-    assert.ok(result.frames.at(-1).frames.every(f=>f.width===width&&f.height===height));
+    // Keep the visible canvas stable, even during a low-resolution orbit.
+    assert.ok(result.frames.every(run=>run.frames.every(f=>f.width===width&&f.height===height)));
+    assert.ok(result.frames.at(-1).frames.every(f=>f.renderWidth===width&&f.renderHeight===height));
     if(/swiftshader|llvmpipe/i.test(end.adapter)){
-      assert.ok(result.frames[1].frames.some(f=>f.width<width&&f.height<height));
+      assert.ok(result.frames[1].frames.some(f=>f.renderWidth<width&&f.renderHeight<height));
     }
     assert.ok(Math.abs(Math.sin(result.frames[2].frames.at(-1).yaw/2))<.02);
     assert.deepEqual([...errors,...warnings,...requests],[]);

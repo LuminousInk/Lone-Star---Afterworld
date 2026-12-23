@@ -15,7 +15,10 @@ try{
     for(const v of [errors,warnings,requests])assert.deepEqual(v,[]);
     assert.equal(report.camps,252);assert.equal(report.origins.length,39);
     assert.equal(report.near,372);assert.equal(report.distant,372);
+    assert.equal(new Set(report.workers.map(w=>w.id)).size,84);
+    assert.equal(new Set(report.workers.map(w=>w.site)).size,10);
+    assert.ok(report.workers.every(w=>w.distance>1e-6&&w.rotation>1e-4));
     await mkdir(dirname(out),{recursive:true});await writeFile(out,JSON.stringify({...report,errors,warnings,requests},null,2)+'\n');
-    console.log(report.near,'near and distant models,',report.camps,'camp centers and',report.moving.length,'sites with movement');
+    console.log(report.near,'near and distant models,',report.camps,'camp centers and',report.workers.length,'walking workers across',report.moving.length,'field site types');
   }finally{await browser.close()}
 }finally{await rm(temp,{recursive:true,force:true})}
