@@ -956,3 +956,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Began with Eden and finished with the Final Feast. The fresh Chromium profile searched every name, selected every nation, visited each archive, reached a first council and kept its result. All 39 homes, votes, legacies and state hashes matched a new simulation. Recorded 326 screen checks and nine new PNGs. The minimum tested palette contrast was 7.07 to 1.
 - Both Eden figures and the 86,654-triangle flock rendered successfully. Checked all 17 supplemental PNGs against their reports. Verified 95 rig records, 80 field uniforms, 16 studio figures and the ten campaign shots again. The session recorded no errors, warnings or external requests.
+
+## P7 · Document the raised approach to Iron Spur
+
+- Replayed the first 89 frames on the unchanged release. Pressed F and held E for 39 steps of 15 ms, then released E and refocused. The camera passed over the Dallas wreck. The initial state, Dallas approach and sight of the patrol each matched 98981acb5588d1e8. Compared every view from frame 70 through 85 with the first pass.
+- The illustrated guide uses the tilt key available on the live build. It also identifies the brief obstruction on the default low path. Camera behavior in the shipped game is unchanged.

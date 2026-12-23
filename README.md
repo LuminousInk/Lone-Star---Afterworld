@@ -48,6 +48,8 @@ The desktop layout targets 1366 × 768 at 100% browser zoom. On a phone, tap a d
 
 Select a band and press **F** to follow it on the ground. On a phone, open **Map → Photo mode** and tap your band’s name. Press **V** for the camera, choose a lighting preset and press **H** to hide the controls. Use **P** to take a photograph. Shift-drag to turn and tilt the camera around the miniature. Try this on a water convoy to watch the tanker's wheels move along the road. Press **V** again and **Home** to return to your capital. For a closer look at a band’s field kit, press **B** and select **Inspect**. Drag to rotate or choose **Full**, **Kit** or **Head**.
 
+**Dallas camera tip** · A wreck can briefly block the view as the camera moves toward Iron Spur. Press **F**, then immediately hold **E** to [pass over the wreck](artifacts/frontier/interface/iron-spur-approach.jpg). Release **E** and press **F** again to return to street level. Use **Z** and **X** to look around.
+
 [See the full state](artifacts/gate3/01-shrouded-texas-3d.png) · [Inspect a miniature](artifacts/gate3/armor-turntable.png) · [Follow a convoy](artifacts/gate3/convoy-on-the-road.png) · [Compare Eden before](artifacts/phases/p7/origins/eden-base.png) and [after restoration](artifacts/phases/p7/origins/paradise.png)
 
 Choose **3D models** on the title screen to try the sixteen [optional field models](MODELS.md). **Art** restores the illustrated pose. **Use at start** equips your first band when you begin a new campaign. Select **Bands → Models** during the game to change the figure or return to the standard kit. Ink and Metal finishes travel with the band in saved games.
