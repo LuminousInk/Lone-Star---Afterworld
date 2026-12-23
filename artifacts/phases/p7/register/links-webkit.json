@@ -1,0 +1,44 @@
+{
+  "engine": "webkit",
+  "digests": {
+    "/": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+    "/models.html": "6b4c472e116233cca38f073885d7aab6c8e35ff0a953af5456a817c66388661a",
+    "/studio.html": "01d810df31fe4224dafb39f699abcbe3b70d3e52e33c60075b35e0b2c6781943"
+  },
+  "visited": [
+    "/studio.html",
+    "/models.html",
+    "/",
+    "/",
+    "/models.html",
+    "/",
+    "/models.html",
+    "/",
+    "/"
+  ],
+  "shots": [
+    {
+      "name": "choose-marshal",
+      "width": 390,
+      "height": 844,
+      "colors": 4338,
+      "sha256": "dfc9663ed811f868190a3634ce70cb0bdd370a437f29c8dd78961bca6a71d06f"
+    },
+    {
+      "name": "choose-armor",
+      "width": 320,
+      "height": 568,
+      "colors": 2272,
+      "sha256": "2cba5116977ac76ef6d9328ac4dff43e7d06228fcc5ebf0b7318fa466a9a1844"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "blocked": [],
+  "browser": "26.0",
+  "outfit": "b0385578d5c7c3f7",
+  "seed": 2077,
+  "restored": "b0385578d5c7c3f7",
+  "practice": "1f600c58ee5ca3a9",
+  "menuAfterReload": true
+}

@@ -552,3 +552,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Added a first-game walkthrough to GAMEPLAY.md and the field pack. It distinguishes the announced Afterworld design and the original Texas campaign. The optional practice slot keeps a first week in Eden separate from the other three slots.
 - ADVISORS.md covers all 13 guests, their introductions, fees, duties, promises, training and service. It distinguishes appointments from the three additional armor appearances. START-HERE.txt describes the first road, first hire and save to use.
 - Release files will be packaged after the clean-directory playthrough. The public version remains available throughout the checks.
+
+## Advisor campaign • website paths and save continuity
+
+- Tested the same three staged HTML files in Chromium, Firefox and WebKit through a local web server. Each engine loaded Marshal Calder, switched to the T-51, started and resumed Dallas, chose Eden, inspected Viridian and returned from practice. No unexpected requests, console errors or warnings occurred.
+- Replaced an isolated copy of the previous public game with the new file in the same Chromium profile. Its manual save was made on the road. Autosave, manual, separate moment and exported JSON all matched the reference states. The continued campaign appointed Mara without resetting the journey.
+- Game digest 796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df. Deployment is a separate step.

@@ -1,0 +1,43 @@
+{
+  "previous": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "browser": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "opened": [
+    [
+      "tray:bands",
+      "[data-band=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"advisors\"]"
+    ]
+  ],
+  "exported": "f916b1605d79fe02",
+  "before": {
+    "auto": "f916b1605d79fe02",
+    "manual": "516f76cca1932b2d",
+    "moment": "5a9740242274dc60",
+    "practice": ""
+  },
+  "restored": {
+    "auto": "f916b1605d79fe02",
+    "manual": "516f76cca1932b2d",
+    "moment": "5a9740242274dc60"
+  },
+  "appointment": "07b3499193a3bf35",
+  "afterTravel": "f916b1605d79fe02",
+  "imported": "f916b1605d79fe02",
+  "after": {
+    "auto": "f916b1605d79fe02",
+    "manual": "516f76cca1932b2d",
+    "moment": "5a9740242274dc60",
+    "practice": ""
+  }
+}
