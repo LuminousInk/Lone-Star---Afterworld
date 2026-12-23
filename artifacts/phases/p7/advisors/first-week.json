@@ -1,0 +1,428 @@
+{
+  "browser": "141.0.7390.54",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "width": 390,
+  "height": 844,
+  "rate": 20,
+  "frames": 1301,
+  "taps": [
+    {
+      "id": "learn",
+      "x": 68,
+      "y": 780,
+      "frame": 20
+    },
+    {
+      "id": "learn:send",
+      "x": 195,
+      "y": 763,
+      "frame": 106
+    },
+    {
+      "id": "learn:day",
+      "x": 195,
+      "y": 763,
+      "frame": 148
+    },
+    {
+      "id": "learn:day",
+      "x": 195,
+      "y": 793,
+      "frame": 194
+    },
+    {
+      "id": "learn:shelter",
+      "x": 195,
+      "y": 751,
+      "frame": 287
+    },
+    {
+      "id": "learn:oath",
+      "x": 118,
+      "y": 744,
+      "frame": 376
+    },
+    {
+      "id": "learn:appoint",
+      "x": 195,
+      "y": 744,
+      "frame": 438
+    },
+    {
+      "id": "learn:send",
+      "x": 195,
+      "y": 744,
+      "frame": 498
+    },
+    {
+      "id": "learn:day",
+      "x": 195,
+      "y": 793,
+      "frame": 543
+    },
+    {
+      "id": "learn:day",
+      "x": 195,
+      "y": 763,
+      "frame": 592
+    },
+    {
+      "id": "learn:research",
+      "x": 195,
+      "y": 763,
+      "frame": 676
+    },
+    {
+      "id": "learn:day",
+      "x": 195,
+      "y": 793,
+      "frame": 734
+    },
+    {
+      "id": "learn:teach",
+      "x": 195,
+      "y": 763,
+      "frame": 812
+    },
+    {
+      "id": "learn:day",
+      "x": 195,
+      "y": 793,
+      "frame": 857
+    },
+    {
+      "id": "learn:records",
+      "x": 195,
+      "y": 669,
+      "frame": 963
+    },
+    {
+      "id": "learn:keep",
+      "x": 111,
+      "y": 744,
+      "frame": 1048
+    },
+    {
+      "id": "tray:nav",
+      "x": 45,
+      "y": 818,
+      "frame": 1086
+    },
+    {
+      "id": "advisors",
+      "x": 103,
+      "y": 600,
+      "frame": 1121
+    },
+    {
+      "id": "advisorView",
+      "x": 79,
+      "y": 389,
+      "frame": 1206
+    },
+    {
+      "id": "march",
+      "x": 146,
+      "y": 812,
+      "frame": 1236
+    }
+  ],
+  "stops": [
+    {
+      "label": "junction",
+      "frame": 25,
+      "hash": "1f600c58ee5ca3a9",
+      "day": 1,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.263944225205349,
+        "pitch": 53.91126402142051,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "enroute",
+      "frame": 111,
+      "hash": "f2676897df5ba3a1",
+      "day": 1,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250002454248827,
+        "pitch": 53.999984382052915,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "arrive",
+      "frame": 153,
+      "hash": "516f76cca1932b2d",
+      "day": 2,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250000004202065,
+        "pitch": 53.99999997325959,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "needs",
+      "frame": 199,
+      "hash": "f916b1605d79fe02",
+      "day": 3,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.25000000000074,
+        "pitch": 53.999999999995296,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "contact",
+      "frame": 292,
+      "hash": "f916b1605d79fe02",
+      "day": 3,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "seat",
+      "frame": 381,
+      "hash": "264651172e1f66b2",
+      "day": 3,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "next",
+      "frame": 443,
+      "hash": "07b3499193a3bf35",
+      "day": 3,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "brady",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "crossing",
+      "frame": 503,
+      "hash": "44e21bd365c9f7c1",
+      "day": 3,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "river",
+      "frame": 548,
+      "hash": "e5d2530f3ccb2534",
+      "day": 4,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "idea",
+      "frame": 597,
+      "hash": "fcc489f5f5f2c552",
+      "day": 5,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "credit",
+      "frame": 681,
+      "hash": "9308b293dc6a08f0",
+      "day": 5,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "lesson",
+      "frame": 739,
+      "hash": "4b1bff1da3d42239",
+      "day": 6,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "council",
+      "frame": 817,
+      "hash": "185ece1626b5edf8",
+      "day": 6,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "crisis",
+      "frame": 862,
+      "hash": "a076a6b651211174",
+      "day": 7,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "finish",
+      "frame": 968,
+      "hash": "8fd16cb2c23c782d",
+      "day": 7,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.250000000000001,
+        "pitch": 53.99999999999999,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "continue practice",
+      "frame": 1053,
+      "hash": "8fd16cb2c23c782d",
+      "day": 7,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.3779432112181205,
+        "pitch": 51.44113577563759,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "field advisor",
+      "frame": 1126,
+      "hash": "8fd16cb2c23c782d",
+      "day": 7,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.59999001894862,
+        "pitch": 47.0001996210276,
+        "yaw": 0
+      }
+    },
+    {
+      "label": "3D inspection",
+      "frame": 1211,
+      "hash": "8fd16cb2c23c782d",
+      "day": 7,
+      "webgl2": true,
+      "programs": true,
+      "gl": 0,
+      "selected": "eden-1",
+      "region": "ballinger",
+      "view": {
+        "distance": 4.59999001894862,
+        "pitch": 47.0001996210276,
+        "yaw": 0
+      }
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "saved": "8fd16cb2c23c782d",
+  "walkFrames": 24,
+  "movie": "61a4f4a2f98d5161de5e5affbd7678a5d032dd884a3ef6f2c1b7f268bf5eaecd",
+  "bytes": 2541089,
+  "seconds": 65.05
+}

@@ -6,7 +6,8 @@ import {newGame,deserialize,serialize} from '../src/sim/state.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 import {issue} from '../src/sim/commands.mjs';
 import {tick} from '../src/sim/tick.mjs';
-import {legendIds,rank} from '../src/sim/legends.mjs';
+import {LEGENDS,OFFICES,TASKS,legendIds,rank} from '../src/sim/legends.mjs';
+import {looks} from '../src/sim/appearances.mjs';
 import {playMoment} from '../src/sim/moments.mjs';
 import {pairedTrial} from './advisor-trial.mjs';
 
@@ -66,7 +67,63 @@ export function firstWeeks(){
   }
   return {visits,endings,slots};
 }
+export async function checkUpgrade(sha256){
+  const r=await read('artifacts/phases/p7/advisors/upgrade.json');
+  assert.equal(r.previous,'011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91');
+  assert.equal(r.sha256,sha256);
+  for(const key of ['errors','warnings','requests'])assert.deepEqual(r[key],[]);
+  const s=newGame(2077,'eden');
+  apply(s,move('brady'));assert(tick(s));const manual=stateHash(s);
+  assert(tick(s));const auto=stateHash(s),moment=stateHash(playMoment('waco'));
+  assert.deepEqual(r.restored,{auto,manual,moment});
+  assert.deepEqual(r.before,{...r.restored,practice:''});
+  assert.deepEqual(r.before,r.after);
+  for(const field of ['exported','afterTravel','imported'])assert.equal(r[field],auto);
+  apply(s,order('hire',{terms:'oath'}));apply(s,order('appoint'));
+  assert.equal(r.appointment,stateHash(s));
+  console.log('Matched three slots and a portable save made by the previous public game, including a journey in progress.');
+}
+export function checkLessonFilm(r,sha256){
+  assert.equal(r.sha256,sha256);
+  for(const k of ['errors','warnings','requests'])assert.deepEqual(r[k],[]);
+  assert.deepEqual([r.width,r.height,r.rate],[390,844,20]);
+  const first=firstWeeks().visits;
+  // The browser trial also tried an incorrect answer before choosing
+  // shelter. The film proceeds directly to the right answer.
+  const expected=first.slice(0,first.findIndex(row=>row.step==='finish')+1)
+    .filter((row,i)=>row.step!==first[i-1]?.step);
+  const finish=expected.at(-1);
+  for(const label of ['continue practice','field advisor','3D inspection'])expected.push({...finish,step:label});
+  assert.deepEqual(r.stops.map(({label:step,day,hash})=>({step,day,hash})),expected);
+  assert.equal(r.saved,finish.hash);
+  assert.ok(r.stops.every(s=>s.gl===0&&s.webgl2&&s.programs));
+  const buttons=['send','day','day','shelter','oath','appoint','send','day','day','research','day','teach','day','records','keep'];
+  assert.deepEqual(r.taps.map(t=>t.id),['learn',...buttons.map(k=>'learn:'+k),'tray:nav','advisors','advisorView','march']);
+  assert.ok(r.taps.every((t,i)=>t.x>=0&&t.y>=0&&t.x<r.width&&t.y<r.height&&t.frame>(r.taps[i-1]?.frame||0)&&t.frame<r.frames));
+  assert.equal(r.walkFrames,24);assert.equal(r.frames/r.rate,r.seconds);
+  assert.ok(r.bytes>100000&&r.bytes<4000000);
+  assert.match(r.movie,/^[0-9a-f]{64}$/);
+  console.log('Matched all',r.taps.length,'taps from the Eden lesson through the 3D advisor inspection.');
+}
+export async function checkHandbook(){
+  const guide=await readFile('ADVISORS.md','utf8');
+  const lines=guide.split('\n').filter(line=>line.startsWith('| '));
+  const table=cells=>'| '+cells.join(' | ')+' |';
+  const site=guide.match(/\[Play the first week in Eden\]\((https:\/\/[^/]+\.chatgpt\.site\/)#learn\)/)?.[1];
+  assert(site&&guide.includes(site+'models.html#legends/marshal'));
+  for(const id of legendIds){
+    const p=LEGENDS[id],link='['+p.name+']('+site+'studio.html#'+id+')';
+    const contact=table([link,looks[id],OFFICES[p.post],p.signal,p.radio,p.fee]);
+    const contract=table([p.name,p.description(p.values[0]),TASKS[p.contract].label]);
+    for(const row of [contact,contract])assert.equal(lines.filter(line=>line===row).length,1,id+' missing or repeated advisor information');
+  }
+  assert.equal(lines.length,legendIds.length*2+4);
+  console.log('Checked the contacts, costs, initial effects and promises in the advisor handbook.');
+}
 export async function checkAdvisors(sha256){
+  await checkHandbook();
+  await checkUpgrade(sha256);
+  checkLessonFilm(await read('artifacts/phases/p7/advisors/first-week.json'),sha256);
   const {restored,hashes}=recruitment(),{visits,endings,slots}=firstWeeks();
   for(const engine of ['chromium','firefox','webkit']){
     const files='artifacts/phases/p7/advisors/'+engine+'-';

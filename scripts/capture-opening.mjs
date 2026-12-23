@@ -13,9 +13,11 @@ import {stateHash} from '../src/sim/hash.mjs';
 import {issue} from '../src/sim/commands.mjs';
 import {tick} from '../src/sim/tick.mjs';
 import {firstSurvey} from '../src/ui/first-orders.mjs';
+import {playLesson} from './capture-lesson.mjs';
 
 const file='dist/owb-texas-3d.html',out=process.argv[2]||'.work/eden-opening';
-const width=390,height=844,rate=20;
+const width=390,height=844,rate=20,kind=process.argv[3]||'opening';
+assert.ok(['opening','lesson'].includes(kind));
 await mkdir(out,{recursive:true});
 assert.equal((await readdir(out)).length,0,'Use an empty capture directory.');
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -43,6 +45,7 @@ async function tap(id,selector='[data-do="'+id+'"]'){
     const x=Math.floor(r.x+r.width/2),y=Math.floor(r.y+r.height/2);
     if(!e.contains(document.elementFromPoint(x,y)))throw Error('Tap would miss '+e.outerHTML.slice(0,100));
     const mark=document.getElementById('touch-mark');
+    if(e.closest('dialog'))e.closest('dialog').append(mark);
     mark.style.left=x+'px';mark.style.top=y+'px';mark.hidden=false;
     return [x,y];
   });
@@ -79,6 +82,18 @@ try{
     document.body.append(dot);
   });
   await shoot(20);
+  if(kind==='lesson'){
+    await playLesson({page,log,s,verify,shoot,step,tap,run});
+  }else await opening();
+  assert.deepEqual([...errors,...warnings,...requests],[]);
+} catch(error){
+  await page.screenshot({path:join(out,'diagnostic.png')}).catch(()=>{});
+  throw error;
+} finally {
+  await browser.close();
+}
+
+async function opening(){
   await tap('nations');await shoot(20);
   await tap('Eden','[data-preview="eden"]');await shoot(27);
   await tap('select:eden');await shoot(15);
@@ -103,20 +118,27 @@ try{
   await tap('focusBand','.camera-strip [data-do="focusBand"]');await run(33);
   await tap('shutter');await run(39);await verify('Vault Watch in Brady');
   assert.ok(log.stops.at(-1).view.distance<.65);
-  assert.deepEqual([...errors,...warnings,...requests],[]);
-} catch(error){
-  await page.screenshot({path:join(out,'diagnostic.png')}).catch(()=>{});
-  throw error;
-} finally {
-  await browser.close();
 }
-const video=join(out,'eden.mp4');
+
+const video=join(out,kind==='opening'?'eden.mp4':'first-week.mp4');
 const ffmpeg=(...args)=>execFileSync('ffmpeg',['-v','error','-threads','2',...args],{stdio:'inherit'});
 ffmpeg('-framerate',String(rate),'-i',join(out,'%04d.jpg'),'-frames:v',String(log.frames),
   '-vf','scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p',
   '-color_range','tv','-colorspace','bt709','-color_trc','bt709','-color_primaries','bt709',
   '-an','-c:v','libx264','-threads','2','-crf','20','-preset','medium','-movflags','+faststart',video);
 ffmpeg('-xerror','-i',video,'-f','null','-');
-log.movie=sha(await readFile(video));
-await writeFile(join(out,'phone.json'),JSON.stringify(log,null,2)+'\n');
+const bytes=await readFile(video);
+log.movie=sha(bytes);
+if(kind==='lesson'){
+  log.bytes=bytes.length;
+  assert.ok(log.bytes<4e6&&bytes.indexOf('moov')>0&&bytes.indexOf('moov')<bytes.indexOf('mdat'));
+  const decoded=execFileSync('ffprobe',['-v','error','-count_frames','-select_streams','v:0',
+    '-show_entries','stream=nb_read_frames,duration,r_frame_rate,width,height,codec_name,pix_fmt','-of','json',video]);
+  const meta=JSON.parse(decoded.toString()).streams[0];
+  assert.equal(meta.codec_name,'h264');assert.equal(meta.pix_fmt,'yuv420p');
+  assert.equal(meta.r_frame_rate,rate+'/1');assert.equal(+meta.nb_read_frames,log.frames);
+  assert.equal(+meta.duration,log.frames/rate);assert.equal(meta.width,width);assert.equal(meta.height,height);
+  log.seconds=+meta.duration;
+}
+await writeFile(join(out,kind==='opening'?'phone.json':'first-week.json'),JSON.stringify(log,null,2)+'\n');
 console.log(log.frames,'frames recorded',video,log.movie);

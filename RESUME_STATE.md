@@ -576,3 +576,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Six fixed-seed runs reproduced all 50 annual decisions, results and state hashes, including the market and band statistics. The release pair, runs 2 and 6, peaked at 254.059 and 285.524 ms per simulated year. No winner took more than 18 of the 50 verdicts.
 - Retained all 300 individual timings. Nine exceeded 300 ms, including four in run 3, four in run 4 and one in run 5. Peak across the six trials was 733.617 ms. Each observation is elapsed CPU-runner wall time and excludes rendering.
 - A separate controller comparison recruited all thirteen characters across 39 starts. That strategy won 21 seeded campaigns, compared with 17 for its paired baseline.
+
+## Advisor campaign • first-week touch recording
+
+- Recorded the lesson with visible touchscreen controls, following the scouting pledge and the records vote. Checked the exact state after each decision, the separate save, the 3D viewer and 24 moving poses. Verified 1,301 video frames at 390 × 844 and 20 frames per second. The separate H.264 clip is 2,541,089 bytes.
+- The read-only check compares 20 taps with the independent tutorial route. It also reads the player handbook and confirms each fee, radio date, benefit, first-contact requirement and promise against the simulation.
