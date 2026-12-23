@@ -143,7 +143,7 @@ def terminal_handbook():
     return text.encode("utf-8")
 
 
-def main(out):
+def main(out, samples_only=False):
     report = read(GATE / "report.json")
     require(report["pass"] and report["offline"] and report["transport"] == "file:", "Playthrough failed")
     expected = report["sha256"]
@@ -163,6 +163,17 @@ def main(out):
         require(all(r["imported"] == example["hash"] for r in runs), "Import " + file)
         require(len({r["after"] for r in runs}) == (2 if example["council"] else 1), "Branch " + file)
         saves[key] = checked(EXAMPLES / key, example["sha256"])
+    if samples_only:
+        out.mkdir(exist_ok=True, parents=True)
+        pack = out / "texas-saves.zip"
+        archive(pack, saves)
+        receipt = {
+            "game": expected, "sha256": digest(pack.read_bytes()), "bytes": pack.stat().st_size,
+            "guide": digest(saves["START-HERE.txt"]), "saves": manifest["saves"]
+        }
+        (out / "sample-pack.json").write_text(
+            json.dumps(receipt, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        return
     guide = (ROOT / "GAMEPLAY.md").read_text(encoding="utf-8").split("## Reproduce the checks")[0]
     advisors = (ROOT / "ADVISORS.md").read_text(encoding="utf-8").split("## Scope and evidence")[0]
     advisors = re.sub(r"https://[^/)]+/(?:studio\.html#|models\.html#legends/|#)", "play/" + GAME + "#", advisors)
@@ -241,7 +252,9 @@ def promises(out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "--patrols":
+    if len(sys.argv) > 1 and sys.argv[1] == "--samples":
+        main(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".work/pack", samples_only=True)
+    elif len(sys.argv) > 1 and sys.argv[1] == "--patrols":
         patrol_pack(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".work/pack")
     elif len(sys.argv) > 1 and sys.argv[1] == "--promises":
         promises(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".work/pack")

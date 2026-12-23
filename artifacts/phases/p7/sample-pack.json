@@ -1,0 +1,88 @@
+{
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "sha256": "4172783afcc3a5e30322e233dbb61e9020fdef86be110aa25585b90dd0399132",
+  "bytes": 74718,
+  "guide": "7b1da8f714d11e2564c5a42b7b142e01848b466e264941b9ff66965296f8ac05",
+  "saves": [
+    {
+      "file": "01-water-to-waco.owb-save.json",
+      "title": "Texan Brotherhood",
+      "origin": "tex_bos",
+      "day": 7,
+      "seed": 2077,
+      "council": null,
+      "hash": "5a9740242274dc60",
+      "sha256": "fe39e08469fdc468c4e72feddfb4e7b3d5b8a1d6c061b45b7a18ece00023e952"
+    },
+    {
+      "file": "02-hand-gang.owb-save.json",
+      "title": "Lone Star",
+      "origin": "lon_star",
+      "day": 7,
+      "seed": 2077,
+      "council": "Blood on I-20",
+      "hash": "5c23ccc21dc611de",
+      "sha256": "1c4f812b8a3285d12ac81d91a95dc3a54314d8f2e56a74bd5ce86a4984afb101"
+    },
+    {
+      "file": "03-crusher.owb-save.json",
+      "title": "Unity of Austin",
+      "origin": "austin",
+      "day": 7,
+      "seed": 2077,
+      "council": "Crusher’s ultimatum",
+      "hash": "d0fbc75792956c29",
+      "sha256": "cc7ff2cf048c02e1bf8d328404494fad43b505c45c521daec623be5f38626860"
+    },
+    {
+      "file": "04-space-center.owb-save.json",
+      "title": "Alamo Chapter",
+      "origin": "alamo",
+      "day": 10,
+      "seed": 2077,
+      "council": "A voice in the West",
+      "hash": "8780ac1d097470e5",
+      "sha256": "e755efcf7698459fc56cad917ff65da45a78def13ac7aac56ec5d33afae4b8fe"
+    },
+    {
+      "file": "05-houston.owb-save.json",
+      "title": "Texan Brotherhood",
+      "origin": "tex_bos",
+      "day": 16,
+      "seed": 2077,
+      "council": null,
+      "hash": "f1fc620d75087a8b",
+      "sha256": "98d7156c63953dfcebe60e28b812e51d9d61ea445d8b215951424b462dfc5cba"
+    },
+    {
+      "file": "06-eden.owb-save.json",
+      "title": "Eden",
+      "origin": "eden",
+      "day": 38,
+      "seed": 2077,
+      "council": null,
+      "hash": "3180f3d85e7dd062",
+      "sha256": "f8d07722ddf2149bde4848038effb1af3ec0a0d074d51d44a2482fa3ae633448"
+    },
+    {
+      "file": "07-calix.owb-save.json",
+      "title": "Texan Brotherhood",
+      "origin": "tex_bos",
+      "day": 143,
+      "seed": 2082,
+      "council": "The price of submission",
+      "hash": "05a021ee1304d11b",
+      "sha256": "2dcef05be7e7b89ac1cfbe01ade3714909c220d739207f9552e10d882cfdcb79"
+    },
+    {
+      "file": "08-shale.owb-save.json",
+      "title": "Shale’s Army",
+      "origin": "shale",
+      "day": 96,
+      "seed": 2106,
+      "council": "Rusk’s last offer",
+      "hash": "4468d0d49ac09ed9",
+      "sha256": "baeb75a1c4812c4d471c53ebd6b7037f38c346b7dfb1272b8a0bd1404a572b15"
+    }
+  ]
+}

@@ -155,9 +155,9 @@ On the title screen, **Try a moment** or **Load → Play a campaign moment** ope
 
 If you have the field pack, extract it and open **FIELD-GUIDE.html**. [Preview the field guide](artifacts/frontier/interface/field-guide.jpg). It includes the four extra saves in **Eden/** for Thirteen Promises. It shows the first journey from Dallas and has a **Play** link for each of the ten moments. Choose **Show consequences** to reveal the outcome of that decision. Keep the guide beside the extracted `play` folder so its links work offline.
 
-The optional [save guide](docs/START-HERE.txt) covers eight campaign positions, from Iron Spur's first Custom to both sides of the Dominion ultimatum. To try a position from the example pack, export your current campaign first. Choose **Load**, then **Import file** and select a numbered file in the extracted `saves` folder. For a short look at Eden, open **06** and press **Next day** once.
+[Download the eight sample saves](artifacts/frontier/texas-saves.zip) (75 KB) or [read the save guide](docs/START-HERE.txt). The positions range from Iron Spur’s first Custom to both sides of the Dominion ultimatum. To try a position from the example pack, export your current campaign first. Choose **Load**, then **Import file** and select a numbered file in the extracted `saves` folder. For a short look at Eden, open **06** and press **Next day** once.
 
-The source includes the example generator. After building the same release, run `node scripts/examples.mjs` from the project root. The script follows legal game orders to create eight portable files under `.work/councils/saves/`. Personal save files stay out of version control.
+The source includes the example generator. After building the same release, run `node scripts/examples.mjs` from the project root. The script follows legal game orders to create eight portable files under `.work/councils/saves/`. After the browser checks, `python3 scripts/pack-field.py --samples` packages only the generated examples and writes a checksum record under `.work/pack/`. Personal save files stay out of version control.
 
 ## Project and verification
 

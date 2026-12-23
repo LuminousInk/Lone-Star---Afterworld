@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,readdir} from 'node:fs/promises';
 import {join} from 'node:path';
-import {newGame} from '../src/sim/state.mjs';
+import {newGame,serialize} from '../src/sim/state.mjs';
+import {MOMENTS,playMoment} from '../src/sim/moments.mjs';
 import {playBot} from '../src/sim/ai.mjs';
 import {issue} from '../src/sim/commands.mjs';
 import {tick} from '../src/sim/tick.mjs';
@@ -305,6 +306,22 @@ export async function checkExamples(report,eden){
   assert.equal(data.trials.length,13);
   const files=new Set(data.trials.map(t=>t.file));
   assert.equal(files.size,8);
+  const pack=JSON.parse(await readFile(dir+'sample-pack.json','utf8'));
+  const archive=await readFile('artifacts/frontier/texas-saves.zip');
+  const hash=value=>createHash('sha256').update(value).digest('hex');
+  assert.equal(pack.game,report.sha256);
+  assert.equal(pack.bytes,archive.length);
+  assert.equal(pack.sha256,hash(archive));
+  assert.equal(pack.guide,hash(await readFile('docs/START-HERE.txt')));
+  assert.deepEqual(pack.saves.map(r=>r.file),[...files]);
+  for(const [i,row] of pack.saves.entries()){
+    const s=playMoment(MOMENTS[i].id);
+    assert.equal(hash(serialize(s)),row.sha256,row.file);
+    assert.equal(stateHash(s),row.hash);
+    assert.equal(row.hash,data.trials.find(t=>t.file===row.file).imported);
+    assert.deepEqual([row.origin,row.seed,row.day,row.council],
+      [s.player,s.seed,s.day,s.crisis?.title||null]);
+  }
   for(const file of files){
     const rows=data.trials.filter(t=>t.file===file);
     assert.equal(new Set(rows.map(t=>t.imported)).size,1);

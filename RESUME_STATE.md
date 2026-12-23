@@ -920,3 +920,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Loaded all eight examples on 32 measured screens, taking both sides of five open decisions. Replayed the ten moments, the opposing choices at Big Bend and the three needs forecasts in Austin. The separate lesson left the main save intact.
 - The field pack contains a tested offline game, the illustrated national guide, both updated model sheets, eight example saves and four Eden checkpoints. Reopened the ZIP, checked each file and compared the game to the release. All five guide sizes, ten local moment links and the practice link passed.
+
+## P7 · Offer a small download of the campaign positions
+
+- Added the 74,718-byte ZIP for players who already have the game. It contains only the eight generated positions, the player guide and checksums. Reopened it, compared every entry with the original packaging pass and regenerated all eight positions from the game's scenarios.
+- The release verifier matches all eight serialized files with their recorded imports and the shipped archive. Replaced the older moment selector picture with a capture from this build.
