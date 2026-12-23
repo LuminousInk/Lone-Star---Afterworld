@@ -1,3 +1,4 @@
+import {graphicsDevice} from '../../resolution.mjs';
 import {T,PI} from './forge.mjs';
 import {makeLook,looks} from './index.mjs';
 import {illustratedFinish,strokes} from './ink.mjs';
@@ -13,8 +14,7 @@ const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 // portable viewer share this camera and the same animated models.
 export function stage(canvas,onChange){
   const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
-  const software=ext&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+  const gl=renderer.getContext(),{software}=graphicsDevice(gl);
   renderer.setPixelRatio(software?1:Math.min(2,devicePixelRatio));
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.074;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;

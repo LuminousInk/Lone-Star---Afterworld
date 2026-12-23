@@ -1,3 +1,4 @@
+import {graphicsDevice} from './resolution.mjs';
 import * as T from '../../vendor/three.module.min.js';
 import {REGIONS} from '../sim/canon_texas.mjs';
 import {place} from './places.mjs';
@@ -43,8 +44,7 @@ export function inspection(){
   canvas.setAttribute('aria-label','Work site in 3D. Drag or use arrows to turn.');
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.65));
-  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
-  const slow=!!(ext&&/swiftshader|llvmpipe/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)));
+  const gl=renderer.getContext(),{software:slow}=graphicsDevice(gl);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.007,6);
   const light=new T.DirectionalLight(0xffe1ac,3.6);

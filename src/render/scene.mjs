@@ -2,7 +2,7 @@ import * as T from '../../vendor/three.module.min.js';
 import {nearbyNames} from './map-names.mjs';
 import {firstSurvey} from '../ui/first-orders.mjs';
 import {clearBoard} from './order-frame.mjs';
-import {resolution} from './resolution.mjs';
+import {graphicsDevice,displayRatio,resolution} from './resolution.mjs';
 import {photograph} from './print.mjs';
 import {lightRig} from './light.mjs';
 import {oldRoads} from './roadside.mjs';
@@ -132,9 +132,7 @@ function labels(container,cam,hooks){
 }
 export function createScene(canvas,container,hooks) {
   const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
-  const gl=renderer.getContext(),debug=gl.getExtension('WEBGL_debug_renderer_info');
-  const adapter=debug?gl.getParameter(debug.UNMASKED_RENDERER_WEBGL):'unknown';
-  const software=/swiftshader|llvmpipe/i.test(adapter),scale=resolution(software);
+  const gl=renderer.getContext(),{adapter,software}=graphicsDevice(gl),scale=resolution(software);
   renderer.setPixelRatio(software?1:Math.min(devicePixelRatio,1.6));
   renderer.setSize(innerWidth,innerHeight,false);
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -187,10 +185,14 @@ export function createScene(canvas,container,hooks) {
     last=now;
     entities.advance(dt,cam.distance);cam.update(dt,seconds);
     const moving=!slow&&cam.moving();
-    const ratio=scale({width:innerWidth,height:innerHeight,ratio:devicePixelRatio,elapsed,mode,moving,
-      measure:measure&&!reduce.matches});
+    const view={width:innerWidth,height:innerHeight,ratio:devicePixelRatio,elapsed,mode,moving,
+      measure:measure&&!reduce.matches};
+    const display=displayRatio(view,software),ratio=scale(view);
     measure=!slow&&!moving&&!dirty&&frames>3;
-    if(ratio!==renderer.getPixelRatio()){renderer.setPixelRatio(ratio);lens.resize();measure=false}
+    if(display!==renderer.getPixelRatio()||ratio!==lens.ratio){
+      if(display!==renderer.getPixelRatio())renderer.setPixelRatio(display);
+      lens.resize(ratio);measure=false;
+    }
     wilds.update(cam);small.update(cam);roads.update(cam);
     map.uniforms.range.value=cam.distance;
     map.update(reduce.matches?dt*.18:dt,cam.camera);
@@ -201,7 +203,7 @@ export function createScene(canvas,container,hooks) {
     if(frames<=2)glError=glError||gl.getError();
   }
   renderer.setAnimationLoop(frame);
-  const stats=()=>({frames,detail:mode,samples:lens.samples,pixelRatio:renderer.getPixelRatio(),lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
+  const stats=()=>({frames,detail:mode,samples:lens.samples,pixelRatio:lens.ratio,renderWidth:lens.width,renderHeight:lens.height,lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
     calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
     textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
     programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,roads:roads.stats,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
@@ -211,7 +213,7 @@ export function createScene(canvas,container,hooks) {
   }
   return {sync,cam,stats,picture,focusBand:(id,instant=false)=>cam.follow(entities.track(id),instant),
     unitScreen:id=>{const unit=entities.track(id);if(!unit)return null;const p=unit.position.clone();p.y+=unit.userData.level??.108;return cam.screen(p)},
-    active(v){active=v;if(v)dirty=2},dim(v){if(v&&!slow&&renderer.getPixelRatio()<1)dirty=1;slow=v},
+    active(v){active=v;if(v)dirty=2},dim(v){if(v&&!slow&&lens.ratio<renderer.getPixelRatio())dirty=1;slow=v},
     screen:id=>cam.screen(worldPoint(id,.005)),reveal:id=>cam.center(id),
     dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose()});

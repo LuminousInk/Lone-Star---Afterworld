@@ -1,7 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {resolution,surfaceSamples} from '../src/render/resolution.mjs';
+import {graphicsDevice,displayRatio,resolution,surfaceSamples} from '../src/render/resolution.mjs';
 const defaults={width:1366,height:768,ratio:2,elapsed:50,mode:'auto',moving:false,measure:true};
+test('use the standard renderer, and probe the optional extension only for the WebKit generic name',()=>{
+  const gl={RENDERER:0,getParameter:key=>key===0?'llvmpipe (LLVM)':'ANGLE SwiftShader',
+    getExtension:()=>assert.fail('unnecessary extension')};
+  assert.deepEqual(graphicsDevice(gl),{adapter:'llvmpipe (LLVM)',software:true});
+  const angle={...gl,getParameter:key=>key===0?'WebKit WebGL':gl.getParameter(key),
+    getExtension:key=>key==='WEBGL_debug_renderer_info'?{UNMASKED_RENDERER_WEBGL:1}:null};
+  assert.deepEqual(graphicsDevice(angle),{adapter:'ANGLE SwiftShader',software:true});
+  assert.deepEqual(graphicsDevice({...angle,getExtension:()=>null}),{adapter:'WebKit WebGL',software:false});
+  assert.deepEqual(graphicsDevice({...gl,getParameter:()=>null}),{adapter:'unknown',software:false});
+});
+
 test('Slow hardware scales during movement and immediately restores the native view',()=>{
   const scale=resolution(false);
   for(let i=0;i<16;i++)assert.equal(scale(defaults),1.6);
@@ -12,6 +23,19 @@ test('Slow hardware scales during movement and immediately restores the native v
   for(let i=0;i<32;i++)scale({...defaults,elapsed:16.7});
   assert.equal(scale({...defaults,moving:true,measure:false}),1.6);
 });
+test('the presentation resolution stays fixed throughout the camera move',()=>{
+  for(const software of [false,true])for(const mode of ['auto','full','battery']){
+    const scale=resolution(software),view={...defaults,mode};
+    const display=displayRatio(view,software);
+    for(let i=0;i<14;i++)assert.equal(scale(view),display);
+    const motion={...view,moving:true};
+    assert.equal(displayRatio(motion,software),display);
+    if(mode==='full')assert.equal(scale(motion),display);
+    else assert.ok(scale(motion)<display);
+    assert.equal(scale(view),display);
+  }
+});
+
 test('Menus and hidden tabs never trigger scaling just by waiting',()=>{
   const scale=resolution(false);
   for(let i=0;i<45;i++){

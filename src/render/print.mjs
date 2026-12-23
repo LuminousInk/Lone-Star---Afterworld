@@ -2,7 +2,7 @@
 // Reading before the frame returns keeps preserveDrawingBuffer unnecessary.
 import * as T from '../../vendor/three.module.min.js';
 export function photograph(renderer,lens,draw){
-  const ratio=renderer.getPixelRatio();
+  const ratio=renderer.getPixelRatio(),mapRatio=lens.ratio;
   const {x:w,y:h}=renderer.getSize(new T.Vector2());
   if(!w||!h||renderer.getContext().isContextLost())throw new Error('Renderer is unavailable.');
   const bound=Math.min(2304,renderer.capabilities.maxTextureSize);
@@ -16,7 +16,7 @@ export function photograph(renderer,lens,draw){
     renderer.setPixelRatio(supersample);lens.resize();draw();
     ctx.drawImage(renderer.domElement,0,0,card.width,card.height);
   }finally{
-    renderer.setPixelRatio(ratio);lens.resize();draw();
+    renderer.setPixelRatio(ratio);lens.resize(mapRatio);draw();
   }
   return new Promise((resolve,reject)=>card.toBlob(blob=>{
     if(blob)resolve({blob,width:card.width,height:card.height});

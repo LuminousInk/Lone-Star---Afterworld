@@ -1,3 +1,4 @@
+import {graphicsDevice} from '../resolution.mjs';
 import * as T from '../../../vendor/three.module.min.js';
 
 // A compact portrait light rig. The same glTF-style physical materials work
@@ -24,8 +25,7 @@ export function portraitStudio(){
   canvas.setAttribute('aria-label','3D survivor. Drag to turn, scroll to zoom.');
   canvas.tabIndex=0;
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
-  const gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
-  const software=ext&&/swiftshader|llvmpipe/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+  const gl=renderer.getContext(),{software}=graphicsDevice(gl);
   renderer.setPixelRatio(software?1:Math.min(1.75,devicePixelRatio));
   renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.075;
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;

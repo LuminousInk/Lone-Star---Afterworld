@@ -199,6 +199,18 @@ export function fieldLens(renderer,map,software){
   const post=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,0,1);
   const mat=new T.ShaderMaterial({vertexShader,fragmentShader,uniforms,depthTest:false,depthWrite:false});
   const quad=new T.Mesh(new T.PlaneGeometry(2,2),mat);quad.frustumCulled=false;post.add(quad);
+  // Changing canvas.width clears the compositor surface. On WebKit the
+  // discarded frame can remain visible over the next paint. Keep the DOM
+  // canvas stable and resize only the offscreen map and its colour pass.
+  // The post shader already returns display-encoded RGB, so the final
+  // bilinear copy must not apply another tone curve or colour conversion.
+  const small=new T.WebGLRenderTarget(1,1,{depthBuffer:false});
+  const copy=new T.ShaderMaterial({
+    uniforms:{frameTexture:{value:small.texture}},vertexShader,
+    fragmentShader:'varying vec2 tex; uniform sampler2D frameTexture; void main(){gl_FragColor=texture2D(frameTexture,tex);}',
+    depthTest:false,depthWrite:false,toneMapped:false
+  });
+  let ratio=renderer.getPixelRatio(),scaled=false;
   renderer.info.autoReset=false;
   function render(scene,cam,u,disc,mode){
     const next=samples(mode);
@@ -214,11 +226,21 @@ export function fieldLens(renderer,map,software){
     uniforms.evening.value=u.evening.value;uniforms.night.value=u.night.value;
     uniforms.glowDir.value.copy(disc);
     renderer.info.reset();renderer.setRenderTarget(target);renderer.render(scene,c);
-    renderer.setRenderTarget(null);renderer.render(post,camera);
+    renderer.setRenderTarget(scaled?small:null);renderer.render(post,camera);
+    if(scaled){
+      quad.material=copy;
+      renderer.setRenderTarget(null);renderer.render(post,camera);
+      quad.material=mat;
+    }
   }
-  function resize(){
-    renderer.getDrawingBufferSize(viewport);target.setSize(viewport.x,viewport.y);
+  function resize(next=renderer.getPixelRatio()){
+    ratio=next;scaled=ratio!==renderer.getPixelRatio();
+    renderer.getSize(viewport).multiplyScalar(ratio).floor().max(new T.Vector2(1,1));
+    target.setSize(viewport.x,viewport.y);
+    if(scaled)small.setSize(viewport.x,viewport.y);
     uniforms.pixel.value.set(1/viewport.x,1/viewport.y);
   }
-  return {render,resize,get samples(){return target.samples},dispose(){target.dispose();depth.dispose();mat.dispose();quad.geometry.dispose()}};
+  return {render,resize,get samples(){return target.samples},get ratio(){return ratio},
+    get width(){return target.width},get height(){return target.height},
+    dispose(){target.dispose();depth.dispose();mat.dispose();small.dispose();copy.dispose();quad.geometry.dispose()}};
 }

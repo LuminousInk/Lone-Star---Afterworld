@@ -19,6 +19,7 @@
  to{opacity:1;clip-path:inset(-5%);transform:none}
 }
 .wordmark{width:100%;filter:drop-shadow(1px 4px 9px #0509087a)}
+.wordmark h1{font-size:inherit;margin:0}
 .wordmark h1>span{position:relative;display:block;font:400 min(19.4cqw,6rem)/1.09 var(--display);letter-spacing:.012em;
  color:#f9eacc;width:max-content;transform-origin:left;transform:scaleX(1.03);text-shadow:none}
 .wordmark h1>span::after{content:'AFTERWORLD';position:absolute;inset:0;background:var(--wear);background-size:118px;
