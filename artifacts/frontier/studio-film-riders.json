@@ -1,0 +1,122 @@
+{
+  "rate": 24,
+  "seconds": 12,
+  "frames": 288,
+  "start": 480,
+  "cast": [
+    {
+      "id": "flint",
+      "name": "FLINT REYES   /   RED LENS",
+      "glb": "7c238ca99b8ef0b964706cb32b030ce4c3efc285b22516cea63c39b71d6abdbe",
+      "take": "906851dd6d908a3a31b00f89349290a584d4284ace05d49f1cc215be23045303",
+      "bones": 17,
+      "source": "c59e2661f5a5dce1d31459e4196aa91eca8523221945333752d8940f7b3b59f0",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.551644042134285,
+        0.8915573358535767
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "marshal",
+      "name": "MARSHAL CALDER   /   BRASS MARSHAL",
+      "glb": "bbf8d77ac7d7b1ad941edf431f7ff150f8f7e9bcbdd8dbbddc0a8c81b11e8502",
+      "take": "dad3767043fae6fe6579e855ad6f939db05eaa99d6617c5803d41e0e17b04517",
+      "bones": 15,
+      "source": "0d3f1b93bbbcf4fd240caa6e9de759e3d1936825312b30f40d66a77f383b9163",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.4961943253874779,
+        0.9023978114128113
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "ribbon",
+      "name": "RITA SOLÍS   /   RED SCARF",
+      "glb": "1a4127e33a7d15ab503f6fc7afe6bdda5b7c936b4abb66f8f1b0ada13e8dcc1f",
+      "take": "033921c78c50b98135579d053f69f9f15a7ce3608b7cc06797102d749021c98c",
+      "bones": 17,
+      "source": "562d29aab25c6a8a3a277e91d25f3b1f7a73837aaef74f73c56c85416fb6c013",
+      "renderer": "5.3.1",
+      "samples": 6,
+      "cover": [
+        0.5693810433149338,
+        0.8931496143341064
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 960,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "12.000000",
+      "nb_read_frames": "288",
+      "file": "texas-riders-hd.mp4",
+      "sha256": "b10aee5414b4c2979a1208cc3d8a0c18df56535c683d6666f7d2b7e2644d275b",
+      "bytes": 6334127,
+      "unique": 288,
+      "decoded": "550a78b683d0e14cc590ed4d9a525c172e828295cebca1f7320021a5934d4a88"
+    },
+    {
+      "codec_name": "h264",
+      "width": 480,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "12.000000",
+      "nb_read_frames": "288",
+      "file": "texas-riders.mp4",
+      "sha256": "9b513e56ecb23f3c00fc2305eef5c618bca91726b953c18d7866a656c4077fc9",
+      "bytes": 1551097,
+      "unique": 288,
+      "decoded": "b3b0e7049a9483a3099c07f42e7c6e707ff03dfe690941514b92680f9591ff95"
+    }
+  ],
+  "sourceFrames": "345d30367f72d450977dd753706e641ef10c76a0c1489a1ccfee877d5aa77dc4",
+  "sheet": "0d08fd12b9e57ac757b14e49d92e18d65ee2d01024aedaefc2bdc5b855ee5334",
+  "pass": true
+}

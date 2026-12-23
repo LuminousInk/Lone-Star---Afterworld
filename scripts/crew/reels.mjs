@@ -12,6 +12,8 @@ export const releases={
   armor:{base:'texas-armor',ids:Object.keys(suits)},
   complete:{base:'texas-studio',ids:sequence}
 };
+// A shorter cut for phone previews, using the same frames as the guest reel.
+const previews={riders:{base:'texas-riders',ids:['flint','marshal','ribbon']}};
 // Two denoised Cycles profiles, calibrated against matching Watch and
 // March poses at full output resolution in calibration.mjs.
 export function minimumSamples(id){
@@ -21,8 +23,8 @@ export function minimumSamples(id){
 export const frameRate=24,framesPerShot=96,cut=38;
 export const slug=key=>key==='core'?'studio-film':'studio-film-'+key;
 export const shot=(key)=>{
-  assert(Object.hasOwn(releases,key)||sequence.includes(key));
-  const {base,ids}=releases[key]||{base:'texas-'+key,ids:[key]};
+  assert(Object.hasOwn(releases,key)||Object.hasOwn(previews,key)||sequence.includes(key));
+  const {base,ids}=releases[key]||previews[key]||{base:'texas-'+key,ids:[key]};
   const offset=sequence.indexOf(ids[0]);
   assert.deepEqual(ids,sequence.slice(offset,offset+ids.length));
   const frames=framesPerShot*ids.length;
@@ -118,5 +120,9 @@ export async function checkScreenings(){
     if(key==='complete')assert.deepEqual(parts,report.cast);
     else parts.push(...report.cast);
   }
-  console.log('16 animated studio models, 32 camera shots and eight independently decoded H.264 files');
+  const riders=await verifyFilm('riders',await records(slug('riders')));
+  const clip=shot('riders');
+  assert.deepEqual(riders.cast,parts.slice(clip.offset,clip.offset+clip.ids.length));
+  assert.equal(riders.pass,true);
+  console.log('16 animated studio models, 32 camera shots and ten independently decoded H.264 files');
 }

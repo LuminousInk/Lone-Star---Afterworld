@@ -7,7 +7,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {modelRecords,caption,shot,slug,verifyFilm,minimumSamples} from './reels.mjs';
 const [source,frames,out,part='core']=process.argv.slice(2);
-if(!source||!frames||!out)throw Error('Usage: node scripts/crew/screening.mjs MODEL_DIR FRAME_DIR OUTPUT_DIR [core|trail|armor|complete|ID]');
+if(!source||!frames||!out)throw Error('Usage: node scripts/crew/screening.mjs MODEL_DIR FRAME_DIR OUTPUT_DIR [core|trail|riders|armor|complete|ID]');
 const {base,ids,frames:total,offset,seconds}=shot(part);
 const digest=buf=>createHash('sha256').update(buf).digest('hex');
 const fileDigest=async file=>digest(await readFile(file));

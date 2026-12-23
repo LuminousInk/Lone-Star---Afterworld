@@ -772,3 +772,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Four long names measured two pixels beyond the clickable area at 1280 × 720 in Firefox. Confirmed in the actual file for the Last Lodge, Chickasaw-Muscogee Coalition, Shreveport Soviet and Last Patrol. Gave the button four more pixels of padding and reclaimed that space from the gap. The divider and title keep their original positions.
 - Reran the four starts in Firefox. Each control now has identical client and content heights. The painted descenders sit inside the enlarged target. Rebuilt the game, collection and starting guide together. The new game hash is 1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0.
 - Restarted file checks for the new digest. The default software-browser pointer wait now matches the pilot's 125-second limit after timeouts under parallel rendering. All visibility, layout, state and renderer assertions remain unchanged. The simulation, timing target and annual trials are unchanged.
+
+## P7 · Studio previews for the original five and the three riders
+
+- Recorded the 20-second first chapter and the 12-second riders cut in Cycles. Verified the mesh packages, rig poses, both H.264 sizes and the decoded frames. The three riders use 288 frames at 24 fps with a separate close and walking view for each character.
+- The short cut uses the first three subjects from the longer guest sequence. The films are optional downloads. In the game, the dial uses paired portraits and View 3D renders both models interactively.

@@ -165,7 +165,7 @@ The 16 studio characters and 78 national uniforms also have versions with 1024 �
 
 ## Studio motion reel
 
-In Blender, each subject stands **Watch** in close-up, then takes two strides in **March**. A moving camera frames the animated mesh at all 58 walking poses, accounting for boots, long coats, plumes and moving weapons. The collection and campaign render their own interactive WebGL scenes.
+In Blender, each subject stands **Watch** in close-up, then walks through two complete cycles in **March**. A moving camera frames the animated mesh at all 58 walking poses, accounting for boots, long coats, plumes and moving weapons. The collection and campaign render their own interactive WebGL scenes.
 
 Start with the five editable Blender scenes above. Copy their GLBs into the same directory. For the other eleven, add the GLBs and self-contained Blender scenes from the model packages. Use Blender 5.3 and FFmpeg with H.264 and the drawtext filter. A matching take can resume in the same folder after an interruption.
 
@@ -183,7 +183,7 @@ node scripts/crew/screening.mjs "$scene" "$film" "$out" core
 "$BLENDER53" -b --factory-startup --python-exit-code 1 -P scripts/crew/spotlight.py -- \
   "$scene" "$film" --width 720 --threads 4 --samples 6 \
   --only marshal,ribbon,witch,duelist,ranger,warden,t51,patrol,foundry,recon
-for chapter in trail armor complete; do
+for chapter in riders trail armor complete; do
   node scripts/crew/screening.mjs "$scene" "$film" "$out" "$chapter"
 done
 ```
@@ -194,9 +194,10 @@ For one character, pass the ID to `--only` and use that ID in place of the chapt
 
 | Chapter | Subjects | Frames at 24 fps | Length |
 | --- | --- | ---: | ---: |
-| core | Five original characters | 480 | 20 s |
+| [core](artifacts/frontier/studio-film.json) | Five original characters | 480 | 20 s |
+| [riders](artifacts/frontier/studio-film-riders.json) | Flint, Calder and Rita | 288 | 12 s |
 | trail | Three gunslingers and four travelers | 672 | 28 s |
 | armor | T-51, Patrol, Foundry and Recon | 384 | 16 s |
 | complete | All sixteen figures | 1,536 | 64 s |
 
-Each chapter produces a 720 × 960 master, a 480 × 640 phone copy and a contact sheet. The script verifies both MP4s by decoding them, counting the frames and comparing thumbnail checksums. These files are optional. The game never fetches them.
+The **riders** preview uses the first 12 seconds of **trail**. Each chapter produces a 720 × 960 master, a 480 × 640 phone copy and a contact sheet. The script verifies both MP4s by decoding them, counting the frames and comparing thumbnail checksums. These files are optional. The game never fetches them.

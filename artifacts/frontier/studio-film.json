@@ -1,0 +1,176 @@
+{
+  "rate": 24,
+  "seconds": 20,
+  "frames": 480,
+  "start": 0,
+  "cast": [
+    {
+      "id": "scout",
+      "name": "MARA QUILL   /   FEATHER SCOUT",
+      "glb": "90781215f02a9a36c2249402c9c27a231aec2b6521b29d0b65d19928640cfb30",
+      "take": "6738049fefad036db0b118b25dcf4edf31312aa38d6e745bbadf868a0c1e43c6",
+      "bones": 16,
+      "source": "30d7fec6df6029c8996c5eebd2a6b5d35e99a45a151fbeea2b45e9eae6fd39d0",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.7740101218223572,
+        0.8985855579376221
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "mohawk",
+      "name": "NELL SERRANO   /   RIDGE GUNNER",
+      "glb": "f84fa9a3115fffe16de88389d6746a6f8e62e1914d99f587e5b3ffaccbbccf57",
+      "take": "f87b9f705df57085856c7726bd081924ea25bc51c3d050517018d5178c79b48b",
+      "bones": 15,
+      "source": "ad1ada77a6094eb4ff4da3c04c55685ffb23b279dbcd00116c68a1a48ca453ac",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.6844703853130341,
+        0.9000279903411865
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "rose",
+      "name": "ROSE ASSAULTRON",
+      "glb": "47be5d3f9bc526bfdbd5c37b9b182e85b06ed917905d0ec33ef568a0eda39ca8",
+      "take": "3a78b20024a7bbd0a28a73f56de07e0a6cb9251d322bc6697cd21677703bbb52",
+      "bones": 22,
+      "source": "27679777d86b2a47725ac8eac20a7a0ea2f8b2107fd5100bff511f1922d5947b",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.7340839505195618,
+        0.8890315294265747
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "halo",
+      "name": "VERA HALE   /   HALO COMMANDER",
+      "glb": "4cb158d9c40352342a6448b4408126dda3ae88c7bcc900b34c26a39b2a8bbc9a",
+      "take": "ab187307896499674b6eeab1648d6ca3c7ee1aa459c025718c4ef480f7037583",
+      "bones": 18,
+      "source": "4c046533e29987cb7f19fcd7cd6412adf264b3e9bf79c7a744e172053ccf9886",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.7482008635997772,
+        0.8996092081069946
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    },
+    {
+      "id": "oracle",
+      "name": "IRIS VENN   /   SIGNAL MYSTIC",
+      "glb": "618022b0f3ee54014f498dabe6f0190904cf49b0e9e0f70d58533d56e6c43397",
+      "take": "5299af8053aba7ac399d89aad4b24b6b60d5c341ffefb1de410e17d7b828f40e",
+      "bones": 22,
+      "source": "7ea47c5076580e5d1ca8b68f4f2fcb2f79277c57a93af83e95606d02c985575e",
+      "renderer": "5.3.1",
+      "samples": 12,
+      "cover": [
+        0.821257084608078,
+        0.8955289125442505
+      ],
+      "fitted": 58,
+      "poses": [
+        {
+          "clip": "Watch",
+          "frames": 38,
+          "different": 38
+        },
+        {
+          "clip": "March",
+          "frames": 58,
+          "different": 29
+        }
+      ]
+    }
+  ],
+  "videos": [
+    {
+      "codec_name": "h264",
+      "width": 720,
+      "height": 960,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "20.000000",
+      "nb_read_frames": "480",
+      "file": "texas-models-hd.mp4",
+      "sha256": "50a8af30f5a90bb4f39c90513369436c820e9efd5d4eacc9a420bcf86d006d9e",
+      "bytes": 13257105,
+      "unique": 480,
+      "decoded": "d047ce343084b821f6a379c5fd18322483558ffd86a83a03e1b7716a83032e04"
+    },
+    {
+      "codec_name": "h264",
+      "width": 480,
+      "height": 640,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1",
+      "duration": "20.000000",
+      "nb_read_frames": "480",
+      "file": "texas-models.mp4",
+      "sha256": "3a930a78de4941169c64a01c903f6de134113ec918b9b20843a4cfc9b316f0cd",
+      "bytes": 2593175,
+      "unique": 480,
+      "decoded": "780b3c2ef1d69598e2457fefffb74996277932c5a930887d057ab832496ec5cd"
+    }
+  ],
+  "sourceFrames": "b11672dddcd6f572571a3c3dd4d91634b6b1e13bcb015c718a4cf4274672cfd2",
+  "sheet": "03721f134286f50fd196c39a295fff612b2d478ec1472506e199576c0a0f3a1f",
+  "pass": true
+}
