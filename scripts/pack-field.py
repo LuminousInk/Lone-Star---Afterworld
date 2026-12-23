@@ -6,6 +6,7 @@ Only embed the whitelisted game, public documentation and generated saves.
 from base64 import b64encode
 from hashlib import sha256
 from html import escape
+from io import BytesIO
 import re
 import json
 from pathlib import Path
@@ -104,7 +105,8 @@ def field_guide(game_hash):
     replacements = {"FONTS": "\n".join(fonts), "LICENSES": "\n".join(credits),
                     "GAME": "play/" + GAME, "ENTRIES": "\n".join(entries), "ARROW": arrow,
                     "CHECK": game_hash[:12], "HERO": inline(folder / "iron-spur.jpg", "image/jpeg"),
-                    "PLAN": inline(folder / "tex_bos-plan.jpg", "image/jpeg")}
+                    "PLAN": inline(folder / "tex_bos-plan.jpg", "image/jpeg"),
+                    "JUNE": inline(folder / "look-legend.jpg", "image/jpeg")}
     html = (ROOT / "docs/field-guide.template.html").read_text("utf-8")
     for token, data in replacements.items():
         html = html.replace("@@" + token + "@@", data)
@@ -137,7 +139,11 @@ def main(out):
     advisors = re.sub(r"https://[^/)]+/(?:studio\.html#|models\.html#legends/|#)", "play/" + GAME + "#", advisors)
     require("artifacts/" not in advisors and "https://" not in advisors and advisors.count("play/" + GAME + "#") == 15,
             "Use offline links in the advisor handbook")
-    game = {**saves, "play/" + GAME: payload, "GAMEPLAY.md": guide.encode(),
+    challenge = campaign_bonus(expected)
+    advisors += ("## Four positions in Eden\n\n"
+                 "Read the [challenge route](Eden/START-HERE.txt) or open **Thirteen Promises** "
+                 "in the field guide. Export your current campaign before importing a position.\n")
+    game = {**saves, **challenge, "play/" + GAME: payload, "GAMEPLAY.md": guide.encode(),
             "ADVISORS.md": advisors.encode(),
             "Roster.jpg": checked(ROOT / "artifacts/frontier/crew-register.jpg",
                                   read(PHASE / "register/roster.json")["sha256"]),
@@ -156,6 +162,30 @@ def main(out):
     archive(out / "texas-field-pack.zip", game)
     archive(out / "texas-saves.zip", saves)
     archive(out / "texas-screenshots.zip", pictures)
+
+
+def campaign_bonus(build):
+    """Copy just the verified four positions and their route into the full field pack."""
+    receipt = read(PHASE / "advisors/promises-pack.json")
+    proof = read(PHASE / "advisors/thirteen-promises.json")
+    record = proof["manifest"]
+    require(proof["pass"] and record["game"] == build, "Refresh the Eden campaign test")
+    require(proof["imports"] == [row["hash"] for row in record["saves"]], "Missing playthrough")
+    require([r["day"] for r in record["saves"]] == [40, 40, 51, 155], "Wrong Eden saves")
+    require(receipt["saves"] == [row["sha256"] for row in record["saves"]], "Changed positions")
+    payload = checked(ROOT / "artifacts/frontier/thirteen-promises.zip", receipt["sha256"])
+    files = {}
+    with ZipFile(BytesIO(payload)) as saved:
+        for i, row in enumerate(record["saves"], 1):
+            name = row["file"]
+            require(re.fullmatch(rf"0{i}-[a-z-]+\.owb-save\.json", name), name)
+            data = saved.read(name)
+            require(digest(data) == row["sha256"], name)
+            files["Eden/" + name] = data
+        text = checked(ROOT / "docs/THIRTEEN-PROMISES.txt", receipt["guide"])
+        require(saved.read("START-HERE.txt") == text, "Changed route")
+        files["Eden/START-HERE.txt"] = text
+    return files
 
 
 def promises(out):

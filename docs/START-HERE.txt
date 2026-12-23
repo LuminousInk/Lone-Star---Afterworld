@@ -23,6 +23,13 @@ each of the Field, People and Works posts. They earn experience in
 office. Inspecting a figure or changing an outfit never hires anyone.
 The field pack includes Roster.jpg and ADVISORS.md with every contact.
 
+THIRTEEN PROMISES
+
+The full field pack also has four saves in Eden/. All thirteen travelers
+are on the radio in 01. In 04 they have all reached Legend. Export your
+current campaign before importing any file. Read Eden/START-HERE.txt
+for the challenge and an optional solution.
+
 QUICK SCENARIOS
 
 Choose Try a moment and Take command. The ten positions are inside

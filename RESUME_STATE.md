@@ -613,3 +613,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Selected every scene offered in the public version 7 register and checked a WebGL frame, program status, draw count and triangle count for each. The automated walkthrough now distinguishes places with a single original scene from characters with no location variant.
 - Verified 587 choices across 16 character looks, 80 band entries, 126 places with their available states, and three loads for each of 39 convoy liveries. Replayed all 16 assignments, four powered suit restores, and the change back to standard kit. The three engine tours and 80 band portraits matched the uploaded pages.
+
+## P7 · Offline guide on phones
+
+- Included the four Eden positions and spoiler-separated route in the full player archive. Verified the archive, imported state digests and visible autosave warning. The original eight-save download remains separate.
+- Restored the Try a moment shortcut in the compact field guide and linked its new Thirteen Promises section. Tested both section jumps and available targets at 1366, 768, 390, 320 and 844 pixels. The full ten-link and tutorial trial runs against the release package.

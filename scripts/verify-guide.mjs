@@ -7,14 +7,42 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {openBrowser} from './browser.mjs';
 import {MOMENTS} from '../src/sim/moments.mjs';
+import {deserialize} from '../src/sim/state.mjs';
+import {stateHash} from '../src/sim/hash.mjs';
 const [folder='.work/pack/extracted',out='.work/guide',limit='links']=process.argv.slice(2);
 const guide=resolve(folder,'FIELD-GUIDE.html'),game=resolve(folder,'play/owb-texas-3d.html');
 const href=pathToFileURL(game).href;
 const sha=async file=>createHash('sha256').update(await readFile(file)).digest('hex');
 const digest=await sha(game);
 assert.equal(digest,await sha('dist/owb-texas-3d.html'));
+// Match the extracted bytes and game states to the eight decisions and
+// the full four-position route before opening the offline field guide.
+const proof=async key=>JSON.parse(await readFile('artifacts/phases/p7/'+key+'.json','utf8'));
+const campaign=await proof('advisors/thirteen-promises');
+const carnet=await proof('advisors/promises-pack');
+assert.equal(campaign.manifest.game,digest);
+assert.equal(await sha(join(folder,'Eden/START-HERE.txt')),carnet.guide);
+const positions=[];
+for(const row of campaign.manifest.saves){
+  assert.match(row.file,/^0[1-4]-[a-z-]+\.owb-save\.json$/);
+  const path=join(folder,'Eden',row.file);
+  assert.equal(await sha(path),row.sha256);
+  const s=deserialize(await readFile(path,'utf8'));
+  assert.equal(s.day,row.day);assert.equal(s.player,'eden');
+  positions.push(stateHash(s));
+}
+assert.deepEqual(positions,campaign.imports);
+const starts=new Map();
+for(const {file,imported} of (await proof('examples')).trials){
+  if(starts.has(file))assert.equal(starts.get(file),imported);
+  starts.set(file,imported);
+}
+assert.equal(starts.size,8);
+for(const [file,hash] of starts){
+  assert.equal(stateHash(deserialize(await readFile(join(folder,'saves',file),'utf8'))),hash);
+}
 const {page,browser,errors,warnings,requests}=await openBrowser(guide);
-const report={sha256:digest,guide:await sha(guide),layouts:[],links:[],errors,warnings};
+const report={sha256:digest,guide:await sha(guide),positions,starts:[...starts.values()],layouts:[],links:[],errors,warnings};
 try {
   await mkdir(out,{recursive:true});
   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].map(photo=>photo.decode()))});
@@ -22,6 +50,10 @@ try {
   assert.equal(await page.locator('details').count(),10);
   assert.equal(await page.locator('details[open]').count(),0);
   assert.ok((await page.locator('footer').innerText()).includes(digest.slice(0,12)));
+  assert.equal(await page.locator('#promises h2').innerText(),'Thirteen Promises');
+  assert((await page.locator('#promises').innerText()).includes('Importing a file replaces the main autosave.'));
+  assert.deepEqual(await page.locator('#promises img').evaluate(img=>[img.naturalWidth,img.naturalHeight]),[1366,768]);
+  assert.equal(await page.locator('a').evaluateAll(links=>links.filter(a=>a.protocol!=='file:').length),0);
   const urls=await page.locator('.entry a').evaluateAll(items=>items.map(e=>e.href));
   assert.equal(await page.locator('.launch').evaluate(e=>e.href),href);
   assert.equal(await page.locator('.tutorial').evaluate(e=>e.href),href+'#learn');
@@ -30,6 +62,11 @@ try {
     await page.setViewportSize({width,height});
     await page.evaluate(()=>scrollTo(0,0));
     await page.screenshot({path:join(out,'guide-'+width+'.jpg'),quality:92});
+    await page.locator('nav a[href="#promises"]').click();
+    await page.locator('#promises h2').waitFor({state:'visible'});
+    assert.equal(new URL(page.url()).hash,'#promises');
+    assert.equal(await page.locator('#promises h2').evaluate(el=>el.getBoundingClientRect().top<innerHeight),true);
+    await page.locator('#promises').screenshot({path:join(out,'promises-'+width+'.jpg'),quality:92});
     await page.locator('nav a[href="#moments"]').click();
     await page.screenshot({path:join(out,'moments-'+width+'.jpg'),quality:92});
     const summaries=await page.locator('summary').all();
@@ -40,7 +77,7 @@ try {
       failures:[...document.querySelectorAll('h1,h2,h3,a,summary,article,p,img')].filter(e=>{
         const b=e.getBoundingClientRect();
         return b.left<-.5||b.right>innerWidth+.5||e.scrollWidth>e.clientWidth+2&&e.clientWidth||
-          e.matches('.launch,.play,summary')&&b.height<44;
+          e.matches('nav a,.play,summary')&&b.height<44;
       }).map(e=>e.localName+' '+e.textContent.slice(0,25))
     }));
     assert.equal(trial.overflow,0);assert.deepEqual(trial.failures,[]);
