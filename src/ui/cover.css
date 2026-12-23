@@ -144,6 +144,9 @@
 .crt .title-dossier:after{opacity:.17}
 .nation-switch{
  display:grid;width:100%;gap:calc(var(--pitch)*.8);text-shadow:inherit;color:inherit;
+ /* Include the descenders of wrapped place names in the clickable area.
+    The space to the glass divider and the key positions stay unchanged. */
+ padding-bottom:4px;margin-bottom:-4px;
  text-align:left;border-radius:4px;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom
 }
 .selector-line,.operator-line,.start-post,.browse{display:flex;align-items:center}

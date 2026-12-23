@@ -29,7 +29,10 @@ export async function openBrowser(path,{view={width:1366,height:768},touch=false
   // In Playwright WebKit, simulated offline mode rejects even a plain local
   // HTML document. Keep file: available and reject network fetches explicitly.
   if(engine==='webkit')await page.context().route(/^(?:https?|ftp):/i,r=>r.abort('internetdisconnected'));
-  page.setDefaultTimeout(60000);
+  // The software renderer shares the CPU with the film and browser checks.
+  // Use the campaign pilot's deadline for pointer readiness too. It still
+  // requires a visible, enabled, stable target receiving actual pointer events.
+  page.setDefaultTimeout(125000);
   const errors=[],warnings=[],requests=[];
   page.on('pageerror',e=>{errors.push(e.stack);console.error(e)});
   page.on('console',m=>{
