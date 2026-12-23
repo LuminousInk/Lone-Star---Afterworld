@@ -143,7 +143,19 @@ async function inventoryPass(){
     for(const id of ids){
       await choose(id);
       const versions=await tag('#variant option').evaluateAll(options=>options.map(o=>o.value));
-      for(const [index,version] of (versions.length?versions:['']).entries()){
+      // A location with just its original scene has no variant selector.
+      // Only the character shelf uses an empty scene identifier.
+      if(!versions.length){
+        if(kind==='places'){
+          const place=contents.places.find(p=>p.id===id);
+          assert(place&&!place.vault&&!place.station&&place.home.length===0,id+' missing scene selector');
+          versions.push('original');
+        }else{
+          assert.equal(kind,'legends',id+' missing variant selector');
+          versions.push('');
+        }
+      }
+      for(const [index,version] of versions.entries()){
         if(index>0){await select('#variant',version);await painted()}
         const rec=await view(id+' '+version);
         assert.equal(rec.mode,version);

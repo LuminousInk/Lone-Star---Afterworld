@@ -608,3 +608,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Fixed the bottom edge of Standard kit on a 568 × 320 landscape phone. Put the two actions side by side and tightened spacing for other low screens. The separate studio shares this stylesheet. A direct comparison showed the game and studio differ from the public version only by that CSS, and the model register differs by its linked build checksum.
 - Captured the actual panel for each of the sixteen looks in Chromium, Firefox and WebKit. Resized the rendered markup at 57 sizes using the opening menu and longest starting band label. All 5,472 layouts passed. The real touch run also saved two photos, started Eden with Rose, and continued an existing save unchanged.
 - Kept the public build active while testing the new files. The candidate game checksum is 1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da.
+
+## P7 · Public field register inventory
+
+- Selected every scene offered in the public version 7 register and checked a WebGL frame, program status, draw count and triangle count for each. The automated walkthrough now distinguishes places with a single original scene from characters with no location variant.
+- Verified 587 choices across 16 character looks, 80 band entries, 126 places with their available states, and three loads for each of 39 convoy liveries. Replayed all 16 assignments, four powered suit restores, and the change back to standard kit. The three engine tours and 80 band portraits matched the uploaded pages.

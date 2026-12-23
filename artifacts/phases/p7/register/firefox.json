@@ -1,0 +1,413 @@
+{
+  "engine": "firefox",
+  "browser": "142.0.1",
+  "sha256": "6b4c472e116233cca38f073885d7aab6c8e35ff0a953af5456a817c66388661a",
+  "build": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "mode": "tour",
+  "names": [],
+  "models": [
+    {
+      "kind": "legends",
+      "id": "marshal",
+      "mode": "",
+      "triangles": 212696,
+      "draws": 17,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 2,
+      "warning": false
+    },
+    {
+      "kind": "legends",
+      "id": "t51",
+      "mode": "",
+      "triangles": 199468,
+      "draws": 16,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 6,
+      "warning": false
+    },
+    {
+      "kind": "legends",
+      "id": "rose",
+      "mode": "",
+      "triangles": 296640,
+      "draws": 42,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "bands",
+      "id": "tex_bos",
+      "mode": "0",
+      "triangles": 68480,
+      "draws": 7,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 11,
+      "warning": false
+    },
+    {
+      "kind": "bands",
+      "id": "dallas143",
+      "mode": "0",
+      "triangles": 69896,
+      "draws": 7,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 25,
+      "warning": false
+    },
+    {
+      "kind": "bands",
+      "id": "feast",
+      "mode": "0",
+      "triangles": 86654,
+      "draws": 14,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 29,
+      "warning": false
+    },
+    {
+      "kind": "bands",
+      "id": "eden",
+      "mode": "1",
+      "triangles": 67444,
+      "draws": 7,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 37,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "junction",
+      "mode": "built-eden",
+      "triangles": 39328,
+      "draws": 12,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "hood",
+      "mode": "original",
+      "triangles": 18318,
+      "draws": 6,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 2,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "space",
+      "mode": "original",
+      "triangles": 16974,
+      "draws": 8,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "bigbend",
+      "mode": "vault-refuge",
+      "triangles": 26762,
+      "draws": 13,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "dallas",
+      "mode": "built-tex_bos",
+      "triangles": 63144,
+      "draws": 11,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "mount_pleasant",
+      "mode": "intact",
+      "triangles": 15918,
+      "draws": 6,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "mount_pleasant",
+      "mode": "stripped",
+      "triangles": 15798,
+      "draws": 7,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "mount_pleasant",
+      "mode": "restored",
+      "triangles": 17762,
+      "draws": 7,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "convoys",
+      "id": "lon_star",
+      "mode": "water",
+      "triangles": 62636,
+      "draws": 28,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "convoys",
+      "id": "tex_bos",
+      "mode": "ammo",
+      "triangles": 55584,
+      "draws": 26,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "convoys",
+      "id": "eden",
+      "mode": "rations",
+      "triangles": 55584,
+      "draws": 26,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 2,
+      "warning": false
+    },
+    {
+      "kind": "legends",
+      "id": "witch",
+      "mode": "",
+      "triangles": 232580,
+      "draws": 21,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 2,
+      "warning": false
+    },
+    {
+      "kind": "legends",
+      "id": "rose",
+      "mode": "",
+      "triangles": 296640,
+      "draws": 42,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "bands",
+      "id": "tex_bos",
+      "mode": "1",
+      "triangles": 80176,
+      "draws": 7,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 60,
+      "warning": false
+    },
+    {
+      "kind": "places",
+      "id": "bigbend",
+      "mode": "vault-sealed",
+      "triangles": 25386,
+      "draws": 11,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    },
+    {
+      "kind": "convoys",
+      "id": "eden",
+      "mode": "water",
+      "triangles": 62636,
+      "draws": 28,
+      "programsOK": true,
+      "gl": 0,
+      "frames": 1,
+      "warning": false
+    }
+  ],
+  "pictures": {},
+  "layouts": [
+    {
+      "name": "marshal",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "studio",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "armor",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "rose",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "dallas",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "veteran",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "flock",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "medics",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "junction",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "site-hood",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "site-space",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "site-bigbend",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "site-dallas",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "intact",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "stripped",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "restored",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "tanker",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "ammo",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "covered",
+      "width": 1366,
+      "height": 768,
+      "why": []
+    },
+    {
+      "name": "phone-witch",
+      "width": 390,
+      "height": 844,
+      "why": []
+    },
+    {
+      "name": "compact-rose",
+      "width": 320,
+      "height": 568,
+      "why": []
+    },
+    {
+      "name": "compact-band",
+      "width": 320,
+      "height": 568,
+      "why": []
+    },
+    {
+      "name": "wide-vault",
+      "width": 844,
+      "height": 390,
+      "why": []
+    },
+    {
+      "name": "tablet",
+      "width": 768,
+      "height": 1024,
+      "why": []
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": []
+}
