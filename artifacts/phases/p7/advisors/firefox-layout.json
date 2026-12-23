@@ -1,0 +1,77 @@
+{
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "engine": "firefox",
+  "count": 126,
+  "viewports": [
+    {
+      "width": 1366,
+      "height": 768,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 1024,
+      "height": 680,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 360,
+      "height": 640,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    },
+    {
+      "width": 568,
+      "height": 320,
+      "failures": 0,
+      "internalScroll": 0,
+      "maxScroll": []
+    }
+  ]
+}

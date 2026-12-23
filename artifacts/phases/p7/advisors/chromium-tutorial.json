@@ -1,0 +1,328 @@
+{
+  "engine": "chromium",
+  "browser": "141.0.7390.54",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "visits": [
+    {
+      "step": "junction",
+      "day": 1,
+      "hash": "1f600c58ee5ca3a9"
+    },
+    {
+      "step": "enroute",
+      "day": 1,
+      "hash": "f2676897df5ba3a1"
+    },
+    {
+      "step": "arrive",
+      "day": 2,
+      "hash": "516f76cca1932b2d"
+    },
+    {
+      "step": "needs",
+      "day": 3,
+      "hash": "f916b1605d79fe02"
+    },
+    {
+      "step": "needs",
+      "day": 3,
+      "hash": "f916b1605d79fe02"
+    },
+    {
+      "step": "contact",
+      "day": 3,
+      "hash": "f916b1605d79fe02"
+    },
+    {
+      "step": "seat",
+      "day": 3,
+      "hash": "264651172e1f66b2"
+    },
+    {
+      "step": "next",
+      "day": 3,
+      "hash": "07b3499193a3bf35"
+    },
+    {
+      "step": "crossing",
+      "day": 3,
+      "hash": "44e21bd365c9f7c1"
+    },
+    {
+      "step": "river",
+      "day": 4,
+      "hash": "e5d2530f3ccb2534"
+    },
+    {
+      "step": "idea",
+      "day": 5,
+      "hash": "fcc489f5f5f2c552"
+    },
+    {
+      "step": "credit",
+      "day": 5,
+      "hash": "9308b293dc6a08f0"
+    },
+    {
+      "step": "lesson",
+      "day": 6,
+      "hash": "4b1bff1da3d42239"
+    },
+    {
+      "step": "council",
+      "day": 6,
+      "hash": "185ece1626b5edf8"
+    },
+    {
+      "step": "crisis",
+      "day": 7,
+      "hash": "a076a6b651211174"
+    },
+    {
+      "step": "finish",
+      "day": 7,
+      "hash": "8fd16cb2c23c782d"
+    },
+    {
+      "step": "junction",
+      "day": 1,
+      "hash": "1f600c58ee5ca3a9"
+    },
+    {
+      "step": "enroute",
+      "day": 1,
+      "hash": "f2676897df5ba3a1"
+    },
+    {
+      "step": "arrive",
+      "day": 2,
+      "hash": "516f76cca1932b2d"
+    },
+    {
+      "step": "needs",
+      "day": 3,
+      "hash": "f916b1605d79fe02"
+    },
+    {
+      "step": "needs",
+      "day": 3,
+      "hash": "f916b1605d79fe02"
+    },
+    {
+      "step": "contact",
+      "day": 3,
+      "hash": "f916b1605d79fe02"
+    },
+    {
+      "step": "seat",
+      "day": 3,
+      "hash": "2f1b0c9f6f85753c"
+    },
+    {
+      "step": "next",
+      "day": 3,
+      "hash": "e24e4c4c8b38c75b"
+    },
+    {
+      "step": "crossing",
+      "day": 3,
+      "hash": "41917130ab0f584f"
+    },
+    {
+      "step": "river",
+      "day": 4,
+      "hash": "031fccf98d3f79d4"
+    },
+    {
+      "step": "idea",
+      "day": 5,
+      "hash": "53e6c6a16f3f1227"
+    },
+    {
+      "step": "credit",
+      "day": 5,
+      "hash": "d100686917a72da5"
+    },
+    {
+      "step": "council",
+      "day": 6,
+      "hash": "e728051620f55df9"
+    },
+    {
+      "step": "crisis",
+      "day": 7,
+      "hash": "68f3d2f64428134a"
+    },
+    {
+      "step": "finish",
+      "day": 7,
+      "hash": "20a72012168284df"
+    }
+  ],
+  "endings": [
+    {
+      "terms": "oath",
+      "choice": 0,
+      "hash": "8fd16cb2c23c782d"
+    },
+    {
+      "terms": "paid",
+      "choice": 1,
+      "hash": "20a72012168284df"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "screens": [
+    {
+      "name": "start",
+      "modal": "",
+      "theme": "amber",
+      "controls": 7,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "survey",
+      "modal": "",
+      "theme": "amber",
+      "controls": 2,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "needs",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "contact",
+      "modal": "",
+      "theme": "amber",
+      "controls": 3,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "idea",
+      "modal": "",
+      "theme": "amber",
+      "controls": 2,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "crisis",
+      "modal": "",
+      "theme": "amber",
+      "controls": 3,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "finish",
+      "modal": "",
+      "theme": "amber",
+      "controls": 3,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Return to the title after practice",
+      "modal": "",
+      "theme": "amber",
+      "controls": 8,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Practice save",
+      "modal": "load",
+      "theme": "amber",
+      "controls": 15,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "pictures": {
+    "start": {
+      "width": 1366,
+      "height": 768,
+      "colors": 35151,
+      "sha256": "8eecef7991c28046816b1341e2286627c0d97b22b844ef7c1f48f6674b6d22e3"
+    },
+    "survey": {
+      "width": 1366,
+      "height": 768,
+      "colors": 10423,
+      "sha256": "99c6b52b7de80bb1d69ac362b56973898632b8897fa01dc01087efa31516a136"
+    },
+    "needs": {
+      "width": 1366,
+      "height": 768,
+      "colors": 10727,
+      "sha256": "a92b76a3ac3b24f05a30b571b7aae417e082376f74916f6443056e89cb0a4ae1"
+    },
+    "contact": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11252,
+      "sha256": "7e708020a1d9aea7989c232ad482659ab89aafe08017bd6709c30a542fef2386"
+    },
+    "idea": {
+      "width": 1366,
+      "height": 768,
+      "colors": 13958,
+      "sha256": "e4b8e1ce297b37f61f6dca9b9d348ac480b9d2c85b4d07aae31b7f9f13b5e186"
+    },
+    "crisis": {
+      "width": 1366,
+      "height": 768,
+      "colors": 14315,
+      "sha256": "7419e935cd49ddce85ba90e69750196f8be2bc0bcb9c4fa9c8f1474574dcb2ec"
+    },
+    "finish": {
+      "width": 1366,
+      "height": 768,
+      "colors": 14345,
+      "sha256": "e1e560d987f9300354c04c17a7bc6f84d6275d5c39bfa83ced59d2cbb2e65858"
+    }
+  },
+  "slots": {
+    "auto": "98981acb5588d1e8",
+    "practice": "aea59df481ab1782",
+    "moment": "5a9740242274dc60",
+    "manual": "98981acb5588d1e8"
+  }
+}

@@ -60,4 +60,8 @@ At **10 days** an advisor becomes a **Veteran**. Their ability improves, and you
 
 These thirteen guest stories adapt the supplied character designs for this campaign. Their names, jobs and promises are original. They leave OWB’s government and band leaders in place. The remaining three armor designs are cosmetic alternatives.
 
+[Meet Mara at Brady](artifacts/frontier/interface/look-recruit.jpg) · [Compare her Veteran bonus](artifacts/frontier/interface/look-veteran.jpg) · [Appoint Viridian](artifacts/frontier/interface/look-cabinet.jpg)
+
+![Mara Quill ready to teach the Field Medics after completing the scouting promise](artifacts/frontier/interface/look-veteran.jpg)
+
 [Contract tests](tests/sim.advisors.test.mjs) · [First-week tests](tests/first-week.test.mjs) · [Fifty matched campaign pairs](artifacts/frontier/advisors-sweep.json)

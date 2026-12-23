@@ -581,3 +581,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Recorded the lesson with visible touchscreen controls, following the scouting pledge and the records vote. Checked the exact state after each decision, the separate save, the 3D viewer and 24 moving poses. Verified 1,301 video frames at 390 × 844 and 20 frames per second. The separate H.264 clip is 2,541,089 bytes.
 - The read-only check compares 20 taps with the independent tutorial route. It also reads the player handbook and confirms each fee, radio date, benefit, first-contact requirement and promise against the simulation.
+
+## Advisor campaign • corresponding results on three engines
+
+- 13 advisor pages, 21 state changes and reload points, 31 practice steps and two council results matched across Chromium 141, Firefox 142 and WebKit 26. Each engine produced 51 advisor screen measurements. All 126 layout samples passed at each of ten sizes, from 320 × 568 to 1366 × 768.
+- The Node replay repeated every practice decision and compared all fifty paired campaign years with the saved file. Both the oath and paid outcomes matched. The three shared saves were unaffected by practice. Added in-game recruitment images to the handbook.
