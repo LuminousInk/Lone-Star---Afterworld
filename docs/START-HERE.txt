@@ -1,6 +1,11 @@
 AFTERWORLD × OWB TEXAS
 Ten playable moments and eight optional saves
 
+In the field pack, extract the entire folder. Open FIELD-GUIDE.html
+for a first patrol and ten Play links. The story outcomes stay hidden
+until you choose Show consequences. If you downloaded only the saves,
+use the game you already have and skip to the import steps below.
+
 Open play/owb-texas-3d.html in a WebGL2 browser. Choose Try a moment
 and Take command. These ten positions are inside the game, so they work
 offline. They use their own autosave. Choose Resume moment to pick up
@@ -25,8 +30,8 @@ paused campaign. You can take it in any direction. The game works without
 these files.
 
 If you have a campaign in progress, choose Settings > Campaign files and
-Export save first. Importing a campaign replaces the browser's autosave. The eight
-original files in this pack stay unchanged.
+Export save first. Importing a campaign replaces the browser's autosave.
+The eight original files in this pack stay unchanged.
 
 Unzip this folder, open the game, choose Load, then Import file. Select
 one of the numbered files in saves. To try another, resolve any open
@@ -35,7 +40,8 @@ council decision, press Escape and select Return to title.
 01   WATER TO WACO                         Texan Brotherhood · Day 7
      Select Dallas Tech-Scribes. Press F to follow the water tanker
      and V for the camera. H hides the controls. Shift-drag to orbit.
-     Press V again to return to the map, then Next day twice. Open Bands to choose Iron Spur’s first Custom.
+     Press V again to return to the map, then Next day twice.
+     Open Manage > Bands to choose Iron Spur’s first Custom.
 
 02   BLOOD ON I-20                         Lone Star · Day 7
      Cho Bang can pay the Hand Gang or send an armed escort.
@@ -59,11 +65,13 @@ council decision, press Escape and select Return to title.
 
 07   THE PRICE OF SUBMISSION               Texan Brotherhood · Day 143
      CALIX demands tribute. Hold the line or pay and use the reprieve
-     to rearm. You can renounce tribute from Campaign objective.
+     to rearm. Choose Manage > Goals > Renounce tribute to fight back.
+     Take Fort Stockton after mobilization to end the threat.
 
 08   RUSK’S LAST OFFER                     Shale’s Army · Day 96
      Play the other side of the conflict. Dallas leads the coalition.
-     Can you keep your three bands together long enough to take it?
+     Keep three bands together and take Dallas, or pay 20 caps every
+     30 days. Choose Manage > Goals > Stop paying Rusk to resume the war.
 
 09   A WARNING FROM HOUSTON               Texan Brotherhood · Day 21
      Built in. Compare Security and Hydration in Austin. Select Standing

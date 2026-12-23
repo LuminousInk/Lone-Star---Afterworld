@@ -41,6 +41,18 @@ try{
        assert.equal(s.crisis.title,info.council);
        const cmd=await order('CrisisChoice',{choice:branch});assert.ok(issue(s,cmd).ok);
        assert.equal(await hash(),stateHash(s));assert.equal(s.crisis,null);
+       if(n>=6&&branch===1){
+         await act('goals');await check(info.file+' payment terms');
+         const text=await page.locator('#overlay').innerText();
+         const shale=s.player==='shale';
+         trial.due=s.dominion.next;
+         assert.ok(text.includes('20 caps are due to '+(shale?'Texan Brotherhood':"Shale's Army")+' on day '+trial.due));
+         const action=await page.locator('#overlay [data-cmd]').allInnerTexts();
+         trial.resist=shale?'Stop paying Rusk':'Renounce tribute';
+         assert.ok(action.some(label=>label.toLowerCase().includes(trial.resist.toLowerCase())));
+         await act('close');
+         assert.equal(await hash(),stateHash(s));
+       }
      }else if(n===0){
        await click('[data-band="tex_bos-2"]');await page.keyboard.press('f');await page.keyboard.press('v');
        await wait(()=>{const v=__OWB_3D__.stats();return v.camera.distance<.617&&v.pixelRatio>=1});

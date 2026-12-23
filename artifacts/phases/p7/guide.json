@@ -1,0 +1,47 @@
+{
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "guide": "1ca2df17f1f457f97b952f8d84a5c92f2347fc5a391d97929c91ba6e806b4c85",
+  "layouts": [
+    {
+      "width": 1366,
+      "overflow": 0,
+      "failures": []
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "failures": []
+    },
+    {
+      "width": 390,
+      "overflow": 0,
+      "failures": []
+    },
+    {
+      "width": 320,
+      "overflow": 0,
+      "failures": []
+    },
+    {
+      "width": 844,
+      "overflow": 0,
+      "failures": []
+    }
+  ],
+  "links": [
+    "waco",
+    "ambush",
+    "crusher",
+    "signal",
+    "houston",
+    "eden",
+    "calix",
+    "shale",
+    "needs",
+    "vault"
+  ],
+  "errors": [],
+  "warnings": [],
+  "pass": true,
+  "requests": []
+}

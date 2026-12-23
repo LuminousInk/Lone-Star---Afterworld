@@ -1,6 +1,6 @@
 {
-  "game": "9dd69628a65703bbbe419348a96cd88a42702ea00dddd7b1e288d8d4df16f3eb",
-  "sha256": "9dd69628a65703bbbe419348a96cd88a42702ea00dddd7b1e288d8d4df16f3eb",
+  "game": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
   "browser": "141.0.7390.54",
   "errors": [],
   "warnings": [],
@@ -8,82 +8,86 @@
   "trials": [
     {
       "file": "01-water-to-waco.owb-save.json",
-      "imported": "5477490d6fa14217",
+      "imported": "5a9740242274dc60",
       "branch": null,
-      "after": "da6b6ae56317ed32",
-      "offers": "ca0d9ed475b601d2"
+      "after": "b178126614790370",
+      "offers": "5955f6c92bca2ec8"
     },
     {
       "file": "02-hand-gang.owb-save.json",
-      "imported": "c390b792fa4ec088",
+      "imported": "5c23ccc21dc611de",
       "branch": 0,
-      "after": "4cfd879dd424fb82"
+      "after": "110b2dcddd75c43d"
     },
     {
       "file": "02-hand-gang.owb-save.json",
-      "imported": "c390b792fa4ec088",
+      "imported": "5c23ccc21dc611de",
       "branch": 1,
-      "after": "5a456d2a39bc122f"
+      "after": "81deb662581fcb93"
     },
     {
       "file": "03-crusher.owb-save.json",
-      "imported": "1070ed9509282f4a",
+      "imported": "d0fbc75792956c29",
       "branch": 0,
-      "after": "6c744e95e6fc4980"
+      "after": "07e23a6ed44b0df3"
     },
     {
       "file": "03-crusher.owb-save.json",
-      "imported": "1070ed9509282f4a",
+      "imported": "d0fbc75792956c29",
       "branch": 1,
-      "after": "0d449d09430dab01"
+      "after": "f1e11a924685f00a"
     },
     {
       "file": "04-space-center.owb-save.json",
-      "imported": "2bc38363fedddb4d",
+      "imported": "8780ac1d097470e5",
       "branch": 0,
-      "after": "d3409e92f66a0ed4"
+      "after": "396749582165d2f2"
     },
     {
       "file": "04-space-center.owb-save.json",
-      "imported": "2bc38363fedddb4d",
+      "imported": "8780ac1d097470e5",
       "branch": 1,
-      "after": "b622ae99451281c8"
+      "after": "82b1cbd7e80785ca"
     },
     {
       "file": "05-houston.owb-save.json",
-      "imported": "d7c3a4ad0ef405c9",
+      "imported": "f1fc620d75087a8b",
       "branch": null,
-      "after": "b6663ecd5cd9b915"
+      "after": "9f7f85449c03bdef"
     },
     {
       "file": "06-eden.owb-save.json",
-      "imported": "51b152068a3c35a3",
+      "imported": "3180f3d85e7dd062",
       "branch": null,
-      "after": "ffcf803353ba7c74"
+      "after": "65b7fd9bb89318e6"
     },
     {
       "file": "07-calix.owb-save.json",
-      "imported": "282df9c680d5d934",
+      "imported": "05a021ee1304d11b",
       "branch": 0,
-      "after": "defa1aacdefebc0c"
+      "after": "467aa332bc3562bd"
     },
     {
       "file": "07-calix.owb-save.json",
-      "imported": "282df9c680d5d934",
+      "imported": "05a021ee1304d11b",
       "branch": 1,
-      "after": "133fec1256c50eb2"
+      "due": 173,
+      "resist": "Renounce tribute",
+      "after": "02e560e91b0f6f60"
     },
     {
       "file": "08-shale.owb-save.json",
-      "imported": "2bc9b550b41ae014",
+      "imported": "4468d0d49ac09ed9",
       "branch": 0,
-      "after": "ad7cc4ff98f2c785"
+      "after": "a37bce00c6808b4f"
     },
     {
       "file": "08-shale.owb-save.json",
-      "imported": "2bc9b550b41ae014",
+      "imported": "4468d0d49ac09ed9",
       "branch": 1,
-      "after": "0b95b92cae319da0"
+      "due": 126,
+      "resist": "Stop paying Rusk",
+      "after": "1d143b526f7225c4"
     }
   ],
   "screens": [
@@ -91,7 +95,7 @@
       "name": "01-water-to-waco.owb-save.json imported",
       "modal": "",
       "theme": "amber",
-      "controls": 36,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -102,7 +106,7 @@
       "name": "01-convoy",
       "modal": "",
       "theme": "amber",
-      "controls": 1,
+      "controls": 9,
       "document": [
         1366,
         768
@@ -113,7 +117,7 @@
       "name": "Iron Spur customs",
       "modal": "band",
       "theme": "amber",
-      "controls": 48,
+      "controls": 39,
       "document": [
         1366,
         768
@@ -124,7 +128,7 @@
       "name": "01-water-to-waco.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 37,
+      "controls": 18,
       "document": [
         1366,
         768
@@ -135,7 +139,7 @@
       "name": "02-hand-gang.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -146,7 +150,7 @@
       "name": "02-hand-gang.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -157,7 +161,7 @@
       "name": "02-hand-gang.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -168,7 +172,7 @@
       "name": "02-hand-gang.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -179,7 +183,7 @@
       "name": "03-crusher.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -190,7 +194,7 @@
       "name": "03-crusher.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -201,7 +205,7 @@
       "name": "03-crusher.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -212,7 +216,7 @@
       "name": "03-crusher.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -223,7 +227,7 @@
       "name": "04-space-center.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -234,7 +238,7 @@
       "name": "04-space-center.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -245,7 +249,7 @@
       "name": "04-space-center.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -256,7 +260,7 @@
       "name": "04-space-center.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -267,7 +271,7 @@
       "name": "05-houston.owb-save.json imported",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -278,7 +282,7 @@
       "name": "Houston war council",
       "modal": "attack",
       "theme": "amber",
-      "controls": 41,
+      "controls": 22,
       "document": [
         1366,
         768
@@ -289,7 +293,7 @@
       "name": "05-houston.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 38,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -300,7 +304,7 @@
       "name": "06-eden.owb-save.json imported",
       "modal": "",
       "theme": "amber",
-      "controls": 39,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -311,7 +315,7 @@
       "name": "06-paradise",
       "modal": "",
       "theme": "amber",
-      "controls": 1,
+      "controls": 9,
       "document": [
         1366,
         768
@@ -322,7 +326,7 @@
       "name": "06-eden.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 39,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -333,7 +337,7 @@
       "name": "07-calix.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 38,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -344,7 +348,7 @@
       "name": "07-calix.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 36,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -355,7 +359,18 @@
       "name": "07-calix.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 38,
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "07-calix.owb-save.json payment terms",
+      "modal": "goals",
+      "theme": "amber",
+      "controls": 19,
       "document": [
         1366,
         768
@@ -366,7 +381,7 @@
       "name": "07-calix.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 36,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -377,7 +392,7 @@
       "name": "08-shale.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -388,7 +403,7 @@
       "name": "08-shale.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 40,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -399,7 +414,18 @@
       "name": "08-shale.owb-save.json imported",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 40,
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "08-shale.owb-save.json payment terms",
+      "modal": "goals",
+      "theme": "amber",
+      "controls": 19,
       "document": [
         1366,
         768
@@ -410,7 +436,7 @@
       "name": "08-shale.owb-save.json next day",
       "modal": "",
       "theme": "amber",
-      "controls": 40,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -418,16 +444,44 @@
       "minContrast": 7.07
     }
   ],
+  "opened": [
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-2\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"attack\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"goals\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"goals\"]"
+    ]
+  ],
   "pictures": {
     "01-convoy": {
       "width": 1366,
       "height": 768,
-      "colors": 26206
+      "colors": 23017,
+      "sha256": "b45a387943a5f414b57dd3b32b052e734743cbe60c9ae332774f822c81ec93b2"
     },
     "06-paradise": {
       "width": 1366,
       "height": 768,
-      "colors": 37040
+      "colors": 23840,
+      "sha256": "ee224e9db879551aff1825d4f4b1eff823a1d479af8423499bad60a41029f1a4"
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "9dd69628a65703bbbe419348a96cd88a42702ea00dddd7b1e288d8d4df16f3eb",
+  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
   "origin": "eden",
   "seed": 2077,
   "stages": [
@@ -11,7 +11,7 @@
       "seen": [
         "junction"
       ],
-      "hash": "38ff8e7737d7b53e"
+      "hash": "1f600c58ee5ca3a9"
     },
     {
       "index": 1,
@@ -21,7 +21,7 @@
         "junction",
         "austin"
       ],
-      "hash": "56fcc4970c9f117d"
+      "hash": "db0e4ab437efc6d8"
     },
     {
       "index": 2,
@@ -32,7 +32,7 @@
         "austin",
         "stockton"
       ],
-      "hash": "b05a26b152ced10b"
+      "hash": "897624307aa3ed8c"
     },
     {
       "index": 3,
@@ -44,7 +44,7 @@
         "stockton",
         "odessa"
       ],
-      "hash": "19ff91ac8954b97f"
+      "hash": "81ae27dc261c45f0"
     },
     {
       "index": 4,
@@ -56,7 +56,7 @@
         "stockton",
         "odessa"
       ],
-      "hash": "ffcf803353ba7c74"
+      "hash": "65b7fd9bb89318e6"
     }
   ],
   "commands": [
@@ -99,7 +99,7 @@
       "day": 4,
       "type": "Custom",
       "bandId": "eden-1",
-      "custom": "sentinel"
+      "custom": "medic"
     },
     {
       "day": 4,
@@ -116,7 +116,7 @@
       "day": 6,
       "type": "Custom",
       "bandId": "eden-2",
-      "custom": "scout"
+      "custom": "medic"
     },
     {
       "day": 6,
@@ -159,12 +159,78 @@
   "errors": [],
   "warnings": [],
   "requests": [],
+  "opened": [
+    [
+      "tray:nav",
+      "[data-do=\"workshop\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-2\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-1\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"eden-2\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"eden-1\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"ideas\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"ideas\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-do=\"eden\"]"
+    ]
+  ],
   "screens": [
     {
       "name": "crusher",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 37,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -175,7 +241,7 @@
       "name": "Parley at Austin",
       "modal": "",
       "theme": "amber",
-      "controls": 41,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -186,7 +252,7 @@
       "name": "battlewagon",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 42,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -197,7 +263,7 @@
       "name": "opening_eden",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 39,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -208,7 +274,7 @@
       "name": "assembly",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 41,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -219,7 +285,7 @@
       "name": "storm",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 41,
+      "controls": 14,
       "document": [
         1366,
         768
@@ -230,7 +296,7 @@
       "name": "rationing",
       "modal": "ideas",
       "theme": "amber",
-      "controls": 47,
+      "controls": 20,
       "document": [
         1366,
         768
@@ -241,7 +307,7 @@
       "name": "clinics",
       "modal": "ideas",
       "theme": "amber",
-      "controls": 47,
+      "controls": 20,
       "document": [
         1366,
         768
@@ -252,7 +318,7 @@
       "name": "paradise",
       "modal": "",
       "theme": "amber",
-      "controls": 39,
+      "controls": 12,
       "document": [
         1366,
         768
@@ -263,7 +329,7 @@
       "name": "paradise-report",
       "modal": "eden",
       "theme": "amber",
-      "controls": 42,
+      "controls": 22,
       "document": [
         1366,
         768
@@ -274,7 +340,7 @@
       "name": "paradise-close",
       "modal": "",
       "theme": "amber",
-      "controls": 1,
+      "controls": 9,
       "document": [
         1366,
         768
@@ -286,43 +352,122 @@
     "paradise": {
       "width": 1366,
       "height": 768,
-      "colors": 24309
+      "colors": 14092,
+      "sha256": "f07663ba52c27b386ee292f0c8ce95802803e9ad8da8448d4bc9d88a81ba9fac"
     },
     "paradise-report": {
       "width": 1366,
       "height": 768,
-      "colors": 5101
+      "colors": 3522,
+      "sha256": "2de71324113ed0f99a161cb940f93e2c4e9ca3bf28597e54a53d5a1dd9f96c9b"
     },
     "paradise-close": {
       "width": 1366,
       "height": 768,
-      "colors": 36851
+      "colors": 23572,
+      "sha256": "71d01e6f48e0137914458e876937fd91fae1772665139574025353c3e79a131e"
     }
   },
   "renderer": {
-    "frames": 38,
+    "frames": 39,
+    "detail": "auto",
+    "samples": 0,
+    "pixelRatio": 1,
+    "lighting": "sunset",
     "webgl2": true,
     "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
     "revision": "170",
     "glError": 0,
-    "calls": 44,
-    "triangles": 391670,
-    "geometries": 25,
-    "textures": 16,
+    "calls": 139,
+    "triangles": 743441,
+    "geometries": 172,
+    "textures": 54,
     "camera": {
-      "distance": 0.6100026514112139,
-      "pitch": 21.000019935417818,
-      "yaw": 0.6299995813562258
+      "distance": 0.09600000000150685,
+      "pitch": 4.200000000014319,
+      "yaw": -0.13999999999995294
     },
-    "shaders": 25,
+    "shaders": 39,
     "programsOK": true,
+    "flora": {
+      "oaks": 903,
+      "pines": 206,
+      "cacti": 578,
+      "outcrops": 1611,
+      "grasses": 14352,
+      "snags": 834
+    },
+    "roads": {
+      "wrecks": 34,
+      "poles": 37,
+      "barriers": 14,
+      "markers": 14
+    },
     "pieces": 9,
     "models": {
+      "sites": [
+        {
+          "id": "junction",
+          "aftermath": "",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": true
+        },
+        {
+          "id": "austin",
+          "aftermath": "",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": false
+        },
+        {
+          "id": "stockton",
+          "aftermath": "",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": false
+        },
+        {
+          "id": "odessa",
+          "aftermath": "",
+          "site": null,
+          "condition": "intact",
+          "kind": "settlement",
+          "close": false
+        }
+      ],
       "vehicles": [],
       "objects": 9,
+      "preview": [],
       "arcs": 0,
       "alarms": 0,
+      "details": [
+        {
+          "id": "eden-1",
+          "look": "",
+          "ink": false,
+          "fine": true,
+          "stand": false,
+          "escorts": 2,
+          "scale": 0.00022236,
+          "offset": 0.00008999999999997899
+        },
+        {
+          "id": "eden-2",
+          "look": "",
+          "ink": false,
+          "fine": false,
+          "stand": false,
+          "escorts": 0,
+          "scale": 0.00022236,
+          "offset": 0.00008999999999997899
+        }
+      ],
       "closeups": 2,
+      "traffic": [],
       "moving": 0,
       "trucks": 0
     },

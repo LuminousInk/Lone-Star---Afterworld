@@ -1,0 +1,155 @@
+"""Make the downloadable game pack and six original browser screenshots.
+
+Run after the game, browser tests and portable examples have been verified.
+Only embed the whitelisted game, public documentation and generated saves.
+"""
+from base64 import b64encode
+from hashlib import sha256
+from html import escape
+import re
+import json
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED, ZipInfo
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+GATE = ROOT / "artifacts/gate3"
+PHASE = ROOT / "artifacts/phases/p7"
+EXAMPLES = ROOT / ".work/councils"
+GAME = "owb-texas-3d.html"
+
+
+def require(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+
+def read(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def checked(path, expected):
+    data = path.read_bytes()
+    require(digest(data) == expected, "Mismatched artifact " + str(path.name))
+    return data
+
+
+def archive(path, data):
+    """Use stable timestamps. Reopen the zip and compare each extracted file."""
+    listing = "".join(f"{digest(data[k])}  {k}\n" for k in sorted(data))
+    files = dict(data, **{"SHA256SUMS.txt": listing.encode()})
+    tmp = path.with_suffix(".zip.part")
+    with ZipFile(tmp, "w") as package:
+        for name in sorted(files):
+            require(not name.startswith("/") and ".." not in name.split("/"), name)
+            info = ZipInfo(name, (2000, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            package.writestr(info, files[name], ZIP_DEFLATED, compresslevel=9)
+    with ZipFile(tmp) as saved:
+        require(saved.namelist() == sorted(files), "Unexpected ZIP entry")
+        for name, payload in files.items():
+            require(saved.read(name) == payload, name)
+    tmp.replace(path)
+    print(path.name, path.stat().st_size, "bytes", digest(path.read_bytes()))
+
+
+def inline(path, mime):
+    return "data:" + mime + ";base64," + b64encode(path.read_bytes()).decode("ascii")
+
+
+def emphasis(text):
+    return re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", escape(text))
+
+
+def field_guide(game_hash):
+    """A small, script-free companion. Keep links relative to the extracted game."""
+    decisions = read(PHASE / "decisions.json")
+    require(decisions["sha256"] == game_hash, "Rerun the decision audit before packaging")
+    guide = (ROOT / "GAMEPLAY.md").read_text(encoding="utf-8")
+    lines = [line for line in guide.splitlines() if re.match(r"^\| \d{2} · ", line)]
+    require(len(lines) == len(decisions["moments"]) == 10, "Expected ten illustrated guide entries")
+    campaign = {"tex_bos": "Texan Brotherhood", "lon_star": "Lone Star",
+                "shale": "Shale’s Army", "alamo": "Alamo Chapter",
+                "austin": "Unity of Austin", "eden": "Eden"}
+    arrow = ('<svg viewBox="0 0 20 20" class="arrow" aria-hidden="true">'
+             '<path d="M1 10h17m-7-7 7 7-7 7"/></svg>')
+    fonts, credits, entries = [], [], []
+    for font in ("anton-400", "barlow-condensed-700", "barlow-semi-condensed-500",
+                 "ibm-plex-mono-500"):
+        family, weight = font.rsplit("-", 1)
+        data = inline(ROOT / "vendor/fonts" / (font + ".woff2"), "font/woff2")
+        fonts.append("@font-face{font-family:" + family + ";font-weight:" + weight +
+                     ";font-display:swap;src:url(" + data + ") format('woff2')}")
+        credits.append(escape((ROOT / "vendor/licenses" / (family + ".txt")).read_text("utf-8")))
+    for i, (line, row) in enumerate(zip(lines, decisions["moments"]), 1):
+        heading, action, outcome = (text.strip() for text in line.strip("|").split("|"))
+        number, title = heading.split(" · ", 1)
+        require(int(number) == i and re.fullmatch("[a-z0-9_]+", row["id"]), "Bad moment")
+        name = escape(title)
+        href = "play/" + GAME + "#play-" + row["id"]
+        society = escape(campaign[row["origin"]])
+        entries.append(
+            f'<article class="entry"><span class="serial">{number}</span>'
+            f'<div><h3>{name}</h3><small>{society} · Day {row["day"]}</small></div>'
+            f'<div class="instructions"><p>{emphasis(action)}</p>'
+            f'<details><summary><span class="show">Show consequences</span>'
+            f'<span class="hide">Hide consequences</span></summary><p>{emphasis(outcome)}</p></details></div>'
+            f'<a class="play" href="{href}" aria-label="Play {name}">Play {arrow}</a></article>')
+    folder = ROOT / "artifacts/frontier/interface"
+    replacements = {"FONTS": "\n".join(fonts), "LICENSES": "\n".join(credits),
+                    "GAME": "play/" + GAME, "ENTRIES": "\n".join(entries), "ARROW": arrow,
+                    "CHECK": game_hash[:12], "HERO": inline(folder / "iron-spur.jpg", "image/jpeg"),
+                    "PLAN": inline(folder / "tex_bos-plan.jpg", "image/jpeg")}
+    html = (ROOT / "docs/field-guide.template.html").read_text("utf-8")
+    for token, data in replacements.items():
+        html = html.replace("@@" + token + "@@", data)
+    require("@@" not in html and len(html.encode()) < 1_000_000, "Check field guide size and tokens")
+    return html.encode("utf-8")
+
+
+def main(out):
+    report = read(GATE / "report.json")
+    require(report["pass"] and report["offline"] and report["transport"] == "file:", "Playthrough failed")
+    expected = report["sha256"]
+    payload = checked(ROOT / "dist" / GAME, expected)
+    checked(EXAMPLES / "play" / GAME, expected)
+    manifest, trials = read(EXAMPLES / "manifest.json"), read(PHASE / "examples.json")
+    require(manifest["game"] == trials["game"] == trials["sha256"] == expected, "Rerun examples")
+    require(len(manifest["saves"]) == 8 and len(trials["trials"]) == 13, "Missing trial")
+    require(not (trials["warnings"] or trials["errors"] or trials["requests"]), "Example browser failure")
+    saves = {"START-HERE.txt": (ROOT / "docs/START-HERE.txt").read_bytes()}
+    for example in manifest["saves"]:
+        file = example["file"]
+        require(Path(file).name == file and file.endswith(".owb-save.json"), file)
+        key = "saves/" + file
+        require(key not in saves, "Duplicate file " + file)
+        runs = [x for x in trials["trials"] if x["file"] == file]
+        require(all(r["imported"] == example["hash"] for r in runs), "Import " + file)
+        require(len({r["after"] for r in runs}) == (2 if example["council"] else 1), "Branch " + file)
+        saves[key] = checked(EXAMPLES / key, example["sha256"])
+    guide = (ROOT / "GAMEPLAY.md").read_text(encoding="utf-8").split("## Reproduce the checks")[0]
+    game = {**saves, "play/" + GAME: payload, "GAMEPLAY.md": guide.encode(),
+            "SOURCES.md": (ROOT / "SOURCES.md").read_bytes(),
+            "FIELD-GUIDE.html": field_guide(expected)}
+    require("## Reproduce the checks" not in guide and "artifacts/" not in guide,
+            "Player guide includes references outside the pack")
+    pictures = {}
+    for name in report["required"]:
+        require(Path(name).name == name and name.endswith(".png"), name)
+        record = report["pictures"][Path(name).stem]
+        require((record["width"], record["height"]) == (1366, 768), name)
+        pictures[name] = checked(GATE / name, record["sha256"])
+    require(len(pictures) == 6, "Expected six photographs")
+    out.mkdir(exist_ok=True, parents=True)
+    archive(out / "texas-field-pack.zip", game)
+    archive(out / "texas-saves.zip", saves)
+    archive(out / "texas-screenshots.zip", pictures)
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".work/pack")

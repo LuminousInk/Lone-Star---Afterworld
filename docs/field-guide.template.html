@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<title>Texas field guide · Afterworld × OWB Texas</title>
+<style>
+@@FONTS@@
+:root{
+  --ink:#19201d;--black:#141a18;--low:#52564c;--paper:#f4eddd;--faint:#e5ddcc;
+  --scout:url(@@HERO@@);--gold:#ffbd52;--rust:#88371e;--line:#c9bfa7;--side:clamp(20px,5vw,72px);
+  color:var(--ink);background:var(--paper);font:500 19px/1.42 barlow-semi-condensed,system-ui,sans-serif
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,ul,ol,dl,dd{margin:0}
+body{overflow-wrap:anywhere}
+article,section,header,footer,div{min-width:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,summary:focus-visible{outline:3px solid #0083a1;outline-offset:4px}
+a:hover{color:var(--rust)}
+b,strong,h2,h3,dt,summary,.launch,.play{font:700 1.08em/1.1 barlow-condensed,system-ui,sans-serif}
+small,.eyebrow,.serial,figcaption,kbd{font:500 .68rem/1.45 ibm-plex-mono,monospace}
+.eyebrow,.serial{text-transform:uppercase;letter-spacing:.13em}
+.wrap{max-width:1230px;margin:auto;padding-inline:var(--side)}
+header,footer{background:var(--black);color:var(--paper)}
+header .wrap{position:relative;isolation:isolate;overflow:hidden;padding-block:30px 50px}
+header .cover{display:block;position:absolute;z-index:-1;inset:0 0 0 22%;background:linear-gradient(90deg,var(--black),transparent 42%),linear-gradient(0deg,#141a18ae,transparent 60%),var(--scout) 55% 40%/cover no-repeat}
+header .eyebrow{display:flex;gap:10px;align-items:center;color:var(--gold);letter-spacing:.1em}
+.star{width:26px;height:26px;flex:none;fill:currentColor}
+h1{font:400 clamp(58px,6vw,84px)/1.05 anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:36px 0 15px;max-width:9ch}
+header nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:24px}
+header a:hover,footer a:hover{color:var(--gold)}
+.launch,.play{display:inline-flex;align-items:center;text-decoration:none;gap:22px;min-height:46px}
+.launch{padding:12px 19px;background:var(--gold);color:var(--black);border-radius:3px}
+.launch:hover{color:var(--black);background:#ffda84}
+.arrow{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;flex:none}
+main{padding-block:48px 65px}
+section+section{border-top:2px solid var(--ink);margin-top:46px;padding-top:38px}
+.eyebrow,.serial{color:var(--rust)}
+h2{font-size:clamp(34px,4vw,48px);letter-spacing:-.02em;margin:5px 0 16px}
+h3{font-size:1.33rem}
+p{max-width:64ch}
+.route{display:grid;grid-template-columns:1fr 1.1fr;gap:5%;align-items:center}
+.route ol{padding:0;list-style:none;counter-reset:patrol;margin-top:24px}
+.route li{padding:0 0 20px 46px;position:relative;counter-increment:patrol}
+.route li:last-child{padding-bottom:0}
+.route li:before{content:counter(patrol);position:absolute;left:0;top:0;display:grid;place-items:center;width:31px;height:31px;border:1.3px solid var(--rust);border-radius:50%;color:var(--rust);font:700 23px/1 barlow-condensed,sans-serif}
+figure img{width:100%;height:auto;display:block;border-radius:2px}
+figcaption{margin-top:10px;color:var(--low);max-width:61ch;letter-spacing:.01em}
+details>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:44px}
+summary::-webkit-details-marker{display:none}
+details>summary:before{content:"+";color:var(--rust);font:500 18px/1 ibm-plex-mono,monospace}
+details[open]>summary:before{content:"−"}
+details p{margin-left:21px;margin-bottom:14px}
+details:not([open]) .hide,details[open] .show{display:none}
+#moments{scroll-margin-top:12px}
+.index{margin-top:25px}
+.entry{border-top:1px solid var(--line);padding:22px 0 12px;display:grid;grid-template-columns:35px 1fr 1.68fr auto;gap:20px;align-items:start}
+.entry:last-child{border-bottom:1px solid var(--line)}
+.entry .serial{padding-top:5px}
+.entry small{display:block;color:var(--low);margin-top:5px}
+.entry summary{color:var(--rust);font-size:1rem}
+.entry details p{color:#45463c}
+.play{gap:10px;justify-self:end;padding:0 15px;background:var(--ink);border-radius:3px;color:var(--paper);margin-top:3px}
+.play:hover{background:var(--rust);color:white}
+.play .arrow{height:15px;width:15px}
+.advice{display:grid;grid-template-columns:1fr 1fr;gap:26px 6%}
+.advice h3{margin-bottom:6px}
+.advice p{color:#41473e}
+kbd{display:inline-block;min-width:24px;text-align:center;border:1px solid #978d72;border-bottom-width:2px;padding:1px 5px;vertical-align:2px;border-radius:4px}
+footer{padding-block:28px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;align-items:center}
+footer small{color:#bcb6a8}
+@media(min-width:1231px){
+  header .cover{mask-image:linear-gradient(90deg,#000 87%,transparent)}
+}
+@media(max-width:860px){
+  .route{grid-template-columns:1fr;gap:26px}.route p{max-width:unset}figure{max-width:620px}
+  .entry{grid-template-columns:28px minmax(0,1fr) auto;gap:10px 12px}
+  .entry .instructions{grid-column:2/4}
+  .entry .play{grid-row:1;grid-column:3}
+  .advice{grid-template-columns:1fr}
+}
+@media(max-width:620px){
+  :root{font-size:18px}
+  header .wrap{padding-block:22px 23px}
+  header .cover{left:0;background-position:21% 42%;background-image:linear-gradient(90deg,#101513ee,transparent 80%),linear-gradient(0deg,#101513e6,transparent 55%,#10151345),var(--scout)}
+  header .eyebrow{font-size:11px}.star{width:21px}
+  h1{font-size:clamp(44px,10.5vw,58px);margin-top:68px}
+  header nav{gap:10px 19px;margin-top:20px}
+  main{padding-block:32px 39px}section+section{padding-top:26px;margin-top:31px}
+  .route li{padding-left:41px}
+  .entry{gap:10px 7px;grid-template-columns:24px minmax(0,1fr) auto}
+  .entry small{font-size:12px}.play{padding-inline:10px;gap:5px}.play .arrow{width:13px}
+  .entry h3{font-size:1.22rem}
+  .entry .instructions{grid-column:1/-1;margin-top:3px}
+  .advice{gap:22px}footer .wrap{flex-wrap:wrap}
+}
+@media print{
+  :root{background:white;font-size:11pt}
+  header,footer{background:white;color:var(--ink)}
+  header .cover,nav,.play,footer a{display:none!important}
+  header .wrap,main,footer{padding-block:0}
+  h1{max-width:none;margin-top:6px;font-size:28pt}
+  .entry{grid-template-columns:30px 1fr 2fr;break-inside:avoid}
+  section,li,.advice div{break-inside:avoid}
+  #moments{break-inside:auto}
+}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<div class="cover" aria-hidden="true"></div>
+<div class="eyebrow"><svg class="star" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 1 16 9 25 9 18 14.5 20.5 23 13 18 5.5 23 8 14.5 1 9 10 9Z"/></svg>Afterworld × OWB Texas</div>
+<h1>Texas field guide</h1>
+<nav><a class="launch" href="@@GAME@@">Open game @@ARROW@@</a><a href="#moments">Try a moment</a></nav>
+</div></header>
+<main class="wrap">
+<section class="route">
+<div><div class="eyebrow">Dallas to Waco</div>
+<h2>Your first patrol</h2>
+<p>Choose the <b>Texan Brotherhood</b> and keep the default seed of 2077. You start paused with two bands and one settlement.</p>
+<ol>
+<li>Choose <b>Find Waco</b> in the briefing. Check the route and fuel cost before you send Iron Spur.</li>
+<li>Select <b>Explore</b>, then <b>Next day</b> twice. On day three, open <b>Manage → Ideas</b> to see what the river revealed.</li>
+<li>Scavenge Waco Railhead. The Tech-Scribes can bring water from Dallas and haul spare salvage home.</li>
+</ol>
+</div>
+<figure><img width="1240" height="697" src="@@PLAN@@" alt="Dallas patrol preview with a dotted route to Waco and the Explore order"><figcaption>A preview spends nothing. Tap the supply totals to check what Dallas produces and uses each day.</figcaption></figure>
+</section>
+<section id="moments">
+<div class="eyebrow">Ten playable decisions</div><h2>Try a moment</h2>
+<p>Open a scene and choose <b>Take command</b>. Each starts from the same saved position every time. <b>Resume moment</b> returns to your latest scene. <b>Continue</b> returns to the main campaign.</p>
+<div class="index">@@ENTRIES@@</div>
+</section>
+<section>
+<div class="eyebrow">On the road</div>
+<h2>Keeping a band alive</h2>
+<div class="advice">
+<div><h3>Read the mood</h3><p>Open <b>Manage → Bands</b> and select a Need to see its effect on Motivation. Storms, injuries and raids change which problems matter most. Each band offers three Customs at 100 Pride.</p></div>
+<div><h3>Pack for the return trip</h3><p>Supplies stay where you leave them. Open <b>Equipment</b> at a settlement or cache. Choose one item or five, then press + to take supplies or − to put them back.</p></div>
+<div><h3>Follow the crew</h3><p>Press <kbd>F</kbd> to follow the active band or <kbd>V</kbd> to open the camera. On a phone, choose <b>Map → Photo mode</b> and tap the band’s name. Pinch to zoom and twist to turn.</p></div>
+<div><h3>Keep a copy</h3><p>Choose <b>Settings → Campaign files → Export save</b>. Store the file separately from the game. Choose <b>Load → Import file</b> to continue from it on another device.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><small>Offline edition · @@CHECK@@</small><a href="#top">Back to top</a></div></footer>
+<div hidden>@@LICENSES@@</div>
+</body></html>

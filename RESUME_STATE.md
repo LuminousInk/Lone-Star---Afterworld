@@ -413,3 +413,11 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The independent Dallas replay matched all 50 checkpoints, including day nine’s save, reload and restore. The Republic won on day 50 at `102a8e583fd82ed4`. A separate profile with storage blocked restored the campaign from both text and JSON. A damaged import left the active state untouched.
 - Imported six additional positions through the file input. Checked the ultimatum from both sides, the displayed Dallas objective, Fort Stockton on day 221, Dallas on day 216, Austin's defeat and Eden's year-end victory. Recorded the two military victory captions in the report.
 - The SHA-256 of each of the 26 original 1366 × 768 PNGs in `artifacts/gate3` matches its report entry. The six mandated PNGs are included. The game digest remains `1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c`.
+
+## Frontier recheck · P7 restores, distribution and illustrated guide
+
+- The deployment service reported success for the owner-only Site. Its version record matches the source commit whose index file matches the tested distribution byte for byte. The access check confirmed one owner and no other audience. No public site was created.
+- From Junction, Eden reached all five restoration states on days 1, 3, 4, 6 and 39. The final hash was `65b7fd9bb89318e6`. The imported day-38 example reached the same final state on the following day.
+- Regenerated the eight example saves and reimported each through the browser’s file selector. Ran 13 paths across 32 screens, including both decisions at five councils and the day-173 and day-126 payment agreements.
+- Added the illustrated, offline `FIELD-GUIDE.html` to the optional pack. It needs no JavaScript. Its local Play links open the game at the relevant moment. Outcomes stay inside collapsed disclosures until selected.
+- The packer checked the distribution, saves, guide, credits, sources and six required PNGs. After extraction, the guide passed at five sizes from 320 to 1366 pixels wide. Followed all ten Play links, confirmed the scenario selected in the game and checked that no turn began automatically.
