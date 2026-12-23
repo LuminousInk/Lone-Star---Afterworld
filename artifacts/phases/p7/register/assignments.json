@@ -1,0 +1,166 @@
+{
+  "engine": "chromium",
+  "browser": "141.0.7390.54",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "seed": 2077,
+  "baseline": "98981acb5588d1e8",
+  "changes": [
+    {
+      "id": "scout",
+      "hash": "4f860caa08a0ec7f",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@scout",
+      "triangles": 325726
+    },
+    {
+      "id": "mohawk",
+      "hash": "1bb308f7dc29c046",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@mohawk",
+      "triangles": 283118
+    },
+    {
+      "id": "rose",
+      "hash": "c0345e27747d6828",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@rose",
+      "triangles": 297504
+    },
+    {
+      "id": "halo",
+      "hash": "1809bda555d7ea6f",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@halo",
+      "triangles": 334422
+    },
+    {
+      "id": "oracle",
+      "hash": "e26ee8df67e958e3",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@oracle",
+      "triangles": 545460
+    },
+    {
+      "id": "t51",
+      "hash": "b0385578d5c7c3f7",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@t51",
+      "triangles": 200332
+    },
+    {
+      "id": "patrol",
+      "hash": "6caba10f13c29c0b",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@patrol",
+      "triangles": 183392
+    },
+    {
+      "id": "foundry",
+      "hash": "7da32d45398c412a",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@foundry",
+      "triangles": 179306
+    },
+    {
+      "id": "recon",
+      "hash": "dfa97e659ba372e8",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@recon",
+      "triangles": 186276
+    },
+    {
+      "id": "flint",
+      "hash": "1fa478923f52fbd4",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@flint",
+      "triangles": 216820
+    },
+    {
+      "id": "marshal",
+      "hash": "5e011215d0eb1d5f",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@marshal",
+      "triangles": 213560
+    },
+    {
+      "id": "ribbon",
+      "hash": "046281fb034351d9",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@ribbon",
+      "triangles": 223808
+    },
+    {
+      "id": "witch",
+      "hash": "16a7fed183136e94",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@witch",
+      "triangles": 233444
+    },
+    {
+      "id": "duelist",
+      "hash": "39767572383b5c2b",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@duelist",
+      "triangles": 316708
+    },
+    {
+      "id": "ranger",
+      "hash": "58354154e5c6a71a",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@ranger",
+      "triangles": 201392
+    },
+    {
+      "id": "warden",
+      "hash": "9d83269d56ec75ba",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1@warden",
+      "triangles": 211748
+    },
+    {
+      "id": "",
+      "hash": "98981acb5588d1e8",
+      "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+      "triangles": 68480
+    }
+  ],
+  "reloaded": [
+    {
+      "id": "t51",
+      "hash": "b0385578d5c7c3f7"
+    },
+    {
+      "id": "patrol",
+      "hash": "6caba10f13c29c0b"
+    },
+    {
+      "id": "foundry",
+      "hash": "7da32d45398c412a"
+    },
+    {
+      "id": "recon",
+      "hash": "dfa97e659ba372e8"
+    },
+    {
+      "id": "warden",
+      "hash": "9d83269d56ec75ba"
+    }
+  ],
+  "pictures": [
+    {
+      "id": "t51",
+      "width": 1366,
+      "height": 768,
+      "colors": 3089,
+      "sha256": "d1fecfa1c12cda870ebc7ec8a7c4220206ad8b166af95d1ed2a2ca5c18191600"
+    },
+    {
+      "id": "recon",
+      "width": 1366,
+      "height": 768,
+      "colors": 2851,
+      "sha256": "af65f24e2ed1bacae87caa30d998194ae1ab101769e50b8ba1485cb4808bf960"
+    },
+    {
+      "id": "marshal",
+      "width": 1366,
+      "height": 768,
+      "colors": 2487,
+      "sha256": "13ac0afa62af9cfbacf3f7f12556bdcf1b2369927921feee285cc91208bc9e57"
+    },
+    {
+      "id": "warden",
+      "width": 1366,
+      "height": 768,
+      "colors": 2685,
+      "sha256": "e9671b93e2be4cd9b59db4b9802e8f7f3012b1e5dbef3257a24716613c4a2b54"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": []
+}

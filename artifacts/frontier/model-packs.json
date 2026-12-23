@@ -1,0 +1,10 @@
+{
+  "archives": {
+    "all-five-glb.zip": "a37cf711bd0b69f5a39d9528a255b839bf1993399e6bc35acda1101240519cf4",
+    "all-nations.zip": "e3c1b00e050bf6bf688505ae9aa87cad6263629f573d53b64e30ce363422eb5c"
+  },
+  "rigs": 84,
+  "clips": 168,
+  "glb_sha256": "5425393c167556b9c99c108cc4548daf53becfc7542df88d4fb359a9d73b61ff",
+  "match": true
+}

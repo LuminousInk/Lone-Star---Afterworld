@@ -1,6 +1,6 @@
 {
   "fileOnly": true,
-  "sha256": "b8fdb9e80e3fbd6ca42a34f39308f6227e092cbe7e5aced4a3d7db07fe004d82",
+  "sha256": "01d810df31fe4224dafb39f699abcbe3b70d3e52e33c60075b35e0b2c6781943",
   "engine": "webkit",
   "browser": "26.0",
   "records": [
@@ -32,8 +32,8 @@
       "name": "march",
       "width": 1366,
       "height": 768,
-      "colors": 5010,
-      "sha256": "61a9f5021228380184cec1b0bdc632d24e412f1ec73be90f4f5e861abc184b90",
+      "colors": 4905,
+      "sha256": "8b478b949c9dd3b189fa4fa2e3235cbc46df03c2eba66c24458515d41c3546af",
       "id": "rose",
       "triangles": 296640,
       "joints": 22,

@@ -18,6 +18,23 @@ python3 scripts/crew/pack-nations.py "$D/actors" "$D/packs"
 
 The checker evaluates 9 poses per action in Blender. It checks that the bones move, that each clip returns to its start, and that the mesh bounds stay near the floor. Action duration is four seconds for Watch and 1.2 seconds for March. The flock has a shorter 1.025 second gait. GLB units are metres. The game works in centimetres before applying the scene scale.
 
+## Compare the editor files with this release
+
+The [original two packs](../../artifacts/frontier/model-packs.json) contain 78 band members, five optional appearances in Metal and an illustrated edition of Rose. The two finishes for Rose share a skeleton. Separate reports cover [four powered suits](../../artifacts/frontier/power-armor.json), [three gunslingers](../../artifacts/frontier/gunslingers.json) and [four other travelers](../../artifacts/frontier/four-travelers.json). The comparison uses SHA-256 on uncompressed GLBs, so changing the ZIP timestamps leaves these checks intact.
+
+To reproduce the 95 files, allow about 820 MB for the model data. The last command compares the recorded file hashes and checks that **Watch** and **March** both animate every joint’s rotation and position. The regular release replay checks the saved records without rebuilding any 3D files.
+
+```sh
+D=.work/rig-compare
+node scripts/crew-export.mjs "$D/glb" scout mohawk rose halo oracle
+node scripts/crew-export.mjs "$D/armor-glb" t51 patrol foundry recon
+node scripts/crew-export.mjs "$D/trail-glb" flint marshal ribbon
+node scripts/crew-export.mjs "$D/destinations-glb" witch duelist ranger warden
+node scripts/crew/export-nations.mjs "$D/band-glbs"
+node scripts/crew/ink.mjs "$D/ink-glb"
+node --input-type=module -e "import {checkRigRecords} from './scripts/check-art.mjs'; await checkRigRecords(process.argv[1])" "$D"
+```
+
 ## Test every contact and grip
 
 ```sh
@@ -26,7 +43,7 @@ node scripts/crew/check.mjs "$D/custom.json"
 node --test tests/render.grips.test.mjs
 ```
 
-The first script checks the campaign figures. The second covers the five optional designs at both resolutions. The third checks the independent elbow and hand solvers. View and step the poses inside the game from the band's portrait. Playback is independent of the campaign clock.
+The first script checks the campaign figures. The second checks the original five optional designs at both resolutions. The third checks the independent elbow and hand solvers. View and step the poses inside the game from the band's portrait. Playback is independent of the campaign clock.
 
 ### Cast shadows under buckles, bindings and armour plates
 

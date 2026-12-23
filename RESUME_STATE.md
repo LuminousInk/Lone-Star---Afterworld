@@ -586,3 +586,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - 13 advisor pages, 21 state changes and reload points, 31 practice steps and two council results matched across Chromium 141, Firefox 142 and WebKit 26. Each engine produced 51 advisor screen measurements. All 126 layout samples passed at each of ten sizes, from 320 × 568 to 1366 × 768.
 - The Node replay repeated every practice decision and compared all fifty paired campaign years with the saved file. Both the oath and paid outcomes matched. The three shared saves were unaffected by practice. Added in-game recruitment images to the handbook.
+
+## P7 supplement • Rig export and campaign wardrobe
+
+- Compared 95 GLBs with the recorded file hashes and checked animation channels in both Watch and March. The total counts the Ink and Metal exports of Rose separately. Matched 78 captures of the sixteen studio appearances in Chromium, Firefox and WebKit.
+- Changed the same Dallas band through every appearance, compared the persisted campaign with an independent simulation after each change, reloaded each of the four suits plus Ash Warden, then restored standard kit and the original state hash. Chromium reported no failed shader programs, warnings or external requests.
