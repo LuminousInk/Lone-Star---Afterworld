@@ -754,3 +754,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Verified the isolated v9 game in Chromium 141, Firefox 142 and WebKit 26. The combined 109 recorded views and 49 rig checks have no browser errors, warnings or remote file requests. Every nation change from a close inspection returned to both models. WebKit includes the short 568 × 320 landscape view.
 - Firefox now tests dragging in a mouse context and handheld taps in a second touch context. In that engine enabling touch emulation suppresses the synthetic mouse move events. Chromium and Firefox took wheel input and the touch WebKit test dispatched a DOM wheel event. No changes to the game were needed.
 - All 15 Chromium viewport tests passed for 159 states each, covering 27,890 controls. Firefox and WebKit layout runs and the final film remain separate checks.
+
+## P7 · Off-device file and campaign replay
+
+- Tested the isolated 24,810,929-byte game with Chrome for Testing 141, ANGLE and SwiftShader at 1366 × 768. The full run passed 230 tests, 67 views, 1,133 controls, 50 Dallas state comparisons and six imported endgame checkpoints. The 26 PNGs include all six required captures. A replay verified all 30 orders and the hashes of the game and pictures.
+- No console warnings, execution or WebGL errors, external requests or layout overflows in this run. Local save, export, import and text recovery preserved the state with and without storage. A malformed file left the active state alone.
+- The original parallel run timed out trying to open the band tray during the day 21 rad-storm. The repeat used the same build and timeout. The remaining work includes checking Firefox text layout at 1280 × 720, the model library, guide links and the public site.
