@@ -64,4 +64,19 @@ These thirteen guest stories adapt the supplied character designs for this campa
 
 ![Mara Quill ready to teach the Field Medics after completing the scouting promise](artifacts/frontier/interface/look-veteran.jpg)
 
+## Try Thirteen Promises
+
+[Download the four Eden positions](artifacts/frontier/thirteen-promises.zip) · [Read the route and rotation schedule](docs/THIRTEEN-PROMISES.txt)
+
+**Export your current campaign first.** Importing a position replaces the main autosave. Extract the ZIP and choose **Load → Import file** on the title screen. The game pauses when it loads.
+
+- **01 Open channel** puts all thirteen callers within reach on day 40. You have 79.5 caps. Whose promises can you keep?
+- **02 Thirteen promises** starts with all thirteen oaths sworn. You have until the end of day 53. Keep a crew in Junction for five days. Send the Watch to find two places and recover some scrap.
+- **03 Homecoming** starts on day 51 after the return from Austin. Three Veterans can teach. Try Rose with the Field Medics, then open **Bands**.
+- **04 Legends of Eden** starts on day 155 after refusing Shale. Every traveler has earned Legend rank. All thirteen still have a lesson to give.
+
+![June Mercer in the Works office after reaching Legend rank](artifacts/frontier/interface/look-legend.jpg)
+
+These positions follow the same seed and ordinary game commands. The [playback record](artifacts/phases/p7/advisors/thirteen-promises.json) includes all four file checksums and the orders that earned each rank.
+
 [Contract tests](tests/sim.advisors.test.mjs) · [First-week tests](tests/first-week.test.mjs) · [Fifty matched campaign pairs](artifacts/frontier/advisors-sweep.json)

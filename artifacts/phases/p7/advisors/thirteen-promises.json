@@ -1,0 +1,1155 @@
+{
+  "manifest": {
+    "game": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+    "seed": 2077,
+    "origin": "eden",
+    "saves": [
+      {
+        "file": "01-open-channel.owb-save.json",
+        "title": "Open channel",
+        "day": 40,
+        "hash": "314cb021b4f236f9",
+        "sha256": "83b14aec52989533cf3db09785bb96ca73154a29db04f04a35a6edcdb98bb31f",
+        "bytes": 88696,
+        "orders": 19,
+        "caps": 795,
+        "contacts": 13,
+        "sworn": 0,
+        "kept": 0,
+        "veterans": 0,
+        "legends": 0
+      },
+      {
+        "file": "02-thirteen-promises.owb-save.json",
+        "title": "Thirteen promises",
+        "day": 40,
+        "hash": "e1d8fd682e83a734",
+        "sha256": "4c3f45373e9580f3475544b6e87dfbb8f858ac222a5ae6a93da63372a76e1e38",
+        "bytes": 92065,
+        "orders": 35,
+        "caps": 795,
+        "contacts": 13,
+        "sworn": 13,
+        "kept": 0,
+        "veterans": 0,
+        "legends": 0
+      },
+      {
+        "file": "03-homecoming.owb-save.json",
+        "title": "Homecoming",
+        "day": 51,
+        "hash": "9f1b06c892951bf7",
+        "sha256": "c564b5c4f87829dde5de6806d78ca7ca3ff0bfa9623debd72813c312c0ba9a27",
+        "bytes": 94654,
+        "orders": 43,
+        "caps": 980,
+        "contacts": 13,
+        "sworn": 13,
+        "kept": 13,
+        "veterans": 3,
+        "legends": 0
+      },
+      {
+        "file": "04-legends-of-eden.owb-save.json",
+        "title": "Legends of Eden",
+        "day": 155,
+        "hash": "ee7a594add02e733",
+        "sha256": "d3ab9662fce802f2e122714156650452496f9b59f47b873b9b32d9ccfb806f01",
+        "bytes": 101270,
+        "orders": 59,
+        "caps": 1320,
+        "contacts": 13,
+        "sworn": 13,
+        "kept": 13,
+        "veterans": 0,
+        "legends": 13
+      }
+    ],
+    "trade": {
+      "day": 48,
+      "hash": "11da0127d10b5b51"
+    },
+    "steps": [
+      {
+        "day": 1,
+        "command": {
+          "type": "Build",
+          "regionId": "junction",
+          "item": "cistern"
+        },
+        "hash": "9b8486644b43bff1"
+      },
+      {
+        "day": 1,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-1",
+          "targetRegionId": "austin"
+        },
+        "hash": "139124bd661c470f"
+      },
+      {
+        "day": 2,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-2",
+          "targetRegionId": "stockton"
+        },
+        "hash": "0b35bb538be8a2ab"
+      },
+      {
+        "day": 3,
+        "command": {
+          "type": "CrisisChoice",
+          "choice": 0
+        },
+        "hash": "8c348e8c826c8b06"
+      },
+      {
+        "day": 3,
+        "command": {
+          "type": "Parley",
+          "bandId": "eden-1",
+          "targetRegionId": "austin"
+        },
+        "hash": "18dff657df1499ca"
+      },
+      {
+        "day": 3,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-1",
+          "targetRegionId": "junction"
+        },
+        "hash": "464e8ecf1cfc4180"
+      },
+      {
+        "day": 4,
+        "command": {
+          "type": "Custom",
+          "bandId": "eden-1",
+          "custom": "medic"
+        },
+        "hash": "cf9127204e3c180e"
+      },
+      {
+        "day": 4,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-2",
+          "targetRegionId": "odessa"
+        },
+        "hash": "10f8d2a42cc8b2dc"
+      },
+      {
+        "day": 6,
+        "command": {
+          "type": "CrisisChoice",
+          "choice": 0
+        },
+        "hash": "2339ca05e3609505"
+      },
+      {
+        "day": 6,
+        "command": {
+          "type": "Custom",
+          "bandId": "eden-2",
+          "custom": "medic"
+        },
+        "hash": "d4fa959ffd2460b7"
+      },
+      {
+        "day": 6,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-2",
+          "targetRegionId": "junction"
+        },
+        "hash": "864b6247d838e7ec"
+      },
+      {
+        "day": 7,
+        "command": {
+          "type": "CrisisChoice",
+          "choice": 0
+        },
+        "hash": "157cc61e137339ff"
+      },
+      {
+        "day": 19,
+        "command": {
+          "type": "CrisisChoice",
+          "choice": 0
+        },
+        "hash": "42b13592001c5a91"
+      },
+      {
+        "day": 21,
+        "command": {
+          "type": "CrisisChoice",
+          "choice": 0
+        },
+        "hash": "ac11bfa8bfab6e39"
+      },
+      {
+        "day": 29,
+        "command": {
+          "type": "Custom",
+          "bandId": "eden-1",
+          "custom": "sentinel"
+        },
+        "hash": "4e78c45ee94a5618"
+      },
+      {
+        "day": 33,
+        "command": {
+          "type": "Research",
+          "idea": "rationing"
+        },
+        "hash": "6f6fc448d5d6b816"
+      },
+      {
+        "day": 35,
+        "command": {
+          "type": "Research",
+          "idea": "clinics"
+        },
+        "hash": "efafa2dcb209121b"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "SetLook",
+          "bandId": "eden-1",
+          "look": "scout",
+          "ink": false
+        },
+        "hash": "f7507d63b0e8a51d"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "SetLook",
+          "bandId": "eden-2",
+          "look": "rose",
+          "ink": true
+        },
+        "hash": "314cb021b4f236f9"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "scout",
+          "terms": "oath"
+        },
+        "hash": "8e8b887320db92d3"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "flint",
+          "terms": "oath"
+        },
+        "hash": "f9d0432f8badf84e"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "mohawk",
+          "terms": "oath"
+        },
+        "hash": "6a279da91c540fea"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "duelist",
+          "terms": "oath"
+        },
+        "hash": "b4d246d400e8e693"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "ribbon",
+          "terms": "oath"
+        },
+        "hash": "1c6d4e1efee3e92f"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "rose",
+          "terms": "oath"
+        },
+        "hash": "784aa0cbb74f9cbb"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "oracle",
+          "terms": "oath"
+        },
+        "hash": "4d1bcb223a542c19"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "t51",
+          "terms": "oath"
+        },
+        "hash": "8b83afb28b7ef46b"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "ranger",
+          "terms": "oath"
+        },
+        "hash": "befc0221e326a49f"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "marshal",
+          "terms": "oath"
+        },
+        "hash": "2470dc4dcabb1e8a"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "halo",
+          "terms": "oath"
+        },
+        "hash": "8748ba72f3aa0b04"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "witch",
+          "terms": "oath"
+        },
+        "hash": "a49b6b19239fb0cf"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "hire",
+          "advisor": "warden",
+          "terms": "oath"
+        },
+        "hash": "8f61fe7585a9a88d"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "scout"
+        },
+        "hash": "8f499cdd74c94648"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "rose"
+        },
+        "hash": "aeb737c07a462ecb"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "marshal"
+        },
+        "hash": "e1d8fd682e83a734"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Custom",
+          "bandId": "eden-2",
+          "custom": "medic"
+        },
+        "hash": "1cf2b6bb25c4a424"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Research",
+          "idea": "irrigation"
+        },
+        "hash": "6c01eca75ea6a7bc"
+      },
+      {
+        "day": 40,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-1",
+          "targetRegionId": "brady"
+        },
+        "hash": "015e5d0f324d1f15"
+      },
+      {
+        "day": 42,
+        "command": {
+          "type": "Custom",
+          "bandId": "eden-1",
+          "custom": "scout"
+        },
+        "hash": "1be9d43b28515cc9"
+      },
+      {
+        "day": 42,
+        "command": {
+          "type": "Scavenge",
+          "bandId": "eden-1"
+        },
+        "hash": "2198dd3c244edfe3"
+      },
+      {
+        "day": 45,
+        "command": {
+          "type": "Convoy",
+          "bandId": "eden-2",
+          "item": "water",
+          "amount": 10,
+          "purchase": null,
+          "targetRegionId": "austin"
+        },
+        "hash": "4fe4a794f2c6664e"
+      },
+      {
+        "day": 45,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-1",
+          "targetRegionId": "ballinger"
+        },
+        "hash": "54e5a533a06313e0"
+      },
+      {
+        "day": 47,
+        "command": {
+          "type": "Move",
+          "bandId": "eden-1",
+          "targetRegionId": "junction"
+        },
+        "hash": "1d5806d2feb91a31"
+      },
+      {
+        "day": 58,
+        "command": {
+          "type": "CrisisChoice",
+          "choice": 0
+        },
+        "hash": "8d1d59860f6e76cf"
+      },
+      {
+        "day": 63,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "flint"
+        },
+        "hash": "51fc38796c8dc2f9"
+      },
+      {
+        "day": 63,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "t51"
+        },
+        "hash": "a7b97d36909a4d2b"
+      },
+      {
+        "day": 63,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "witch"
+        },
+        "hash": "92d742fbcde2157a"
+      },
+      {
+        "day": 86,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "duelist"
+        },
+        "hash": "23b01fff1ee3c8db"
+      },
+      {
+        "day": 86,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "ranger"
+        },
+        "hash": "92ba9db21c936f86"
+      },
+      {
+        "day": 86,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "warden"
+        },
+        "hash": "86a410744d7f92d9"
+      },
+      {
+        "day": 109,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "mohawk"
+        },
+        "hash": "0401b99f33b5f31d"
+      },
+      {
+        "day": 109,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "oracle"
+        },
+        "hash": "a134ddcb4b509cfa"
+      },
+      {
+        "day": 109,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "halo"
+        },
+        "hash": "c3ba671fc9fce2a0"
+      },
+      {
+        "day": 132,
+        "command": {
+          "type": "Advisor",
+          "task": "appoint",
+          "advisor": "ribbon"
+        },
+        "hash": "38a2bc0be29cabe9"
+      },
+      {
+        "day": 140,
+        "command": {
+          "type": "CrisisChoice",
+          "choice": 0
+        },
+        "hash": "ce7b3b97abbcc10e"
+      },
+      {
+        "day": 155,
+        "command": {
+          "type": "Custom",
+          "bandId": "eden-1",
+          "custom": "scout"
+        },
+        "hash": "707b1db47793b507"
+      },
+      {
+        "day": 155,
+        "command": {
+          "type": "Custom",
+          "bandId": "eden-2",
+          "custom": "medic"
+        },
+        "hash": "32b9f6111fac1d8d"
+      },
+      {
+        "day": 155,
+        "command": {
+          "type": "SetLook",
+          "bandId": "eden-1",
+          "look": "t51",
+          "ink": false
+        },
+        "hash": "b0d5709d28a037ed"
+      },
+      {
+        "day": 155,
+        "command": {
+          "type": "SetLook",
+          "bandId": "eden-2",
+          "look": "warden",
+          "ink": false
+        },
+        "hash": "ee7a594add02e733"
+      }
+    ]
+  },
+  "engine": "chromium",
+  "browser": "141.0.7390.54",
+  "imports": [
+    "314cb021b4f236f9",
+    "e1d8fd682e83a734",
+    "9f1b06c892951bf7",
+    "ee7a594add02e733"
+  ],
+  "recruited": [
+    "scout",
+    "flint",
+    "mohawk",
+    "duelist",
+    "ribbon",
+    "rose",
+    "oracle",
+    "t51",
+    "ranger",
+    "marshal",
+    "halo",
+    "witch",
+    "warden"
+  ],
+  "profiles": [
+    "scout",
+    "flint",
+    "mohawk",
+    "duelist",
+    "ribbon",
+    "rose",
+    "oracle",
+    "t51",
+    "ranger",
+    "marshal",
+    "halo",
+    "witch",
+    "warden"
+  ],
+  "days": [
+    {
+      "day": 42,
+      "hash": "5ae93d151c04fc93"
+    },
+    {
+      "day": 45,
+      "hash": "d96c8182d7860a33"
+    },
+    {
+      "day": 47,
+      "hash": "b3937e3c7492c603"
+    },
+    {
+      "day": 48,
+      "hash": "11da0127d10b5b51"
+    },
+    {
+      "day": 51,
+      "hash": "9f1b06c892951bf7"
+    },
+    {
+      "day": 156,
+      "hash": "c87d155a148a94f4"
+    }
+  ],
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "screens": [
+    {
+      "name": "Import 01-open-channel.owb-save.json",
+      "modal": "",
+      "theme": "amber",
+      "controls": 12,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath scout",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath flint",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath mohawk",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath duelist",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath ribbon",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath rose",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath oracle",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath t51",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath ranger",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath marshal",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath halo",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath witch",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Oath warden",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "thirteen-promises",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Import 02-thirteen-promises.owb-save.json",
+      "modal": "",
+      "theme": "amber",
+      "controls": 12,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Water to Austin",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "trade-kept",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Import 03-homecoming.owb-save.json",
+      "modal": "",
+      "theme": "amber",
+      "controls": 12,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Import 04-legends-of-eden.owb-save.json",
+      "modal": "",
+      "theme": "amber",
+      "controls": 12,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend scout",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend flint",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend mohawk",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend duelist",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend ribbon",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 26,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend rose",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend oracle",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend t51",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend ranger",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend marshal",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend halo",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend witch",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Legend warden",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "legend-june",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "opened": [
+    [
+      "tray:nav",
+      "[data-do=\"advisors\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"eden-2\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"ideas\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"field\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-2\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"convoy\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"eden-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"advisors\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"advisors\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"advisors\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"advisors\"]"
+    ]
+  ],
+  "pictures": {
+    "thirteen-promises": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4605,
+      "sha256": "67e57e7eb67cd0df079ea95feae5589586d09aa753895a9505183f671f1e0791"
+    },
+    "trade-kept": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4045,
+      "sha256": "59b552dea8a795f76c5984713997bd84107d01e44877d8a659c55ea40f8ba9b7"
+    },
+    "legend-june": {
+      "width": 1366,
+      "height": 768,
+      "colors": 4762,
+      "sha256": "04f0ea583a7d3b4656a00868b0806e3396da0dd435753b371c5173e17b377135"
+    }
+  },
+  "contracts": "e1d8fd682e83a734",
+  "trade": "11da0127d10b5b51",
+  "homecoming": "9f1b06c892951bf7",
+  "lesson": "05ef8cf51dce87c6",
+  "restored": "ee7a594add02e733",
+  "final": "c87d155a148a94f4",
+  "pass": true
+}

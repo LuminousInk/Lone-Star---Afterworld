@@ -158,5 +158,27 @@ def main(out):
     archive(out / "texas-screenshots.zip", pictures)
 
 
+def promises(out):
+    """Only include these four recreated positions. Never scan for user saves."""
+    source = ROOT / ".work/thirteen-promises"
+    proof = read(PHASE / "advisors/thirteen-promises.json")
+    record = read(source / "record.json")
+    require(proof["pass"] and record == proof["manifest"], "Replay the radio challenge first")
+    checked(ROOT / "dist" / GAME, record["game"])
+    require(not any(proof[k] for k in ["errors", "warnings", "requests"]), "Browser trial failed")
+    require(proof["imports"] == [entry["hash"] for entry in record["saves"]], "Unverified import")
+    require([r["day"] for r in record["saves"]] == [40, 40, 51, 155], "Wrong campaign")
+    files = {"START-HERE.txt": (ROOT / "docs/THIRTEEN-PROMISES.txt").read_bytes()}
+    for idx, row in enumerate(record["saves"], 1):
+        name = row["file"]
+        require(re.fullmatch(f"0{idx}-[a-z-]+\\.owb-save\\.json", name), "Unrecognized sample")
+        files[name] = checked(source / name, row["sha256"])
+    out.mkdir(exist_ok=True, parents=True)
+    archive(out / "thirteen-promises.zip", files)
+
+
 if __name__ == "__main__":
-    main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".work/pack")
+    if len(sys.argv) > 1 and sys.argv[1] == "--promises":
+        promises(Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / ".work/pack")
+    else:
+        main(Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / ".work/pack")

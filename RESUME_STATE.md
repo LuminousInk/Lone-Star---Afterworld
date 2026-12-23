@@ -596,3 +596,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The Dallas keyboard route and Eden touch route reached day three with hashes 4a786b4bd0b8631a and f916b1605d79fe02 in Chromium, Firefox and WebKit. Both arrived without canvas resizes. All three engines decoded the 27 images and loaded the five embedded fonts from the offline HTML.
 - The 1366 × 768 run tested 790 layouts. Another 1,113 fixtures ran at each of six emulated sizes. The seven title controls, supply forecast, keyboard focus, vote and rifle transfer, band choices and pose controls all passed. Refreshed eight screenshots from these captures.
+
+## P7 · Thirteen Promises in Eden
+
+- Played a continuous campaign from the vault in Junction to day 155. All thirteen travelers agreed to a promise in place of a retainer. The Austin water trade closed the final contract on day 48. After refusing Shale and rotating the three posts, each traveler reached Legend with their lesson still available.
+- Exported four positions, reproduced the ZIP twice, checked every file and re-imported all four in Chromium. Verified 34 screens at 1366 × 768 and the same hashes in the browser and the rules engine. Checked teaching the Medics with Rose and the Watch with June.
+- Included a route card, a spoiler break and the autosave warning. These are generated game positions. The public build keeps personal campaigns in the browser.

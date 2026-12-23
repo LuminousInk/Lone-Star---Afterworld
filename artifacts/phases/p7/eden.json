@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
   "origin": "eden",
   "seed": 2077,
   "stages": [
@@ -352,24 +352,24 @@
     "paradise": {
       "width": 1366,
       "height": 768,
-      "colors": 14062,
-      "sha256": "6ad76f390420f386967fadc639bd2c1b31b97885833762ac513abb8b77f05b37"
+      "colors": 14068,
+      "sha256": "c14515e2b9e095f5ab96c93e18714b7510bcf0f69018135fe26fcda429b0f5ee"
     },
     "paradise-report": {
       "width": 1366,
       "height": 768,
-      "colors": 3514,
-      "sha256": "22e14c1f7f5596f5f0663c7a363739b344521f02578dd0631661dc33b64b77d4"
+      "colors": 3513,
+      "sha256": "8beeebbdcb274ff8d47802f613882b59b5dca254edc986f0821703b222a78387"
     },
     "paradise-close": {
       "width": 1366,
       "height": 768,
-      "colors": 23553,
-      "sha256": "8faedb447430d2beeca21bdcf566c9e2bb849e8f0c500faf7e000dd6552e9cb1"
+      "colors": 23639,
+      "sha256": "4859f597d1040202d96f9efeaea91429b0798401f06ce025ab234f1e02c94529"
     }
   },
   "renderer": {
-    "frames": 31,
+    "frames": 30,
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
@@ -382,14 +382,14 @@
     "glError": 0,
     "calls": 139,
     "triangles": 743441,
-    "geometries": 148,
-    "textures": 50,
+    "geometries": 172,
+    "textures": 55,
     "camera": {
-      "distance": 0.09600000239470902,
-      "pitch": 4.200000022756116,
-      "yaw": -0.1399999999255639
+      "distance": 0.09600000112213344,
+      "pitch": 4.200000010663257,
+      "yaw": -0.13999999996511997
     },
-    "shaders": 40,
+    "shaders": 41,
     "programsOK": true,
     "flora": {
       "oaks": 903,

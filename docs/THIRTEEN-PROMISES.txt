@@ -1,0 +1,91 @@
+THIRTEEN PROMISES
+Eden • Junction • Seed 2077
+
+Scarlet has restored the vault. Thirteen voices have reached you on the
+radio. Your vault has enough caps for a few retainers. Can you hire all
+thirteen without paying retainers and still keep every promise?
+
+HOW TO PLAY
+
+First export any campaign you want to keep. Importing a file replaces the
+main autosave. These positions are separate from the first-week lesson.
+
+Open the game in your browser or use the standalone owb-texas-3d.html.
+On the title screen choose Load, then Import file. Pick a single extracted
+.owb-save.json file. Open Manage → Advisors or press N to see the contracts.
+The camera and equipment are yours to change. The character a band wears
+is independent of who holds an office.
+
+CHOOSE ONE START
+
+01  OPEN CHANNEL • DAY 40
+    All 13 travelers are available. Nobody has signed. Try the challenge
+    from the beginning, or spend 21 caps to meet June Mercer and put her
+    in charge of Works. She brings daily scrap. You supply the armor.
+
+02  THIRTEEN PROMISES • DAY 40
+    All 13 guests have joined on promises. You have until the end of day 53.
+    Mara runs Field, Rose runs Works and Marshal Calder runs People.
+    Keep the Watch moving. Leave the Medics home long enough to stand guard.
+    A trip can satisfy several promises. Reservists count too.
+
+03  HOMECOMING • DAY 51
+    You kept all 13 promises. Both bands are home. Three Veterans have
+    lessons ready. Try teaching the Medics with Rose, then look in Bands
+    for a choice of three Customs. Service carries over when an advisor
+    goes into reserve.
+
+04  LEGENDS OF EDEN • DAY 155
+    All 13 reached Legend rank through service. You have refused Shale.
+    Choose three posts to defend Junction. Everyone still has a lesson.
+    Try Works → June Mercer, replace Iris and teach the Vault Watch.
+    Appointments last at least three days, so think ahead.
+
+To play without hints, stop here.
+
+
+A ROUTE THAT KEEPS EVERY PROMISE
+
+Start at 01. Stay paused and choose Make promise for each traveler across
+the three offices. Appoint Mara Quill, Rose and Marshal Calder. This brings
+you to 02 with all the starting caps intact.
+
+Day 40   In Bands, give the Field Medics the Wasteland Medics Custom.
+         In Ideas, research River Irrigation & Purifiers.
+         Send the Vault Watch to Brady.
+         Leave the Medics in Junction, idle and on guard.
+
+Day 42   Give the Watch the Trail Finders Custom. In Orders, choose
+         Field work & salvage in Brady, then Scavenge for three days.
+
+Day 45   Select the Field Medics. Send a convoy of 10 water to Austin.
+         Send the Vault Watch from Brady to Ballinger on the same day.
+
+Day 47   Send the Watch back to Junction. Rita is the only traveler still
+         waiting for you to keep a promise.
+
+Day 48   The Austin trade closes the last contract. Each traveler now has
+         seven days of service credit. Your crews are still on the road.
+
+Day 51   The two crews have returned. You have reached 03.
+
+HOW EVERYONE REACHED LEGEND
+
+To follow the rest of this particular run, keep both bands in Junction,
+save their lessons, buy water on day 58 and refuse Shale on day 140.
+Each advisor needs 23 days in office after the seven-day credit.
+
+Day      Field              Works             People
+40       Mara Quill         Rose              Marshal Calder
+63       Flint Reyes        June Mercer       Viridian
+86       Sabine Crow        Tess Navarro      Rowan Ash
+109      Nell Serrano       Iris Venn         Vera Hale
+132      Rita Solís         Iris Venn         Vera Hale
+
+On day 155, choose Trail Finders for the Watch and Wasteland Medics for
+the Medics. The final save shows the T-51 and the Ash Warden. Their
+appearances change the figures on the map without adding any equipment.
+
+The four positions come from one simulated campaign. There are no edits
+to supplies or ranks. The thirteen travelers are original guests based
+on the supplied art. They leave Eden's government intact.
