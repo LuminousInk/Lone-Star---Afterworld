@@ -941,3 +941,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The first ten entries used the lower middle time, while the last three used the average of both middle times. Recomputed the printed table from all 650 observations using the same two-value average. Documented the lower percentile field in the raw reports. Verified every maximum and count of over-budget samples.
 - All source measurements, campaign results, failure counts and release files are unchanged.
+
+## P7 · Check the Rose assignment and rendering fixtures
+
+- Selected Rose in the Dallas inspector and placed the Ink model on the map with two escorts. The ground camera turned 1.097 radians. All seven screens fit and the renderer reported linked programs and zero GL errors. Reloading kept ce31d44c653eda44. The Metal variant changed the hash and removing the assignment returned to the original 98981acb5588d1e8.
+- Repeated eight renderer fixtures, including all 126 map anchors, shroud reveal, a departing water tanker, a returning supply truck and the two states of the Eden canopy. Refreshed all five PNGs and inspected the selector, band panel and two ground camera positions.

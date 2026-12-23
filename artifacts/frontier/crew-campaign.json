@@ -1,5 +1,5 @@
 {
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "browser": "141.0.7390.54",
   "errors": [],
   "warnings": [],
@@ -9,61 +9,61 @@
       "name": "title",
       "width": 1366,
       "height": 768,
-      "colors": 35151,
-      "sha256": "8eecef7991c28046816b1341e2286627c0d97b22b844ef7c1f48f6674b6d22e3",
+      "colors": 28750,
+      "sha256": "9fc68db7f85387968d7cca6df881b66469c7fa5cedc2d291037135d0954ec503",
       "overflow": []
     },
     {
       "name": "selector",
       "width": 1366,
       "height": 768,
-      "colors": 2188,
-      "sha256": "2238c3b174919cde420ac31d508db5ca3bda0286a1eaec1766b7b73bb138bf9f",
+      "colors": 8043,
+      "sha256": "d2a2aa0d58ca75eb0230efe30be1289ee62e9438d65eecb7a9baa097d4fd14f4",
       "overflow": []
     },
     {
       "name": "assigned",
       "width": 1366,
       "height": 768,
-      "colors": 2130,
-      "sha256": "d0d1db2254c4c5b42481bd6bad3bfff99e3550bb1a17c32c218e3b748d821b76",
+      "colors": 11139,
+      "sha256": "047ca8708facaebca3f9ab85ab95fbe166ed1b661ff8e6a2d6d66890c7f19a91",
       "overflow": []
     },
     {
       "name": "inspect",
       "width": 1366,
       "height": 768,
-      "colors": 2902,
-      "sha256": "913497fd2b3f6e913dad29752b8939ab11c2b16b06fef89bf6873622c79ee397",
+      "colors": 6412,
+      "sha256": "b10f71680f2d581bd09562acddfdd6859ed30aec64dbb14f886c7f665acfd7a1",
       "overflow": []
     },
     {
       "name": "follow",
       "width": 1366,
       "height": 768,
-      "colors": 27081,
-      "sha256": "1dfb7f4c05c68ea1dce27845fce7fb7e81406f2baabaab1e604c40a3be2c5fb9",
+      "colors": 30660,
+      "sha256": "f42de3b63f627fd98a9bd951c7eae88217f5dd85a1c401b618434d75ff71ac73",
       "overflow": []
     },
     {
       "name": "orbit",
       "width": 1366,
       "height": 768,
-      "colors": 22112,
-      "sha256": "9dd11b3f32612cf7b49fd5e6ee748f1f40f7c86add24eeb7bde9cd9af6f7c72f",
+      "colors": 23178,
+      "sha256": "1d99aeccd0e8b0f66c30e2f6371899d54cf60785220fd114dcc83a54abe1cd96",
       "overflow": []
     },
     {
       "name": "metal",
       "width": 1366,
       "height": 768,
-      "colors": 2538,
-      "sha256": "2e4b13d2f6a97002874e1c5706f6b0e389750342755babd689e76e0c147aa4f6",
+      "colors": 11506,
+      "sha256": "54510fed46d38ea805c3b8d3df61a33696d85ed1b725bd3a33f5f24b80267fea",
       "overflow": []
     }
   ],
   "scene": {
-    "frames": 13,
+    "frames": 11,
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
@@ -75,13 +75,13 @@
     "revision": "170",
     "glError": 0,
     "calls": 170,
-    "triangles": 1402261,
+    "triangles": 1512141,
     "geometries": 108,
-    "textures": 44,
+    "textures": 43,
     "camera": {
-      "distance": 0.09600000000025623,
-      "pitch": 4.2000000000026985,
-      "yaw": -0.5326990816986907
+      "distance": 0.0960000052092378,
+      "pitch": 4.200000054861068,
+      "yaw": -0.5326990810159103
     },
     "shaders": 37,
     "programsOK": true,
@@ -146,7 +146,7 @@
     "shroud": 1,
     "eden": -1
   },
-  "angle": 0.6272934109595838,
+  "angle": 0.5643661379643835,
   "hashes": {
     "before": "98981acb5588d1e8",
     "selected": "ce31d44c653eda44",

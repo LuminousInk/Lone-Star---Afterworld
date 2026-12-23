@@ -16,7 +16,7 @@
       "revision": "170",
       "glError": 0,
       "calls": 146,
-      "triangles": 429404,
+      "triangles": 429780,
       "geometries": 55,
       "textures": 35,
       "camera": {
@@ -80,9 +80,9 @@
       "revision": "170",
       "glError": 0,
       "calls": 111,
-      "triangles": 647537,
+      "triangles": 1040145,
       "geometries": 95,
-      "textures": 47,
+      "textures": 46,
       "camera": {
         "distance": 0.0960044303405239,
         "pitch": 4.2000421000387265,
@@ -153,13 +153,13 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 26706,
-        "sha256": "e5237ef298ebbce04e61fc75a5f8099317ee01310783c15727eb172f08ff2855"
+        "colors": 28991,
+        "sha256": "5ab2517aeeee2f9f8961c70e7a54540dcdcf166c1b7e7297619af113a4239bed"
       }
     },
     {
       "name": "march",
-      "frames": 13,
+      "frames": 12,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -171,9 +171,9 @@
       "revision": "170",
       "glError": 0,
       "calls": 148,
-      "triangles": 430172,
+      "triangles": 430548,
       "geometries": 97,
-      "textures": 47,
+      "textures": 46,
       "camera": {
         "distance": 4.6,
         "pitch": 47,
@@ -237,9 +237,9 @@
       "revision": "170",
       "glError": 0,
       "calls": 206,
-      "triangles": 538748,
+      "triangles": 539124,
       "geometries": 99,
-      "textures": 46,
+      "textures": 45,
       "camera": {
         "distance": 4.6,
         "pitch": 47,
@@ -284,10 +284,10 @@
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.000007294638502602924,
-            "laneOffset": 0.04426879607069961,
+            "clearance": 0.000007245942263700567,
+            "laneOffset": 0.04425727238230461,
             "axles": 3,
-            "rotation": 3.6650775861651046
+            "rotation": 3.629240567396656
           }
         ],
         "objects": 5,
@@ -310,7 +310,7 @@
     },
     {
       "name": "water-tanker",
-      "frames": 32,
+      "frames": 30,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -324,11 +324,11 @@
       "calls": 139,
       "triangles": 420871,
       "geometries": 110,
-      "textures": 46,
+      "textures": 45,
       "camera": {
-        "distance": 0.6100000001053989,
-        "pitch": 9.200000000998516,
-        "yaw": 0.6299999999833581
+        "distance": 0.6100000038925212,
+        "pitch": 9.200000036876515,
+        "yaw": 0.6299999993853914
       },
       "shaders": 40,
       "programsOK": true,
@@ -369,10 +369,10 @@
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.000009078100543263856,
-            "laneOffset": 0.00034883370902274985,
+            "clearance": 0.000004056709346944576,
+            "laneOffset": 0.0004009252434265518,
             "axles": 3,
-            "rotation": 12.947873912742386
+            "rotation": 12.823031302258098
           }
         ],
         "objects": 5,
@@ -395,8 +395,8 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 22746,
-        "sha256": "0b9c2cd6af99707c6913b25c35f8aa8a78cfd3dea241879bc6357f2304412967"
+        "colors": 23499,
+        "sha256": "8f7fb1726ee781f28c238818d47da3689db5dfb6ff8ce3055759226511351c9e"
       }
     },
     {
@@ -415,11 +415,11 @@
       "calls": 135,
       "triangles": 358477,
       "geometries": 110,
-      "textures": 46,
+      "textures": 45,
       "camera": {
-        "distance": 0.610000000000023,
-        "pitch": 9.200000000000216,
-        "yaw": 0.6299999999999963
+        "distance": 0.6100000000000361,
+        "pitch": 9.20000000000034,
+        "yaw": 0.6299999999999942
       },
       "shaders": 39,
       "programsOK": true,
@@ -460,10 +460,10 @@
         "vehicles": [
           {
             "load": "supplies",
-            "clearance": 0.000006851518621509012,
-            "laneOffset": 0.00004518997771173781,
+            "clearance": 0.000006870108298695499,
+            "laneOffset": 0.0000304801296542876,
             "axles": 3,
-            "rotation": -13.610640482858312
+            "rotation": -13.62134033447497
           }
         ],
         "objects": 5,
@@ -486,13 +486,13 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 23414,
-        "sha256": "6e3b64d8862496242aab83a9505bb364ea2efe9925af76b5bd580de37b78b175"
+        "colors": 23735,
+        "sha256": "4ed7064948e847105f189c20af213de93bf0aec9eab989d69ec40f5c7ddc7b48"
       }
     },
     {
       "name": "vault-of-eden",
-      "frames": 42,
+      "frames": 40,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -505,8 +505,8 @@
       "glError": 0,
       "calls": 168,
       "triangles": 640777,
-      "geometries": 139,
-      "textures": 47,
+      "geometries": 138,
+      "textures": 46,
       "camera": {
         "distance": 2.35,
         "pitch": 35,
@@ -577,13 +577,13 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 11950,
-        "sha256": "225d0acbff3b1b85f06864bddf79513820626a7cdcfcce9bdc11861b1c0f7032"
+        "colors": 12077,
+        "sha256": "c026d89e1d6886dd4f12188c0e2b1a870cb012fe576f2e90363012ed2a4a2d59"
       }
     },
     {
       "name": "restored-eden-fixture",
-      "frames": 49,
+      "frames": 47,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -596,8 +596,8 @@
       "glError": 0,
       "calls": 198,
       "triangles": 712759,
-      "geometries": 146,
-      "textures": 53,
+      "geometries": 145,
+      "textures": 52,
       "camera": {
         "distance": 2.35,
         "pitch": 35,
@@ -692,8 +692,8 @@
       "pixels": {
         "width": 1366,
         "height": 768,
-        "colors": 12331,
-        "sha256": "a740dbf68a02474ae53c80228fe41efe64341dd84bbcbca09228d2791040dddf"
+        "colors": 12355,
+        "sha256": "4c09ada9efbd4f53c69a72dbda28356a8858914c4ce9aff5d68a156ad86fe20c"
       }
     }
   ],
