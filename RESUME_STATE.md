@@ -875,3 +875,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Bundled the 80 source WebPs for the model register. Matched each one to its figure, day and recorded hash, including both day 143 variants. The verifier compares the compressed bytes again inside the register.
 - Added npm run check:build and npm run build:all. Both stage all five HTML outputs in a temporary directory. The read-only build reproduced the four web routes and the separate offline editor byte for byte, including the 39 illustrated patrols from Chrome for Testing.
+
+## P7 · Exercise field work and sign the Austin charter
+
+- Replayed the rural supply sequence through 90009a8445fef855. The market test initially checked the contents of the briefing before the title had finished its two display frames. The recording showed the correct briefing, so the test now waits for it to open before counting the buttons.
+- Retained all original trade requirements. Surveyed Waco and Austin, traded 25 water, researched convoys, selected the delegation and signed on day 17. The final game and saved state matched at a3d9b940f44d1f4d.

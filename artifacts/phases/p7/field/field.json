@@ -29,8 +29,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 2916,
-        "sha256": "640b93f71b0266086676d2bbdc7ddd116158a6d9f851ea2871cc6f14eb6f3b1f"
+        "colors": 6361,
+        "sha256": "9ce385244c43575f28ad812b0f320238a8b9b4686679b4b6bca53158f739aa86"
       },
       "problems": []
     },
@@ -40,7 +40,7 @@
       "model": {
         "region": "greenville",
         "status": "restored",
-        "frames": 2,
+        "frames": 3,
         "yaw": 0.8999999999999999,
         "pitch": 0.34,
         "visible": true,
@@ -59,8 +59,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 3311,
-        "sha256": "72972d88817b342de59014bb521cf4b3bf6d6a3dc663e5452bc3ed2019ce396f"
+        "colors": 6594,
+        "sha256": "91cb113b57dbf0a6b58fc7307349947d7bdf02f82df105201d8c5e9619f0025f"
       },
       "problems": []
     },
@@ -89,8 +89,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 3063,
-        "sha256": "6d7c2a664914b13f1dc074269c7cb7a13868f4f8538c43302ec01b74b86cbb6f"
+        "colors": 6395,
+        "sha256": "b51253d7a381b4ac196cd75d4dad95fe7ae3e870c2437bb05d04e4678f4d0aa5"
       },
       "problems": []
     },
@@ -100,7 +100,7 @@
       "model": {
         "region": "greenville",
         "status": "restored",
-        "frames": 3,
+        "frames": 4,
         "yaw": 0.8999999999999999,
         "pitch": 0.34,
         "visible": true,
@@ -119,8 +119,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 3075,
-        "sha256": "29bce5d1cba9ae2908191cbb58b5c0d74396d1620e2cd895c63f77925ac44fd7"
+        "colors": 6577,
+        "sha256": "b7a5343c6fed13b9576999ff3438f456f8d570698887d49cace33e562839063e"
       },
       "problems": []
     },
@@ -130,7 +130,7 @@
       "model": {
         "region": "greenville",
         "status": "restored",
-        "frames": 9,
+        "frames": 13,
         "yaw": 0.8999999999999999,
         "pitch": 0.34,
         "visible": false,
@@ -149,8 +149,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 3658,
-        "sha256": "cc7c7a4194557feaea5116aae218202d484aae55ae5852479f85da3cffb6d986"
+        "colors": 7517,
+        "sha256": "65404128efd1987ae05a8ad58a3d77d27bdd2bff36303a6d2585192f1cfda705"
       },
       "problems": []
     },
@@ -168,8 +168,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 4347,
-        "sha256": "72de2bd70f6a93841616e26f823851c91f2a2724fb13f7311150a663256ce7ee"
+        "colors": 7998,
+        "sha256": "9e2fc60596cbcaeaa4a87f04cd8cc7d45fbdc49da5ab9b597ad163f1f9e72c77"
       },
       "problems": []
     }
@@ -188,5 +188,5 @@
     "place": "dallas",
     "stock": 833
   },
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0"
 }

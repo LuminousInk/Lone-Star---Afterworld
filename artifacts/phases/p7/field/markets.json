@@ -10,8 +10,8 @@
       "hash": "98981acb5588d1e8",
       "width": 1366,
       "height": 768,
-      "colors": 1529,
-      "sha256": "000c28cd68f4b31ccab30aceeca203f64a04e8b690a1885ae320baafe1567ce4",
+      "colors": 5364,
+      "sha256": "2d4c175f8bcb546d9f33e68af476801db52967cce46e38543bbde0f168499656",
       "problems": []
     },
     {
@@ -20,8 +20,8 @@
       "hash": "347a96b1929fc7af",
       "width": 1366,
       "height": 768,
-      "colors": 1678,
-      "sha256": "ce77b322590f510a84db0ad4b28d0752a376282549c0be8e9dbd4d47a7ae56a1",
+      "colors": 5572,
+      "sha256": "056625ec37e7bab37545f3fb54c1a7e7e05b20d785dc4b97ab0fa4fa285950f6",
       "problems": []
     },
     {
@@ -30,8 +30,8 @@
       "hash": "179446a1313132d4",
       "width": 1366,
       "height": 768,
-      "colors": 1844,
-      "sha256": "b93fc2869672b7fffc89bfb37d2ddcf6b163ea166fc764815df3f3dca00d6a7e",
+      "colors": 5711,
+      "sha256": "68216d3f1548e1d7dd23252a2abbe6b23d7f6cda496c378c4212f341c7a1d56d",
       "problems": []
     },
     {
@@ -40,8 +40,8 @@
       "hash": "a3d9b940f44d1f4d",
       "width": 1366,
       "height": 768,
-      "colors": 1766,
-      "sha256": "f3dff2035f901def91e0ec7049f64ab73245e4caafec8803f4220d7a3fb08238",
+      "colors": 5064,
+      "sha256": "6e57f2622b00b543f0f58f86a74125f0e3efdcce9a76bd2d69af9fa0b6f78812",
       "problems": []
     }
   ],
@@ -59,5 +59,5 @@
   "fee": 600,
   "hash": "a3d9b940f44d1f4d",
   "pass": true,
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0"
 }

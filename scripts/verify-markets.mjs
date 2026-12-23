@@ -61,7 +61,10 @@ async function finish(id){
   },id);
 }
 try{
-  await page.locator('#main [data-do=begin]').click();await pick('dismiss');
+  await page.locator('#main [data-do=begin]').click();
+  // The title shows its pressed state for two frames before mounting the brief.
+  await page.waitForFunction(()=>__OWB_3D__.ui().modal==='briefing');
+  await pick('dismiss');
   for(const [i,target] of ['waco','austin'].entries()){
     const h=await digest();
     await node();
