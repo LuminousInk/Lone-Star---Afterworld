@@ -1,7 +1,7 @@
 {
   "engine": "chromium",
   "browser": "141.0.7390.54",
-  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "profiles": [
     "scout",
     "flint",
@@ -706,26 +706,26 @@
     "recruit": {
       "width": 1366,
       "height": 768,
-      "colors": 3643,
-      "sha256": "ee89bd2a4252f042aec4d787a4cc6ec7b834e4b7ff4d158c1abbbe358c78e5be"
+      "colors": 3639,
+      "sha256": "f6d01512e737998a5031e156cb700a1c6c52c480f596557d77db6ade7040f51e"
     },
     "promise": {
       "width": 1366,
       "height": 768,
-      "colors": 3460,
-      "sha256": "49d227e106ce320d27a89b6abcb70b503cc13440d40b5c59f4a31643a0b719b3"
+      "colors": 3463,
+      "sha256": "d558862e71a077ecd9d6ffa5b180b8d4ad38b57a679b5cebfa3a0675efd4e82b"
     },
     "veteran": {
       "width": 1366,
       "height": 768,
-      "colors": 3472,
-      "sha256": "c8bdbde8d8658d5e50313a4fadfa41a4ebc6c137d0ab3cad93fe934e3085fa86"
+      "colors": 3465,
+      "sha256": "2ca2c24e1d577d37f3328707508473ff73365f97b89666c3367ece2b86cc4c3b"
     },
     "cabinet": {
       "width": 1366,
       "height": 768,
-      "colors": 3227,
-      "sha256": "f1e8151a67ca3fe0463ce758f3b6d9ad404f89a6b223fb331c0f4b59bcb22ece"
+      "colors": 3218,
+      "sha256": "d61ce12341e5d64ccc40ed18108a59c6fa3b58f2b18a751954d2fffcafae3812"
     }
   },
   "opened": [

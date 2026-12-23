@@ -1,7 +1,7 @@
 {
   "engine": "chromium",
   "browser": "141.0.7390.54",
-  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "seed": 2077,
   "baseline": "98981acb5588d1e8",
   "changes": [
@@ -135,8 +135,8 @@
       "id": "t51",
       "width": 1366,
       "height": 768,
-      "colors": 3089,
-      "sha256": "d1fecfa1c12cda870ebc7ec8a7c4220206ad8b166af95d1ed2a2ca5c18191600"
+      "colors": 3086,
+      "sha256": "9b7c3ab4916a8219d325c57b86292817cb9ae73fe2a01e8566c1f011ccf7d3fa"
     },
     {
       "id": "recon",
@@ -149,15 +149,15 @@
       "id": "marshal",
       "width": 1366,
       "height": 768,
-      "colors": 2487,
-      "sha256": "13ac0afa62af9cfbacf3f7f12556bdcf1b2369927921feee285cc91208bc9e57"
+      "colors": 2489,
+      "sha256": "ed5720324f04a151785fbdce8cece48f673ed0e2e8df245b7ddb46db4e3c6cff"
     },
     {
       "id": "warden",
       "width": 1366,
       "height": 768,
-      "colors": 2685,
-      "sha256": "e9671b93e2be4cd9b59db4b9802e8f7f3012b1e5dbef3257a24716613c4a2b54"
+      "colors": 2687,
+      "sha256": "f66d46556037dcad2e98466caaaa1c938e658fec879aa663df5f75ec59fccff3"
     }
   ],
   "errors": [],

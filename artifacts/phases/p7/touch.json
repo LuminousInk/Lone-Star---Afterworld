@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -9,88 +9,88 @@
       "id": "cover",
       "width": 390,
       "height": 844,
-      "colors": 9797,
-      "sha256": "14b363eb2c1b12410246ac3631a62d2fc5a0078dd06f27a74d9069a0e9311bff",
+      "colors": 9813,
+      "sha256": "1999bc509a7d0a32f58786cad6d4b8802049c2f306a6fc20d93204bcf388e5c8",
       "bad": []
     },
     {
       "id": "eden",
       "width": 390,
       "height": 844,
-      "colors": 2320,
-      "sha256": "3e060d22a0d93b8c5b8658e46e07108ffc48e28fb19ae7fcbf6f11967bba1c86",
+      "colors": 2337,
+      "sha256": "d340209d950563203457176f1be9871183ae3d5a9785711fdcb387d98b6b7767",
       "bad": []
     },
     {
       "id": "junction",
       "width": 390,
       "height": 844,
-      "colors": 5319,
-      "sha256": "873303613059844d085ab18a292305676915114c7b502d2e0cef6988192dd818",
+      "colors": 5306,
+      "sha256": "4e1046bb1a4737139fe64816c9ef24ddcf5df5e93aad042086ebb96f79fff3b0",
       "bad": []
     },
     {
       "id": "manage",
       "width": 390,
       "height": 844,
-      "colors": 5211,
-      "sha256": "71dfdcfcd4e96bbbcf34ac76781c6b8ba0e0b8a6857ef2f79744014141c72741",
+      "colors": 5020,
+      "sha256": "3fad9af560d9222648e4ccc302aa3dbddf4964f7081e60bd18ec4937841579cd",
       "bad": []
     },
     {
       "id": "region-info",
       "width": 390,
       "height": 844,
-      "colors": 2571,
-      "sha256": "13b258df2b4531cb5ce3950c9c4213ca3fd42bfc1b852377077c35ec32fe239e",
+      "colors": 2566,
+      "sha256": "7348ca7be1add8bc65aa3f3b28a4856002747e9b86b165f9827ba621a8dcf12b",
       "bad": []
     },
     {
       "id": "bands",
       "width": 390,
       "height": 844,
-      "colors": 4924,
-      "sha256": "e1980cbdd125f284f23cbfaa6f7839e97b9972ee23ede90acec5de4f4a378b1b",
+      "colors": 4919,
+      "sha256": "f3221c5692e7cd0f82ea9c16b6dd04b2d00e1c7260c7fef846b307d03fa533a4",
       "bad": []
     },
     {
       "id": "garden",
       "width": 390,
       "height": 844,
-      "colors": 1221,
-      "sha256": "6495ea0b43fe52ec12f1d5878057a99519a8dc6431175b480c6e8eca29fa86d8",
+      "colors": 1230,
+      "sha256": "59d9f977d35971f25464fb31670891688653a3aadb0493735f599ecfdf6bb21a",
       "bad": []
     },
     {
       "id": "pinch",
       "width": 390,
       "height": 844,
-      "colors": 9293,
-      "sha256": "fa693765354434099d3cffadef8650448fc5df2ba3aa9b6fda242e7828308a43",
+      "colors": 9324,
+      "sha256": "b6c35ac8f8b489a2934b262c340461ad093d2ae4b3cfab7c24ea7d0b522ca83f",
       "bad": []
     },
     {
       "id": "texas",
       "width": 390,
       "height": 844,
-      "colors": 3796,
-      "sha256": "a858f897ec60b8292f44adcf75aaa0069fbd128fbdbc2f8e8804ba0913081139",
+      "colors": 3814,
+      "sha256": "6bd2ade3837a23240e3b3e914bf3fcac0202dbb36da3a2a8f3ca1ad0dbce8e9e",
       "bad": []
     },
     {
       "id": "orders",
       "width": 390,
       "height": 844,
-      "colors": 6714,
-      "sha256": "397a8f14785d13d041d98fe12d1a06cb46d74d99ff165b7cdb5d4c3d12c268d9",
+      "colors": 6683,
+      "sha256": "966051dc58d55c140fc995f26f34a8dd520ea0d6cb86b0a068766bb07c368a6f",
       "bad": []
     },
     {
       "id": "landscape",
       "width": 844,
       "height": 390,
-      "colors": 5411,
-      "sha256": "3b4819be7f613106f6becdcdf91edb97af527178f27740f2e2a06f0d30904272",
+      "colors": 5404,
+      "sha256": "3814add0f9480513533e467348a4b9a5da72d868f94c3281de6fa1f9bc2984e8",
       "bad": []
     },
     {
@@ -98,15 +98,15 @@
       "width": 844,
       "height": 390,
       "colors": 4636,
-      "sha256": "f645947b55171d88a070ac1df34f1b2fe449cd572d7f42bc2c10aa112c9b5341",
+      "sha256": "df596567edc175538fe88b913f1c3b86bb74b339185770a2da8145d033674741",
       "bad": []
     },
     {
       "id": "camera",
       "width": 844,
       "height": 390,
-      "colors": 11627,
-      "sha256": "1afff0c9bfd00d132fe212bbb6ed56bcdec002227780b4cd98e64d2174049f11",
+      "colors": 11609,
+      "sha256": "ae0a56cb730c8c8caebc54bb8c3c737abad840f5e8dd437759913596728af3cb",
       "bad": []
     }
   ],
@@ -115,6 +115,8 @@
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
+    "renderWidth": 390,
+    "renderHeight": 844,
     "lighting": "sunset",
     "webgl2": true,
     "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -184,23 +186,25 @@
     }
   },
   "pinch": {
-    "distance": 1.9848192303260623,
-    "pitch": 40.63852845292203,
-    "yaw": 0.48885235432476853
+    "distance": 1.9848192302937242,
+    "pitch": 40.638528452831245,
+    "yaw": 0.48885235432767865
   },
   "overview": {
-    "distance": 41.22692304867357,
-    "pitch": 63.999999983182605,
-    "yaw": 3.519138308611287e-10
+    "distance": 41.22692307571743,
+    "pitch": 63.99999999928226,
+    "yaw": 1.501915440687539e-11
   },
   "destination": "brady",
   "saved": "f916b1605d79fe02",
   "reloaded": "f916b1605d79fe02",
   "final": {
-    "frames": 45,
+    "frames": 51,
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
+    "renderWidth": 844,
+    "renderHeight": 390,
     "lighting": "sunset",
     "webgl2": true,
     "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -209,13 +213,13 @@
     "calls": 128,
     "triangles": 713331,
     "geometries": 142,
-    "textures": 46,
+    "textures": 47,
     "camera": {
-      "distance": 0.09600000000000011,
-      "pitch": 4.200000000000001,
+      "distance": 0.096,
+      "pitch": 4.2,
       "yaw": -0.1399999999999999
     },
-    "shaders": 39,
+    "shaders": 41,
     "programsOK": true,
     "flora": {
       "oaks": 903,

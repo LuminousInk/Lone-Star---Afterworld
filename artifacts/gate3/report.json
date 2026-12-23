@@ -16,8 +16,8 @@
   "files": [
     "owb-texas-3d.html"
   ],
-  "bytes": 11249070,
-  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "bytes": 11249334,
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "browser": "141.0.7390.54",
   "transport": "file:",
   "errors": [],
@@ -463,27 +463,27 @@
   "gl": [
     {
       "name": "dallas",
-      "frames": 4,
+      "frames": 5,
       "detail": "auto",
       "samples": 0,
-      "pixelRatio": 1,
-      "renderWidth": 1366,
-      "renderHeight": 768,
+      "pixelRatio": 0.5,
+      "renderWidth": 683,
+      "renderHeight": 384,
       "lighting": "sunset",
       "webgl2": true,
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 146,
-      "triangles": 429404,
-      "geometries": 57,
+      "calls": 148,
+      "triangles": 428706,
+      "geometries": 65,
       "textures": 36,
       "camera": {
-        "distance": 4.598947945702147,
-        "pitch": 47,
+        "distance": 4.588974749375337,
+        "pitch": 47.22023015238266,
         "yaw": 0
       },
-      "shaders": 27,
+      "shaders": 29,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -527,7 +527,7 @@
     },
     {
       "name": "overview",
-      "frames": 19,
+      "frames": 22,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -540,14 +540,14 @@
       "glError": 0,
       "calls": 34,
       "triangles": 132002,
-      "geometries": 58,
+      "geometries": 66,
       "textures": 36,
       "camera": {
-        "distance": 19.799999999998242,
-        "pitch": 63.99999999999803,
+        "distance": 19.799999999546408,
+        "pitch": 63.999999999492694,
         "yaw": 0
       },
-      "shaders": 27,
+      "shaders": 29,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -591,7 +591,7 @@
     },
     {
       "name": "ground",
-      "frames": 31,
+      "frames": 36,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -604,14 +604,14 @@
       "glError": 0,
       "calls": 111,
       "triangles": 647537,
-      "geometries": 101,
+      "geometries": 108,
       "textures": 47,
       "camera": {
-        "distance": 0.09600000002247534,
-        "pitch": 4.200000000212947,
-        "yaw": -0.532699081696075
+        "distance": 0.09600000000204595,
+        "pitch": 4.2000000000194255,
+        "yaw": -0.5326990816984827
       },
-      "shaders": 37,
+      "shaders": 39,
       "programsOK": true,
       "flora": {
         "oaks": 903,
@@ -676,7 +676,7 @@
     },
     {
       "name": "convoy",
-      "frames": 50,
+      "frames": 53,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -692,9 +692,9 @@
       "geometries": 115,
       "textures": 45,
       "camera": {
-        "distance": 0.6100000000826377,
-        "pitch": 9.200000000857838,
-        "yaw": 0.6299999999857043
+        "distance": 0.6100000001118676,
+        "pitch": 9.200000001161552,
+        "yaw": 0.6299999999806444
       },
       "shaders": 39,
       "programsOK": true,
@@ -735,10 +735,10 @@
         "vehicles": [
           {
             "load": "water",
-            "clearance": 0.000008551752375268729,
-            "laneOffset": 0.00034308515878448396,
+            "clearance": 0.000008951217504910014,
+            "laneOffset": 0.00048679285946349516,
             "axles": 3,
-            "rotation": 14.051017888281072
+            "rotation": 14.041201440617119
           }
         ],
         "objects": 5,
@@ -753,8 +753,8 @@
             "fine": false,
             "stand": true,
             "escorts": 0,
-            "scale": 0.00040083897566547966,
-            "offset": 0.000718560000512819
+            "scale": 0.0004008389756897362,
+            "offset": 0.0007185600162805394
           }
         ],
         "closeups": 1,
@@ -770,7 +770,7 @@
     },
     {
       "name": "migration",
-      "frames": 25,
+      "frames": 22,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -781,8 +781,8 @@
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 216,
-      "triangles": 567504,
+      "calls": 215,
+      "triangles": 563520,
       "geometries": 116,
       "textures": 43,
       "camera": {
@@ -853,17 +853,17 @@
         "vehicles": [
           {
             "load": "belongings",
-            "clearance": 0.000007041458207318607,
-            "laneOffset": 0.014490939855411729,
+            "clearance": 7.454099954506965e-7,
+            "laneOffset": 0.0284398728610271,
             "axles": 3,
-            "rotation": -60.219439146144104
+            "rotation": -10.850730009897283
           },
           {
             "load": "supplies",
-            "clearance": 0.0000018580158094028132,
-            "laneOffset": 0.013651772339945944,
+            "clearance": 0.000006155857795259179,
+            "laneOffset": 0.005068702932309643,
             "axles": 3,
-            "rotation": 196.60859994299756
+            "rotation": 199.78086222964043
           }
         ],
         "objects": 9,
@@ -884,7 +884,7 @@
     },
     {
       "name": "fort-stockton-victory",
-      "frames": 41,
+      "frames": 39,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -1158,7 +1158,7 @@
     },
     {
       "name": "dallas-falls",
-      "frames": 45,
+      "frames": 43,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -1514,7 +1514,7 @@
     },
     {
       "name": "austin-defeat",
-      "frames": 49,
+      "frames": 47,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -1724,7 +1724,7 @@
     },
     {
       "name": "eden-year-365",
-      "frames": 54,
+      "frames": 51,
       "detail": "auto",
       "samples": 0,
       "pixelRatio": 1,
@@ -1735,10 +1735,10 @@
       "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
       "revision": "170",
       "glError": 0,
-      "calls": 388,
-      "triangles": 749686,
-      "geometries": 157,
-      "textures": 96,
+      "calls": 637,
+      "triangles": 1196119,
+      "geometries": 164,
+      "textures": 104,
       "camera": {
         "distance": 4.16,
         "pitch": 47,
@@ -1776,7 +1776,8 @@
             "aftermath": "burning",
             "site": null,
             "condition": "intact",
-            "kind": "settlement"
+            "kind": "settlement",
+            "close": true
           },
           {
             "id": "abilene",
@@ -1800,7 +1801,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": false
+            "close": true
           },
           {
             "id": "houston",
@@ -1808,7 +1809,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": false
+            "close": true
           },
           {
             "id": "worth",
@@ -1816,7 +1817,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": true
+            "close": false
           },
           {
             "id": "san_antonio",
@@ -1824,7 +1825,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": false
+            "close": true
           },
           {
             "id": "eastland",
@@ -1840,7 +1841,7 @@
             "site": null,
             "condition": "intact",
             "kind": "ruin",
-            "close": false
+            "close": true
           },
           {
             "id": "cuero",
@@ -1848,7 +1849,7 @@
             "site": "range",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "la_grange",
@@ -1856,7 +1857,7 @@
             "site": "ford",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "brenham",
@@ -1864,7 +1865,7 @@
             "site": "range",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "mexia",
@@ -1904,7 +1905,7 @@
             "site": "range",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "fredericksburg",
@@ -1912,7 +1913,7 @@
             "site": "grain",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "sonora",
@@ -1928,7 +1929,7 @@
             "site": "spring",
             "condition": "stripped",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "uvalde",
@@ -1936,7 +1937,7 @@
             "site": "spring",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "kerrville",
@@ -1944,7 +1945,7 @@
             "site": "ford",
             "condition": "restored",
             "kind": "settlement",
-            "close": false
+            "close": true
           },
           {
             "id": "eagle_pass",
@@ -1984,7 +1985,7 @@
             "site": "pass",
             "condition": "stripped",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "lampasas",
@@ -2016,7 +2017,7 @@
             "site": "mill",
             "condition": "stripped",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "victoria",
@@ -2024,7 +2025,7 @@
             "site": null,
             "condition": "refuge",
             "kind": "settlement",
-            "close": false
+            "close": true
           },
           {
             "id": "port_lavaca",
@@ -2032,7 +2033,7 @@
             "site": "coast",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "san_marcos",
@@ -2040,7 +2041,7 @@
             "site": "spring",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "lubbock",
@@ -2056,7 +2057,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": true
+            "close": false
           },
           {
             "id": "beaumont",
@@ -2072,7 +2073,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": true
+            "close": false
           },
           {
             "id": "space",
@@ -2080,7 +2081,7 @@
             "site": null,
             "condition": "intact",
             "kind": "ruin",
-            "close": false
+            "close": true
           },
           {
             "id": "huntsville",
@@ -2096,7 +2097,7 @@
             "site": "spring",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "bay_city",
@@ -2104,7 +2105,7 @@
             "site": "grain",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "freeport",
@@ -2112,7 +2113,7 @@
             "site": "coast",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "liberty",
@@ -2128,7 +2129,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": true
+            "close": false
           },
           {
             "id": "corsicana",
@@ -2144,7 +2145,7 @@
             "site": "range",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "beeville",
@@ -2152,7 +2153,7 @@
             "site": "relay",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "lamesa",
@@ -2168,7 +2169,7 @@
             "site": "mill",
             "condition": "restored",
             "kind": "field",
-            "close": true
+            "close": false
           },
           {
             "id": "pecos",
@@ -2184,7 +2185,7 @@
             "site": "grain",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "amarillo",
@@ -2200,7 +2201,7 @@
             "site": "yard",
             "condition": "restored",
             "kind": "field",
-            "close": false
+            "close": true
           },
           {
             "id": "dyess",
@@ -2224,7 +2225,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": true
+            "close": false
           },
           {
             "id": "hillsboro",
@@ -2256,7 +2257,7 @@
             "site": null,
             "condition": "intact",
             "kind": "settlement",
-            "close": true
+            "close": false
           },
           {
             "id": "texarkana",
@@ -2264,7 +2265,7 @@
             "site": null,
             "condition": "intact",
             "kind": "camp",
-            "close": true
+            "close": false
           },
           {
             "id": "waxahachie",
@@ -3000,38 +3001,38 @@
     "dallas": {
       "width": 1366,
       "height": 768,
-      "colors": 8630,
-      "sha256": "6edb18011c78cecd41dfcf32586ea31184c0034152fa2c250da966c43dce65b2"
+      "colors": 8657,
+      "sha256": "e73dd6c2f5e2703d9c7d7f59ee150769429a71d7cc7cd90b27cb97c11546eecc"
     },
     "01-shrouded-texas-3d": {
       "width": 1366,
       "height": 768,
-      "colors": 7656,
-      "sha256": "b5be507d430bff5553c24101bd9a93615706797e72a5a4333a68a7f0e0c270af"
+      "colors": 7702,
+      "sha256": "dbc65659ff5750330e8f68a00bfabdebe4f8407afee741f1c3e9b02926b6f247"
     },
     "iron-spur-on-location": {
       "width": 1366,
       "height": 768,
       "colors": 26816,
-      "sha256": "88e1e82a926cf4c72bbc7406e78d77344c0d37bc28018669933207dba233e93d"
+      "sha256": "259a4c8f2a2c5977d2b88f8e935641a372b03b46ca5a25d2eb766ab157168fda"
     },
     "equipment-ledger": {
       "width": 1366,
       "height": 768,
-      "colors": 2577,
-      "sha256": "3bf01f5a1d176ff716d973fbc28f7ca1b369937b0841e8bf01ef1d96002fb6c3"
+      "colors": 2579,
+      "sha256": "c111f24b9056c0bf3c78d9fe7ba6309aed2747cfc7240417013db20929a294dc"
     },
     "04-owb-crisis-modal": {
       "width": 1366,
       "height": 768,
-      "colors": 9079,
-      "sha256": "433eecea53ca0eaecd51fa814f495c647af115847a310bdd07d63ad173003e11"
+      "colors": 9093,
+      "sha256": "7ddc14c6427908c52454681454e11ec08a4140869add833918a8793e4ed34a64"
     },
     "convoy-on-the-road": {
       "width": 1366,
       "height": 768,
-      "colors": 22846,
-      "sha256": "0012b54f37daea21e99ee89ab66b9fd052d8a698c9c10b5f7bbb18ccbb931d83"
+      "colors": 22790,
+      "sha256": "8d5000eca2679d3ec920c8a7c5227fe11c234c55ddcae8e2fec155576a670208"
     },
     "02-band-inspector-norms-needs": {
       "width": 1366,
@@ -3042,110 +3043,110 @@
     "03-dynamic-ideas-tree": {
       "width": 1366,
       "height": 768,
-      "colors": 3533,
-      "sha256": "cefaa04b49119e59326b24f758b74016abc68b37d57f2452c58da4c7e3bbdb0c"
+      "colors": 3758,
+      "sha256": "1673114e2ab393ef51152272c5a81646baa6a95f1efaf31e7ec856e796cd2f40"
     },
     "laws-green": {
       "width": 1366,
       "height": 768,
-      "colors": 1786,
-      "sha256": "f5d5023d664feb87347b6c8813f88b2b81973128606f1db4666b7b0f3f9323ab"
+      "colors": 1789,
+      "sha256": "14ccb5a020310cda017e8af66e752d3daf3eb838954ece7dac47edab33390a54"
     },
     "war-council": {
       "width": 1366,
       "height": 768,
-      "colors": 9739,
-      "sha256": "34e6dcda76732988e0b85e6ed149545e78db6c3863e7a2efe218d48924796f24"
+      "colors": 9747,
+      "sha256": "2f59856c0792104b1a148053bcd12f47024d60b15b255a8106f20f681037e8ed"
     },
     "austin-raid": {
       "width": 1366,
       "height": 768,
-      "colors": 2745,
-      "sha256": "29ff6ae13178b499b6857db777909fbe1733fe092e0ef73e96092bd8c2b702cb"
+      "colors": 2784,
+      "sha256": "87e07b6ca444badac34ee9d5eb2f97ba258b45d4894aaa0e2594eeb3e6636c90"
     },
     "storm-shelter": {
       "width": 1366,
       "height": 768,
-      "colors": 2737,
-      "sha256": "4ea1cdf93ea094b7f34728fbfdd1f8d8cf882c2c53ee676d849dc0fce74596c1"
+      "colors": 2775,
+      "sha256": "dab79d899f2839a94449dfe707469055ff5a6f6bbad6bc9c6c00d2e9d10edf14"
     },
     "band-migration": {
       "width": 1366,
       "height": 768,
-      "colors": 4542,
-      "sha256": "626f166b0404453f2220b3164401f58041bef5866b9f341fca193938745b95a3"
+      "colors": 3969,
+      "sha256": "5902e62c47dbe42509c42df5d8c14287b1e845c1f528c694e1a2017ecd77bfc4"
     },
     "union-mandate": {
       "width": 1366,
       "height": 768,
-      "colors": 1880,
-      "sha256": "ecf4c5acd9da8fe195d9a2a31eb14c0a84ca6d7973c438383811f365169f2087"
+      "colors": 1862,
+      "sha256": "876be9a9868735cbe5b2f255804c5a0f46ef298ab76d4c0dc27dcc719ce31fc5"
     },
     "05-3d-convoys-combat-endscreen": {
       "width": 1366,
       "height": 768,
-      "colors": 9935,
-      "sha256": "5f7bd0115f725821845e0a683d90b61f7afc75160ad3e9f5ce76ba5201637403"
+      "colors": 9936,
+      "sha256": "f38aabcb6deb5635da6e798019ef9f963846b2418a2921b36475729a326937a8"
     },
     "council-record": {
       "width": 1366,
       "height": 768,
-      "colors": 1896,
-      "sha256": "c865c10f4c5a2aff550ba2f77e934db8d0554ac36fe05d4abeabb5ca947c5d59"
+      "colors": 1883,
+      "sha256": "f7f751c9e2127c48e78c9b5ecd932a638c2787ecceed8c4bbb80d2eefa632f66"
     },
     "06-calix-dominion-demand": {
       "width": 1366,
       "height": 768,
-      "colors": 10924,
-      "sha256": "9d21886e326c03967771de576293374bbfb346c67fb2dd641059b8c0d6955078"
+      "colors": 10916,
+      "sha256": "ef6e26f4152b7b49cef0644f41a76aec6f6ba43b21427f1d8782d6998fda3f6d"
     },
     "dominated-mood": {
       "width": 1366,
       "height": 768,
-      "colors": 3504,
-      "sha256": "4f660924520759e8fd3921f4704f52f1445bf323f11c31edbcd8ab7cd7a056d2"
+      "colors": 3503,
+      "sha256": "6854b01d5d901e67c656f169ec100cf7c8db56c44e18ac63e07a5e9424e91939"
     },
     "armor-turntable": {
       "width": 1366,
       "height": 768,
-      "colors": 6999,
-      "sha256": "47b6bac6987091352c1e60d49275f11c07a4526e5b84ec4e6c7416d642f9d9f0"
+      "colors": 7009,
+      "sha256": "d236cd356218d7a9c509b7b11d1aad9ea07c13b6843df5d42953212fe75243c4"
     },
     "shale-coalition": {
       "width": 1366,
       "height": 768,
-      "colors": 12020,
-      "sha256": "90ee33b885a90f01dca89b2060732d086f3e098835c0c5b4561c2afb041b95b5"
+      "colors": 12019,
+      "sha256": "64068110fdfb179962499e5be59dd06813a7e76059341fbe99dc52c3481f2fcd"
     },
     "fort-stockton-victory": {
       "width": 1366,
       "height": 768,
-      "colors": 11831,
-      "sha256": "dd66816f95f0bd7ff10a55cb48a02d73fbb967dde40e9e18355f3c6d3584406d"
+      "colors": 11845,
+      "sha256": "2c4b6c88fa9784d33a909388634907547117dd4a6f4e7ab9658711cf3d121d16"
     },
     "dallas-falls": {
       "width": 1366,
       "height": 768,
-      "colors": 11999,
-      "sha256": "869818b0de6b54ed38ac6890cab6072251d024781ce03ecc15d331c18c65c936"
+      "colors": 11979,
+      "sha256": "113dcf6917bd8f3867a60247bf618c114fcc39c81b8acc01c5516f33637f20e3"
     },
     "austin-defeat": {
       "width": 1366,
       "height": 768,
-      "colors": 11058,
-      "sha256": "1b2fbb73b25eff1af89210c7aafd642909b3b7481b54f5a69318150e7e280794"
+      "colors": 11083,
+      "sha256": "1786dfe9356d9efa1d0ce402bd5a807a4699effe5b8fc47ad25c8632dbeb9db8"
     },
     "eden-year-365": {
       "width": 1366,
       "height": 768,
-      "colors": 11144,
-      "sha256": "8c0f46f71a2d3738929cbfc8452f8038a73504c86dea707c13fd37d8476d6ab6"
+      "colors": 12690,
+      "sha256": "e547967bc19f10dcb9b1c75c876031962317339bfc5b9db6e2dee5bb03c87252"
     },
     "eden-year-overview": {
       "width": 1366,
       "height": 768,
-      "colors": 11646,
-      "sha256": "bbf8f96978cb001a2e310b48b87d2ab6b9537033cacc0ccf4ac85a0c6334b271"
+      "colors": 11731,
+      "sha256": "dc0912217345d87ae31f80095bc434c5b855e11b0910af61dca0bad2a3d3fd82"
     }
   },
   "audio": {
@@ -3607,7 +3608,7 @@
   ],
   "turntable": {
     "initialAngle": -0.42,
-    "frames": 35,
+    "frames": 36,
     "visible": true,
     "rotation": 0.4060000000000001,
     "tilt": 0.017,
@@ -3617,7 +3618,7 @@
       "skins": 2,
       "running": true,
       "walking": false,
-      "elapsed": 1.4249999999999998
+      "elapsed": 1.14
     },
     "model": "tex_bos/0//0/1/1/1/1/1/1/1/scav3/scout2/drill3/sentinel3/guard1",
     "ink": false,

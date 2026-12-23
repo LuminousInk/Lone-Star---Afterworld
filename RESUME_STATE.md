@@ -618,3 +618,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Included the four Eden positions and spoiler-separated route in the full player archive. Verified the archive, imported state digests and visible autosave warning. The original eight-save download remains separate.
 - Restored the Try a moment shortcut in the compact field guide and linked its new Thirteen Promises section. Tested both section jumps and available targets at 1366, 768, 390, 320 and 844 pixels. The full ten-link and tutorial trial runs against the release package.
+
+## P7 · Compact update in a clean folder
+
+- Rebuilt the standalone game at 11,249,334 bytes. All 196 automated tests passed. Chromium ran from file in a new directory with WebGL2 and SwiftShader. Checked 67 screens and 1,078 controls. Recorded zero overflows, console warnings, exceptions, WebGL errors or external requests.
+- Verified all 26 PNG hashes, 30 orders, 50 campaign checkpoints and six imports through day 365. Dallas secured the Republic. Checked both sides of the Dominion war, a defeat, year-end ranking and denied-storage fallback.
+- Replayed both the cash and the oath paths in Eden. Chromium, Firefox and WebKit reached the same 21 recruitment states and 31 practice steps. Verified all three local web routes, the upgrade of an earlier journey, slot isolation, all sixteen assignments and restoring standard kit. The compact build remains staged pending annual and studio checks.

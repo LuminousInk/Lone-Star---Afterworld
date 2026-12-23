@@ -1,7 +1,7 @@
 {
   "engine": "chromium",
   "browser": "141.0.7390.54",
-  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "visits": [
     {
       "step": "junction",
@@ -285,38 +285,38 @@
     "survey": {
       "width": 1366,
       "height": 768,
-      "colors": 10423,
-      "sha256": "99c6b52b7de80bb1d69ac362b56973898632b8897fa01dc01087efa31516a136"
+      "colors": 10433,
+      "sha256": "c0161d3c12e612553e4cc41ad1a5e5c86faf5ced3afb0d6e56cfb8f6945a7958"
     },
     "needs": {
       "width": 1366,
       "height": 768,
-      "colors": 10727,
-      "sha256": "a92b76a3ac3b24f05a30b571b7aae417e082376f74916f6443056e89cb0a4ae1"
+      "colors": 10728,
+      "sha256": "1ccf89ad7c231373b0234647e3e6ef932a162707cbd7a4711417d66c3d4970a9"
     },
     "contact": {
       "width": 1366,
       "height": 768,
-      "colors": 11252,
-      "sha256": "7e708020a1d9aea7989c232ad482659ab89aafe08017bd6709c30a542fef2386"
+      "colors": 11317,
+      "sha256": "571849cc78ea675b4dff69696379f802f42ec240f91f898458d66a35572693c0"
     },
     "idea": {
       "width": 1366,
       "height": 768,
-      "colors": 13958,
-      "sha256": "e4b8e1ce297b37f61f6dca9b9d348ac480b9d2c85b4d07aae31b7f9f13b5e186"
+      "colors": 13920,
+      "sha256": "207091ad54d9fe54b226cfa4f30447c4c84183ecb977e7c9daad9bd26f09d075"
     },
     "crisis": {
       "width": 1366,
       "height": 768,
-      "colors": 14315,
-      "sha256": "7419e935cd49ddce85ba90e69750196f8be2bc0bcb9c4fa9c8f1474574dcb2ec"
+      "colors": 14323,
+      "sha256": "4d845ae53f9ee9041ea72713c02ac24021a46e6856277e8a5c84a0376bbf3b58"
     },
     "finish": {
       "width": 1366,
       "height": 768,
-      "colors": 14345,
-      "sha256": "e1e560d987f9300354c04c17a7bc6f84d6275d5c39bfa83ced59d2cbb2e65858"
+      "colors": 14351,
+      "sha256": "8ecf682c965e02d02678e4d2cd4a509e033cb3636e9d02f7b967860f0d8a0445"
     }
   },
   "slots": {

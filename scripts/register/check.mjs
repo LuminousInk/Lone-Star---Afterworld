@@ -116,6 +116,7 @@ export async function checkFittings(sha256){
 }
 export async function checkRegister(sha256){
   await checkAssignments(sha256);
+  await checkFittings(sha256);
   const page=await readFile('dist/models.html','utf8');
   const standalone=await readFile('dist/studio.html'),studio=digest(standalone);
   for(const body of [page,standalone,await readFile('dist/owb-texas-3d.html')])assert(body.includes(tabIcon));
