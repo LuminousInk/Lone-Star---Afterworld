@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "game": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+    "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
     "seed": 2077,
     "origin": "eden",
     "saves": [
@@ -684,7 +684,7 @@
       "name": "Import 01-open-channel.owb-save.json",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -695,7 +695,7 @@
       "name": "Oath scout",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -706,7 +706,7 @@
       "name": "Oath flint",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -717,7 +717,7 @@
       "name": "Oath mohawk",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -728,7 +728,7 @@
       "name": "Oath duelist",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -739,7 +739,7 @@
       "name": "Oath ribbon",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -750,7 +750,7 @@
       "name": "Oath rose",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -761,7 +761,7 @@
       "name": "Oath oracle",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -772,7 +772,7 @@
       "name": "Oath t51",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -783,7 +783,7 @@
       "name": "Oath ranger",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -794,7 +794,7 @@
       "name": "Oath marshal",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -805,7 +805,7 @@
       "name": "Oath halo",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -816,7 +816,7 @@
       "name": "Oath witch",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -827,7 +827,7 @@
       "name": "Oath warden",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -838,7 +838,7 @@
       "name": "thirteen-promises",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -849,7 +849,7 @@
       "name": "Import 02-thirteen-promises.owb-save.json",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -860,7 +860,7 @@
       "name": "Water to Austin",
       "modal": "convoy",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -871,7 +871,7 @@
       "name": "trade-kept",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -882,7 +882,7 @@
       "name": "Import 03-homecoming.owb-save.json",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -893,7 +893,7 @@
       "name": "Import 04-legends-of-eden.owb-save.json",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -904,7 +904,7 @@
       "name": "Legend scout",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -915,7 +915,7 @@
       "name": "Legend flint",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -926,7 +926,7 @@
       "name": "Legend mohawk",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -937,7 +937,7 @@
       "name": "Legend duelist",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -948,7 +948,7 @@
       "name": "Legend ribbon",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 26,
+      "controls": 27,
       "document": [
         1366,
         768
@@ -959,7 +959,7 @@
       "name": "Legend rose",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -970,7 +970,7 @@
       "name": "Legend oracle",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -981,7 +981,7 @@
       "name": "Legend t51",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -992,7 +992,7 @@
       "name": "Legend ranger",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -1003,7 +1003,7 @@
       "name": "Legend marshal",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -1014,7 +1014,7 @@
       "name": "Legend halo",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -1025,7 +1025,7 @@
       "name": "Legend witch",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -1036,7 +1036,7 @@
       "name": "Legend warden",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -1047,7 +1047,7 @@
       "name": "legend-june",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -1129,20 +1129,20 @@
     "thirteen-promises": {
       "width": 1366,
       "height": 768,
-      "colors": 4605,
-      "sha256": "67e57e7eb67cd0df079ea95feae5589586d09aa753895a9505183f671f1e0791"
+      "colors": 7416,
+      "sha256": "0735f0ee34570a238eb2a4a64ac171538a736c04b711c7c5b84dc145883d940c"
     },
     "trade-kept": {
       "width": 1366,
       "height": 768,
-      "colors": 4739,
-      "sha256": "db14060af87282bbef45959766328e22d5841b40920e9554de41d36cb8116243"
+      "colors": 7823,
+      "sha256": "fff7b9d8ba595de7f7f0b3d7b841191a8e8e64524df25ec7bd42c5d45716db2d"
     },
     "legend-june": {
       "width": 1366,
       "height": 768,
-      "colors": 4759,
-      "sha256": "aad04f35256a929445d44c91c92ed8d39b90772c5e7cef3affad500b71f599aa"
+      "colors": 7630,
+      "sha256": "55a8928a1408c6ea72392539772a0c6e274939157b8b16d59e28bdb561a6c0e6"
     }
   },
   "contracts": "e1d8fd682e83a734",

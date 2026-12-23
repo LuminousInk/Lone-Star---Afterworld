@@ -845,3 +845,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The 65.05-second portrait recording followed 20 actual touch inputs and 18 checkpoints, from sending the Vault Watch to Brady through Mara’s March cycle. The practice slot stopped at 8fd16cb2c23c782d. Verified every tap and the movie digest.
 - Rechecked the handbook, the version 5 browser save upgrade, all three current browser profiles and 50 pairs of campaign years. Labeled the historical browser fixture as version 5 to distinguish it from the source-level version 8 comparison.
+
+## P7 · Replay the contracts, council and route forecast
+
+- The portable Thirteen Promises set reproduced all four files. The in-game run checked thirteen hires, three appointments, two lessons and one saved rotation across 34 screens. The Field Medics' water trade in Austin fulfilled the last promise to Rita on day 48. Archived saves matched both before and after extraction.
+- Checked the route forecast with current cargo and with replenished stores. Replayed the council sequence through 34d32f6e0bdbc1f9. The desktop fixture passed all 790 cases and each of the six small screen sizes passed 1,113 cases.

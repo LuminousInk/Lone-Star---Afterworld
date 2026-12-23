@@ -10,8 +10,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 3034,
-        "sha256": "823d22de15de10eeb82594b780b944d03b1a8acf06e0e539aa7c10390dfad57a"
+        "colors": 6475,
+        "sha256": "2d39a99e1b4e4fbba2b5cd2c913d0957a1a0a4377c670807bdaa60b05eef16b9"
       },
       "problems": []
     },
@@ -21,8 +21,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 2938,
-        "sha256": "ef8521812e41fc8151d9c2540894e1f06bb6ac9a0ba50f1f93e28db106174e31"
+        "colors": 6541,
+        "sha256": "d37f3048c864c65d6dd1f457b20b6242bd6a62ed01c92ab85d9be939bf9f5e5c"
       },
       "problems": []
     },
@@ -32,8 +32,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 2951,
-        "sha256": "059506005ea405986fe71679fe3c66afbf42144d4c6125870987b37895110674"
+        "colors": 6633,
+        "sha256": "8a3e6b5792710fed0cbadfcf79e6a2dbe54813d775b7d77d20b71a85d18acb43"
       },
       "problems": []
     },
@@ -43,8 +43,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 2763,
-        "sha256": "451231d710f3af294280907c9f1960002308eb4dfd55154fdfc21d3407e66db3"
+        "colors": 6275,
+        "sha256": "8c293a2effd758267ab61d3c591a2fa41707affa4b2a0b8c8e839fbef3818502"
       },
       "problems": []
     }
@@ -61,5 +61,5 @@
     "day": 5,
     "kept": false
   },
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0"
 }

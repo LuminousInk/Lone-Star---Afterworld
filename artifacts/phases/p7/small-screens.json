@@ -1,11 +1,11 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "errors": [],
   "warnings": [],
   "requests": [],
   "fixtures": 1113,
-  "controls": 42298,
+  "controls": 39559,
   "checked": 6678,
   "viewports": {
     "320x568": {
@@ -32,5 +32,6 @@
       "count": 1113,
       "failures": []
     }
-  }
+  },
+  "sameBuild": true
 }

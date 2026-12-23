@@ -24,8 +24,8 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 4325,
-        "sha256": "f27abe00c7aa3b69ff2d4cbd5e02220c5a2f0741dd89b31ac58b8d7df5f41e37"
+        "colors": 7835,
+        "sha256": "8398cdc69858c2662264aa0f7475e344191cf58dfda24a153f4585523a6b1862"
       },
       "problems": []
     },
@@ -49,12 +49,12 @@
       "screen": {
         "width": 1366,
         "height": 768,
-        "colors": 4298,
-        "sha256": "0e00956c23591aa20f8d166acf9142f2d115eacb752d2514d8bd1b980175bb01"
+        "colors": 7810,
+        "sha256": "3c5af373dc5a08e2a9fc09cf4a1d236283ce4b94720c0058d385adb8e2c34fbc"
       },
       "problems": []
     }
   ],
   "before": "4f455aa74649be45",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0"
 }
