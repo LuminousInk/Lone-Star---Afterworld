@@ -735,3 +735,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The compact icon overran its control in touch Firefox. On a short landscape screen it also covered part of the forward helmet. Give the button a permanent View 3D label and move it to the lower corner of the glass on narrow, wide compositions. The manual explains how the dial, viewer and search work.
 - Reassert the label size, placement and separation from the title and close key. Firefox repeated 168 representative views across eight sizes, including all 35 original failures, with zero overflows. Chromium checked another 88 views. Expanded hand contact checks use the actual power-armor geometry builder for every one of the eight heavy starts. All 20 armed and unarmed examples passed.
 - The layout and manual changes do not affect game simulations. The new single-file candidate measures 24,810,929 bytes. Rerun the complete release suite before promotion.
+
+## Verify the nation register and extend release checks
+
+- The illustrated starting register links all 39 positions to their campaign preview and to the separate OWB wiki flag records. Reproduced the register from the scenario and verified 39 unique preview targets and 39 unique file records.
+- The release audit now measures both live figures, screens, rig types, poses, probe sets and film timing. The Feast requires 11 joints for a bird and the actual human loadout for its companion. The upgrade test starts in the original desktop roster before switching to the dial.
+- The single-file build passed 230 tests with no failures or skips. The data audit found 78 founding bands, 126 locations, 332 routes and ten playable decisions. The separate clean-directory browser playthrough is underway.

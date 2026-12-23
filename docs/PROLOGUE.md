@@ -43,9 +43,14 @@ npm run build
 node scripts/opening/colours.mjs .work/standards
 node scripts/opening/fit.mjs .work/layout chromium
 node scripts/opening/verify.mjs dist/owb-texas-3d.html .work/dial chromium
+node scripts/opening/companies.mjs dist/owb-texas-3d.html .work/live-pairs
+node scripts/opening/roll.mjs .work/live-pairs dist/owb-texas-3d.html
+node scripts/opening/handbook.mjs
 node scripts/terminal/film.mjs dist/owb-texas-3d.html .work/film dial
 ```
 
 The first check renders every flag in two sizes and repeats the worn version. The layout pass measures the actual interface styles with a test harness, leaving WebGL to the next check. The interaction test copies the final HTML to an empty directory and exercises the title, knob, search, cancellation, navigation, selection and live 3D viewer. It reads the renderer's GL result and counts colored pixels on both sides of the stage. A hidden model or an empty stand fails this check.
 
-The optional recording needs FFmpeg and ffprobe. It captures the real browser controls, ZzFX cues and 3D frames one at a time. It advances the presentation clock between frames so slow software rendering can complete each picture. The resulting video demonstrates the controls. It is not a frame rate benchmark.
+The companies check leaves the viewer open while the dial moves through all 39 starting positions. It checks the actual band names, equipment, joints, silhouettes and margins on both sides of one WebGL canvas, then turns the dial back to Dallas. It hides the background layers during the transparent captures so the sky and skyline cannot be counted as figures.
+
+The optional recording needs FFmpeg and ffprobe. It captures the real browser controls, ZzFX cues and 3D frames one at a time. It advances the presentation clock between frames so slow software rendering can complete each picture. The video demonstrates the controls. Playback speed does not measure device performance.

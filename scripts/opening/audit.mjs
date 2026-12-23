@@ -6,6 +6,10 @@ import assert from 'node:assert/strict';
 import {FACTIONS} from '../../src/sim/canon_texas.mjs';
 import {portraits} from '../terminal/resources.mjs';
 import {lineup} from './lineup.mjs';
+import {handbook} from './handbook.mjs';
+import {newGame} from '../../src/sim/state.mjs';
+import {bandsOf} from '../../src/sim/world.mjs';
+import {equipmentStyle} from '../../src/render/figures/kit.mjs';
 const sum=data=>createHash('sha256').update(data).digest('hex');
 const root='artifacts/phases/p7/opening/';
 const read=async name=>JSON.parse(await readFile(root+name+'.json','utf8'));
@@ -58,7 +62,44 @@ export function checkReceiver(record,hash,engine){
     assert.notEqual(rig('uniform').still,rig('second').still);
   }
 }
+// A mobile weapon has its own pivot. The Feast opens with an
+// articulated bird (11 joints and pivots) alongside a human band.
+export function liveRig(bands){
+  let bones=0,skins=0;
+  for(const band of bands){
+    const style=equipmentStyle(band);
+    if(style.bird){bones+=11;continue}
+    bones+=16+Number(style.armed);
+    skins+=2;
+  }
+  return {bones,skins};
+}
+export function checkCompanies(report,hash){
+  exact(report,hash,'chromium');
+  assert.deepEqual(report.positions.map(p=>p.id),FACTIONS);
+  assert.equal(new Set(report.positions.map(p=>p.sha256)).size,FACTIONS.length);
+  let frame=0;
+  for(const p of report.positions){
+    const {id,keys,width,height,views}=p;
+    checksum(p.sha256);
+    const roster=bandsOf(newGame(2077,id));
+    assert.deepEqual(keys,roster.map(b=>equipmentStyle(b).key));
+    assert.deepEqual({skins:p.skins,bones:p.bones},liveRig(roster));
+    assert.notEqual(keys[0],keys[1]);
+    assert.equal(views.length,2);
+    assert.ok(p.triangles>10000&&p.frame>frame);
+    frame=p.frame;
+    assert.ok(width>200&&height>200);
+    for(const v of views){
+      assert.ok(v.pixels>width*height*.012&&v.tones>150);
+      assert.ok(v.south-v.north>height*.33&&v.north>1);
+      assert.ok(v.west>1&&v.east<width-2);
+    }
+  }
+}
 export async function auditOpening(hash){
+  checkCompanies(await read('pairs'),hash);
+  assert.equal(await readFile('docs/NATIONS.md','utf8'),await handbook());
   const paths=await read('flags');
   assert.deepEqual(paths.map(f=>f.id),FACTIONS);
   for(const k of ['field','receiver']){

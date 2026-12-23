@@ -68,6 +68,8 @@ The [first roster sheet](artifacts/phases/p7/models/roster-1.jpg) includes the f
 
 ## Choosing a campaign
 
+[Pick from all 39 positions](docs/NATIONS.md) · [See both starting bands for every nation](artifacts/frontier/interface/starting-bands.jpg) · [How the dial works](docs/PROLOGUE.md)
+
 Select **39 nations → Browse** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The map links 126 locations by 332 routes. Your first settlement is the only place surveyed at the start. Named stops indicate up to four directions from your active band. Dots are other possible destinations.
 
 - **Original five** gives you Edward J. Rusk in Dallas, Cho Bang in Abilene, Kathrine Törni in San Antonio, Mayor Keats in Austin or Shale in Fort Stockton.

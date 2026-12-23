@@ -7,6 +7,7 @@ import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {PNG} from 'pngjs';
 import {openBrowser} from '../browser.mjs';
+import {liveRig} from './audit.mjs';
 import {FACTIONS,ORIGINS} from '../../src/sim/canon_texas.mjs';
 import {newGame} from '../../src/sim/state.mjs';
 import {bandsOf} from '../../src/sim/world.mjs';
@@ -75,10 +76,11 @@ try{
     await writeFile(join(out,id+'.png'),pixels);
     const shot=detail(pixels);
     const f=await page.evaluate(()=>__OWB_3D__.figure());
-    assert.ok(f.programsOK&&f.webgl2&&f.motion.bones>=30&&f.triangles>10000&&!f.motion.running,JSON.stringify(f));
+    assert.deepEqual({bones:f.motion.bones,skins:f.motion.skins},liveRig(labels));
+    assert.ok(f.programsOK&&f.webgl2&&f.triangles>10000&&!f.motion.running,JSON.stringify(f));
     assert.equal(f.glError,0);
     assert.equal(f.displayed,2);
-    result.positions.push({id,keys:expected,frame:f.frames,triangles:f.triangles,bones:f.motion.bones,
+    result.positions.push({id,keys:expected,frame:f.frames,triangles:f.triangles,bones:f.motion.bones,skins:f.motion.skins,
       sha256:hash(pixels),...shot});
     console.log(i+1,id,f.triangles,'triangles',shot.views.map(v=>v.pixels));
     assert.equal(await page.evaluate(()=>__OWB_3D__.state()),null);
