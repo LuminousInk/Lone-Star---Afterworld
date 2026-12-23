@@ -900,3 +900,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Chose every entry and variation in the running Chromium model collection at 55% raster scale. Verified 16 characters, 80 uniforms, 374 location scenes and 117 convoy combinations. Each drew geometry with linked shaders and zero WebGL errors. The separate full-size tours on all three engines covered 23 scenes and 24 layouts apiece.
 - The printed roster still used the four previous suit pictures. Regenerated its last row and verified that the other twelve pictures were unchanged. The data, photographs and 3D collection agree again. Rechecked the four public paths, all 80 band portraits and the 16 outfit changes.
+
+## P7 · Compare everyday saves and repeat the graphics transitions
+
+- Played both a continuous campaign and a campaign restored every morning for each of the 39 origins. Counted 8,831 restorations, 8,182 days, 346 councils and 5,695 travel states. All ending hashes agreed. The only difference in the previous version’s report is the HTML checksum.
+- The camera moved and settled on all nine combinations of graphics mode and screen size. The 1366 × 768 automatic setting used 683 × 384 during movement and restored full resolution at rest. Replayed promises, provisioning, field work, the trade charter and both camera assignments.

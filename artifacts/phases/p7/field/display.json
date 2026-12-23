@@ -10,7 +10,7 @@
       "detail": "auto",
       "before": {
         "detail": "auto",
-        "frames": 10,
+        "frames": 11,
         "renderWidth": 1366,
         "renderHeight": 768,
         "pixelRatio": 1,
@@ -21,7 +21,7 @@
       },
       "during": {
         "detail": "auto",
-        "frames": 14,
+        "frames": 15,
         "renderWidth": 683,
         "renderHeight": 384,
         "pixelRatio": 0.5,
@@ -32,12 +32,12 @@
       },
       "after": {
         "detail": "auto",
-        "frames": 21,
+        "frames": 22,
         "renderWidth": 1366,
         "renderHeight": 768,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 1.768847465086251,
+        "yaw": 1.8559925180616708,
         "w": 1366,
         "h": 768
       },
@@ -45,8 +45,8 @@
       "shot": {
         "width": 1366,
         "height": 768,
-        "colors": 8216,
-        "sha256": "b684e5351cff44714e2653e8bca4cabc32236e8360be75e9a0c3947d514a1632"
+        "colors": 12502,
+        "sha256": "23d570cb5fa24fb90b462f51c59b8c77f6720ba0655dbc6502e71e7d569bce5b"
       },
       "coverage": {
         "populated": 32,
@@ -59,34 +59,34 @@
       "detail": "battery",
       "before": {
         "detail": "battery",
-        "frames": 27,
+        "frames": 28,
         "renderWidth": 1365,
         "renderHeight": 767,
         "pixelRatio": 0.9997559487456029,
         "samples": 0,
-        "yaw": 1.7688549999998853,
+        "yaw": 1.8559999999970376,
         "w": 1365,
         "h": 767
       },
       "during": {
         "detail": "battery",
-        "frames": 30,
+        "frames": 31,
         "renderWidth": 955,
         "renderHeight": 537,
         "pixelRatio": 0.699829164121922,
         "samples": 0,
-        "yaw": 2.2253186021207902,
+        "yaw": 2.3124636021207783,
         "w": 1365,
         "h": 767
       },
       "after": {
         "detail": "battery",
-        "frames": 37,
+        "frames": 39,
         "renderWidth": 1365,
         "renderHeight": 767,
         "pixelRatio": 0.9997559487456029,
         "samples": 0,
-        "yaw": 3.2091324695775465,
+        "yaw": 3.711992518060713,
         "w": 1365,
         "h": 767
       },
@@ -94,8 +94,8 @@
       "shot": {
         "width": 1366,
         "height": 768,
-        "colors": 8709,
-        "sha256": "826d324ee8912ae70e5c82c5aff3acc7c19c1b4c93bfda1a8e5357ca06adfdc5"
+        "colors": 12736,
+        "sha256": "12746b5805b6cfa8970c1ac62909de4e348b690c904a25dd6c62b5572ab06832"
       },
       "coverage": {
         "populated": 32,
@@ -108,34 +108,34 @@
       "detail": "full",
       "before": {
         "detail": "full",
-        "frames": 43,
+        "frames": 45,
         "renderWidth": 1366,
         "renderHeight": 768,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 3.209139999999733,
+        "yaw": 3.7119999999974547,
         "w": 1366,
         "h": 768
       },
       "during": {
         "detail": "full",
-        "frames": 47,
+        "frames": 49,
         "renderWidth": 1366,
         "renderHeight": 768,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 3.871800750060717,
+        "yaw": 4.3360300525876845,
         "w": 1366,
         "h": 768
       },
       "after": {
         "detail": "full",
-        "frames": 53,
+        "frames": 55,
         "renderWidth": 1366,
         "renderHeight": 768,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 5.064902422948256,
+        "yaw": 5.55326242292472,
         "w": 1366,
         "h": 768
       },
@@ -143,8 +143,8 @@
       "shot": {
         "width": 1366,
         "height": 768,
-        "colors": 8967,
-        "sha256": "1f128050177bfed05ecb8fb9a010a7fb28759f626983ba63d5c2bca60b2be9d6"
+        "colors": 13807,
+        "sha256": "e70d050925c4b0ad360fa7d5ace09a273e8f8ace8d08a2f029b7936c3f745709"
       },
       "coverage": {
         "populated": 32,
@@ -157,34 +157,34 @@
       "detail": "auto",
       "before": {
         "detail": "auto",
-        "frames": 61,
+        "frames": 62,
         "renderWidth": 390,
         "renderHeight": 844,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 5.065139999999918,
+        "yaw": 5.553499999999895,
         "w": 390,
         "h": 844
       },
       "during": {
         "detail": "auto",
-        "frames": 65,
+        "frames": 66,
         "renderWidth": 273,
         "renderHeight": 590,
         "pixelRatio": 0.7,
         "samples": 0,
-        "yaw": 5.75359635580877,
+        "yaw": 6.241956355808775,
         "w": 390,
         "h": 844
       },
       "after": {
         "detail": "auto",
-        "frames": 71,
+        "frames": 74,
         "renderWidth": 390,
         "renderHeight": 844,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 6.737298940633363,
+        "yaw": 7.641486677798984,
         "w": 390,
         "h": 844
       },
@@ -192,8 +192,8 @@
       "shot": {
         "width": 390,
         "height": 844,
-        "colors": 5988,
-        "sha256": "9ffcd52e4cd592c46023583c2e90c91b8b9fb37f46753e07e03a52d0c06b1bf0"
+        "colors": 7915,
+        "sha256": "bc4a6a8c0824e2afd569c9ddb30c822b46ae573e324f735ccc061dbcb198e8bf"
       },
       "coverage": {
         "populated": 32,
@@ -206,34 +206,34 @@
       "detail": "battery",
       "before": {
         "detail": "battery",
-        "frames": 77,
+        "frames": 79,
         "renderWidth": 390,
         "renderHeight": 844,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 6.7375699999725995,
+        "yaw": 7.641499999993864,
         "w": 390,
         "h": 844
       },
       "during": {
         "detail": "battery",
-        "frames": 80,
+        "frames": 83,
         "renderWidth": 273,
         "renderHeight": 590,
         "pixelRatio": 0.7,
         "samples": 0,
-        "yaw": 7.19403360212081,
+        "yaw": 8.329956355808775,
         "w": 390,
         "h": 844
       },
       "after": {
         "detail": "battery",
-        "frames": 88,
+        "frames": 91,
         "renderWidth": 390,
         "renderHeight": 844,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 8.409847517017964,
+        "yaw": 9.410498082144624,
         "w": 390,
         "h": 844
       },
@@ -241,8 +241,8 @@
       "shot": {
         "width": 390,
         "height": 844,
-        "colors": 4994,
-        "sha256": "1c2e55b07de740e052379482a7df7307aa6b9df6e76191fc42ee13117d3af5c9"
+        "colors": 7554,
+        "sha256": "d62c2f2672801e869f60746cbb859d2c97cd55bd6007082e6dd9cfa6ca887321"
       },
       "coverage": {
         "populated": 32,
@@ -255,34 +255,34 @@
       "detail": "full",
       "before": {
         "detail": "full",
-        "frames": 93,
+        "frames": 96,
         "renderWidth": 390,
         "renderHeight": 844,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 8.40985499999648,
+        "yaw": 9.41049999998686,
         "w": 390,
         "h": 844
       },
       "during": {
         "detail": "full",
-        "frames": 97,
+        "frames": 100,
         "renderWidth": 390,
         "renderHeight": 844,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 8.895675346533173,
+        "yaw": 9.706245113159348,
         "w": 390,
         "h": 844
       },
       "after": {
         "detail": "full",
-        "frames": 103,
+        "frames": 106,
         "renderWidth": 390,
         "renderHeight": 844,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 9.946762420783221,
+        "yaw": 10.666957847557676,
         "w": 390,
         "h": 844
       },
@@ -290,8 +290,8 @@
       "shot": {
         "width": 390,
         "height": 844,
-        "colors": 5830,
-        "sha256": "606c8dc784ff806273000596a7dc432fd951ae55fed8e02c8df364f75d4a55e7"
+        "colors": 7273,
+        "sha256": "cd8523f0a9624eab3a1d03c5114da329b69d9655b54da730595fd88078fde9a7"
       },
       "coverage": {
         "populated": 32,
@@ -304,34 +304,34 @@
       "detail": "auto",
       "before": {
         "detail": "auto",
-        "frames": 111,
+        "frames": 113,
         "renderWidth": 844,
         "renderHeight": 390,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 9.946999999999887,
+        "yaw": 10.66721499999672,
         "w": 844,
         "h": 390
       },
       "during": {
         "detail": "auto",
-        "frames": 115,
+        "frames": 117,
         "renderWidth": 590,
         "renderHeight": 273,
         "pixelRatio": 0.7,
         "samples": 0,
-        "yaw": 10.635456355808662,
+        "yaw": 11.355671355808699,
         "w": 844,
         "h": 390
       },
       "after": {
         "detail": "auto",
-        "frames": 122,
+        "frames": 124,
         "renderWidth": 844,
         "renderHeight": 390,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 11.595207498646838,
+        "yaw": 12.387777469617191,
         "w": 844,
         "h": 390
       },
@@ -339,8 +339,8 @@
       "shot": {
         "width": 844,
         "height": 390,
-        "colors": 5279,
-        "sha256": "3922f5fbe138f1fde79647f08f523e678fbb07c195f0bf376e72a40890415870"
+        "colors": 7646,
+        "sha256": "a852ed4a5b0fe62cd6d86eed22f93bf2c2add3156f1e574dbb014db662a5aad7"
       },
       "coverage": {
         "populated": 31,
@@ -353,34 +353,34 @@
       "detail": "battery",
       "before": {
         "detail": "battery",
-        "frames": 127,
+        "frames": 129,
         "renderWidth": 844,
         "renderHeight": 390,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 11.595214999998625,
+        "yaw": 12.387784999995853,
         "w": 844,
         "h": 390
       },
       "during": {
         "detail": "battery",
-        "frames": 130,
+        "frames": 133,
         "renderWidth": 590,
         "renderHeight": 273,
         "pixelRatio": 0.7,
         "samples": 0,
-        "yaw": 12.051678602120596,
+        "yaw": 12.87350607000352,
         "w": 844,
         "h": 390
       },
       "after": {
         "detail": "battery",
-        "frames": 138,
+        "frames": 140,
         "renderWidth": 844,
         "renderHeight": 390,
         "pixelRatio": 1,
         "samples": 0,
-        "yaw": 12.87599442126138,
+        "yaw": 13.948616371366775,
         "w": 844,
         "h": 390
       },
@@ -388,8 +388,8 @@
       "shot": {
         "width": 844,
         "height": 390,
-        "colors": 5089,
-        "sha256": "43b943ce9e9a03b5945778fd25bd1387a8360a23f000c5758a25448e6b92b9c4"
+        "colors": 7150,
+        "sha256": "6264fa737774891f7eea1421971e0f1e85a4b87be74c8036285a0d470bb84270"
       },
       "coverage": {
         "populated": 32,
@@ -402,34 +402,34 @@
       "detail": "full",
       "before": {
         "detail": "full",
-        "frames": 144,
+        "frames": 147,
         "renderWidth": 844,
         "renderHeight": 390,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 12.875999999998482,
+        "yaw": 13.948854999986702,
         "w": 844,
         "h": 390
       },
       "during": {
         "detail": "full",
-        "frames": 148,
+        "frames": 152,
         "renderWidth": 844,
         "renderHeight": 390,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 13.147998251147014,
+        "yaw": 14.52512948745626,
         "w": 844,
         "h": 390
       },
       "after": {
         "detail": "full",
-        "frames": 154,
+        "frames": 158,
         "renderWidth": 844,
         "renderHeight": 390,
         "pixelRatio": 1,
         "samples": 4,
-        "yaw": 14.316191616293487,
+        "yaw": 15.558116804536933,
         "w": 844,
         "h": 390
       },
@@ -437,16 +437,16 @@
       "shot": {
         "width": 844,
         "height": 390,
-        "colors": 4783,
-        "sha256": "c8c66051384b03c65416664419c81b1e1f76398dde293d2251a05ba768b4825d"
+        "colors": 7513,
+        "sha256": "de2e63ddb494220801f53da4b577fdee2851ab771afce8f3211e6dc8d53ae668"
       },
       "coverage": {
-        "populated": 32,
+        "populated": 31,
         "tiles": 32
       }
     }
   ],
   "hash": "98981acb5588d1e8",
   "pass": true,
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0"
 }
