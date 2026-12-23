@@ -624,3 +624,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Rebuilt the standalone game at 11,249,334 bytes. All 196 automated tests passed. Chromium ran from file in a new directory with WebGL2 and SwiftShader. Checked 67 screens and 1,078 controls. Recorded zero overflows, console warnings, exceptions, WebGL errors or external requests.
 - Verified all 26 PNG hashes, 30 orders, 50 campaign checkpoints and six imports through day 365. Dallas secured the Republic. Checked both sides of the Dominion war, a defeat, year-end ranking and denied-storage fallback.
 - Replayed both the cash and the oath paths in Eden. Chromium, Firefox and WebKit reached the same 21 recruitment states and 31 practice steps. Verified all three local web routes, the upgrade of an earlier journey, slot isolation, all sixteen assignments and restoring standard kit. The compact build remains staged pending annual and studio checks.
+
+## P6 · Annual repeatability of the compact build
+
+- Replayed the same fifty 365-day campaigns four times. All 200 first outcomes and final states matched, as did every simulated statistic. The winners were Lone Star 18, Austin 11, Alamo 8, Shale 7 and the Texan Brotherhood 6. Every year saw at least 16 Customs, seven discoveries and four crises.
+- Recorded every timing in the release log. Two samples in run 7 and three in run 8 missed the 300 ms wall-clock target. Both of the next complete sweeps passed every seed. Their slowest years were 270.043 ms and 280.820 ms. Timings are from Node on shared CPU, independently of WebGL.
