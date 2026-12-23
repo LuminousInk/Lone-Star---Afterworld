@@ -1,5 +1,5 @@
 {
-  "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "engine": "firefox",
   "browser": "142.0.1",
   "scope": "physical",
@@ -504,7 +504,7 @@
       "visible": 2,
       "model": "lon_star/2//0/0/1/0/1/1/0/1",
       "partner": "lon_star/3//1/0/1/0/1/1/0/1",
-      "triangles": 148244,
+      "triangles": 208944,
       "zoom": 0,
       "counts": [
         3168,

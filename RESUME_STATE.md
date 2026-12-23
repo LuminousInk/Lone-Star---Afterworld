@@ -810,3 +810,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The 24,811,118-byte single-file build 1ac99f19 passed all 230 tests. Chromium opened it locally with SwiftShader and completed 67 screens, 1,133 control checks and all 50 Dallas replay checkpoints. The least text contrast measured was 7.07 to 1. No overflow, external requests, console errors or warnings, or GL errors were recorded.
 - Dallas formed the Republic on day 50 (102a8e583fd82ed4). Replayed six late saves including the CALIX demand and Eden’s last day. The decision audit matched all 30 orders. Stored 26 captures, including the six required PNGs, in artifacts/gate3.
 - Extracted the two-file starter and verified both SHA-256 sums, the 40 local entry links and the Eden selection on a phone-sized screen.
+
+## P7 · Check the full selector and both Eden practice paths in three engines
+
+- Chromium, Firefox and WebKit each checked 2,385 opening layouts at 15 sizes. The 83,670 control checks had no reported layout failures. All 109 interactive views passed, including 49 live rig views, wheel and touch navigation, search, cancellation and direct links. The separate full-roster pass counted both figures at each of the 39 stops.
+- All three browsers matched 21 advisor states and 31 practice steps, including the day-seven paid hire at 20a72012168284df. Each engine also checked 126 layouts across ten viewports. These are Linux browser tests with emulated viewports.

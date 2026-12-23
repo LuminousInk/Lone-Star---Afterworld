@@ -1,7 +1,7 @@
 {
   "engine": "chromium",
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "profiles": [
     "scout",
     "flint",
@@ -132,7 +132,7 @@
       "name": "Manage campaign",
       "modal": "",
       "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -143,7 +143,7 @@
       "name": "contacts",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -154,7 +154,7 @@
       "name": "Dossier scout",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -165,7 +165,7 @@
       "name": "Dossier flint",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -176,7 +176,7 @@
       "name": "Dossier mohawk",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -187,7 +187,7 @@
       "name": "Dossier duelist",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -198,6 +198,138 @@
       "name": "Dossier ribbon",
       "modal": "advisors",
       "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier rose",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier oracle",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier t51",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier ranger",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier marshal",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier halo",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier witch",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier warden",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier witch",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "viridian",
+      "modal": "advisors",
+      "theme": "amber",
+      "controls": 23,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Advisor rules",
+      "modal": "advisorHelp",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dossier ranger",
+      "modal": "advisors",
+      "theme": "amber",
       "controls": 23,
       "document": [
         1366,
@@ -209,139 +341,7 @@
       "name": "Dossier rose",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier oracle",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier t51",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier ranger",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier marshal",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier halo",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier witch",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier warden",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier witch",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "viridian",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Advisor rules",
-      "modal": "advisorHelp",
-      "theme": "amber",
-      "controls": 13,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier ranger",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
-      "document": [
-        1366,
-        768
-      ],
-      "minContrast": 7.07
-    },
-    {
-      "name": "Dossier rose",
-      "modal": "advisors",
-      "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -352,7 +352,7 @@
       "name": "Dossier scout",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -363,7 +363,7 @@
       "name": "recruit",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -616,7 +616,7 @@
       "name": "On reserve",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -627,7 +627,7 @@
       "name": "promise",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -638,7 +638,7 @@
       "name": "veteran",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -649,7 +649,7 @@
       "name": "Dossier witch",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -660,7 +660,7 @@
       "name": "cabinet",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 23,
+      "controls": 24,
       "document": [
         1366,
         768
@@ -671,7 +671,7 @@
       "name": "Dossier scout",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -682,7 +682,7 @@
       "name": "Returned to service",
       "modal": "advisors",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -694,38 +694,38 @@
     "contacts": {
       "width": 1366,
       "height": 768,
-      "colors": 3553,
-      "sha256": "cef1c86000b31a1a2b88e1aaa5efad5316c15a45c930fe30cf70eb752220a551"
+      "colors": 6552,
+      "sha256": "e7aceeae188da0254fff233ad221d127050fa9a0aa9a6f9c8452ba478fe4b3f9"
     },
     "viridian": {
       "width": 1366,
       "height": 768,
-      "colors": 3342,
-      "sha256": "d8ca243b444df34bd19ba921e397295095eb0c3f6cdc5b3238f0b91491913d15"
+      "colors": 6333,
+      "sha256": "7f2d5e742c008e7be3f2e73ca0925bbd9f00ffb4244797c5bb24f32bc2af8d83"
     },
     "recruit": {
       "width": 1366,
       "height": 768,
-      "colors": 3639,
-      "sha256": "f6d01512e737998a5031e156cb700a1c6c52c480f596557d77db6ade7040f51e"
+      "colors": 6970,
+      "sha256": "1ae45617992cb57a156488458ae38e8c3ecdf178554ce9bfe938f2f03235ed61"
     },
     "promise": {
       "width": 1366,
       "height": 768,
-      "colors": 3463,
-      "sha256": "d558862e71a077ecd9d6ffa5b180b8d4ad38b57a679b5cebfa3a0675efd4e82b"
+      "colors": 6420,
+      "sha256": "db80d15123b140d15c68b4becd772757ab924fd87de721f2c5373eb044b310b7"
     },
     "veteran": {
       "width": 1366,
       "height": 768,
-      "colors": 3465,
-      "sha256": "2ca2c24e1d577d37f3328707508473ff73365f97b89666c3367ece2b86cc4c3b"
+      "colors": 6621,
+      "sha256": "3514b679d898607d19232c3e477d7790baf9e030bb6dedea07cb3da6f263f78e"
     },
     "cabinet": {
       "width": 1366,
       "height": 768,
-      "colors": 3218,
-      "sha256": "d61ce12341e5d64ccc40ed18108a59c6fa3b58f2b18a751954d2fffcafae3812"
+      "colors": 6258,
+      "sha256": "8dde1845ddb57fdba8ab25db78aeae9011c96467474cfd322d6ddbb1f0f4f895"
     }
   },
   "opened": [

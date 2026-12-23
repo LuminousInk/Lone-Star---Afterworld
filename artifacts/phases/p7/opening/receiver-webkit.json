@@ -1,5 +1,5 @@
 {
-  "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "engine": "webkit",
   "browser": "26.0",
   "scope": "physical",
@@ -271,8 +271,8 @@
     "1366x768-uniform": {
       "width": 1366,
       "height": 768,
-      "colors": 17424,
-      "sha256": "2da76e996d1089a6520cd78500824fb21f095323488a3f2b51c5f104e7a3d805"
+      "colors": 17426,
+      "sha256": "9bd88193b43ab6fc821beb951979396efe4b8b10e3c8bda1a46e8198b2cb0993"
     },
     "1366x768-second": {
       "width": 1366,
@@ -283,20 +283,20 @@
     "1366x768-detail": {
       "width": 1366,
       "height": 768,
-      "colors": 21243,
-      "sha256": "78078ef6d2e84ce926be98a0f65b3c8f4891df5ed98723340e3796fae04e4701"
+      "colors": 21238,
+      "sha256": "fc668027554806aef3addfd6b136ee68401b2c71bbae9912f77e688376025b0b"
     },
     "1366x768-lawmen": {
       "width": 1366,
       "height": 768,
-      "colors": 15621,
-      "sha256": "63985f4038b3d7f3c253077f29844df3505baff20829a8004465bbad61400209"
+      "colors": 15628,
+      "sha256": "027d41c88f39d6057fe328e17bde7c0122f261d6e0d4ecd529986fc24639bbb5"
     },
     "1366x768-list": {
       "width": 1366,
       "height": 768,
-      "colors": 7453,
-      "sha256": "31e69da08c11473cfa8e937cab1ac9b20a30f1d007270831ab28b1fe71e63a51"
+      "colors": 7501,
+      "sha256": "888d25ab4840f8a3ad36a7a015c4ee11caeb64375adf70fdc67359b47c7df9c0"
     },
     "1366x768-garden": {
       "width": 1366,
@@ -349,8 +349,8 @@
     "390x844-lawmen": {
       "width": 390,
       "height": 844,
-      "colors": 7692,
-      "sha256": "3e1f22d6c8262a095a0c84ce6c44dce7bda851053d5cfbc26f7bec77f956b47c"
+      "colors": 7696,
+      "sha256": "b8f5b6a4a343c6571c168eeb8ad1d84a13d494f22d5c80b2545bc6eaceeec4d8"
     },
     "390x844-list": {
       "width": 390,
@@ -409,8 +409,8 @@
     "568x320-lawmen": {
       "width": 568,
       "height": 320,
-      "colors": 4331,
-      "sha256": "c58766c45b99a446ae5c73d817ae862742ea642a8d1274519ff05d19191d109d"
+      "colors": 4326,
+      "sha256": "8e84f7b6e7be8ec91cc335bd91780a118880dfd9192585d8f6cc484eb8a3dcfa"
     },
     "568x320-list": {
       "width": 568,
@@ -468,7 +468,7 @@
       "visible": 1,
       "model": "tex_bos/1//1/0/1/1/1/1/0/0",
       "partner": "tex_bos/0//0/1/1/1/1/1/0/1",
-      "triangles": 79312,
+      "triangles": 208980,
       "zoom": 1,
       "counts": [
         7684,
@@ -535,14 +535,14 @@
       "triangles": 148244,
       "zoom": 0,
       "counts": [
-        10543,
-        9072
+        10537,
+        9070
       ],
       "tones": [
-        921,
-        804
+        892,
+        802
       ],
-      "still": "cf35ba2147e8714ac673319497a60cbe44bb317bd4d66ddb307a2db94dca03ef"
+      "still": "8ae7daf946209955a105ede6c09180e223f129b45b51f28e262d4bebd727b377"
     },
     "390x844-both": {
       "visible": 2,
@@ -647,14 +647,14 @@
       "triangles": 148244,
       "zoom": 0,
       "counts": [
-        3169,
-        2797
+        3168,
+        2795
       ],
       "tones": [
-        565,
-        453
+        560,
+        456
       ],
-      "still": "6d44d741bcf4960d9ed37b61f2065e6a8473356e3f17297f2d3d758a4b8e58c3"
+      "still": "fd1d6b55c4622ca961d2ebf5846b66de7ccee4d3e3b99145b7cf9196b39ebdbe"
     },
     "568x320-both": {
       "visible": 2,
@@ -760,13 +760,13 @@
       "zoom": 0,
       "counts": [
         1302,
-        1150
+        1148
       ],
       "tones": [
         356,
-        321
+        326
       ],
-      "still": "a5c688774ff7429a7efe449db962e435b89809bffc925f7b55bce5dad6afc838"
+      "still": "ebb870fe1ae3ba508018de6ddd0882e88cf8fab5c08cdba7d67719370885a197"
     }
   },
   "wheel": "DOM event on touch WebKit",
