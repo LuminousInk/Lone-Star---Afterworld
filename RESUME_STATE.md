@@ -644,3 +644,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Used the game from public version 8 (1443762517cd). All 8,831 portable restores succeeded. Loaded the eight campaign examples for 13 browser trials and verified 32 screens. Eden reached Paradise on day 39 at 65b7fd9bb89318e6.
 - Recorded all 20 taps in the guided opening, matched 50 paired adviser years and independently imported the four Eden saves. The fourth import has all thirteen recruits at Legend rank. After changing posts and teaching a second lesson the day 156 state matched c87d155a148a94f4.
+
+## P7 · Field controls on the compact release
+
+- Replayed the field controls in the version 8 game for photography, journey planning, council promises, field supplies and market negotiations. Verified the camera and model controls against the selected band and convoy.
+- Recorded all nine resolution and resize trials. Checked the final state, render dimensions, browser messages and offline resources in each report.

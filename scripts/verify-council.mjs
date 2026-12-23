@@ -37,7 +37,9 @@ try{
   await page.waitForFunction(()=>window.__OWB_3D__.figure().frames>=1);
   await shot('requests');
   await cmd('arm');await shot('oath');
-  await click('tray:nav');await click('equipment');
+  // The sworn request remains open. Its Check equipment button goes
+  // straight to the ledger even while the map menu is inert.
+  await click('equipment');
   const rifles=page.locator('.gear-row').filter({hasText:'Scrap Rifles'});
   await click('lot:5');
   await rifles.getByRole('button',{name:'Give band 5 Scrap Rifles',exact:true}).click();
@@ -47,7 +49,7 @@ try{
   await page.reload();await click('continue');
   report.reloaded=await hash();assert.equal(report.before,report.reloaded);
   await click('tray:orders');await page.locator('.promise-line').click();await shot('halfway');
-  await click('close');await page.evaluate(()=>{window.__OWB_3D__.step();window.__OWB_3D__.step()});
+  await click('close');await click('day');await click('day');
   const first=(await state()).bands[0];
   assert.ok(first.lastPledge.kept);assert.equal(first.lastPledge.day,4);assert.equal(first.pledge,undefined);
   report.kept=first.lastPledge;

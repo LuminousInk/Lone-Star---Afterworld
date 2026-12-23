@@ -1,0 +1,63 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "frames": [
+    {
+      "name": "survey",
+      "day": 1,
+      "hash": "98981acb5588d1e8",
+      "width": 1366,
+      "height": 768,
+      "colors": 1529,
+      "sha256": "000c28cd68f4b31ccab30aceeca203f64a04e8b690a1885ae320baafe1567ce4",
+      "problems": []
+    },
+    {
+      "name": "trade",
+      "day": 5,
+      "hash": "347a96b1929fc7af",
+      "width": 1366,
+      "height": 768,
+      "colors": 1678,
+      "sha256": "ce77b322590f510a84db0ad4b28d0752a376282549c0be8e9dbd4d47a7ae56a1",
+      "problems": []
+    },
+    {
+      "name": "delegation",
+      "day": 17,
+      "hash": "179446a1313132d4",
+      "width": 1366,
+      "height": 768,
+      "colors": 1844,
+      "sha256": "b93fc2869672b7fffc89bfb37d2ddcf6b163ea166fc764815df3f3dca00d6a7e",
+      "problems": []
+    },
+    {
+      "name": "signed",
+      "day": 17,
+      "hash": "a3d9b940f44d1f4d",
+      "width": 1366,
+      "height": 768,
+      "colors": 1766,
+      "sha256": "f3dff2035f901def91e0ec7049f64ab73245e4caafec8803f4220d7a3fb08238",
+      "problems": []
+    }
+  ],
+  "freight": {
+    "type": "Convoy",
+    "bandId": "tex_bos-2",
+    "targetRegionId": "austin",
+    "item": "water",
+    "amount": 25,
+    "purchase": null
+  },
+  "crises": [
+    "orthodoxy"
+  ],
+  "fee": 600,
+  "hash": "a3d9b940f44d1f4d",
+  "pass": true,
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+}

@@ -1,0 +1,69 @@
+{
+  "browser": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "photos": [
+    {
+      "id": "opened",
+      "width": 390,
+      "height": 844,
+      "colors": 1426,
+      "sha256": "8204159cb410f045b546da226093a5efa1f3238dce568f48166c73907ed4b37e",
+      "issues": []
+    },
+    {
+      "id": "print",
+      "width": 390,
+      "height": 844,
+      "colors": 2776,
+      "sha256": "24beb7a0a1686974d3686943fcc485a04994f9b5acb4ef5eab79c13ed34380b4",
+      "issues": []
+    },
+    {
+      "id": "compact-print",
+      "width": 320,
+      "height": 568,
+      "colors": 1979,
+      "sha256": "2365275c4798e9b2f788edfc231bbb4de98717ee304c927fd1146d126f2d46c2",
+      "issues": []
+    },
+    {
+      "id": "compact-model",
+      "width": 320,
+      "height": 568,
+      "colors": 851,
+      "sha256": "a1ee0d3ca66d92b84492c7fb4099ee97f6cbd40dad3791b8496ae95ca2165db0",
+      "issues": []
+    },
+    {
+      "id": "horizontal-model",
+      "width": 568,
+      "height": 320,
+      "colors": 909,
+      "sha256": "47aa17c7d1933f42aa46f077f6e43c1de2713f71e9faec2d05651f184f809255",
+      "issues": []
+    }
+  ],
+  "downloads": [
+    {
+      "type": "jpg",
+      "bytes": 273263
+    },
+    {
+      "type": "png",
+      "bytes": 845906
+    }
+  ],
+  "jpg": [
+    958,
+    1280
+  ],
+  "opaquePixels": 479639,
+  "origin": "eden",
+  "band": "eden-1",
+  "finish": "ink",
+  "hash": "ba539783a29fda27",
+  "continueUnchanged": true,
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+}

@@ -1,0 +1,192 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "name": "arrival",
+      "day": 3,
+      "model": {
+        "region": "greenville",
+        "status": "intact",
+        "frames": 3,
+        "yaw": 0.42,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 4994,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "aftermath": "",
+        "site": "relay",
+        "condition": "intact",
+        "kind": "field",
+        "close": true
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 2916,
+        "sha256": "640b93f71b0266086676d2bbdc7ddd116158a6d9f851ea2871cc6f14eb6f3b1f"
+      },
+      "problems": []
+    },
+    {
+      "name": "rebuild",
+      "day": 3,
+      "model": {
+        "region": "greenville",
+        "status": "restored",
+        "frames": 2,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 6850,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "aftermath": "",
+        "site": "relay",
+        "condition": "intact",
+        "kind": "field",
+        "close": true
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 3311,
+        "sha256": "72972d88817b342de59014bb521cf4b3bf6d6a3dc663e5452bc3ed2019ce396f"
+      },
+      "problems": []
+    },
+    {
+      "name": "salvage",
+      "day": 3,
+      "model": {
+        "region": "greenville",
+        "status": "stripped",
+        "frames": 2,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 5074,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "aftermath": "",
+        "site": "relay",
+        "condition": "intact",
+        "kind": "field",
+        "close": true
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 3063,
+        "sha256": "6d7c2a664914b13f1dc074269c7cb7a13868f4f8538c43302ec01b74b86cbb6f"
+      },
+      "problems": []
+    },
+    {
+      "name": "operating",
+      "day": 12,
+      "model": {
+        "region": "greenville",
+        "status": "restored",
+        "frames": 3,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": true,
+        "glError": 0,
+        "triangles": 6850,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "aftermath": "",
+        "site": "relay",
+        "condition": "restored",
+        "kind": "field",
+        "close": true
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 3075,
+        "sha256": "29bce5d1cba9ae2908191cbb58b5c0d74396d1620e2cd895c63f77925ac44fd7"
+      },
+      "problems": []
+    },
+    {
+      "name": "ideas",
+      "day": 12,
+      "model": {
+        "region": "greenville",
+        "status": "restored",
+        "frames": 9,
+        "yaw": 0.8999999999999999,
+        "pitch": 0.34,
+        "visible": false,
+        "glError": 0,
+        "triangles": 6850,
+        "programsOK": true
+      },
+      "map": {
+        "id": "greenville",
+        "aftermath": "",
+        "site": "relay",
+        "condition": "restored",
+        "kind": "field",
+        "close": true
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 3658,
+        "sha256": "cc7c7a4194557feaea5116aae218202d484aae55ae5852479f85da3cffb6d986"
+      },
+      "problems": []
+    },
+    {
+      "name": "collection",
+      "day": 12,
+      "map": {
+        "id": "greenville",
+        "aftermath": "",
+        "site": "relay",
+        "condition": "restored",
+        "kind": "field",
+        "close": true
+      },
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4347,
+        "sha256": "72de2bd70f6a93841616e26f823851c91f2a2724fb13f7311150a663256ce7ee"
+      },
+      "problems": []
+    }
+  ],
+  "hash": "90009a8445fef855",
+  "reloaded": "90009a8445fef855",
+  "delivery": {
+    "lastStock": 796,
+    "loaded": {
+      "day": 15,
+      "scrap": 20,
+      "caps": 81,
+      "cache": 0
+    },
+    "day": 18,
+    "place": "dallas",
+    "stock": 833
+  },
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+}

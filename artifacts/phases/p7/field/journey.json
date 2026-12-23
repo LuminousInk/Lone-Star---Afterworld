@@ -1,0 +1,60 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "name": "low",
+      "day": 11,
+      "pack": [
+        13,
+        15,
+        0,
+        3
+      ],
+      "alert": "Food below survival needs on travel day 20.\nAssumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip12d out + 15d back",
+        "Fuel needed5 of 5 · 3 on foot",
+        "Peak risk8% · Fort Stockton"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4325,
+        "sha256": "f27abe00c7aa3b69ff2d4cbd5e02220c5a2f0741dd89b31ac58b8d7df5f41e37"
+      },
+      "problems": []
+    },
+    {
+      "name": "filled",
+      "day": 11,
+      "pack": [
+        21,
+        21,
+        5.8,
+        9
+      ],
+      "alert": "Assumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip12d out + 15d back",
+        "Fuel needed5 of 5 · 3 on foot",
+        "Peak risk8% · Fort Stockton"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 4298,
+        "sha256": "0e00956c23591aa20f8d166acf9142f2d115eacb752d2514d8bd1b980175bb01"
+      },
+      "problems": []
+    }
+  ],
+  "before": "4f455aa74649be45",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+}

@@ -1,0 +1,452 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "width": 1366,
+      "height": 768,
+      "detail": "auto",
+      "before": {
+        "detail": "auto",
+        "frames": 10,
+        "renderWidth": 1366,
+        "renderHeight": 768,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 0,
+        "w": 1366,
+        "h": 768
+      },
+      "during": {
+        "detail": "auto",
+        "frames": 14,
+        "renderWidth": 683,
+        "renderHeight": 384,
+        "pixelRatio": 0.5,
+        "samples": 0,
+        "yaw": 0.6884563558087717,
+        "w": 1366,
+        "h": 768
+      },
+      "after": {
+        "detail": "auto",
+        "frames": 21,
+        "renderWidth": 1366,
+        "renderHeight": 768,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 1.768847465086251,
+        "w": 1366,
+        "h": 768
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 1366,
+        "height": 768,
+        "colors": 8216,
+        "sha256": "b684e5351cff44714e2653e8bca4cabc32236e8360be75e9a0c3947d514a1632"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "detail": "battery",
+      "before": {
+        "detail": "battery",
+        "frames": 27,
+        "renderWidth": 1365,
+        "renderHeight": 767,
+        "pixelRatio": 0.9997559487456029,
+        "samples": 0,
+        "yaw": 1.7688549999998853,
+        "w": 1365,
+        "h": 767
+      },
+      "during": {
+        "detail": "battery",
+        "frames": 30,
+        "renderWidth": 955,
+        "renderHeight": 537,
+        "pixelRatio": 0.699829164121922,
+        "samples": 0,
+        "yaw": 2.2253186021207902,
+        "w": 1365,
+        "h": 767
+      },
+      "after": {
+        "detail": "battery",
+        "frames": 37,
+        "renderWidth": 1365,
+        "renderHeight": 767,
+        "pixelRatio": 0.9997559487456029,
+        "samples": 0,
+        "yaw": 3.2091324695775465,
+        "w": 1365,
+        "h": 767
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 1366,
+        "height": 768,
+        "colors": 8709,
+        "sha256": "826d324ee8912ae70e5c82c5aff3acc7c19c1b4c93bfda1a8e5357ca06adfdc5"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "detail": "full",
+      "before": {
+        "detail": "full",
+        "frames": 43,
+        "renderWidth": 1366,
+        "renderHeight": 768,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 3.209139999999733,
+        "w": 1366,
+        "h": 768
+      },
+      "during": {
+        "detail": "full",
+        "frames": 47,
+        "renderWidth": 1366,
+        "renderHeight": 768,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 3.871800750060717,
+        "w": 1366,
+        "h": 768
+      },
+      "after": {
+        "detail": "full",
+        "frames": 53,
+        "renderWidth": 1366,
+        "renderHeight": 768,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 5.064902422948256,
+        "w": 1366,
+        "h": 768
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 1366,
+        "height": 768,
+        "colors": 8967,
+        "sha256": "1f128050177bfed05ecb8fb9a010a7fb28759f626983ba63d5c2bca60b2be9d6"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "detail": "auto",
+      "before": {
+        "detail": "auto",
+        "frames": 61,
+        "renderWidth": 390,
+        "renderHeight": 844,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 5.065139999999918,
+        "w": 390,
+        "h": 844
+      },
+      "during": {
+        "detail": "auto",
+        "frames": 65,
+        "renderWidth": 273,
+        "renderHeight": 590,
+        "pixelRatio": 0.7,
+        "samples": 0,
+        "yaw": 5.75359635580877,
+        "w": 390,
+        "h": 844
+      },
+      "after": {
+        "detail": "auto",
+        "frames": 71,
+        "renderWidth": 390,
+        "renderHeight": 844,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 6.737298940633363,
+        "w": 390,
+        "h": 844
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 390,
+        "height": 844,
+        "colors": 5988,
+        "sha256": "9ffcd52e4cd592c46023583c2e90c91b8b9fb37f46753e07e03a52d0c06b1bf0"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "detail": "battery",
+      "before": {
+        "detail": "battery",
+        "frames": 77,
+        "renderWidth": 390,
+        "renderHeight": 844,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 6.7375699999725995,
+        "w": 390,
+        "h": 844
+      },
+      "during": {
+        "detail": "battery",
+        "frames": 80,
+        "renderWidth": 273,
+        "renderHeight": 590,
+        "pixelRatio": 0.7,
+        "samples": 0,
+        "yaw": 7.19403360212081,
+        "w": 390,
+        "h": 844
+      },
+      "after": {
+        "detail": "battery",
+        "frames": 88,
+        "renderWidth": 390,
+        "renderHeight": 844,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 8.409847517017964,
+        "w": 390,
+        "h": 844
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 390,
+        "height": 844,
+        "colors": 4994,
+        "sha256": "1c2e55b07de740e052379482a7df7307aa6b9df6e76191fc42ee13117d3af5c9"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "detail": "full",
+      "before": {
+        "detail": "full",
+        "frames": 93,
+        "renderWidth": 390,
+        "renderHeight": 844,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 8.40985499999648,
+        "w": 390,
+        "h": 844
+      },
+      "during": {
+        "detail": "full",
+        "frames": 97,
+        "renderWidth": 390,
+        "renderHeight": 844,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 8.895675346533173,
+        "w": 390,
+        "h": 844
+      },
+      "after": {
+        "detail": "full",
+        "frames": 103,
+        "renderWidth": 390,
+        "renderHeight": 844,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 9.946762420783221,
+        "w": 390,
+        "h": 844
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 390,
+        "height": 844,
+        "colors": 5830,
+        "sha256": "606c8dc784ff806273000596a7dc432fd951ae55fed8e02c8df364f75d4a55e7"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "detail": "auto",
+      "before": {
+        "detail": "auto",
+        "frames": 111,
+        "renderWidth": 844,
+        "renderHeight": 390,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 9.946999999999887,
+        "w": 844,
+        "h": 390
+      },
+      "during": {
+        "detail": "auto",
+        "frames": 115,
+        "renderWidth": 590,
+        "renderHeight": 273,
+        "pixelRatio": 0.7,
+        "samples": 0,
+        "yaw": 10.635456355808662,
+        "w": 844,
+        "h": 390
+      },
+      "after": {
+        "detail": "auto",
+        "frames": 122,
+        "renderWidth": 844,
+        "renderHeight": 390,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 11.595207498646838,
+        "w": 844,
+        "h": 390
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 844,
+        "height": 390,
+        "colors": 5279,
+        "sha256": "3922f5fbe138f1fde79647f08f523e678fbb07c195f0bf376e72a40890415870"
+      },
+      "coverage": {
+        "populated": 31,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "detail": "battery",
+      "before": {
+        "detail": "battery",
+        "frames": 127,
+        "renderWidth": 844,
+        "renderHeight": 390,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 11.595214999998625,
+        "w": 844,
+        "h": 390
+      },
+      "during": {
+        "detail": "battery",
+        "frames": 130,
+        "renderWidth": 590,
+        "renderHeight": 273,
+        "pixelRatio": 0.7,
+        "samples": 0,
+        "yaw": 12.051678602120596,
+        "w": 844,
+        "h": 390
+      },
+      "after": {
+        "detail": "battery",
+        "frames": 138,
+        "renderWidth": 844,
+        "renderHeight": 390,
+        "pixelRatio": 1,
+        "samples": 0,
+        "yaw": 12.87599442126138,
+        "w": 844,
+        "h": 390
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 844,
+        "height": 390,
+        "colors": 5089,
+        "sha256": "43b943ce9e9a03b5945778fd25bd1387a8360a23f000c5758a25448e6b92b9c4"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "detail": "full",
+      "before": {
+        "detail": "full",
+        "frames": 144,
+        "renderWidth": 844,
+        "renderHeight": 390,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 12.875999999998482,
+        "w": 844,
+        "h": 390
+      },
+      "during": {
+        "detail": "full",
+        "frames": 148,
+        "renderWidth": 844,
+        "renderHeight": 390,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 13.147998251147014,
+        "w": 844,
+        "h": 390
+      },
+      "after": {
+        "detail": "full",
+        "frames": 154,
+        "renderWidth": 844,
+        "renderHeight": 390,
+        "pixelRatio": 1,
+        "samples": 4,
+        "yaw": 14.316191616293487,
+        "w": 844,
+        "h": 390
+      },
+      "resizes": 0,
+      "shot": {
+        "width": 844,
+        "height": 390,
+        "colors": 4783,
+        "sha256": "c8c66051384b03c65416664419c81b1e1f76398dde293d2251a05ba768b4825d"
+      },
+      "coverage": {
+        "populated": 32,
+        "tiles": 32
+      }
+    }
+  ],
+  "hash": "98981acb5588d1e8",
+  "pass": true,
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+}

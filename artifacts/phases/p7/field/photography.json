@@ -1,0 +1,313 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "step": "HUD",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "Camera",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "sunset print",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "moon print",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "noon print",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    },
+    {
+      "step": "Touch camera",
+      "width": 390,
+      "height": 844,
+      "problems": []
+    },
+    {
+      "step": "Touch camera",
+      "width": 320,
+      "height": 568,
+      "problems": []
+    },
+    {
+      "step": "Touch camera",
+      "width": 844,
+      "height": 390,
+      "problems": []
+    },
+    {
+      "step": "Restored",
+      "width": 1366,
+      "height": 768,
+      "problems": []
+    }
+  ],
+  "pictures": [
+    {
+      "mode": "sunset",
+      "width": 1600,
+      "height": 900,
+      "luminance": 94.28669907407684,
+      "colors": 6827,
+      "bytes": 318667,
+      "sha256": "a9e769d19b39f68da13c2c0a96077d73f177159e279e294d38b9a49e5f6db333"
+    },
+    {
+      "mode": "moon",
+      "width": 1600,
+      "height": 900,
+      "luminance": 61.96501851851798,
+      "colors": 6443,
+      "bytes": 268886,
+      "sha256": "3c1e486d6da5566dc6b893ecc1c7c8675c9aff7eca64ca3309f02d43a794ac44"
+    },
+    {
+      "mode": "noon",
+      "width": 1600,
+      "height": 900,
+      "luminance": 109.32412962963531,
+      "colors": 6752,
+      "bytes": 315587,
+      "sha256": "c10ccac546b758321a885ff0167b91b38566693237bc943a971dc8a2521be9ea"
+    }
+  ],
+  "assets": {
+    "images": [
+      {
+        "width": 1672,
+        "height": 941,
+        "characters": 799703,
+        "colors": 1837
+      },
+      {
+        "width": 1983,
+        "height": 793,
+        "characters": 686551,
+        "colors": 2127
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "characters": 873299,
+        "colors": 2286
+      },
+      {
+        "width": 288,
+        "height": 288,
+        "characters": 23587,
+        "colors": 1265
+      },
+      {
+        "width": 3264,
+        "height": 204,
+        "characters": 263627,
+        "colors": 1599
+      },
+      {
+        "width": 180,
+        "height": 180,
+        "characters": 12406,
+        "colors": 79
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 103599,
+        "colors": 941
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 122499,
+        "colors": 954
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 35363,
+        "colors": 399
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 176551,
+        "colors": 1603
+      },
+      {
+        "width": 512,
+        "height": 512,
+        "characters": 45899,
+        "colors": 543
+      },
+      {
+        "width": 880,
+        "height": 880,
+        "characters": 296111,
+        "colors": 226
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 128463,
+        "colors": 1246
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 203175,
+        "colors": 2081
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 313747,
+        "colors": 1184
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 328703,
+        "colors": 1505
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 216103,
+        "colors": 1096
+      },
+      {
+        "width": 2048,
+        "height": 2048,
+        "characters": 410907,
+        "colors": 1042
+      },
+      {
+        "width": 2048,
+        "height": 2048,
+        "characters": 690051,
+        "colors": 969
+      },
+      {
+        "width": 864,
+        "height": 864,
+        "characters": 256215,
+        "colors": 314
+      },
+      {
+        "width": 512,
+        "height": 512,
+        "characters": 137671,
+        "colors": 2301
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 61647,
+        "colors": 1926
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 226455,
+        "colors": 2301
+      },
+      {
+        "width": 4096,
+        "height": 1024,
+        "characters": 110823,
+        "colors": 1708
+      },
+      {
+        "width": 2560,
+        "height": 640,
+        "characters": 52287,
+        "colors": 1497
+      },
+      {
+        "width": 3072,
+        "height": 768,
+        "characters": 143047,
+        "colors": 886
+      },
+      {
+        "width": 1024,
+        "height": 1024,
+        "characters": 279515,
+        "colors": 798
+      }
+    ],
+    "fonts": [
+      {
+        "family": "anton",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-condensed",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-condensed",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-semi-condensed",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "ibm-plex-mono",
+        "weight": "500",
+        "status": "loaded"
+      }
+    ]
+  },
+  "thumbnails": [
+    {
+      "look": "scout",
+      "offset": "0% center",
+      "atlas": true
+    },
+    {
+      "look": "mohawk",
+      "offset": "6.66667% center",
+      "atlas": true
+    },
+    {
+      "look": "rose",
+      "offset": "13.3333% center",
+      "atlas": true
+    },
+    {
+      "look": "halo",
+      "offset": "20% center",
+      "atlas": true
+    },
+    {
+      "look": "oracle",
+      "offset": "26.6667% center",
+      "atlas": true
+    }
+  ],
+  "hash": "c0345e27747d6828",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+}

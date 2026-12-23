@@ -1,0 +1,65 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "name": "requests",
+      "day": 1,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 3034,
+        "sha256": "823d22de15de10eeb82594b780b944d03b1a8acf06e0e539aa7c10390dfad57a"
+      },
+      "problems": []
+    },
+    {
+      "name": "oath",
+      "day": 1,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 2938,
+        "sha256": "ef8521812e41fc8151d9c2540894e1f06bb6ac9a0ba50f1f93e28db106174e31"
+      },
+      "problems": []
+    },
+    {
+      "name": "halfway",
+      "day": 3,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 2951,
+        "sha256": "059506005ea405986fe71679fe3c66afbf42144d4c6125870987b37895110674"
+      },
+      "problems": []
+    },
+    {
+      "name": "broken",
+      "day": 5,
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 2763,
+        "sha256": "451231d710f3af294280907c9f1960002308eb4dfd55154fdfc21d3407e66db3"
+      },
+      "problems": []
+    }
+  ],
+  "before": "34d32f6e0bdbc1f9",
+  "reloaded": "34d32f6e0bdbc1f9",
+  "kept": {
+    "key": "arm",
+    "day": 4,
+    "kept": true
+  },
+  "broken": {
+    "key": "salvage",
+    "day": 5,
+    "kept": false
+  },
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+}
