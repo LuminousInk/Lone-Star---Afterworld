@@ -1,4 +1,4 @@
-import {openBrowser,nonblank} from './browser.mjs';
+import {openBrowser,nonblank,checkArtLoad} from './browser.mjs';
 import {inspectViewport,assertRenderer} from './measure.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,mkdtemp,copyFile,rm,readFile,writeFile} from 'node:fs/promises';
@@ -41,6 +41,7 @@ async function light(name){
   assertRenderer(await stats());
 }
 try{
+  report.assets=await checkArtLoad(page);
   await click('begin');await page.waitForFunction(()=>window.__OWB_3D__.ui().modal==='briefing');await click('dismiss');
   const looks=['scout','mohawk','rose','halo','oracle'];
   const result=await page.evaluate(looks=>{

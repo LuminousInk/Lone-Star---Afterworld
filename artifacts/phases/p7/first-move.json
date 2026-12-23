@@ -1,5 +1,8 @@
 {
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "engine": "chromium",
+  "transport": "file:",
+  "network": "offline",
+  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
   "routes": [
     {
       "player": "tex_bos",
@@ -11,12 +14,54 @@
       "errors": [],
       "warnings": [],
       "requests": [],
+      "shots": [
+        {
+          "name": "plan",
+          "frame": 14,
+          "width": 1366,
+          "height": 768,
+          "colors": 8837,
+          "sha256": "51ef37cdb1020a1aa80be9022c4da7b10864284c91e58c0fdb7dc3c0ba7251aa",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "arrival",
+          "frame": 27,
+          "width": 1366,
+          "height": 768,
+          "colors": 8484,
+          "sha256": "b619001b05925a86ccbaf68c8e335293d8ca83b28c3af9310736da60e0d9efc6",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "transition",
+          "frame": 34,
+          "width": 1366,
+          "height": 768,
+          "colors": 8911,
+          "sha256": "c68b4a59e7de805b5b290ce3caa409b3033525806171467e5f666e88cf393253",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "settled",
+          "frame": 41,
+          "width": 1366,
+          "height": 768,
+          "colors": 8884,
+          "sha256": "366d9b4c26f8009f5918431faed7f84617c87ea3ba7b4864cc275e525159e0c6",
+          "populated": 32,
+          "tiles": 32
+        }
+      ],
       "initial": "98981acb5588d1e8",
       "caption": "Explore · 2 days",
       "plan": {
-        "x": 599.1953125,
-        "y": 442.5,
-        "bottom": 473.5,
+        "x": 600.1953125,
+        "y": 440.5,
+        "bottom": 471.5,
         "drawer": 550,
         "route": [
           "dallas",
@@ -27,6 +72,13 @@
       "final": "4a786b4bd0b8631a",
       "day": 3,
       "shields": [],
+      "resizes": 0,
+      "graphics": {
+        "webgl2": true,
+        "programsOK": true,
+        "glError": 0,
+        "triangles": 598777
+      },
       "pass": true
     },
     {
@@ -39,6 +91,48 @@
       "errors": [],
       "warnings": [],
       "requests": [],
+      "shots": [
+        {
+          "name": "plan",
+          "frame": 11,
+          "width": 390,
+          "height": 844,
+          "colors": 7357,
+          "sha256": "596562e6ab520cb9507a4b2f9e694f88201aaee8ee4b465ee5040f7beabee3af",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "arrival",
+          "frame": 32,
+          "width": 390,
+          "height": 844,
+          "colors": 7750,
+          "sha256": "0b51096ef1c4656a400161cccb470f937fd99030b8e3d2c76bb10aacab91b53c",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "transition",
+          "frame": 40,
+          "width": 390,
+          "height": 844,
+          "colors": 7926,
+          "sha256": "00910b594e4ae888ebe293b0f58d4bfe7781b8af1a03c803cd229f0c40b0d6e8",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "settled",
+          "frame": 47,
+          "width": 390,
+          "height": 844,
+          "colors": 7897,
+          "sha256": "90617f3b8164e8904b59fde7bf78dc79f196856f9407748c64692315a9349b7c",
+          "populated": 32,
+          "tiles": 32
+        }
+      ],
       "initial": "1f600c58ee5ca3a9",
       "caption": "Explore · 2 days",
       "plan": {
@@ -55,9 +149,210 @@
       "final": "f916b1605d79fe02",
       "day": 3,
       "shields": [],
+      "resizes": 0,
       "blocked": "Not enough in local stores.",
+      "graphics": {
+        "webgl2": true,
+        "programsOK": true,
+        "glError": 0,
+        "triangles": 441382
+      },
       "pass": true
     }
   ],
+  "browser": "141.0.7390.54",
+  "assets": {
+    "images": [
+      {
+        "width": 1672,
+        "height": 941,
+        "characters": 799703,
+        "colors": 1837
+      },
+      {
+        "width": 1983,
+        "height": 793,
+        "characters": 686551,
+        "colors": 2127
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "characters": 873299,
+        "colors": 2286
+      },
+      {
+        "width": 288,
+        "height": 288,
+        "characters": 23587,
+        "colors": 1265
+      },
+      {
+        "width": 1020,
+        "height": 204,
+        "characters": 98407,
+        "colors": 1962
+      },
+      {
+        "width": 180,
+        "height": 180,
+        "characters": 12406,
+        "colors": 79
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 103599,
+        "colors": 941
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 122499,
+        "colors": 954
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 35363,
+        "colors": 399
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 176551,
+        "colors": 1603
+      },
+      {
+        "width": 512,
+        "height": 512,
+        "characters": 45899,
+        "colors": 543
+      },
+      {
+        "width": 880,
+        "height": 880,
+        "characters": 296111,
+        "colors": 226
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 128463,
+        "colors": 1246
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 203175,
+        "colors": 2081
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 313747,
+        "colors": 1184
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 328703,
+        "colors": 1505
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 216103,
+        "colors": 1096
+      },
+      {
+        "width": 2048,
+        "height": 2048,
+        "characters": 410907,
+        "colors": 1042
+      },
+      {
+        "width": 2048,
+        "height": 2048,
+        "characters": 690051,
+        "colors": 969
+      },
+      {
+        "width": 864,
+        "height": 864,
+        "characters": 256215,
+        "colors": 314
+      },
+      {
+        "width": 512,
+        "height": 512,
+        "characters": 137671,
+        "colors": 2301
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 61647,
+        "colors": 1926
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 226455,
+        "colors": 2301
+      },
+      {
+        "width": 4096,
+        "height": 1024,
+        "characters": 110823,
+        "colors": 1708
+      },
+      {
+        "width": 2560,
+        "height": 640,
+        "characters": 52287,
+        "colors": 1497
+      },
+      {
+        "width": 3072,
+        "height": 768,
+        "characters": 143047,
+        "colors": 886
+      },
+      {
+        "width": 1024,
+        "height": 1024,
+        "characters": 279515,
+        "colors": 798
+      }
+    ],
+    "fonts": [
+      {
+        "family": "anton",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-condensed",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-condensed",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-semi-condensed",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "ibm-plex-mono",
+        "weight": "500",
+        "status": "loaded"
+      }
+    ]
+  },
   "pass": true
 }

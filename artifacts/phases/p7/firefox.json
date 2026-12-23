@@ -1,0 +1,358 @@
+{
+  "engine": "firefox",
+  "transport": "file:",
+  "network": "offline",
+  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "routes": [
+    {
+      "player": "tex_bos",
+      "width": 1366,
+      "height": 768,
+      "touch": false,
+      "home": "dallas",
+      "targetRegionId": "waco",
+      "errors": [],
+      "warnings": [],
+      "requests": [],
+      "shots": [
+        {
+          "name": "plan",
+          "frame": 13,
+          "width": 1366,
+          "height": 768,
+          "colors": 8876,
+          "sha256": "326b9e9c0c50019f9b1517416a32141dabede9cbd8fc13fcd5406ef9f609a406",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "arrival",
+          "frame": 29,
+          "width": 1366,
+          "height": 768,
+          "colors": 8627,
+          "sha256": "8fedb1d4a39385b48ad00b5d36925de42f39be55559c7c132735967dd61e5c62",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "transition",
+          "frame": 36,
+          "width": 1366,
+          "height": 768,
+          "colors": 8911,
+          "sha256": "a76f05c847753730249eecf04d93bfcb5ac7eb0420192f2a322fa8006e270494",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "settled",
+          "frame": 43,
+          "width": 1366,
+          "height": 768,
+          "colors": 8883,
+          "sha256": "53469a06269b65064290ff08ed0e5a21a8410ba23e0a0bcf2f2bdcc61505d54b",
+          "populated": 32,
+          "tiles": 32
+        }
+      ],
+      "initial": "98981acb5588d1e8",
+      "caption": "Explore · 2 days",
+      "plan": {
+        "x": 600.2000122070312,
+        "y": 440.5,
+        "bottom": 471.5,
+        "drawer": 550,
+        "route": [
+          "dallas",
+          "waco"
+        ]
+      },
+      "ordered": "d5cfc302cdf3a9b1",
+      "final": "4a786b4bd0b8631a",
+      "day": 3,
+      "shields": [],
+      "resizes": 0,
+      "graphics": {
+        "webgl2": true,
+        "programsOK": true,
+        "glError": 0,
+        "triangles": 598005
+      },
+      "pass": true
+    },
+    {
+      "player": "eden",
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "home": "junction",
+      "targetRegionId": "brady",
+      "errors": [],
+      "warnings": [],
+      "requests": [],
+      "shots": [
+        {
+          "name": "plan",
+          "frame": 11,
+          "width": 390,
+          "height": 844,
+          "colors": 7351,
+          "sha256": "2e0e973d91985a392490877b11086a0b066c42b3cb82e56cd81f0ecc65a2d015",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "arrival",
+          "frame": 28,
+          "width": 390,
+          "height": 844,
+          "colors": 7577,
+          "sha256": "0d075db0e2f594e1234c3bfbecfb511ea49fadf423cceaf0168f8ca2761d79ac",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "transition",
+          "frame": 34,
+          "width": 390,
+          "height": 844,
+          "colors": 7869,
+          "sha256": "7de097226e377cac21bd40497ccab865eb5c4e7f04ce2b6fa44b80468ea03f6a",
+          "populated": 32,
+          "tiles": 32
+        },
+        {
+          "name": "settled",
+          "frame": 39,
+          "width": 390,
+          "height": 844,
+          "colors": 7869,
+          "sha256": "586f32e6237032824cc23c7312e1abac5d6afde6be1d3e2c6b653ae182c8a3d6",
+          "populated": 32,
+          "tiles": 32
+        }
+      ],
+      "initial": "1f600c58ee5ca3a9",
+      "caption": "Explore · 2 days",
+      "plan": {
+        "x": 214.11666870117188,
+        "y": 246,
+        "bottom": 282,
+        "drawer": 583,
+        "route": [
+          "junction",
+          "brady"
+        ]
+      },
+      "ordered": "f2676897df5ba3a1",
+      "final": "f916b1605d79fe02",
+      "day": 3,
+      "shields": [],
+      "resizes": 0,
+      "blocked": "Not enough in local stores.",
+      "graphics": {
+        "webgl2": true,
+        "programsOK": true,
+        "glError": 0,
+        "triangles": 440210
+      },
+      "pass": true
+    }
+  ],
+  "browser": "142.0.1",
+  "assets": {
+    "images": [
+      {
+        "width": 1672,
+        "height": 941,
+        "characters": 799703,
+        "colors": 1883
+      },
+      {
+        "width": 1983,
+        "height": 793,
+        "characters": 686551,
+        "colors": 2089
+      },
+      {
+        "width": 1672,
+        "height": 941,
+        "characters": 873299,
+        "colors": 2290
+      },
+      {
+        "width": 288,
+        "height": 288,
+        "characters": 23587,
+        "colors": 1193
+      },
+      {
+        "width": 1020,
+        "height": 204,
+        "characters": 98407,
+        "colors": 1869
+      },
+      {
+        "width": 180,
+        "height": 180,
+        "characters": 12406,
+        "colors": 132
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 103599,
+        "colors": 1152
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 122499,
+        "colors": 1078
+      },
+      {
+        "width": 768,
+        "height": 1024,
+        "characters": 35363,
+        "colors": 450
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 176551,
+        "colors": 2006
+      },
+      {
+        "width": 512,
+        "height": 512,
+        "characters": 45899,
+        "colors": 1168
+      },
+      {
+        "width": 880,
+        "height": 880,
+        "characters": 296111,
+        "colors": 748
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 128463,
+        "colors": 1552
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 203175,
+        "colors": 2184
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 313747,
+        "colors": 2024
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 328703,
+        "colors": 2260
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 216103,
+        "colors": 2054
+      },
+      {
+        "width": 2048,
+        "height": 2048,
+        "characters": 410907,
+        "colors": 1095
+      },
+      {
+        "width": 2048,
+        "height": 2048,
+        "characters": 690051,
+        "colors": 1089
+      },
+      {
+        "width": 864,
+        "height": 864,
+        "characters": 256215,
+        "colors": 1053
+      },
+      {
+        "width": 512,
+        "height": 512,
+        "characters": 137671,
+        "colors": 2304
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 61647,
+        "colors": 1911
+      },
+      {
+        "width": 768,
+        "height": 768,
+        "characters": 226455,
+        "colors": 2302
+      },
+      {
+        "width": 4096,
+        "height": 1024,
+        "characters": 110823,
+        "colors": 1476
+      },
+      {
+        "width": 2560,
+        "height": 640,
+        "characters": 52287,
+        "colors": 1202
+      },
+      {
+        "width": 3072,
+        "height": 768,
+        "characters": 143047,
+        "colors": 940
+      },
+      {
+        "width": 1024,
+        "height": 1024,
+        "characters": 279515,
+        "colors": 444
+      }
+    ],
+    "fonts": [
+      {
+        "family": "anton",
+        "weight": "400",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-condensed",
+        "weight": "600",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-condensed",
+        "weight": "700",
+        "status": "loaded"
+      },
+      {
+        "family": "barlow-semi-condensed",
+        "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "ibm-plex-mono",
+        "weight": "500",
+        "status": "loaded"
+      }
+    ]
+  },
+  "pass": true
+}

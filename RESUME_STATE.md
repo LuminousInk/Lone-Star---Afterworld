@@ -454,3 +454,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Two new isolated runs completed 50 seeded campaigns each. The first peaked at 299.145 ms per year and the second at 245.898 ms. Their simulation rows matched all earlier samples, including verdict days and year-end hashes. Historical timing misses remain recorded.
 - All five core origins won campaigns. Lone Star led with 18 of 50 wins. Every campaign met the Customs, discovery, crisis and Dominion requirements.
+
+## V5 · P7 first journey on three browser engines
+
+- Passed both visible-control routes on Chrome for Testing 141, Firefox 142 and WebKit 26. A 1,366 × 768 keyboard campaign reached Waco and a 390 × 844 touch campaign reached Brady on day three. Both states matched independent simulation orders in all three engines. Each engine decoded all 27 embedded images and loaded five fonts.
+- Each of the 24 captures had visible map data in 32 of 32 tiles. No canvas dimensions changed while the camera moved, and no errors, browser warnings or external requests were recorded. Synthetic tests at both sizes reject a labels-only screen. WebKit used explicit blocking of network URLs so local file loading remained available.
+- The reports cover the new 9,885,372-byte HTML. Its SHA-256 is 011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91. The full offline campaign and packaging checks are separate.

@@ -11,6 +11,46 @@ import {tick} from '../src/sim/tick.mjs';
 function clean(r){
   for(const key of ['errors','warnings','requests'])assert.deepEqual(r[key],[],key);
 }
+// Every engine uses the shipped HTML. Compare simulation states exactly,
+// while accepting differences in the platform's shader and text rasterizers.
+export function checkFirstMove(plans,engine,sha256){
+  assert.equal(plans.sha256,sha256);
+  assert.ok(plans.pass&&plans.browser);
+  assert.equal(plans.engine,engine);
+  assert.equal(plans.transport,'file:');
+  assert.equal(plans.network,engine==='webkit'?'reject network requests':'offline');
+  assert.equal(plans.assets.fonts.length,5);
+  assert.ok(plans.assets.fonts.every(f=>f.status==='loaded'));
+  assert.equal(plans.assets.images.length,27);
+  assert.ok(plans.assets.images.every(i=>i.width&&i.height&&i.colors>1));
+  assert.deepEqual(plans.routes.map(r=>[r.player,r.width,r.height,r.touch,r.targetRegionId]),[
+    ['tex_bos',1366,768,false,'waco'],['eden',390,844,true,'brady']
+  ]);
+  for(const r of plans.routes){
+    const s=newGame(2077,r.player),b=bandsOf(s)[0];
+    clean(r);assert.ok(r.pass);assert.equal(r.initial,stateHash(s));
+    assert.equal(r.home,b.regionId);assert.equal(r.day,3);
+    assert.deepEqual(r.plan.route,[b.regionId,r.targetRegionId]);
+    if(r.touch)assert.ok(r.blocked&&r.plan.bottom<r.plan.drawer);
+    assert.ok(issue(s,{type:'Move',targetRegionId:r.targetRegionId,bandId:b.id}).ok);
+    assert.equal(r.ordered,stateHash(s));
+    while(s.day<r.day)assert.ok(tick(s));
+    assert.equal(b.regionId,r.targetRegionId);assert.equal(stateHash(s),r.final);
+    assert.equal(r.resizes,0);
+    const g=r.graphics;
+    assert.ok(g.webgl2&&g.programsOK&&!g.glError&&g.triangles>1000);
+    assert.deepEqual(r.shots.map(p=>p.name),['plan','arrival','transition','settled']);
+    let frame=0;
+    for(const p of r.shots){
+      assert.ok(p.frame>frame);frame=p.frame;
+      assert.equal(p.width,r.width);assert.equal(p.height,r.height);
+      assert.equal(p.tiles,32);
+      assert.ok(p.populated>=24&&p.populated<=p.tiles&&p.colors>500);
+      assert.match(p.sha256,/^[0-9a-f]{64}$/);
+    }
+  }
+}
+
 export async function checkInterface(sha256){
   async function evidence(name){
     const r=JSON.parse(await readFile('artifacts/phases/p7/'+name+'.json','utf8'));
@@ -30,16 +70,10 @@ export async function checkInterface(sha256){
   assert.deepEqual(wide.viewport,[1366,768]);assert.deepEqual(wide.failures,[]);
   assert.ok(wide.screens>=780);
   const plans=await evidence('first-move');
-  assert.deepEqual(plans.routes.map(r=>r.player),['tex_bos','eden']);
-  for(const r of plans.routes){
-    const s=newGame(2077,r.player),b=bandsOf(s)[0];
-    clean(r);assert.ok(r.pass);assert.equal(r.initial,stateHash(s));
-    assert.deepEqual(r.plan.route,[b.regionId,r.targetRegionId]);
-    if(r.touch)assert.ok(r.blocked&&r.plan.bottom<r.plan.drawer);
-    assert.ok(issue(s,{type:'Move',targetRegionId:r.targetRegionId,bandId:b.id}).ok);
-    assert.equal(r.ordered,stateHash(s));
-    while(s.day<r.day)assert.ok(tick(s));
-    assert.equal(b.regionId,r.targetRegionId);assert.equal(stateHash(s),r.final);
+  checkFirstMove(plans,'chromium',sha256);
+  for(const engine of ['firefox','webkit']){
+    const record=JSON.parse(await readFile('artifacts/phases/p7/'+engine+'.json','utf8'));
+    checkFirstMove(record,engine,sha256);
   }
   const phone=JSON.parse(await readFile('artifacts/phases/p7/phone.json','utf8'));
   clean(phone);
