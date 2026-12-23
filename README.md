@@ -192,7 +192,8 @@ Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium e
 - `node scripts/verify-moments.mjs` checks the ten playable moments, return to the main game, mobile openings and separate autosaves.
 - `node scripts/audit-gameplay.mjs` verifies the actual consequences of the decisions in the gameplay guide.
 - `node scripts/verify-touch.mjs` runs the portrait and landscape touch campaign. `node scripts/verify-touch-layout.mjs` measures smaller layouts.
-- `node scripts/check-release.mjs` uses Node alone to check the released HTML and PNG checksums. It replays the recorded browser orders, late-game saves and all 50 simulated years without rewriting the reports.
+- `node scripts/check-game.mjs` checks the offline HTML, embedded assets, PNGs and opening screens using Node alone. It replays the Dallas orders, six later saves, the starting guide and all 50 simulated years. To verify a download from the project folder, run `node scripts/check-game.mjs "/path/to/owb-texas-3d.html"`. It reads the chosen file as data and runs the replay with the local source.
+- `node scripts/check-release.mjs` runs the same checks plus the full gallery, interface, save, travel, equipment, advisor and film checks. Both commands leave the evidence unchanged.
 - `python3 scripts/pack-field.py --patrols` builds `texas-starts.zip` with the game and the comparison guide. Open **first-patrols.html** in the extracted folder to see both bands before choosing a nation.
 - `python3 scripts/pack-field.py` creates a player pack with both illustrated guides, a saves-only ZIP and an archive of the six required PNGs. Run the example generator and browser checks first. The packer checks game, save and picture hashes and reopens every archive to compare the contents.
 - `node scripts/verify-guide.mjs .work/pack/extracted` checks five layouts, expanded and collapsed text, the practice link and all ten local campaign links after extraction.

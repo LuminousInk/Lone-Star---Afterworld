@@ -860,3 +860,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Version 9 of https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/ was active by 13:54:52 UTC on 23 December 2026. Sites confirmed successful deployment with a matching version, source and deployment ID. Both access records were public. The archive contains only the hosting manifest, game, model collection, character studio and starting guide.
 - Verified the four HTML digests against the tested local files. All four paths were exercised together on a local web server with the same URL structure. Live status is from the Sites service. Full collection and supplementary replay evidence will follow.
+
+## P7 · Check a downloaded single file against the project
+
+- Added a read-only option for checking a separately downloaded file in Node. The verifier reads the HTML as data. Truncating the game to 1,000,000 bytes or flipping a single byte in the complete file both failed before the replay.
+- The ordered checks still run as part of the full release check. The 24,811,118-byte player download matched the 26 PNGs, 30 orders, 50 Dallas checkpoints and 6 late imports. The run replayed all 18,250 days, verified the dial, checked the terminal and compared every first patrol.
