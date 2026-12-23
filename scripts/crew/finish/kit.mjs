@@ -1,6 +1,7 @@
 // Produce individual, self-contained GLBs for the 16 detailed models and
 // one shared material library for the 78 opening uniforms. The standard
-// GLBs and the ink version of Rose are never replaced.
+// GLBs and the ink version of Rose are never replaced. In library mode,
+// the sixteen champions get glTF files with one common texture folder.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {join,resolve} from 'node:path';
@@ -11,7 +12,7 @@ import {loadMaps,readModel,refinish,digest,meshFingerprint} from './model.mjs';
 
 const [sources,nations,tiles,folder,validator='.',mode='all']=process.argv.slice(2);
 if(!folder)throw Error('Supply character, uniform, texture and output folders and the offline validator directory');
-assert.ok(['cast','uniforms','all'].includes(mode));
+assert.ok(['cast','uniforms','all','library'].includes(mode));
 assert.notEqual(resolve(sources),resolve(folder));assert.notEqual(resolve(nations),resolve(folder));
 const {version,validateBytes}=createRequire(resolve(validator,'package.json'))('gltf-validator');
 const root='artifacts/frontier/';
@@ -22,7 +23,7 @@ if(mode!=='uniforms')for(const id of sequence){
   const {glb,joints}=cast.get(id);
   work.push({id,file:id+'.glb',name:looks[id],joints,sha256:glb});
 }
-if(mode!=='cast')for(const {file,band,nation,sha256,joints} of models){
+if(mode==='uniforms'||mode==='all')for(const {file,band,nation,sha256,joints} of models){
   work.push({id:file.slice(0,-4),file,name:band,nation,sha256,joints});
 }
 const book={version:version(),errors:0,warnings:0,models:[]};
@@ -36,7 +37,7 @@ async function lint(buf,file,root){
     file+' '+JSON.stringify(issues.messages.filter(m=>m.severity<2).slice(0,4)));
   return issues.numInfos;
 }
-const shared=join(folder,'uniforms'),heroes=join(folder,'characters');
+const shared=join(folder,mode==='library'?'library':'uniforms'),heroes=join(folder,'characters');
 await mkdir(heroes,{recursive:true});await mkdir(join(shared,'textures'),{recursive:true});
 for(const [file,bytes] of maps)await writeFile(join(shared,'textures',file),bytes);
 for(const [i,s] of work.entries()){
@@ -46,7 +47,7 @@ for(const [i,s] of work.entries()){
   const source=readModel(bytes),joints=source.root.skins[0].joints.length;
   assert.equal(joints,s.joints);
   const record={id,name,nation,joints,source:s.sha256,mesh:meshFingerprint(source)};
-  if(!nation){
+  if(!nation&&mode!=='library'){
     const file=s.file,art=refinish(bytes,maps);
     const tuned=readModel(art);
     assert.equal(record.mesh,meshFingerprint(tuned));

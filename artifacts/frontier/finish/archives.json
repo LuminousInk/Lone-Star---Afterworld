@@ -1,0 +1,32 @@
+[
+  {
+    "file": "dallas-pair.zip",
+    "models": 2,
+    "bytes": 20617288,
+    "sha256": "538a04fcd11320c09ba0e227901a4f02253889d5d4d364cfa5c2a18de03fcd72"
+  },
+  {
+    "file": "eden-pair.zip",
+    "models": 2,
+    "bytes": 16786064,
+    "sha256": "1af155f9dc39c2c3e7e45a6fc6d045f350cd116490b6ebdf8377bfbb21fba79b"
+  },
+  {
+    "file": "rose-and-t51.zip",
+    "models": 2,
+    "bytes": 26948226,
+    "sha256": "ed2d4c22d2281ebdd02d90e9111120a31e55716c037573168f67f83f09f91cde"
+  },
+  {
+    "file": "texas-characters.zip",
+    "models": 16,
+    "bytes": 124071349,
+    "sha256": "aff195b6c9bb324fc8bed0ae3b88da86ab2007a1781e059cab6eb39c05611322"
+  },
+  {
+    "file": "texas-uniforms.zip",
+    "models": 78,
+    "bytes": 179390771,
+    "sha256": "1c376835f6e31b64c951a69a31cce389af3946537e6c115e7bc06241f800fb08"
+  }
+]

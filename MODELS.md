@@ -155,6 +155,14 @@ node scripts/crew/report.mjs .work/crew .work/crew/exports.json .work/crew/tools
 
 The [recorded exports](artifacts/frontier/crew-exports.json) include file hashes, import counts and the measured displacement when switching from Watch to March and back at a matching frame. Blender scenes and GLBs stay outside the game and the repository.
 
+## Weathered editor kits
+
+The 16 studio characters and 78 national uniforms also have versions with 1024 × 1024 material maps derived from the game's surface shader. The glTF color, metallic and roughness factors combine with vertex dyes, normal maps, seam marks and scratches. Textures use UV coordinates, so they follow the joints when an elbow bends.
+
+- Extract a whole kit to its own folder. Keep the `.gltf`, matching `.bin` and `textures` folder together. Choose **File → Import → glTF 2.0** in Blender. Enable Material Preview, select the armature, then use the Action Editor to switch between Watch and March.
+- The standalone `.glb` editions embed their own textures. The paired and complete ZIPs share textures across the models in each kit. The live game carries its own models and shaders.
+- [Material maps](artifacts/frontier/finish/maps.json) · [16 standalone characters](artifacts/frontier/finish/validation-cast.json) · [16 shared-map characters](artifacts/frontier/finish/validation-library.json) · [78 uniforms](artifacts/frontier/finish/validation-uniforms.json) · [Archive checksums](artifacts/frontier/finish/archives.json)
+
 ## Studio motion reel
 
 In Blender, each subject stands **Watch** in close-up, then takes two strides in **March**. A moving camera frames the animated mesh at all 58 walking poses, accounting for boots, long coats, plumes and moving weapons. The collection and campaign render their own interactive WebGL scenes.

@@ -707,3 +707,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The 39 nations have individual campaign standards made from the scenario's insignia and colors. The field uses the smaller version. The opening cloth adds a hoist, eyelets, frayed edges and a WebGL2 wind shader. Battery mode uses flat fabric. The cloth's seed does not consume any simulation draws.
 - SOURCES.md identifies all 39 wiki file records for comparison. The shared game uses original campaign standards. The offline build contains no copies of the wiki flag files.
 - node scripts/opening/colours.mjs compared a second render of every flag, checked all 39 field and all 39 weathered pixel hashes for uniqueness, and reported no external requests or errors. The color sheet and hash list are in artifacts.
+
+## P3 · Editor material libraries
+
+- Packaged the same 16 rigged studio models with shared PBR materials, complementing the standalone GLBs and 78 campaign uniforms. The external-buffer exporter checks every accessor against its original payload and validates the resulting scene and map references.
+- The library passed Khronos validation on all 16 characters with zero errors and zero warnings. Reopened the Dallas, Eden, Rose and T-51, 16-character and 78-uniform ZIPs and verified all member hashes. Only the exporter, instructions, validation and archive records are checked in.
