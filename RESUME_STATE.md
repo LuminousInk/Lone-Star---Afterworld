@@ -820,3 +820,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Captured the final file at 390 × 844 with double pixel density and 507 controls. Each tap had an audible cue. Turning the dial from the last position returned to Dallas without starting a game.
 - The 3,402,774-byte H.264 reel holds the actual screenshots for 78 seconds. Decoded all frames, matched the 39 chapter starts to their source screenshots and verified the image archive. Worst mean byte error was 4.536 out of 255. The closest other screenshot scored 14.759.
+
+## P7 · Compare the paired dial to the previous public save format
+
+- Checked the previous public tree at 77c0ea83 and confirmed 35 identical simulation and storage modules. The new code read 156 slots, 156 JSON files and 156 text codes. Subsequent states agreed across 39 starts, with all sixteen looks and all ten moments represented. The test emulates browser storage in a Map. The existing version 5 browser test is independent.
+- WebKit and Firefox loaded all embedded images and fonts. On the first survey, both returned 4a786b4bd0b8631a for Waco and f916b1605d79fe02 for Brady. No route reset the drawing surface on arrival.

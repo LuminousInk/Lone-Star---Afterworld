@@ -47,13 +47,25 @@ Each engine reached the same states after the same decisions. The tests inspecte
 | Firefox | [Contacts](advisors/firefox-contacts.json) | [Week](advisors/firefox-tutorial.json) | [Fit](advisors/firefox-layout.json) |
 | WebKit | [Contacts](advisors/webkit-contacts.json) | [Week](advisors/webkit-tutorial.json) | [Fit](advisors/webkit-layout.json) |
 
-All 3,780 layout combinations passed. The separate [upgrade test](advisors/upgrade.json) created a manual save during a journey, an autosave on arrival, a campaign moment and a portable JSON export. The new game loaded them without changing the saved hashes. The same profile then hired Mara and returned to the original journey. The [handbook](../../../ADVISORS.md) is checked against every initial effect, cost, contact and obligation in the game.
+All 3,780 layout combinations passed. The [browser upgrade from version 5](advisors/upgrade.json) created a manual save during a journey, an autosave on arrival, a campaign moment and a portable JSON export. The new game loaded them without changing the saved hashes. The same profile then hired Mara and returned to the original journey. The [handbook](../../../ADVISORS.md) is checked against every initial effect, cost, contact and obligation in the game.
 
 ## Thirteen Promises
 
 [Four Eden checkpoints](../../frontier/thirteen-promises.zip) follow one campaign from day 40 to day 155. The [route card](../../../docs/THIRTEEN-PROMISES.txt) gives a spoiler warning before the solution. Export the current game before importing a checkpoint.
 
 The [browser trial](advisors/thirteen-promises.json) recruited all thirteen travelers through the radio panel. The Watch traveled to Brady and Ballinger. The Field Medics guarded Junction and took water to Austin. The last promise cleared on day 48. The trial compared the first two saves with the contracts and the homecoming files, then tried lessons from Rose and June. All four imports and 34 screen checks passed. A separate replay checks every day, including the rotations in office and refusal of the ultimatum. The [ZIP receipt](advisors/promises-pack.json) lists the archive, guide and four save digests.
+
+### Loading version 8 campaigns
+
+The [version 8 compatibility test](advisors/v8-saves.json) checks all 35 simulation and storage modules against the previous public tree. For each nation, the old build's source creates an auto, manual, moment and practice save. The test uses a map as the browser's key store. The new modules read 156 slots, 156 JSON files and 156 text codes. The test compares every state's contents, preserves the original store and advances the two versions for another week or until the campaign ends. The cases include all ten moments and all sixteen wearable looks.
+
+To repeat from the public repository, run the commands below from its root. A checkout with the full history is needed for this comparison.
+
+```sh
+mkdir -p .work/previous
+git archive 77c0ea83b5e4a014a46832d525a827ce11e1a4c7 src/sim src/ui/storage.mjs dist/owb-texas-3d.html | tar -x -C .work/previous
+node scripts/verify-v8-saves.mjs .work/previous
+```
 
 ## Model controls
 

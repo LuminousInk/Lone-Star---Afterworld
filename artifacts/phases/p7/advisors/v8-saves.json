@@ -1,0 +1,554 @@
+{
+  "previous": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "files": {
+    "src/sim/advisors.mjs": "ddc54a235ab17263408ed3e738858dc67deaacef6e7c014a2a0a164674da4b19",
+    "src/sim/ai.mjs": "facd9243789ca8520f832153a452e4ea24cb3ebe38aadaca78c174fdc43e91e9",
+    "src/sim/appearances.mjs": "e00543672f0bbdddcf4eb690bda742ae1d1911c2bfb803989da094bc3d0d3bb3",
+    "src/sim/archive.mjs": "17cc9905c20ab1d09badef8d6ce993b2e1da351aa3991e99b4e986b512a31fc6",
+    "src/sim/bands.mjs": "9a821d31432ac410357ff51d0ef422b1c7c81ede211dce7ae2835acec5d3abbf",
+    "src/sim/canon_texas.mjs": "0c46e84bedbad77805feb2163f47981d48377a7749d396d358e346e56f5568c5",
+    "src/sim/combat.mjs": "1a62d9f67d9403f549a6716d4e5ed973bc1411643adcf01bed7bb1ba44723f12",
+    "src/sim/commands.mjs": "6e279e36c713fe645b89727da29cffd74a746331a83250670ce3cea20a87d8b8",
+    "src/sim/constants.mjs": "c86ac3b5e60b2061b1b176340e40674fc8a9bec503f85d068a07c8cde68180f7",
+    "src/sim/crises.mjs": "948e776b11ea1275cb4b58909d16380d0894d33bf3f16d570e9d4e9fa6526e79",
+    "src/sim/economy.mjs": "1494b40dcc40918de2e500f5cb1d5fab6e538c06a73bdfcea7fc877cbb90df37",
+    "src/sim/field.mjs": "057bc4d34114b24340688f2449ebdee2782d22d381ee2d08fa2a7ff7228dfac6",
+    "src/sim/hash.mjs": "3e8656a9bc4abdb864e32ddbc561d3781c55d40062b586909facaf541b3bf128",
+    "src/sim/ideas.mjs": "340397476fea3eaf11479344d51b1148630131d6a5526114def1960409c21528",
+    "src/sim/journey.mjs": "40d5f3ca9e07e86e1cb7e7ad1f100a393011d30577aca75f7512e8f724384ea0",
+    "src/sim/legacy.mjs": "9f3c2a1157f4a9965fce5b5112d9c7a1956ff744ba1a95ddced156ecc79afc2e",
+    "src/sim/legends.mjs": "23bea88e8a0f2846fbe571d40740e78f872fc9a53a4add599a827cdffd1cc858",
+    "src/sim/market-order.mjs": "243d77610edc831e25e5cd76db00ee2c5194d04f192e250f17ef3a5095d75d96",
+    "src/sim/markets.mjs": "38ff97fa89dd3c63046f64032dcb0f72a64e02be6a9b59c01e21eb363dbe113e",
+    "src/sim/moments.mjs": "6c381b048cef7c963b236c71749c604cf527764afd1739ac6f2fea85c4347cf9",
+    "src/sim/orders.mjs": "fe6a09ec43af547000cf4f19447e48772a749e37340761b222f4c36534a5f035",
+    "src/sim/origins.mjs": "0c17baade9e59f94b24d4c3661c326eb2462b42201bfcff91d1ddd9fc4eedac0",
+    "src/sim/pledges.mjs": "f06b9f7c418b6500e5e395c10974428ba3fc7e499aad2326d22cead879490e12",
+    "src/sim/registry.mjs": "62c13640d4405759fd9c6c6f2882d007da91819b4c498b4dd1027e7c5a5b1641",
+    "src/sim/repair.mjs": "d4e404bc9f2a6cdcb38e4ff85331671bbad423ea9164c713ea4a638619262799",
+    "src/sim/rng.mjs": "f19e3edbf470416c47decae3483f4b08c27b59d45e82448aea27da9806c8c81e",
+    "src/sim/state.mjs": "cdf7025547af9977ddc545ee09b8511d9a5c1a647efa803a60a10488fc0152c6",
+    "src/sim/stewardship.mjs": "322c52d98ac2fa23766437d9d7008949c6f68331de7e553366dadfb786a7ffa7",
+    "src/sim/tick.mjs": "9abd22d7b3316547b437252926cd2e32d95aaf0ebb27cbc697d3af59a30a9978",
+    "src/sim/trails.mjs": "78063f0d92765528aab69eaf39519d36874f6a4c60196421e7b4b5ec83387a49",
+    "src/sim/utility.mjs": "b6d2610d64e197ad03e953e0483b4c66d6c7b013fc9b9222f220449b6e8cbf08",
+    "src/sim/validate.mjs": "98f57116c5d3a97a8849e3c296fc0ce1c7c058cdfa13f8d9163bc89cb20b1251",
+    "src/sim/vault.mjs": "584891589fd1349c17754e7c071624e61e946d28c3518c18b363e2d50c659b15",
+    "src/sim/world.mjs": "b94409db8f21ad200c07ee73fb545cb0eb9c896ebc256b73cada52a97a33a1df",
+    "src/ui/storage.mjs": "22eb750156b3c41103b5d4311ca77d23fb74a2cb2aecf5752767e8f57c23b3ff"
+  },
+  "backend": "Map",
+  "slots": 156,
+  "manualImports": 156,
+  "codes": 156,
+  "progress": [
+    {
+      "id": "tex_bos",
+      "seed": 2077,
+      "look": "scout",
+      "moment": "waco",
+      "hashes": {
+        "auto": "f7c425805a4ebc2d",
+        "manual": "25dd6e91a135cd1b",
+        "moment": "5a9740242274dc60",
+        "practice": "1f600c58ee5ca3a9"
+      },
+      "continued": "97a5116be120f1da"
+    },
+    {
+      "id": "lon_star",
+      "seed": 2078,
+      "look": "mohawk",
+      "moment": "ambush",
+      "hashes": {
+        "auto": "279926de1ffc090d",
+        "manual": "ba27a9e751b7770a",
+        "moment": "5c23ccc21dc611de",
+        "practice": "5f9e258a8df75043"
+      },
+      "continued": "b37c124b3949e174"
+    },
+    {
+      "id": "alamo",
+      "seed": 2079,
+      "look": "rose",
+      "moment": "crusher",
+      "hashes": {
+        "auto": "7e362409ea63a911",
+        "manual": "53b447657ee346ba",
+        "moment": "d0fbc75792956c29",
+        "practice": "227d858e51ba9b15"
+      },
+      "continued": "20d9281391395516"
+    },
+    {
+      "id": "austin",
+      "seed": 2080,
+      "look": "halo",
+      "moment": "signal",
+      "hashes": {
+        "auto": "7204b2ef8022e296",
+        "manual": "cc361ab1543fb468",
+        "moment": "8780ac1d097470e5",
+        "practice": "0667027e4b1968d8"
+      },
+      "continued": "cacd6aa82184a876"
+    },
+    {
+      "id": "shale",
+      "seed": 2081,
+      "look": "oracle",
+      "moment": "houston",
+      "hashes": {
+        "auto": "3677910fab514880",
+        "manual": "13b2f5af6c69382a",
+        "moment": "f1fc620d75087a8b",
+        "practice": "47ebf32ac3baa06b"
+      },
+      "continued": "5e1a979806cc34f8"
+    },
+    {
+      "id": "eden",
+      "seed": 2082,
+      "look": "t51",
+      "moment": "eden",
+      "hashes": {
+        "auto": "c2b75b44a1f945d9",
+        "manual": "23dfad2beb008793",
+        "moment": "3180f3d85e7dd062",
+        "practice": "d79ced74311b7cda"
+      },
+      "continued": "f40373a955f2833d"
+    },
+    {
+      "id": "houston",
+      "seed": 2083,
+      "look": "patrol",
+      "moment": "calix",
+      "hashes": {
+        "auto": "a521076649e848fd",
+        "manual": "82eb701bfc7282f3",
+        "moment": "05a021ee1304d11b",
+        "practice": "1f600c58ee5ca3a9"
+      },
+      "continued": "0afee52d0fd39ea6"
+    },
+    {
+      "id": "ironmongers",
+      "seed": 2084,
+      "look": "foundry",
+      "moment": "shale",
+      "hashes": {
+        "auto": "e65819c49072b870",
+        "manual": "9e1a7c4036e6ef6d",
+        "moment": "4468d0d49ac09ed9",
+        "practice": "5f9e258a8df75043"
+      },
+      "continued": "db84d0b864a204cb"
+    },
+    {
+      "id": "taa",
+      "seed": 2085,
+      "look": "recon",
+      "moment": "needs",
+      "hashes": {
+        "auto": "0961da372c52fa63",
+        "manual": "b98f684027ce87f0",
+        "moment": "7f5524fbb1837b3f",
+        "practice": "227d858e51ba9b15"
+      },
+      "continued": "b623ce1c100920ed"
+    },
+    {
+      "id": "assassin",
+      "seed": 2086,
+      "look": "flint",
+      "moment": "vault",
+      "hashes": {
+        "auto": "a759ccfd48366458",
+        "manual": "ff433cfb68a07162",
+        "moment": "32ac7af8111f495c",
+        "practice": "0667027e4b1968d8"
+      },
+      "continued": "d75e05b2e61ed0da"
+    },
+    {
+      "id": "carbon",
+      "seed": 2087,
+      "look": "marshal",
+      "moment": "waco",
+      "hashes": {
+        "auto": "3fca204bda5800c0",
+        "manual": "a2e1293d98b5fac3",
+        "moment": "5a9740242274dc60",
+        "practice": "47ebf32ac3baa06b"
+      },
+      "continued": "9492837400fef4b0"
+    },
+    {
+      "id": "cypher",
+      "seed": 2088,
+      "look": "ribbon",
+      "moment": "ambush",
+      "hashes": {
+        "auto": "b1db0aefc5b4fc0f",
+        "manual": "a5673de78401c9ee",
+        "moment": "5c23ccc21dc611de",
+        "practice": "d79ced74311b7cda"
+      },
+      "continued": "eeb067e2106903cc"
+    },
+    {
+      "id": "los",
+      "seed": 2089,
+      "look": "witch",
+      "moment": "crusher",
+      "hashes": {
+        "auto": "05b393a86840caef",
+        "manual": "22599a81af9628ff",
+        "moment": "d0fbc75792956c29",
+        "practice": "1f600c58ee5ca3a9"
+      },
+      "continued": "ae156a62060b17d2"
+    },
+    {
+      "id": "lubbock",
+      "seed": 2090,
+      "look": "duelist",
+      "moment": "signal",
+      "hashes": {
+        "auto": "1364161e4b254483",
+        "manual": "623d615e95b20c09",
+        "moment": "8780ac1d097470e5",
+        "practice": "5f9e258a8df75043"
+      },
+      "continued": "fae59e10b850ea74"
+    },
+    {
+      "id": "pecos",
+      "seed": 2091,
+      "look": "ranger",
+      "moment": "houston",
+      "hashes": {
+        "auto": "0476b2a291ecb67c",
+        "manual": "3430080b237bbe50",
+        "moment": "f1fc620d75087a8b",
+        "practice": "227d858e51ba9b15"
+      },
+      "continued": "9de7ecb041689923"
+    },
+    {
+      "id": "carthage",
+      "seed": 2092,
+      "look": "warden",
+      "moment": "eden",
+      "hashes": {
+        "auto": "c2e93498e4229a01",
+        "manual": "ae7bfae03de27377",
+        "moment": "3180f3d85e7dd062",
+        "practice": "0667027e4b1968d8"
+      },
+      "continued": "b27aff9a946aa022"
+    },
+    {
+      "id": "lodge",
+      "seed": 2093,
+      "look": "scout",
+      "moment": "calix",
+      "hashes": {
+        "auto": "a38e97de779d25fb",
+        "manual": "f363ca79e7d2087a",
+        "moment": "05a021ee1304d11b",
+        "practice": "47ebf32ac3baa06b"
+      },
+      "continued": "d5770bc209f11d2b"
+    },
+    {
+      "id": "pursuant",
+      "seed": 2094,
+      "look": "mohawk",
+      "moment": "shale",
+      "hashes": {
+        "auto": "7f2c3a3677eac1f7",
+        "manual": "364d9fa3b0be4264",
+        "moment": "4468d0d49ac09ed9",
+        "practice": "d79ced74311b7cda"
+      },
+      "continued": "c994416ae5f4dfe4"
+    },
+    {
+      "id": "tubeheads",
+      "seed": 2095,
+      "look": "rose",
+      "moment": "needs",
+      "hashes": {
+        "auto": "2d55e008326abc49",
+        "manual": "bb40e813ef27c953",
+        "moment": "7f5524fbb1837b3f",
+        "practice": "1f600c58ee5ca3a9"
+      },
+      "continued": "27887613f3a90a30"
+    },
+    {
+      "id": "choir",
+      "seed": 2096,
+      "look": "halo",
+      "moment": "vault",
+      "hashes": {
+        "auto": "22dd14b4e008941d",
+        "manual": "9bd5ce16bbeac73c",
+        "moment": "32ac7af8111f495c",
+        "practice": "5f9e258a8df75043"
+      },
+      "continued": "6c8b19b534ba1b44"
+    },
+    {
+      "id": "coalition",
+      "seed": 2097,
+      "look": "oracle",
+      "moment": "waco",
+      "hashes": {
+        "auto": "846221edc1b2a1fc",
+        "manual": "97e552f1bb4712d5",
+        "moment": "5a9740242274dc60",
+        "practice": "227d858e51ba9b15"
+      },
+      "continued": "2eec0fb437746f76"
+    },
+    {
+      "id": "executives",
+      "seed": 2098,
+      "look": "t51",
+      "moment": "ambush",
+      "hashes": {
+        "auto": "0edb94126cacb7f1",
+        "manual": "4b6b44280b11a6bd",
+        "moment": "5c23ccc21dc611de",
+        "practice": "0667027e4b1968d8"
+      },
+      "continued": "ec45141544648273"
+    },
+    {
+      "id": "lastpatrol",
+      "seed": 2099,
+      "look": "patrol",
+      "moment": "crusher",
+      "hashes": {
+        "auto": "60ddfa39e25b5937",
+        "manual": "8cf6ebb3cc256b55",
+        "moment": "d0fbc75792956c29",
+        "practice": "47ebf32ac3baa06b"
+      },
+      "continued": "a4e35e83de96588e"
+    },
+    {
+      "id": "patrolmen",
+      "seed": 2100,
+      "look": "foundry",
+      "moment": "signal",
+      "hashes": {
+        "auto": "f3245abf5def4f0c",
+        "manual": "2425f2af55ef82df",
+        "moment": "8780ac1d097470e5",
+        "practice": "d79ced74311b7cda"
+      },
+      "continued": "3f5f88b7b08a4fd5"
+    },
+    {
+      "id": "maws",
+      "seed": 2101,
+      "look": "recon",
+      "moment": "houston",
+      "hashes": {
+        "auto": "5ff226c38c521315",
+        "manual": "a6d1273aea62d180",
+        "moment": "f1fc620d75087a8b",
+        "practice": "1f600c58ee5ca3a9"
+      },
+      "continued": "a795de91ff24989d"
+    },
+    {
+      "id": "bayou",
+      "seed": 2102,
+      "look": "flint",
+      "moment": "eden",
+      "hashes": {
+        "auto": "1382cdd31cd13fe0",
+        "manual": "888ad7fa3e34cb7f",
+        "moment": "3180f3d85e7dd062",
+        "practice": "5f9e258a8df75043"
+      },
+      "continued": "1974ba8a6f783b31"
+    },
+    {
+      "id": "cherokee",
+      "seed": 2103,
+      "look": "marshal",
+      "moment": "calix",
+      "hashes": {
+        "auto": "4a9babc5a59c087f",
+        "manual": "d939cf6b071d525f",
+        "moment": "05a021ee1304d11b",
+        "practice": "227d858e51ba9b15"
+      },
+      "continued": "5cd59a4c3c8b9105"
+    },
+    {
+      "id": "choctaw",
+      "seed": 2104,
+      "look": "ribbon",
+      "moment": "shale",
+      "hashes": {
+        "auto": "8f3b8c89c6cc5890",
+        "manual": "55dcb30301f033b4",
+        "moment": "4468d0d49ac09ed9",
+        "practice": "0667027e4b1968d8"
+      },
+      "continued": "c21194b0cce1812d"
+    },
+    {
+      "id": "desperados",
+      "seed": 2105,
+      "look": "witch",
+      "moment": "needs",
+      "hashes": {
+        "auto": "d671497408009995",
+        "manual": "baf607e026952a7d",
+        "moment": "7f5524fbb1837b3f",
+        "practice": "47ebf32ac3baa06b"
+      },
+      "continued": "d2b08d07ff8626c0"
+    },
+    {
+      "id": "rose",
+      "seed": 2106,
+      "look": "duelist",
+      "moment": "vault",
+      "hashes": {
+        "auto": "833076fa5bd15da8",
+        "manual": "fc7cedac9cfe028b",
+        "moment": "32ac7af8111f495c",
+        "practice": "d79ced74311b7cda"
+      },
+      "continued": "6b8c8d110c36d19c"
+    },
+    {
+      "id": "lanius",
+      "seed": 2107,
+      "look": "ranger",
+      "moment": "waco",
+      "hashes": {
+        "auto": "b3bae76e8babc8f5",
+        "manual": "c01e234f32b1e36a",
+        "moment": "5a9740242274dc60",
+        "practice": "1f600c58ee5ca3a9"
+      },
+      "continued": "31cfb2783ed796bf"
+    },
+    {
+      "id": "baggers",
+      "seed": 2108,
+      "look": "warden",
+      "moment": "ambush",
+      "hashes": {
+        "auto": "baca8df43d48c59b",
+        "manual": "5e192105ecc46c8c",
+        "moment": "5c23ccc21dc611de",
+        "practice": "5f9e258a8df75043"
+      },
+      "continued": "793ce0dc98a6fbb2"
+    },
+    {
+      "id": "hand",
+      "seed": 2109,
+      "look": "scout",
+      "moment": "crusher",
+      "hashes": {
+        "auto": "92d11c72d0e6fbf2",
+        "manual": "28e3543747e5cbd0",
+        "moment": "d0fbc75792956c29",
+        "practice": "227d858e51ba9b15"
+      },
+      "continued": "ef524b43f33495f0"
+    },
+    {
+      "id": "crusher",
+      "seed": 2110,
+      "look": "mohawk",
+      "moment": "signal",
+      "hashes": {
+        "auto": "51595ae1507372d3",
+        "manual": "d3eaa666eb69ca95",
+        "moment": "8780ac1d097470e5",
+        "practice": "0667027e4b1968d8"
+      },
+      "continued": "db21329ad0670cb4"
+    },
+    {
+      "id": "painted",
+      "seed": 2111,
+      "look": "rose",
+      "moment": "houston",
+      "hashes": {
+        "auto": "701f7b150d3b6711",
+        "manual": "73f91352ac230833",
+        "moment": "f1fc620d75087a8b",
+        "practice": "47ebf32ac3baa06b"
+      },
+      "continued": "7658c6a65a9ebb67"
+    },
+    {
+      "id": "soviet",
+      "seed": 2112,
+      "look": "halo",
+      "moment": "eden",
+      "hashes": {
+        "auto": "4ba5931ecea211e9",
+        "manual": "78090eedd61c5d19",
+        "moment": "3180f3d85e7dd062",
+        "practice": "d79ced74311b7cda"
+      },
+      "continued": "37345f807c7451e6"
+    },
+    {
+      "id": "territories",
+      "seed": 2113,
+      "look": "oracle",
+      "moment": "calix",
+      "hashes": {
+        "auto": "c5805b18c4b70e6e",
+        "manual": "2c33753608134bc2",
+        "moment": "05a021ee1304d11b",
+        "practice": "1f600c58ee5ca3a9"
+      },
+      "continued": "2be1d976c445d253"
+    },
+    {
+      "id": "enclave",
+      "seed": 2114,
+      "look": "t51",
+      "moment": "shale",
+      "hashes": {
+        "auto": "181192a4d5ce1c8c",
+        "manual": "4420bc1de52b00db",
+        "moment": "4468d0d49ac09ed9",
+        "practice": "5f9e258a8df75043"
+      },
+      "continued": "d1f71fac6043119b"
+    },
+    {
+      "id": "feast",
+      "seed": 2115,
+      "look": "patrol",
+      "moment": "needs",
+      "hashes": {
+        "auto": "0995b56b60cf7828",
+        "manual": "8c607eaa6c1d4b7c",
+        "moment": "7f5524fbb1837b3f",
+        "practice": "227d858e51ba9b15"
+      },
+      "continued": "262e33e76a95ad49"
+    }
+  ]
+}
