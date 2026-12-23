@@ -5,7 +5,7 @@ import {join,basename} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {modelRecords,caption,shot,slug,verifyFilm} from './reels.mjs';
+import {modelRecords,caption,shot,slug,verifyFilm,minimumSamples} from './reels.mjs';
 const [source,frames,out,part='core']=process.argv.slice(2);
 if(!source||!frames||!out)throw Error('Usage: node scripts/crew/screening.mjs MODEL_DIR FRAME_DIR OUTPUT_DIR [core|trail|armor|complete|ID]');
 const {base,ids,frames:total,offset,seconds}=shot(part);
@@ -30,7 +30,7 @@ for(const [i,id] of ids.entries()){
   const glb=await fileDigest(join(source,id+'.glb'));
   assert.equal(expected.glb,glb);
   if(expected.blend)assert.equal(expected.blend,data.sha256);
-  assert.equal(data.width,720);assert(data.samples>=12);
+  assert.equal(data.width,720);assert(data.samples>=minimumSamples(id));
   assert.equal(data.file,id+'.blend');
   assert.equal(data.sha256,await fileDigest(join(source,id+'.blend')));
   assert.equal(data.bones,expected.joints);

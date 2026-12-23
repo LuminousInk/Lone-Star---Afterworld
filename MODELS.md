@@ -179,11 +179,16 @@ out=.work/crew/videos
 node scripts/crew/screening.mjs "$scene" "$film" "$out" core
 "$BLENDER53" -b --factory-startup --python-exit-code 1 -P scripts/crew/spotlight.py -- \
   "$scene" "$film" --width 720 --threads 4 --samples 12 \
-  --only flint,marshal,ribbon,witch,duelist,ranger,warden,t51,patrol,foundry,recon
+  --only flint
+"$BLENDER53" -b --factory-startup --python-exit-code 1 -P scripts/crew/spotlight.py -- \
+  "$scene" "$film" --width 720 --threads 4 --samples 6 \
+  --only marshal,ribbon,witch,duelist,ranger,warden,t51,patrol,foundry,recon
 for chapter in trail armor complete; do
   node scripts/crew/screening.mjs "$scene" "$film" "$out" "$chapter"
 done
 ```
+
+The five originals and Flint use 12 samples per pixel. The subsequent takes use six, with the same camera, 720 × 900 picture area, three light bounces and Cycles denoising. [Two comparison frames](artifacts/frontier/studio-calibration.json) of Flint at the same poses and lighting scored 0.9812 and 0.9866 RGB SSIM, and 35.61 and 37.14 dB peak signal-to-noise ratio. These measurements cover those two frames only. To reproduce the comparison, render Flint with `--samples 6 --frames 7,69 --only flint` to a separate directory and run `node scripts/crew/calibration.mjs FULL_DIRECTORY SECOND_DIRECTORY OUTPUT.json`. The editor models and the playable game have no offline sample setting.
 
 For one character, pass the ID to `--only` and use that ID in place of the chapter name. The encoder checks the source GLBs, Blender scenes and recorded joint motion. The eleven additional Blender files have published hashes. A newly saved file can differ even if it looks the same.
 

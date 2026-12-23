@@ -12,6 +12,12 @@ export const releases={
   armor:{base:'texas-armor',ids:Object.keys(suits)},
   complete:{base:'texas-studio',ids:sequence}
 };
+// Two denoised Cycles profiles, calibrated against matching Watch and
+// March poses at full output resolution in calibration.mjs.
+export function minimumSamples(id){
+  assert.ok(sequence.includes(id));
+  return id==='flint'||Object.hasOwn(originals,id)?12:6;
+}
 export const frameRate=24,framesPerShot=96,cut=38;
 export const slug=key=>key==='core'?'studio-film':'studio-film-'+key;
 export const shot=(key)=>{
@@ -66,7 +72,7 @@ export async function verifyFilm(key,report){
     checksum(c.take);
     assert(!scenes.has(c.take));
     scenes.add(c.take);
-    assert(c.samples>=12);
+    assert(Number.isInteger(c.samples)&&c.samples>=minimumSamples(c.id));
     assert.match(c.renderer,/^5\./);
     assert.equal(c.fitted,framesPerShot-cut);
     assert.ok(Math.max(...c.cover)>.86&&Math.max(...c.cover)<.93);
@@ -96,6 +102,15 @@ export async function verifyFilm(key,report){
 }
 
 export async function checkScreenings(){
+  const calibration=await records('studio-calibration');
+  assert.deepEqual([calibration.samples,calibration.budget],[12,6]);
+  assert.equal(calibration.asset.sha256,(await modelRecords()).get('flint').blend);
+  assert.deepEqual(calibration.readings.map(r=>r.pose.clip),['Watch','March']);
+  for(const r of calibration.readings){
+    assert.ok(r.similarity>=.98&&r.similarity<=1&&r.psnr>=35);
+    checksum(r.reference);checksum(r.candidate);
+    assert.notEqual(r.reference,r.candidate);
+  }
   const parts=[];
   for(const key of Object.keys(releases)){
     const report=await verifyFilm(key,await records(slug(key)));

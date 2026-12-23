@@ -712,3 +712,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Packaged the same 16 rigged studio models with shared PBR materials, complementing the standalone GLBs and 78 campaign uniforms. The external-buffer exporter checks every accessor against its original payload and validates the resulting scene and map references.
 - The library passed Khronos validation on all 16 characters with zero errors and zero warnings. Reopened the Dallas, Eden, Rose and T-51, 16-character and 78-uniform ZIPs and verified all member hashes. Only the exporter, instructions, validation and archive records are checked in.
+
+## Compare the camera takes at full picture resolution
+
+- Measured two matching Flint poses using Blender 5.3.1 with unchanged scene, animation, lens, origin, light transport and denoising. FFmpeg measured Watch at 35.61 dB and 0.981218 SSIM and March at 37.14 dB and 0.986637 SSIM. The record carries the scene, poses and frame digests.
+- Keep twelve samples per pixel on the five core takes and Flint. Use six denoised samples per pixel on the remaining ten characters. This affects the separate video only. Each film still checks every frame, pose coverage, source scene, rig, duration and both video encodes. The core film passed against the original studio record. Additional chapters are still rendering.
