@@ -1,0 +1,3 @@
+# Distributable HTML includes verbatim licenses, embedded art and GLSL.
+# Keep identical bytes when checking out on platforms with different EOLs.
+dist/*.html -text linguist-generated=true

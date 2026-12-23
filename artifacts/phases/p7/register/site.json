@@ -1,0 +1,12 @@
+{
+  "website": "https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/",
+  "access": "public",
+  "version": 7,
+  "checkedUTC": "2026-12-23 03:36:24 UTC",
+  "paths": {
+    "/": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+    "/models.html": "6b4c472e116233cca38f073885d7aab6c8e35ff0a953af5456a817c66388661a",
+    "/studio.html": "01d810df31fe4224dafb39f699abcbe3b70d3e52e33c60075b35e0b2c6781943"
+  },
+  "evidence": "The Sites service confirmed the saved version, source commit, deployment and public access. The file digests cover the uploaded archive and the matching local browser tests."
+}

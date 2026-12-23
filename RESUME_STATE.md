@@ -564,3 +564,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Stored the 11,249,070-byte playable HTML and 26 screenshots from a fresh folder, including the six requested 1366 × 768 PNGs. SHA-256 796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df. All 196 tests passed.
 - Chromium 141 with SwiftShader completed 1,078 controls on 67 screens without overflow, warnings, errors, unexpected requests or GL errors. Rechecked all image hashes and independently replayed 30 orders, 50 Dallas states and six imported late games. Dallas formed the Republic on day 50. A second profile exercised blocked storage.
 - The optional viewer and model register are packaged separately. The advisor trial, annual timing samples and additional device and field checks accompany their respective phases.
+
+## Advisor campaign • public Site version 7
+
+- The owner asked for public access. The existing ChatGPT Site now serves the campaign, 3D register and standalone studio. The provider returned a successful deployment. The version’s source and deployment matched, and both the access policy and active setting were public. The project guidance now distinguishes static distribution from server-side processing.
+- Public game https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/ with #learn for practice, /models.html for the full collection and /studio.html for the sixteen field figures. No account data, play history or personal saves were uploaded.
+- The archive was limited to the hosting manifest and three HTML files. A local tour tested 23 rendered models and 24 layouts. File hashes are retained in artifacts/phases/p7/register/site.json. Browser-based verification used identical local files.

@@ -93,6 +93,11 @@ export async function checkRegister(sha256){
   for(const body of [page,standalone,await readFile('dist/owb-texas-3d.html')])assert(body.includes(tabIcon));
   const expected=artistIndex(await compareData(page,sha256));
   const files={'/':sha256,'/models.html':digest(page),'/studio.html':studio};
+  const site=await evidence('site');
+  assert.deepEqual(site.paths,files,'The tested local files must match the published archive');
+  assert.equal(site.access,'public');
+  assert.equal(site.website,'https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/');
+  assert.ok(Number.isInteger(site.version)&&site.version>=7);
   const engines=['chromium','firefox','webkit'];
   for(const engine of [...engines,'inventory']){
     const r=await evidence(engine),all=engine==='inventory';
