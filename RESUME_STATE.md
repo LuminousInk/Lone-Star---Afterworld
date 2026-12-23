@@ -915,3 +915,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Rebuilt the close-up sheet from the current helmets. The 12 guest photographs stayed identical. Recaptured all 16 head views in WebGL and compared the 480-pixel PNGs and 4,096 × 256 texture to their sources. The atlas matched byte for byte.
 - Both the portrait generator and the print check now use the same packing function. Repeated the print with the previous helmets and confirmed it stopped before writing a sheet. The latest proof passed the full collection check.
+
+## P7 · Package the verified campaign saves and field guide
+
+- Loaded all eight examples on 32 measured screens, taking both sides of five open decisions. Replayed the ten moments, the opposing choices at Big Bend and the three needs forecasts in Austin. The separate lesson left the main save intact.
+- The field pack contains a tested offline game, the illustrated national guide, both updated model sheets, eight example saves and four Eden checkpoints. Reopened the ZIP, checked each file and compared the game to the release. All five guide sizes, ten local moment links and the practice link passed.

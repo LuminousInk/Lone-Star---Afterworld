@@ -1,6 +1,6 @@
 {
   "engine": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -9,24 +9,24 @@
       "name": "austin-raid",
       "width": 1366,
       "height": 768,
-      "colors": 2292,
-      "sha256": "61bb6594dc0dfbaf5b004d64985e2f40ddd76a7813053f95f9b6e8d745ff160b",
+      "colors": 5540,
+      "sha256": "628d0be1eeb37dce27ec5a24d15e03b929c358bed22043404f7312124a4fba8d",
       "problems": []
     },
     {
       "name": "drought-hydration",
       "width": 1366,
       "height": 768,
-      "colors": 2251,
-      "sha256": "976bc233959089572f6630ab1327028dad9961f2acba22418bfff1d6c5409e6b",
+      "colors": 5494,
+      "sha256": "29ec7589aa896d14f28fcf21e956b1fe46645b5c292ed3c1cc938e66d24dcfff",
       "problems": []
     },
     {
       "name": "trust-under-coercion",
       "width": 1366,
       "height": 768,
-      "colors": 2276,
-      "sha256": "73727bf8b1e29eeba438556126e19c29ef0ac541c3ebc855515f57f974115599",
+      "colors": 5503,
+      "sha256": "a6fed8d748696f8fa60d707edc16599197bc2db85583955711968ee293adbc82",
       "problems": []
     }
   ],

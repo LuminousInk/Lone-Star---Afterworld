@@ -1,5 +1,5 @@
 {
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "records": [
     {
       "id": "waco",
@@ -87,8 +87,8 @@
       "name": "phone-eden",
       "width": 390,
       "height": 844,
-      "colors": 4380,
-      "sha256": "1137d7dac773e7bc7190c7ae1349b5ea3c23ca72f4634b8d48b2cdb0bad2a074",
+      "colors": 6403,
+      "sha256": "5c05ecc977404edae489b3b91a71732f282ca95d0efc79e3991e0bb66beed0ab",
       "overflow": [
         false,
         false,
@@ -99,8 +99,8 @@
       "name": "phone-paradise",
       "width": 390,
       "height": 844,
-      "colors": 5253,
-      "sha256": "28dcd0fff320b36de6828f9f091d04c72d031fed5890bee1e0df9800b42da2a8",
+      "colors": 7196,
+      "sha256": "d856be11706a6edaef7e2c911fed38314f8ba8c773780b5c7f2e7adc1e83d04b",
       "overflow": [
         false,
         false,
@@ -111,8 +111,8 @@
       "name": "phone-shelter",
       "width": 390,
       "height": 844,
-      "colors": 4250,
-      "sha256": "6106bd01e313838ddbff8872aa62f4dedca407303a9536fd4dd601d0b46c3577",
+      "colors": 6399,
+      "sha256": "07d095f4fef8986a5cb994188fa1338d7cec08d538dd1b9ab63221497f09bf78",
       "overflow": [
         false,
         false,
@@ -123,8 +123,8 @@
       "name": "phone-vault",
       "width": 390,
       "height": 844,
-      "colors": 2543,
-      "sha256": "f82dc941cfe21f677f1d107401230fec34123389b5aed3b5b9352e2ba3dc728e",
+      "colors": 4047,
+      "sha256": "095cbca61e84a4a704b9cd71d63bb29723aeb25b1c83fb4c16ba2e17fd99b96b",
       "overflow": [
         false,
         false,
@@ -163,7 +163,7 @@
       "name": "moment waco",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -185,7 +185,7 @@
       "name": "moment ambush",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -207,7 +207,7 @@
       "name": "moment crusher",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -229,7 +229,7 @@
       "name": "moment signal",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -251,7 +251,7 @@
       "name": "moment houston",
       "modal": "attack",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -273,7 +273,7 @@
       "name": "moment eden",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -295,7 +295,7 @@
       "name": "moment calix",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -317,7 +317,7 @@
       "name": "moment shale",
       "modal": "crisis",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -339,7 +339,7 @@
       "name": "moment needs",
       "modal": "condition",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -361,7 +361,7 @@
       "name": "moment vault",
       "modal": "stormVault",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -384,14 +384,14 @@
     "ten-moments": {
       "width": 1366,
       "height": 768,
-      "colors": 13373,
-      "sha256": "174537f4085be02f4f3e9fed3772e44cd932845751ad3b10bac536e9b100fa4d"
+      "colors": 12615,
+      "sha256": "db84125330795239db8d5d9d5af348c3d7d657d7f20f7410d0a9a33d66a21866"
     },
     "resume-moment": {
       "width": 1366,
       "height": 768,
-      "colors": 13400,
-      "sha256": "cab001dc801b7c1ebb47e722c0bfc8b0d1d167965f0575810c247cf26556e573"
+      "colors": 12780,
+      "sha256": "b66bc517f221eb05752a57c22ffd15f0022ab3e53ced1d6b50e8c01d71994364"
     }
   },
   "main": "f608ec46487e88c2",

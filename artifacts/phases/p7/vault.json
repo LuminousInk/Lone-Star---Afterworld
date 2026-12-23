@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -10,7 +10,7 @@
       "view": {
         "region": "bigbend",
         "status": "vault-sealed",
-        "frames": 10,
+        "frames": 14,
         "yaw": 0.42,
         "pitch": 0.34,
         "visible": true,
@@ -54,7 +54,7 @@
       "view": {
         "region": "bigbend",
         "status": "vault-refuge",
-        "frames": 8,
+        "frames": 7,
         "yaw": -0.06,
         "pitch": 0.34,
         "visible": true,
@@ -172,7 +172,7 @@
       "name": "sealed",
       "modal": "stormVault",
       "theme": "amber",
-      "controls": 27,
+      "controls": 28,
       "document": [
         1366,
         768
@@ -183,7 +183,7 @@
       "name": "collapse-preview",
       "modal": "stormVault",
       "theme": "amber",
-      "controls": 27,
+      "controls": 28,
       "document": [
         1366,
         768
@@ -194,7 +194,7 @@
       "name": "shelter-preview",
       "modal": "stormVault",
       "theme": "amber",
-      "controls": 27,
+      "controls": 28,
       "document": [
         1366,
         768
@@ -205,7 +205,7 @@
       "name": "refuge",
       "modal": "stormVault",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -216,7 +216,7 @@
       "name": "emptied",
       "modal": "stormVault",
       "theme": "amber",
-      "controls": 25,
+      "controls": 26,
       "document": [
         1366,
         768
@@ -228,32 +228,32 @@
     "sealed": {
       "width": 1366,
       "height": 768,
-      "colors": 3979,
-      "sha256": "28cf1a590d0c33e5e49436810131666316b730e8711fa0f6e973bca159fe889a"
+      "colors": 7262,
+      "sha256": "15b13f5905380a38ce465ef247abe1f0d78a92f3061d58fc84a6a43c51d888ee"
     },
     "collapse-preview": {
       "width": 1366,
       "height": 768,
-      "colors": 4032,
-      "sha256": "65aab062ff1db8e95cc42bae8fdc135b7244c80beb3850102fd0e17b8b248d53"
+      "colors": 7174,
+      "sha256": "b0c316a0bf4282f78f7dfd43b336e111b6c25b6111b776cf82ff328233a0fccd"
     },
     "shelter-preview": {
       "width": 1366,
       "height": 768,
-      "colors": 3993,
-      "sha256": "70c7655282a2aca3aa7a1468039bcd7991957f4fa457be7f036ec593c74057c6"
+      "colors": 7339,
+      "sha256": "f8ced9d20f2442dc03a79c41292a4c6d484b0737ebef4111b48723ac302e571b"
     },
     "refuge": {
       "width": 1366,
       "height": 768,
-      "colors": 3657,
-      "sha256": "23e36e8b4264575eacfbb1a4b9144df9d8b70a2f2078c38e0df18ae97711e8c9"
+      "colors": 6922,
+      "sha256": "669d599cb04a8481509adbe5797503b26f789318bff69332393fe995ca70af34"
     },
     "emptied": {
       "width": 1366,
       "height": 768,
-      "colors": 3715,
-      "sha256": "737d03638fe08888f17cfa43539c7b44db02020ba99ab89338dfb1c48529fe1d"
+      "colors": 6968,
+      "sha256": "5714359d4f2d3a798a3fa0963c5d23b15388b57cfdf2cdf4d960fcd88618ddbf"
     }
   },
   "pass": true
