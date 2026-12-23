@@ -1,10 +1,10 @@
 {
   "archives": {
     "all-five-glb.zip": "a37cf711bd0b69f5a39d9528a255b839bf1993399e6bc35acda1101240519cf4",
-    "all-nations.zip": "e3c1b00e050bf6bf688505ae9aa87cad6263629f573d53b64e30ce363422eb5c"
+    "all-nations.zip": "ee26437f8dd8403746f22883826f55d57cf061d520afc2c52b42948042063be6"
   },
   "rigs": 84,
   "clips": 168,
-  "glb_sha256": "5425393c167556b9c99c108cc4548daf53becfc7542df88d4fb359a9d73b61ff",
+  "glb_sha256": "346b92730ce75b84872c43b17355177f01a9e86ebf9c84f353dbb8bdf9c4afc5",
   "match": true
 }

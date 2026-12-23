@@ -6,12 +6,12 @@
       "model": {
         "file": "t51.glb",
         "name": "T-51 pilot",
-        "vertices": 202234,
-        "triangles": 198674,
+        "vertices": 249831,
+        "triangles": 244747,
         "joints": 29,
-        "materials": 18,
-        "bytes": 14446852,
-        "sha256": "7a8518d11d8afe41df8577206f1d279241eb3c1b624969b26734d66204d4e368"
+        "materials": 20,
+        "bytes": 18056224,
+        "sha256": "dcdbf8041367667e8945d66ac1fe5685da9476e7f7a3308b6b6cddbf6ec3d395"
       },
       "gltf": {
         "errors": 0,
@@ -26,7 +26,7 @@
           "change": 0.1608276143670082,
           "seam": 0.0,
           "low": 0.0005989392520859838,
-          "high": 1.8389132022857666
+          "high": 1.8555803298950195
         },
         "March": {
           "start": 0.0,
@@ -34,12 +34,12 @@
           "change": 0.8190999925136566,
           "seam": 7.627319931788161e-18,
           "low": 8.963420987129211e-05,
-          "high": 1.8292604684829712
+          "high": 1.8454370498657227
         }
       },
       "poses": {
         "inspection": {
-          "triangles": 199468,
+          "triangles": 246964,
           "joints": 29,
           "meshes": 29,
           "clips": {
@@ -58,7 +58,7 @@
           }
         },
         "map": {
-          "triangles": 47222,
+          "triangles": 54298,
           "joints": 17,
           "meshes": 17,
           "clips": {
@@ -78,24 +78,24 @@
         }
       },
       "restored_error_m": 0.0,
-      "preview": "e64e425451956745dfff60afe8f88264589954b93ccc15749c36eebec62c0c15",
-      "blend": "8736d6802d9791026554730b24465b5711f4ee4ac391c166e1365dce6815089b",
+      "preview": "fde488e89db18749896d3de3c93028cb7f4b68a07b3edb679d25a30ebe054b7a",
+      "blend": "59a3415a32df152191032c81689a94325f9c1c259a1acfe55d9a86bb6291a836",
       "package": {
         "name": "t51.zip",
-        "bytes": 13530295,
-        "sha256": "6b02445fe9d6dc64a3d3d0c2ea77db33ab2baab044f8a784b168bcaec5683413"
+        "bytes": 16637547,
+        "sha256": "ebb92ed4c0e0f21870387fbf50b9276356a44000c455307d3bd75eb4f2b8602f"
       }
     },
     {
       "model": {
         "file": "patrol.glb",
         "name": "Patrol armor",
-        "vertices": 204146,
-        "triangles": 182286,
+        "vertices": 235476,
+        "triangles": 214287,
         "joints": 29,
-        "materials": 118,
-        "bytes": 14666904,
-        "sha256": "db71cc2d9c2fc855daefc18e20e3ee53604c821fe76ab419452e852f70d606d2"
+        "materials": 53,
+        "bytes": 16669416,
+        "sha256": "d528309d9bdc8329cccd7d183e7cd3e88c401332ad7b09338ecdb7ff6ad703d3"
       },
       "gltf": {
         "errors": 0,
@@ -110,7 +110,7 @@
           "change": 0.1608276143670082,
           "seam": 0.0,
           "low": 0.0005989392520859838,
-          "high": 1.8200949430465698
+          "high": 1.8347413539886475
         },
         "March": {
           "start": 0.0,
@@ -118,12 +118,12 @@
           "change": 0.8190999925136566,
           "seam": 7.627319931788161e-18,
           "low": 8.963420987129211e-05,
-          "high": 1.8105182647705078
+          "high": 1.824607253074646
         }
       },
       "poses": {
         "inspection": {
-          "triangles": 182528,
+          "triangles": 215540,
           "joints": 29,
           "meshes": 29,
           "clips": {
@@ -142,7 +142,7 @@
           }
         },
         "map": {
-          "triangles": 37040,
+          "triangles": 41820,
           "joints": 17,
           "meshes": 17,
           "clips": {
@@ -162,24 +162,24 @@
         }
       },
       "restored_error_m": 0.0,
-      "preview": "35c20eeccb50d6bd07f9bd160a9eb88691a0664d65bdb24eafd5b6ff253d246a",
-      "blend": "6b205a8a0d476c8f8b16b3cd7b3b6b585d0412c27323b455dcc1d2673a23eb93",
+      "preview": "87c660ab637ae57111b85922266009174b4b191465eb04962fb6a3e1f1ef4bac",
+      "blend": "75e9baeb5bc511905e8cb3ae3b152143395554faee3bf58a21d6bb124ec81cc1",
       "package": {
         "name": "patrol.zip",
-        "bytes": 12691953,
-        "sha256": "a4e3241704ac8bd97b771c1d3382ff2914942f48df2d4797ef272bd5e3869e01"
+        "bytes": 14834179,
+        "sha256": "859416481577ca7e923018abde047f4faebfadb721a44af057d3eda5e9ed95ab"
       }
     },
     {
       "model": {
         "file": "foundry.glb",
         "name": "Foundry armor",
-        "vertices": 198562,
-        "triangles": 178314,
+        "vertices": 234358,
+        "triangles": 212387,
         "joints": 29,
-        "materials": 15,
-        "bytes": 14153584,
-        "sha256": "ec3562964eeb45dde93fe618e5e881e0d42111956c67d0f6443b79abea8481f5"
+        "materials": 44,
+        "bytes": 16569108,
+        "sha256": "d1fda5c67d61ef9c5de789e7037a801e3581e307a688303914b39c71b60b1f1b"
       },
       "gltf": {
         "errors": 0,
@@ -194,7 +194,7 @@
           "change": 0.1608276143670082,
           "seam": 0.0,
           "low": 0.0005989392520859838,
-          "high": 1.8061202764511108
+          "high": 1.819883108139038
         },
         "March": {
           "start": 0.0,
@@ -202,12 +202,12 @@
           "change": 0.8190999925136566,
           "seam": 7.627319931788161e-18,
           "low": 8.963420987129211e-05,
-          "high": 1.7969721555709839
+          "high": 1.8100857734680176
         }
       },
       "poses": {
         "inspection": {
-          "triangles": 178442,
+          "triangles": 213550,
           "joints": 29,
           "meshes": 29,
           "clips": {
@@ -226,7 +226,7 @@
           }
         },
         "map": {
-          "triangles": 31914,
+          "triangles": 38558,
           "joints": 17,
           "meshes": 17,
           "clips": {
@@ -246,24 +246,24 @@
         }
       },
       "restored_error_m": 0.0,
-      "preview": "ab80d849fa5d7c85762b6b6bed6f401e83476d1a423d46d6dfc26bb68b291fe2",
-      "blend": "befdb10eafbccc0ac92ce98a042e74d6c463be438a5f083f3d9f57798520db04",
+      "preview": "7ba35d62eab7b55bc34321f6cf05f48bfdaf9f11277643333490a61f499a388f",
+      "blend": "be9c90b6e910512eb83797f196ade277cb73d1f26b387e6ad7f52a8540f937cb",
       "package": {
         "name": "foundry.zip",
-        "bytes": 12216503,
-        "sha256": "7f0bd66ab242b08060085f38ef0b52d83bc0670ebb114c19995738b6acd663bc"
+        "bytes": 14819488,
+        "sha256": "90bce9e63e8a99c276ac931eb7cd5ca853c6f285d7ef8f08dff8652984e1da8e"
       }
     },
     {
       "model": {
         "file": "recon.glb",
         "name": "Recon armor",
-        "vertices": 203642,
-        "triangles": 185200,
+        "vertices": 239462,
+        "triangles": 218001,
         "joints": 29,
-        "materials": 105,
-        "bytes": 14619452,
-        "sha256": "44f2a6544142897e42c275957db57ca0e00c1e0661933213f7690e4e3ce24fde"
+        "materials": 78,
+        "bytes": 16972424,
+        "sha256": "ad064d3261c35aef7da008e7fe5209d3594e7bad2f70a30a0db8727a40f5f3a4"
       },
       "gltf": {
         "errors": 0,
@@ -278,7 +278,7 @@
           "change": 0.1608276143670082,
           "seam": 0.0,
           "low": 0.0005989392520859838,
-          "high": 1.8200949430465698
+          "high": 1.8347413539886475
         },
         "March": {
           "start": 0.0,
@@ -286,12 +286,12 @@
           "change": 0.8190999925136566,
           "seam": 7.627319931788161e-18,
           "low": 8.963420987129211e-05,
-          "high": 1.8105182647705078
+          "high": 1.824607253074646
         }
       },
       "poses": {
         "inspection": {
-          "triangles": 185412,
+          "triangles": 219164,
           "joints": 29,
           "meshes": 29,
           "clips": {
@@ -310,7 +310,7 @@
           }
         },
         "map": {
-          "triangles": 37612,
+          "triangles": 42320,
           "joints": 17,
           "meshes": 17,
           "clips": {
@@ -330,18 +330,18 @@
         }
       },
       "restored_error_m": 0.0,
-      "preview": "65129620e154853ecab6e8b17a4bb9b09094b09e5e23df8e14a0970252112365",
-      "blend": "3f1106311833f398a3f4bbd6badd41247c634ff87bffed9c2b6b9408b4b68c5e",
+      "preview": "adba4ddfc5ba693e35502b87eb8b02c20d7eea076347edebbebde1d312c24cf1",
+      "blend": "2b330e61eeb60cc7fcade0f57d7006016abca00648f508f464bb1a2994b9b5f7",
       "package": {
         "name": "recon.zip",
-        "bytes": 12713417,
-        "sha256": "cb2a5bdc416b294ab5ad783eb8083de63c447ae37f3d92bfe9351253c5b2bce5"
+        "bytes": 14912004,
+        "sha256": "0132276a7f7599a68dcce8a475f9f22c66ea61a7b9d1990b64313989ded5aca3"
       }
     }
   ],
   "archive": {
     "name": "power-armor.zip",
-    "bytes": 18821795,
-    "sha256": "5fcef0ed870cfaa3111b359f2c2f5950f017db91b7f0c2925c8420bd971c3fc8"
+    "bytes": 22837839,
+    "sha256": "ddb79bbfc74d2239fc5a6caabf4beae01b2b0bcee84accaec1a96bca6288238f"
   }
 }

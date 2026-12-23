@@ -685,3 +685,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Fitted the supplied T-51 design to the campaign rig and the turntable. Refitted helmets, facepieces, gauntlets, curved chest plates, hoses, shoulder hinges and paint failure for three field variations. Powered soldiers retain the two-hand rifle grip, national seal and honors. Rigid shins and boots have independent weights. A chosen appearance still takes precedence.
 - Rebaked static visibility, the selectable portrait strip, and 80 campaign portraits. The command dock follows the actual issued armor. All four suits passed piston and contact checks at both resolutions. The field check passed 156 selections and 3,682 biped contact samples. Twelve focused tests passed, including the capped distant skins and equipment-to-portrait identity. The earlier console build passed 67 Chromium screens. The new offline file still needs a fresh release run.
+
+## Suit and field workshop masters
+
+- Rebuilt the four standalone power suits and the campaign export set after revising the heavy field rig. Updated the portable model checksums and the four workshop renders. These are optional editor files outside the HTML.
+- Workshop output includes rigged models, turnable .blend scenes and full-resolution plates for the heavy suits. The 39 nation packs each contain two starting uniforms.

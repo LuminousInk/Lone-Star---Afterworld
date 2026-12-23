@@ -2,7 +2,7 @@
   "seed": 2077,
   "nations": 39,
   "validator": "Khronos 2.0.0-dev.3.10",
-  "blender": "4.3.2",
+  "blender": "5.3.1",
   "samplesPerClip": 9,
   "framesPerSecond": 30,
   "errors": 0,
@@ -12,9 +12,9 @@
       "nation": "Texan Brotherhood",
       "band": "Paladin Patrol \"Iron Spur\"",
       "file": "tex_bos-1.glb",
-      "triangles": 67580,
+      "triangles": 207247,
       "joints": 20,
-      "sha256": "0ac79ad7e86000d853d4679caea683eb0d7ac15f3cdb427f4940e949e0a2500d",
+      "sha256": "1aa0efdbfae17d2a1f413f38a2c6ea0c05c087b9b9bf9385c3280b567c37c015",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -23,7 +23,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
@@ -92,9 +92,9 @@
       "nation": "Alamo Chapter",
       "band": "Alamo Knights",
       "file": "alamo-1.glb",
-      "triangles": 63284,
+      "triangles": 188541,
       "joints": 20,
-      "sha256": "f8b6ae57e747d3c412226be78e45e69401b543d679c51ef052ef57b3e9604c38",
+      "sha256": "33ad280a42b39d428eb347331424fe192d92b34878f115c36479896cb752433a",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -103,7 +103,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
@@ -852,9 +852,9 @@
       "nation": "The Executives",
       "band": "Vault Security",
       "file": "executives-1.glb",
-      "triangles": 63284,
+      "triangles": 192255,
       "joints": 20,
-      "sha256": "371a3cb9adaea5d342a95f079f6c906b01332d19b838996616e797ed05510947",
+      "sha256": "9d3e2bd7d9b64d1885c9ada589ee7bc6b697f0a7cab5071307e52f5bf32cc91f",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -863,7 +863,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
@@ -1172,9 +1172,9 @@
       "nation": "Blue Rose Society",
       "band": "Roswell Special Forces",
       "file": "rose-1.glb",
-      "triangles": 63284,
+      "triangles": 188541,
       "joints": 20,
-      "sha256": "612202a2df4dcc71a08cc952a9ce221afbdee4e42c004586b77f0bd800b9e9bf",
+      "sha256": "4be12626539375f4ab5187247f158fe317d8d4fca42cb9eb85d4a8358f96cd4d",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -1183,7 +1183,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
@@ -1212,9 +1212,9 @@
       "nation": "Lanius's Cohort",
       "band": "Legion Vanguard",
       "file": "lanius-1.glb",
-      "triangles": 67580,
+      "triangles": 186045,
       "joints": 20,
-      "sha256": "5f1a6fdd133d5be27dc074c0a26ff1662d9dd725594d64db0449cee60558397b",
+      "sha256": "62ea8327f481ea389643e849e44d1280c7fe53a92ae5bbdf56609e607c62da2b",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -1223,7 +1223,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
@@ -1392,9 +1392,9 @@
       "nation": "Painted Rock",
       "band": "Rock Warriors",
       "file": "painted-2.glb",
-      "triangles": 67580,
+      "triangles": 186045,
       "joints": 20,
-      "sha256": "66ef7344585ea81cfc8f48df2221e612927285ce52599d8a374f33092b3161c4",
+      "sha256": "b6bd39a3d8b2e7b500aa2eec232486fcc817dcf41e412a1672dd3e8fd98ca3db",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -1403,7 +1403,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
@@ -1492,9 +1492,9 @@
       "nation": "Texan Enclave",
       "band": "Enclave Patrol",
       "file": "enclave-1.glb",
-      "triangles": 63284,
+      "triangles": 192255,
       "joints": 20,
-      "sha256": "76c5279f8733631346728157a0ad5fe05934f67bd0bc8ff914012545b02a0156",
+      "sha256": "566c7f4d81be7ccd9abdfe3460551cf3ed1a9b37d5b04906e60b98c515d4f06c",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -1503,7 +1503,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
@@ -1512,9 +1512,9 @@
       "nation": "Texan Enclave",
       "band": "Pecos Garrison",
       "file": "enclave-2.glb",
-      "triangles": 67580,
+      "triangles": 192255,
       "joints": 20,
-      "sha256": "7bdbdda269f5cd421dcf9967db08d0ad03a2213fb8d74d9ed0eb8ddb9fc6f11c",
+      "sha256": "776f8ff8be39af0bf8c053e0e285bb8a03b21d937b16244d5e67514fc5f30151",
       "actions": {
         "Watch": {
           "seconds": 4,
@@ -1523,7 +1523,7 @@
         },
         "March": {
           "seconds": 1.2,
-          "motion": 0.465675,
+          "motion": 0.493591,
           "seamError": 7.8377e-18
         }
       }
