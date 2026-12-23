@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "titles": [
     "tex_bos",
     "lon_star",
@@ -360,56 +360,56 @@
     "cover": {
       "width": 1366,
       "height": 768,
-      "colors": 35151,
-      "sha256": "8eecef7991c28046816b1341e2286627c0d97b22b844ef7c1f48f6674b6d22e3"
+      "colors": 28750,
+      "sha256": "1b4e8f07783c0ba625af1f59c59df6b63debbb4b4e56d42fd849ebf290dfb8a2"
     },
     "nations": {
       "width": 1366,
       "height": 768,
-      "colors": 7743,
-      "sha256": "055396c0188214cfdf855cad1ee4a70f6a58a53fffb3f48f688dd980b3a03757"
+      "colors": 7522,
+      "sha256": "ade41801b2fb12469657c5b5fc9f90a6224572fe282e7e90526a811358f1f44d"
     },
     "eden-preview": {
       "width": 1366,
       "height": 768,
-      "colors": 7815,
-      "sha256": "429f1cb9952ca9ca22adf3d8edd5933abf297c46bf01ba118b8d2f52b374329f"
+      "colors": 31709,
+      "sha256": "1bb3307161e9e7547f06a0ad4238e013cbf75571d95404abf655c9627d59e6fe"
     },
     "eden-base": {
       "width": 1366,
       "height": 768,
-      "colors": 10644,
-      "sha256": "c463dcdab17095f7625001d0fe27a16b520b3b09fdc8f7c8fdf7d55c6b034830"
+      "colors": 14224,
+      "sha256": "3c562976b469e4fd87f98893455e90ec9bb3a05f1a292538af1ae64a20956c48"
     },
     "eden-band": {
       "width": 1366,
       "height": 768,
-      "colors": 2675,
-      "sha256": "6dfa63089c59015efbd129cec72c78f676be73ec19770bcef9fbe137d5c28802"
+      "colors": 11563,
+      "sha256": "5332404cbdf4cf9153175e79ae1ba340979698cb14914e552dc327ef8dd20422"
     },
     "eden-miniature": {
       "width": 1366,
       "height": 768,
-      "colors": 4005,
-      "sha256": "84532b7b5c72be5700e484aeb327b644be924c10fc41c6f7a4f94775a410b810"
+      "colors": 7294,
+      "sha256": "0626a5a62fb711807e1d504863991ac30c7d533b5dbc819452d41b5a48be7911"
     },
     "eden-medic": {
       "width": 1366,
       "height": 768,
-      "colors": 5277,
-      "sha256": "11e091edae711492ae2426528fc30d79a13fcf9b6ad824e400f1909e64e47b79"
+      "colors": 8530,
+      "sha256": "f87781fa4ceca785a448103b48706ab0050984859b30d18f04dae8c85f7dfba0"
     },
     "eden-crisis": {
       "width": 1366,
       "height": 768,
-      "colors": 9938,
-      "sha256": "6b6f0e61546dbe2800caa52b08cd6a647a3d9d412d25f7d46c98189cf2090bc9"
+      "colors": 13016,
+      "sha256": "36741a2a8639de8f794bee459931e54e15ff5104017dedae2c8e0d0e0460038c"
     },
     "flock": {
       "width": 1366,
       "height": 768,
-      "colors": 4519,
-      "sha256": "5e2f6be390a95d9c958de240d512caa81e087d87d4b3af636753e3d6747c8c4e"
+      "colors": 7894,
+      "sha256": "2069dca35c12ab01e1ff19ab7ae87a7d805f980189fe529dab5ba62f38d764a7"
     }
   },
   "screens": 326,
@@ -487,6 +487,7 @@
       "rotation": -0.42,
       "tilt": 0.065,
       "zoom": 0,
+      "displayed": 1,
       "motion": {
         "bones": 17,
         "skins": 2,
@@ -501,22 +502,23 @@
       "draws": 7,
       "shaders": 12,
       "programsOK": true,
-      "width": 275,
-      "height": 302,
+      "width": 277,
+      "height": 321,
       "glError": 0
     },
     {
-      "frames": 12,
+      "frames": 10,
       "visible": true,
       "rotation": -0.42,
       "tilt": 0.065,
       "zoom": 0,
+      "displayed": 1,
       "motion": {
         "bones": 17,
         "skins": 2,
         "running": true,
         "walking": false,
-        "elapsed": 0.8433000000000174
+        "elapsed": 0.6649999999999999
       },
       "model": "eden/3//0/0/1/0/1/1/0/0",
       "ink": false,
@@ -530,17 +532,18 @@
       "glError": 0
     },
     {
-      "frames": 14,
+      "frames": 12,
       "visible": true,
       "rotation": -1.13,
       "tilt": 0.065,
       "zoom": 1,
+      "displayed": 1,
       "motion": {
         "bones": 17,
         "skins": 2,
         "running": true,
         "walking": false,
-        "elapsed": 1.0333000000000174
+        "elapsed": 0.8549999999999999
       },
       "model": "eden/3//0/0/1/0/1/1/0/0",
       "ink": false,
@@ -554,17 +557,18 @@
       "glError": 0
     },
     {
-      "frames": 22,
+      "frames": 20,
       "visible": true,
       "rotation": -1.13,
       "tilt": 0.065,
       "zoom": 1,
+      "displayed": 1,
       "motion": {
         "bones": 17,
         "skins": 2,
         "running": true,
         "walking": false,
-        "elapsed": 1.7933000000000172
+        "elapsed": 1.6149999999999998
       },
       "model": "eden/5//1/0/1/0/1/1/1/0",
       "ink": false,
@@ -579,11 +583,12 @@
     }
   ],
   "bird": {
-    "frames": 25,
+    "frames": 23,
     "visible": true,
     "rotation": -0.42,
     "tilt": 0.065,
     "zoom": 0,
+    "displayed": 1,
     "motion": {
       "bones": 11,
       "skins": 0,

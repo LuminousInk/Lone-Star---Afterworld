@@ -951,3 +951,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Captured 491 frames from the game with a controlled animation clock and offline WebGL2. Dallas starts at 98981acb5588d1e8, the water reaches Waco on day 6 at 4c00938af5dcc678 and a separate restoration in Eden ends at 65b7fd9bb89318e6. The simulation replay matched the commands and all ten shots. No failed shaders, console warnings, page errors or external asset requests.
 - Both MP4s decoded into 491 distinct thumbnails and the full-size copy matched the recording. When inspecting the approach to Dallas I saw the low camera cross a wreck between frames 72 and 84. The original capture here preserves that behavior. A separate sample will use the tilt controls on the same release.
+
+## P7 · Play all 39 openings from the dial and Browse
+
+- Began with Eden and finished with the Final Feast. The fresh Chromium profile searched every name, selected every nation, visited each archive, reached a first council and kept its result. All 39 homes, votes, legacies and state hashes matched a new simulation. Recorded 326 screen checks and nine new PNGs. The minimum tested palette contrast was 7.07 to 1.
+- Both Eden figures and the 86,654-triangle flock rendered successfully. Checked all 17 supplemental PNGs against their reports. Verified 95 rig records, 80 field uniforms, 16 studio figures and the ten campaign shots again. The session recorded no errors, warnings or external requests.
