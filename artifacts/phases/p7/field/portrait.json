@@ -8,40 +8,40 @@
       "id": "opened",
       "width": 390,
       "height": 844,
-      "colors": 1426,
-      "sha256": "8204159cb410f045b546da226093a5efa1f3238dce568f48166c73907ed4b37e",
+      "colors": 4268,
+      "sha256": "aaa7b5614098fa929bc51c1d1d94515356564176764650cf2571271a211b3bbf",
       "issues": []
     },
     {
       "id": "print",
       "width": 390,
       "height": 844,
-      "colors": 2776,
-      "sha256": "24beb7a0a1686974d3686943fcc485a04994f9b5acb4ef5eab79c13ed34380b4",
+      "colors": 2869,
+      "sha256": "7e7b3092252a8cf2e3b9c7fec583dbead23a370b29fe69654209cfbac99d7a1c",
       "issues": []
     },
     {
       "id": "compact-print",
       "width": 320,
       "height": 568,
-      "colors": 1979,
-      "sha256": "2365275c4798e9b2f788edfc231bbb4de98717ee304c927fd1146d126f2d46c2",
+      "colors": 2075,
+      "sha256": "4f0e3b19ddefd4d13d5b7518e6e262102e50612300c3500884c2feed9e6e349a",
       "issues": []
     },
     {
       "id": "compact-model",
       "width": 320,
       "height": 568,
-      "colors": 851,
-      "sha256": "a1ee0d3ca66d92b84492c7fb4099ee97f6cbd40dad3791b8496ae95ca2165db0",
+      "colors": 3285,
+      "sha256": "1fcc862b8c7f99ba902cac46228e07e889c332299506b805fb449742950e71a7",
       "issues": []
     },
     {
       "id": "horizontal-model",
       "width": 568,
       "height": 320,
-      "colors": 909,
-      "sha256": "47aa17c7d1933f42aa46f077f6e43c1de2713f71e9faec2d05651f184f809255",
+      "colors": 3745,
+      "sha256": "bf1f0f95b1ae1708d51e5262f8e40aea3112c3cced67dba18bf13cb76df441fc",
       "issues": []
     }
   ],
@@ -65,5 +65,5 @@
   "finish": "ink",
   "hash": "ba539783a29fda27",
   "continueUnchanged": true,
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da"
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0"
 }

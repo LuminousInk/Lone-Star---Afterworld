@@ -890,3 +890,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Extracted the build sources, licenses, media and verified portrait inputs. The temporary folder started with no installed packages, prebuilt files or working directory. Installed pinned packages from the local npm cache, then ran the build with a fresh Chrome for Testing profile.
 - All five outputs matched the public export and the working checkout. Saved the SHA-256 manifest and verified the matching standalone downloads again.
+
+## P7 · Compare the opening surveys in all three browsers
+
+- Captured the Dallas keyboard trip to Waco and Eden’s touch trip to Brady in Chrome for Testing. All eight images matched the measured frames. All 32 terrain samples were populated in each and the surface never resized on arrival. The ending hashes matched Firefox and WebKit.
+- Refreshed the map, supplies, vote, equipment, small-screen band and model views. Stepping the animation and returning from the gear inspection preserved 98981acb5588d1e8. Exercised JPEG and PNG export and checked both portrait and landscape views.

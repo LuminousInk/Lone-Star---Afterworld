@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "day": 9,
   "initial": "4d689a0054af28e1",
   "effects": [
@@ -17,7 +17,7 @@
       "name": "bands",
       "modal": "band",
       "theme": "amber",
-      "controls": 33,
+      "controls": 34,
       "document": [
         1366,
         768
@@ -29,8 +29,8 @@
     "bands": {
       "width": 1366,
       "height": 768,
-      "colors": 2965,
-      "sha256": "00f0fd448e472412371b4ef156f5873778a05920dcd8c5cbb5820a023265995e"
+      "colors": 12768,
+      "sha256": "572e10e61c33333864a7382a3e977236f1f2adff02361a075d1b51cd2877b495"
     }
   },
   "phones": [
@@ -41,9 +41,9 @@
       "available": 240,
       "overflow": 0,
       "choices": [
-        171.15625,
-        232.25,
-        293.34375
+        186.15625,
+        247.25,
+        308.34375
       ]
     },
     {
@@ -53,15 +53,15 @@
       "available": 173,
       "overflow": 0,
       "choices": [
-        161.640625,
-        222.734375,
-        283.828125
+        176.640625,
+        237.734375,
+        298.828125
       ]
     }
   ],
   "scroll": {
-    "before": 479,
-    "after": 479
+    "before": 564,
+    "after": 564
   },
   "final": "d2a8a6ec5ed2ed55",
   "gl": [

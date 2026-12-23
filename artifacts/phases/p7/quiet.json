@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -21,7 +21,7 @@
       "name": "map",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -32,7 +32,7 @@
       "name": "Manage with keyboard",
       "modal": "",
       "theme": "amber",
-      "controls": 22,
+      "controls": 23,
       "document": [
         1366,
         768
@@ -43,7 +43,7 @@
       "name": "Roster with keyboard",
       "modal": "",
       "theme": "amber",
-      "controls": 18,
+      "controls": 19,
       "document": [
         1366,
         768
@@ -54,7 +54,7 @@
       "name": "stores",
       "modal": "",
       "theme": "amber",
-      "controls": 14,
+      "controls": 15,
       "document": [
         1366,
         768
@@ -65,7 +65,7 @@
       "name": "Workshop from stores",
       "modal": "workshop",
       "theme": "amber",
-      "controls": 24,
+      "controls": 25,
       "document": [
         1366,
         768
@@ -76,7 +76,7 @@
       "name": "Full map labeling",
       "modal": "",
       "theme": "amber",
-      "controls": 20,
+      "controls": 21,
       "document": [
         1366,
         768
@@ -87,7 +87,7 @@
       "name": "all-labels",
       "modal": "",
       "theme": "amber",
-      "controls": 12,
+      "controls": 13,
       "document": [
         1366,
         768
@@ -99,30 +99,30 @@
     "cover": {
       "width": 1366,
       "height": 768,
-      "colors": 35151,
-      "sha256": "8eecef7991c28046816b1341e2286627c0d97b22b844ef7c1f48f6674b6d22e3"
+      "colors": 28751,
+      "sha256": "0f2e93cbea30b5bc7fb7cc92442f05267549d32dda5d1a2b573e7391fe25449e"
     },
     "map": {
       "width": 1366,
       "height": 768,
-      "colors": 9235,
-      "sha256": "d8f14dcfc5b3d29e681da767763468e5173d66cd10a96af395b4a22e5841c842"
+      "colors": 13180,
+      "sha256": "f73a980903df9fa789fd3cfa8930ceecdb99ebf7b3232482d0a5f131fcc37a34"
     },
     "stores": {
       "width": 1366,
       "height": 768,
-      "colors": 7318,
-      "sha256": "f6e6655a8da95d4e2c59a61955a768b3a7f34e2e228d43f56a1305a9e86e36d3"
+      "colors": 11919,
+      "sha256": "fe5215986b30a4f2819273eb120e1a9990d2872e17b8a4fc5acee4dd8e472227"
     },
     "all-labels": {
       "width": 1366,
       "height": 768,
-      "colors": 9498,
-      "sha256": "3e1615c1e8eb43adf56e4c9f6c228f8cb77666a7a6b63298e247cadb8e9a01e2"
+      "colors": 13376,
+      "sha256": "2de1aa84dd2490327b4b7b6b950835d9fca56de6d365544008ba2a8beb8536ee"
     }
   },
   "map": {
-    "controls": 12,
+    "controls": 13,
     "points": 5,
     "notes": 0
   },
@@ -138,7 +138,7 @@
   "initial": "98981acb5588d1e8",
   "final": "98981acb5588d1e8",
   "renderer": {
-    "frames": 19,
+    "frames": 21,
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
@@ -150,7 +150,7 @@
     "revision": "170",
     "glError": 0,
     "calls": 139,
-    "triangles": 424094,
+    "triangles": 424470,
     "geometries": 51,
     "textures": 35,
     "camera": {

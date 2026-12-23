@@ -2,7 +2,7 @@
   "engine": "chromium",
   "transport": "file:",
   "network": "offline",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "routes": [
     {
       "player": "tex_bos",
@@ -17,41 +17,41 @@
       "shots": [
         {
           "name": "plan",
-          "frame": 11,
+          "frame": 10,
           "width": 1366,
           "height": 768,
-          "colors": 8874,
-          "sha256": "a2c949ee5bf9ab411df42e088ddaeb8c73b7ff5f84aaa661f5084771ef36f55a",
+          "colors": 13562,
+          "sha256": "affea8d37215d7621afe0330c2aa413b7144cc81b4152b7894b7d90baad9c8cf",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "arrival",
-          "frame": 28,
+          "frame": 25,
           "width": 1366,
           "height": 768,
-          "colors": 8628,
-          "sha256": "935345ead0f5e205e906d8383ce6d6fadf18055457eb8a5306de736fb067ace9",
+          "colors": 12685,
+          "sha256": "aa79b458dcfe86526e5d9ddaec849abebc4e66120a0a421cec5107857db333fa",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "transition",
-          "frame": 36,
+          "frame": 32,
           "width": 1366,
           "height": 768,
-          "colors": 8874,
-          "sha256": "15234b5c2b817316e43f0e8c2700acc1fa6e2ec0304990f1f07c8957f19f804e",
+          "colors": 12844,
+          "sha256": "bfb80cdd94f9da6b4d64dcd55528a638d010a18719f61a51cf8fda07a132e769",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "settled",
-          "frame": 44,
+          "frame": 37,
           "width": 1366,
           "height": 768,
-          "colors": 8870,
-          "sha256": "976c23923b7d15ac77e38c6c34edcd482ad3f3c1169089e1ecbdba105afd6682",
+          "colors": 12904,
+          "sha256": "68b708c5cf8b1b169f5f8cf84c0d5bbce194654dcb3e8619780d31b994bc5d38",
           "populated": 32,
           "tiles": 32
         }
@@ -77,7 +77,7 @@
         "webgl2": true,
         "programsOK": true,
         "glError": 0,
-        "triangles": 598777
+        "triangles": 599153
       },
       "pass": true
     },
@@ -94,41 +94,41 @@
       "shots": [
         {
           "name": "plan",
-          "frame": 12,
+          "frame": 10,
           "width": 390,
           "height": 844,
-          "colors": 7357,
-          "sha256": "2b99484e56544909ed9bbd7a393757e9ca81cc878be4c14942210e4deec4356a",
+          "colors": 9946,
+          "sha256": "7505cbd0645890e78a534ee18ba3736195df783572e7fa70d658f613ec76ea24",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "arrival",
-          "frame": 34,
+          "frame": 31,
           "width": 390,
           "height": 844,
-          "colors": 7726,
-          "sha256": "db8bdad1f26e0191442022cf53e2cd33a0a5d62704a742f9baaa2d979851d20f",
+          "colors": 9360,
+          "sha256": "71a5db884eedc321571528450e504455149f987314880fb8dd1a457d095a8f75",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "transition",
-          "frame": 41,
+          "frame": 38,
           "width": 390,
           "height": 844,
-          "colors": 7896,
-          "sha256": "0d4ace0f47d6ffe04f930ca105b45dec838b68a9f5fbd8404e989822ac78d428",
+          "colors": 9702,
+          "sha256": "1187ebfa60320eb9021345639356349b576d89f9a3ae9444a7907a338b36da33",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "settled",
-          "frame": 48,
+          "frame": 45,
           "width": 390,
           "height": 844,
-          "colors": 7870,
-          "sha256": "31d909d841908e74ef2fcee2aec37b7267fee2e918dd1ffc4deea5ca16ff2abd",
+          "colors": 9667,
+          "sha256": "8103b2ab240f508a0715e57b9af1110a29fd1aabd4d464b54d5bc74d7d7264ce",
           "populated": 32,
           "tiles": 32
         }
@@ -164,10 +164,10 @@
   "assets": {
     "images": [
       {
-        "width": 1672,
-        "height": 941,
-        "characters": 799703,
-        "colors": 1837
+        "width": 2688,
+        "height": 1792,
+        "characters": 760683,
+        "colors": 2140
       },
       {
         "width": 1983,
@@ -188,16 +188,682 @@
         "colors": 1265
       },
       {
-        "width": 3264,
-        "height": 204,
-        "characters": 263627,
-        "colors": 1599
+        "width": 4096,
+        "height": 256,
+        "characters": 370703,
+        "colors": 1504
       },
       {
-        "width": 180,
-        "height": 180,
-        "characters": 12406,
-        "colors": 79
+        "width": 768,
+        "height": 768,
+        "characters": 151154,
+        "colors": 176
+      },
+      {
+        "width": 2048,
+        "height": 2048,
+        "characters": 520567,
+        "colors": 684
+      },
+      {
+        "width": 1024,
+        "height": 1024,
+        "characters": 214335,
+        "colors": 702
+      },
+      {
+        "width": 192,
+        "height": 192,
+        "characters": 13439,
+        "colors": 1617
+      },
+      {
+        "width": 384,
+        "height": 384,
+        "characters": 45587,
+        "colors": 1717
+      },
+      {
+        "width": 384,
+        "height": 384,
+        "characters": 51675,
+        "colors": 1747
+      },
+      {
+        "width": 512,
+        "height": 256,
+        "characters": 27471,
+        "colors": 1058
+      },
+      {
+        "width": 1792,
+        "height": 896,
+        "characters": 359283,
+        "colors": 336
+      },
+      {
+        "width": 384,
+        "height": 480,
+        "characters": 55823,
+        "colors": 711
+      },
+      {
+        "width": 784,
+        "height": 384,
+        "characters": 38527,
+        "colors": 635
+      },
+      {
+        "width": 784,
+        "height": 384,
+        "characters": 49211,
+        "colors": 718
+      },
+      {
+        "width": 784,
+        "height": 384,
+        "characters": 53103,
+        "colors": 707
+      },
+      {
+        "width": 784,
+        "height": 384,
+        "characters": 58783,
+        "colors": 951
+      },
+      {
+        "width": 784,
+        "height": 384,
+        "characters": 43695,
+        "colors": 713
+      },
+      {
+        "width": 784,
+        "height": 384,
+        "characters": 35039,
+        "colors": 668
+      },
+      {
+        "width": 784,
+        "height": 384,
+        "characters": 34291,
+        "colors": 426
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 127639,
+        "colors": 1068
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 68159,
+        "colors": 979
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 89807,
+        "colors": 1011
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 70703,
+        "colors": 1046
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 72131,
+        "colors": 1017
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 71579,
+        "colors": 1032
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 72119,
+        "colors": 947
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 64215,
+        "colors": 856
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 72095,
+        "colors": 984
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 66207,
+        "colors": 996
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 68895,
+        "colors": 1007
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 63323,
+        "colors": 961
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 69687,
+        "colors": 1029
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 71543,
+        "colors": 1082
+      },
+      {
+        "width": 396,
+        "height": 396,
+        "characters": 48823,
+        "colors": 1690
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 94967,
+        "colors": 1010
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 121939,
+        "colors": 1043
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 100595,
+        "colors": 1157
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 41739,
+        "colors": 930
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36043,
+        "colors": 915
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 42911,
+        "colors": 1375
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39443,
+        "colors": 924
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 43075,
+        "colors": 1006
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36071,
+        "colors": 908
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36483,
+        "colors": 971
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 38251,
+        "colors": 1046
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 38463,
+        "colors": 1036
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36935,
+        "colors": 967
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 38411,
+        "colors": 902
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39567,
+        "colors": 1357
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 40755,
+        "colors": 994
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36811,
+        "colors": 937
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 37975,
+        "colors": 946
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 59327,
+        "colors": 1174
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 45559,
+        "colors": 1059
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 40791,
+        "colors": 926
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 37667,
+        "colors": 940
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 40683,
+        "colors": 1099
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36555,
+        "colors": 977
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39815,
+        "colors": 1094
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36807,
+        "colors": 900
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 41467,
+        "colors": 1030
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36951,
+        "colors": 937
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 43687,
+        "colors": 997
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39199,
+        "colors": 993
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39295,
+        "colors": 1095
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 41575,
+        "colors": 1086
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36987,
+        "colors": 901
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39727,
+        "colors": 1031
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 41911,
+        "colors": 1145
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 42459,
+        "colors": 896
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39975,
+        "colors": 955
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 40979,
+        "colors": 1179
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 38611,
+        "colors": 1020
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 36031,
+        "colors": 924
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 38831,
+        "colors": 909
+      },
+      {
+        "width": 777,
+        "height": 647,
+        "characters": 39215,
+        "colors": 911
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 81079,
+        "colors": 1391
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 67243,
+        "colors": 1061
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 92199,
+        "colors": 901
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 92279,
+        "colors": 1041
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 143355,
+        "colors": 1218
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 61567,
+        "colors": 824
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 65695,
+        "colors": 892
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 93603,
+        "colors": 1022
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 52367,
+        "colors": 673
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 66275,
+        "colors": 899
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 98235,
+        "colors": 1403
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 77311,
+        "colors": 928
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 63851,
+        "colors": 749
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 72511,
+        "colors": 845
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 99479,
+        "colors": 973
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 92059,
+        "colors": 1343
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 63023,
+        "colors": 816
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 86395,
+        "colors": 1211
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 76423,
+        "colors": 1030
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 88591,
+        "colors": 895
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 73147,
+        "colors": 819
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 91971,
+        "colors": 1336
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 70223,
+        "colors": 888
+      },
+      {
+        "width": 881,
+        "height": 734,
+        "characters": 66203,
+        "colors": 819
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 65379,
+        "colors": 985
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 66091,
+        "colors": 938
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 67791,
+        "colors": 1066
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 95299,
+        "colors": 1121
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 65551,
+        "colors": 898
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 64915,
+        "colors": 925
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 66679,
+        "colors": 991
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 107639,
+        "colors": 1181
+      },
+      {
+        "width": 480,
+        "height": 480,
+        "characters": 51827,
+        "colors": 1036
+      },
+      {
+        "width": 1190,
+        "height": 991,
+        "characters": 89575,
+        "colors": 1163
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 64595,
+        "colors": 877
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 63519,
+        "colors": 953
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 67743,
+        "colors": 917
+      },
+      {
+        "width": 1722,
+        "height": 1434,
+        "characters": 309795,
+        "colors": 1098
+      },
+      {
+        "width": 963,
+        "height": 802,
+        "characters": 70519,
+        "colors": 989
       },
       {
         "width": 768,
@@ -218,52 +884,52 @@
         "colors": 399
       },
       {
-        "width": 768,
-        "height": 768,
-        "characters": 176551,
-        "colors": 1603
+        "width": 2048,
+        "height": 2048,
+        "characters": 909563,
+        "colors": 1485
       },
       {
-        "width": 512,
-        "height": 512,
-        "characters": 45899,
-        "colors": 543
+        "width": 2048,
+        "height": 2048,
+        "characters": 1145099,
+        "colors": 490
       },
       {
-        "width": 880,
-        "height": 880,
-        "characters": 296111,
-        "colors": 226
+        "width": 1536,
+        "height": 1536,
+        "characters": 672039,
+        "colors": 245
       },
       {
-        "width": 768,
-        "height": 768,
-        "characters": 128463,
-        "colors": 1246
+        "width": 1280,
+        "height": 1280,
+        "characters": 262027,
+        "colors": 1284
       },
       {
-        "width": 768,
-        "height": 768,
-        "characters": 203175,
-        "colors": 2081
+        "width": 1280,
+        "height": 1280,
+        "characters": 556751,
+        "colors": 2107
       },
       {
-        "width": 768,
-        "height": 768,
-        "characters": 313747,
-        "colors": 1184
+        "width": 1536,
+        "height": 1536,
+        "characters": 1153847,
+        "colors": 1077
       },
       {
-        "width": 768,
-        "height": 768,
-        "characters": 328703,
-        "colors": 1505
+        "width": 1536,
+        "height": 1536,
+        "characters": 1555135,
+        "colors": 1515
       },
       {
-        "width": 768,
-        "height": 768,
-        "characters": 216103,
-        "colors": 1096
+        "width": 1280,
+        "height": 1280,
+        "characters": 399919,
+        "colors": 1115
       },
       {
         "width": 2048,
@@ -278,10 +944,10 @@
         "colors": 969
       },
       {
-        "width": 864,
-        "height": 864,
-        "characters": 256215,
-        "colors": 314
+        "width": 1536,
+        "height": 1536,
+        "characters": 613535,
+        "colors": 380
       },
       {
         "width": 512,
@@ -350,6 +1016,11 @@
       {
         "family": "ibm-plex-mono",
         "weight": "500",
+        "status": "loaded"
+      },
+      {
+        "family": "tomorrow",
+        "weight": "700",
         "status": "loaded"
       }
     ]

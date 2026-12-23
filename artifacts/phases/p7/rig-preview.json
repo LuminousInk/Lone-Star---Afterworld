@@ -1,24 +1,25 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "poses": {
     "watch": {
-      "frames": 6,
+      "frames": 5,
       "visible": true,
       "rotation": -0.42,
       "tilt": 0.065,
       "zoom": 0,
+      "displayed": 1,
       "motion": {
         "bones": 17,
         "skins": 2,
         "running": false,
         "walking": false,
-        "elapsed": 0.38
+        "elapsed": 0.28500000000000003
       },
       "model": "tex_bos/0//0/1/1/1/1/1/0/1",
       "ink": false,
       "webgl2": true,
-      "triangles": 68480,
+      "triangles": 209844,
       "draws": 7,
       "shaders": 12,
       "programsOK": true,
@@ -27,22 +28,23 @@
       "glError": 0
     },
     "march": {
-      "frames": 13,
+      "frames": 14,
       "visible": true,
       "rotation": -0.42,
       "tilt": 0.065,
       "zoom": 0,
+      "displayed": 1,
       "motion": {
         "bones": 17,
         "skins": 2,
         "running": false,
         "walking": true,
-        "elapsed": 0.6199999999999999
+        "elapsed": 0.8099999999999998
       },
       "model": "tex_bos/0//0/1/1/1/1/1/0/1",
       "ink": false,
       "webgl2": true,
-      "triangles": 68480,
+      "triangles": 209844,
       "draws": 7,
       "shaders": 12,
       "programsOK": true,
@@ -51,22 +53,23 @@
       "glError": 0
     },
     "grip": {
-      "frames": 17,
+      "frames": 18,
       "visible": true,
       "rotation": 0.29,
       "tilt": 0.065,
       "zoom": 1,
+      "displayed": 1,
       "motion": {
         "bones": 17,
         "skins": 2,
         "running": false,
         "walking": true,
-        "elapsed": 0.6616666666666665
+        "elapsed": 0.8516666666666665
       },
       "model": "tex_bos/0//0/1/1/1/1/1/0/1",
       "ink": false,
       "webgl2": true,
-      "triangles": 67616,
+      "triangles": 208980,
       "draws": 4,
       "shaders": 12,
       "programsOK": true,
@@ -95,7 +98,7 @@
       "name": "watch",
       "modal": "model",
       "theme": "amber",
-      "controls": 28,
+      "controls": 29,
       "document": [
         1366,
         768
@@ -106,7 +109,7 @@
       "name": "march",
       "modal": "model",
       "theme": "amber",
-      "controls": 28,
+      "controls": 29,
       "document": [
         1366,
         768
@@ -117,7 +120,7 @@
       "name": "grip",
       "modal": "model",
       "theme": "amber",
-      "controls": 28,
+      "controls": 29,
       "document": [
         1366,
         768
@@ -129,20 +132,20 @@
     "watch": {
       "width": 1366,
       "height": 768,
-      "colors": 4071,
-      "sha256": "16ccfabbd9bd772f9202d7c4038371e29454fb9a141494fc4e1b3a73b0baa76c"
+      "colors": 8181,
+      "sha256": "1a7770772ef28d37adb863649d4b4b48cd099c505056d33d213537a2e2bfb5b9"
     },
     "march": {
       "width": 1366,
       "height": 768,
-      "colors": 4096,
-      "sha256": "83e3cf86951e9ed2bce7711429432a8775e662aa55367f5ac2e2784809f38e14"
+      "colors": 8153,
+      "sha256": "e0ce385fb4b17e17232165959f6a0ba22e993d26776a549dc2c00fcd08877b45"
     },
     "grip": {
       "width": 1366,
       "height": 768,
-      "colors": 5974,
-      "sha256": "f6fc85858cf17a7e583055e3a5ff37d8466dd7db1516a655d12cfa4e34f7cb41"
+      "colors": 10586,
+      "sha256": "b1b6e663a714f0a11ec278f32e175c148ab6b8cc9d993dfa27ec47d8f1d692a5"
     }
   },
   "end": "98981acb5588d1e8"
