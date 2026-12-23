@@ -51,7 +51,11 @@ export async function dallas(page,dir,report){
     await click('[data-inspect="'+bandId+'"]');
     await wait(()=>__OWB_3D__.figure()?.visible&&__OWB_3D__.figure().frames>0);
     assert.equal(await page.locator('#overlay .need').count(),7);
-    assert.equal(await page.locator('#overlay .tags:not(.memories,.customs) span').count(),2);
+    const band=bandsOf(s).find(b=>b.id===bandId);
+    assert.equal(band.coreNorms.length,2);
+    const norms=page.locator('#overlay .profile-note:not(.memories)');
+    assert.ok(await norms.isVisible());
+    assert.equal(await norms.textContent(),'Core norms'+band.coreNorms.join(' · '));
   };
   const custom=async (bandId,capture=false)=>{
     await inspect(bandId);

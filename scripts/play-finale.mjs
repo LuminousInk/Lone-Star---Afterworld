@@ -76,6 +76,13 @@ export async function finale(page,dir,report){
   assert.equal(defy.crisis?.id,'coalition');await load(defy);
   await picture('shale-coalition');await send(defy,'CrisisChoice',{choice:0});
   assert.ok(defy.factions.shale.wars.includes('tex_bos'));
+  await act('goals');await check('Coalition objective');
+  const goals=await page.locator('#overlay').innerText();
+  assert.match(goals,/Hold Dallas after mobilization to defeat Rusk’s coalition/);
+  assert.match(goals,/Take Dallas to win/);
+  assert.doesNotMatch(goals,/defeat the Dominion/i);
+  records.at(-1).target='Dallas';
+  await act('close');
   await act('settings');await act('menu');
   for(const [seed,id,day,cause,screen,verdict] of [
     [2122,'tex_bos',221,'dominion','fort-stockton-victory','c3e95b0cf509bb9e'],
@@ -90,10 +97,15 @@ export async function finale(page,dir,report){
     assert.equal(stateHash(s),verdict);assert.equal(await hash(),verdict);
     records.at(-1).outcome={...s.result,hash:verdict};
     await picture(screen);
+    if(cause==='dominion'){
+      const caption=await page.locator('#overlay .story-copy p').innerText();
+      assert.match(caption,id==='shale'?/Shale’s Army took Dallas and scattered Rusk’s coalition/:/Texan Brotherhood broke the Dominion at Fort Stockton/);
+      records.at(-1).caption=caption;
+    }
     (report.gl??=[]).push({name:screen,...assertRenderer(await stats())});
     await act('review');await check(screen+' review');
     if(id==='eden'){
-      await act('tools');await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});
+      await act('overview');await wait(()=>{const s=__OWB_3D__.stats();return s.camera.distance>19.75&&s.pixelRatio>=1});
       await picture('eden-year-overview');
     }
     await act('verdict');await act('menu');

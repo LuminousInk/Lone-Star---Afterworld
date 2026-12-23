@@ -56,7 +56,9 @@ export function controls(page,dir,report){
   };
   const picture=async name=>{
     await page.mouse.move(1,1);
-    await page.locator('#toasts.show').waitFor({state:'hidden',timeout:12000});
+    // A late-game upload may block painting while the software GPU builds
+    // the explored settlements. Require the toast to clear before capture.
+    await page.locator('#toasts.show').waitFor({state:'hidden',timeout:125000});
     await page.evaluate(()=>document.fonts.ready);
     // Layout may be measurable a frame before the entrance animation has
     // painted. Require fully visible panels even on a busy software GPU.
