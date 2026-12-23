@@ -669,3 +669,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The clean offline game matched the 30 Dallas orders, 50 Dallas checks, six late campaigns and 18,250 annual day steps. The independent audit also verified all 39 governments, 13 advisor promises, older saves, all 587 gallery choices and the 95 rig records.
 - Recorded all ten camera positions and transitions in 491 frames at 24 fps. Decoded the full recording and both smaller H.264 copies. Verified 491 distinct thumbnail hashes per copy. The separate, longer Blender character film is still rendering.
 - Rechecked the phone lesson, field guide and portable positions. The playthrough, procedure and reports are under artifacts/phases/p7. The next build updates terminal hardware and field materials.
+
+## P4 and P5 • steel terminal and higher resolution field materials
+
+- Replaced the title controls, supply rail and equipment panel with an original steel console. The plate, keycaps and ten inspection wells use embedded images. All menus operate the existing campaign. There is no tape player.
+- Restored the outdoor scans, rendered the stock illustrations with Cycles and added scored paint, oxidation and cloth to the 3D surfaces. The title screen leaves the model map unallocated. The viewer now shares the source pixels and releases its own texture when closed. A four-visit test found one more outstanding texture per visit before the fix and zero at every close afterward.
+- Re-rendered 80 band uniforms and photographed the sixteen detailed outfits. Added the portrait index and terminal guide to the field pack. The 3D viewer and equipment triggers have nine specific offline tests. The candidate game, studio and model collection match their separately built copies. P6 and P7 checks follow.

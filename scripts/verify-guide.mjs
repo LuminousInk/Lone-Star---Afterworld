@@ -18,6 +18,10 @@ assert.equal(digest,await sha('dist/owb-texas-3d.html'));
 // Match the extracted bytes and game states to the eight decisions and
 // the full four-position route before opening the offline field guide.
 const proof=async key=>JSON.parse(await readFile('artifacts/phases/p7/'+key+'.json','utf8'));
+const photos=await proof('register/portraits');
+assert.equal(Object.keys(photos.images).length,16);
+assert.equal(await sha(join(folder,'Portraits.jpg')),photos.sha256);
+assert.equal(await readFile(join(folder,'TERMINAL.md'),'utf8'),(await readFile('docs/TERMINAL.md','utf8')).split('## Implementation')[0]);
 const campaign=await proof('advisors/thirteen-promises');
 const carnet=await proof('advisors/promises-pack');
 assert.equal(campaign.manifest.game,digest);

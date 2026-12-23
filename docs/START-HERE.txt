@@ -21,7 +21,9 @@ then Practice. Continue always returns to your main campaign.
 In any full campaign, open Manage, then Advisors. Pick one person for
 each of the Field, People and Works posts. They earn experience in
 office. Inspecting a figure or changing an outfit never hires anyone.
-The field pack includes Roster.jpg and ADVISORS.md with every contact.
+Open Roster.jpg for the outfits or Portraits.jpg for the faces.
+ADVISORS.md lists each guest's conditions, costs and effects.
+TERMINAL.md explains the switches and equipment controls.
 
 THIRTEEN PROMISES
 

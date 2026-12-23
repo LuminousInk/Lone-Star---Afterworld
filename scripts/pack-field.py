@@ -145,6 +145,9 @@ def main(out):
                  "in the field guide. Export your current campaign before importing a position.\n")
     game = {**saves, **challenge, "play/" + GAME: payload, "GAMEPLAY.md": guide.encode(),
             "ADVISORS.md": advisors.encode(),
+            "TERMINAL.md": (ROOT / "docs/TERMINAL.md").read_text("utf-8").split("## Implementation")[0].encode(),
+            "Portraits.jpg": checked(ROOT / "artifacts/frontier/crew-portraits.jpg",
+                                     read(PHASE / "register/portraits.json")["sha256"]),
             "Roster.jpg": checked(ROOT / "artifacts/frontier/crew-register.jpg",
                                   read(PHASE / "register/roster.json")["sha256"]),
             "SOURCES.md": (ROOT / "SOURCES.md").read_bytes(),

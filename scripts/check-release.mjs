@@ -17,6 +17,7 @@ import {checkCampaign,checkPressure} from './check-campaign.mjs';
 import {checkFieldplay} from './check-fieldplay.mjs';
 import {checkAdvisors} from './check-advisors.mjs';
 import {checkRegister} from './register/check.mjs';
+import {checkTerminal} from './terminal/verify.mjs';
 import {checkPromises} from './promises.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -207,3 +208,4 @@ await checkFieldplay(report.sha256);
 await checkAdvisors(report.sha256);
 await checkRegister(report.sha256);
 await checkPromises(report.sha256);
+await checkTerminal(report.sha256);

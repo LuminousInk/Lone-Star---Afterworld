@@ -16,7 +16,7 @@ Those are examples from the announced design. The Texas campaign below has a fix
 
 You can pause at any time. The map is there to answer two questions. Who can go out today? What do they need to get home safely?
 
-Start **Learn to play** from the title. You lead Eden, a settlement in Junction. Your Vault Watch can scout while the Field Medics keep working at home. A band is a group of people with a leader, priorities and gear. Sending the Watch to Brady costs a unit of fuel. Two clicks on **Next day** bring them there.
+On the title screen, choose **Learn to play**. If you have a saved game, the same button reads **Tutorial**. You lead Eden, a settlement in Junction. Your Vault Watch can scout while the Field Medics keep working at home. A band is a group of people with a leader, priorities and gear. Sending the Watch to Brady costs a unit of fuel. Two clicks on **Next day** bring them there.
 
 Look at what happened to shelter. When people are sleeping outside, decent supplies alone may not keep them happy. Surveying also earns Pride, and at 100 Pride the band gets three possible Customs. The choice can change how useful the group is on a future trip.
 
@@ -65,6 +65,14 @@ This is an original Texas strategy game. The playable rules follow the supplied 
 The five principal governments have mobile bands. Selecting an additional origin adds a sixth active government. Other groups appear as garrisons, trading partners and encounters. The 39 selections include alternative histories and expeditions whose starting footholds can differ from their home seats. See [Texas sources](SOURCES.md).
 
 The map joins 42 campaign locations to 84 more Texas towns with 332 roads. The named trade hubs and ruins occupy fixed places. Seeds change hazards, supplies, visiting markets, wandering camps and three hidden depots. One depot covers the unmarked storm vault. That encounter, leader promises and rural projects are original gameplay additions.
+
+## Try an equipment transfer
+
+Start a separate Dallas campaign with seed **2077**. Export any campaign you want to keep first. Dismiss the briefing and leave the game paused. Open **Manage → Equipment** or press **G**.
+
+Iron Spur has ten scrap rifles. Another twelve are in Dallas. Select the picture of a scrap rifle to see what it does. A picture does not move the item. Choose **5** beside **Move**, then press **+5** on that row. Now seven rifles remain in Dallas and the band carries fifteen. Base strength rises from 279 to 294. Press **−5** to put those five rifles back.
+
+Check your ammunition and fuel before you leave. The armor and rifle counts below the model represent everyone in the band. Each place has its own stock. Once a band leaves Dallas it needs supplies from the next stop or a delivery.
 
 ## Reproduce the checks
 

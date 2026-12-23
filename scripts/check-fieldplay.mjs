@@ -2,6 +2,7 @@
 // Camera angles and browser-only effects are verified at capture time.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
+import {gameImageCount,gameFontCount} from './terminal/resources.mjs';
 import {newGame} from '../src/sim/state.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 import {issue} from '../src/sim/commands.mjs';
@@ -117,9 +118,9 @@ function photography(r){
   const {s,command,first}=patrol();
   command({type:'SetLook',bandId:first.id,look:'rose'});
   assert.equal(stateHash(s),r.hash);
-  assert.equal(r.assets.images.length,27);
+  assert.equal(r.assets.images.length,gameImageCount);
   assert.ok(r.assets.images.every(i=>i.colors>1&&i.width>0&&i.height>0));
-  assert.equal(r.assets.fonts.length,5);
+  assert.equal(r.assets.fonts.length,gameFontCount);
   assert.ok(r.assets.fonts.every(f=>f.status==='loaded'));
   assert.deepEqual(r.pictures.map(p=>p.mode),['sunset','moon','noon']);
   assert.ok(r.pictures.every(p=>p.width===1600&&Math.abs(p.height-900)<=1&&p.colors>900));

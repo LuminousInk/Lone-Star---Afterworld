@@ -4,7 +4,7 @@
 
 A single-player strategy game about keeping two survivor bands alive long enough to build a Texas government. The Three.js map, campaign, art and sounds all run on your computer. The OWB setting comes from the supplied scenario and the credited wiki. The game rules, illustrations, miniatures and decisions are original adaptations.
 
-**[Gameplay guide](GAMEPLAY.md)** · [Ten campaign moments](#ten-moments-and-eight-portable-examples) · [3D characters](MODELS.md) · [Release checks](artifacts/phases/p7/README.md)
+**[Gameplay guide](GAMEPLAY.md)** · [Terminal controls](docs/TERMINAL.md) · [All 16 portraits](artifacts/frontier/crew-portraits.jpg) · [Ten campaign moments](#ten-moments-and-eight-portable-examples) · [3D characters](MODELS.md) · [Release checks](artifacts/phases/p7/README.md)
 
 ## Start playing
 
@@ -16,12 +16,15 @@ A single-player strategy game about keeping two survivor bands alive long enough
 
 For a quick start, choose **Try a moment** and **03 Crusher’s ultimatum**, then **Take command**. To finish Eden’s restoration in one turn, choose **06 The last repair**. Moments have their own autosave.
 
+On the steel terminal, the green screen shows the selected nation. Swipe or scroll over it to cycle through starts, or select the nation to read the full list. The red switches respond anywhere on their metal plates.
+
 The game opens paused. You have one settlement and two bands. Select the portrait to switch bands or **Orders** to send the active band somewhere. Tap a town or a dot to preview the trip. Previewing a trip uses no time, fuel or food.
 
 | To see | Open |
 | --- | --- |
 | Daily production and weather | The supply totals at the top |
-| Bands, equipment, convoys and production | **Manage** |
+| Issue gear, compare weapons and check strength | **G**, the pictured weapon on wide screens or **Manage → Equipment** |
+| Bands, convoys and production | **Manage** |
 | Ideas, laws, objectives and reports | **Manage** |
 | Recruitable guests, their promises and offices | **Manage → Advisors** or **N** |
 | More place names, highway shields and rivers | **Map → All labels** |
@@ -34,6 +37,8 @@ The desktop layout targets 1366 × 768 at 100% browser zoom. On a phone, tap a d
 **First moves** · [Plan the Dallas patrol](artifacts/frontier/interface/tex_bos-plan.jpg) · [Start in Eden on a phone](artifacts/frontier/interface/eden-plan.jpg) · [Read the supply forecast](artifacts/frontier/interface/stores.jpg)
 
 **Decisions** · [Choose a Custom](artifacts/frontier/interface/phone-320.jpg) · [Transfer five rifles](artifacts/frontier/interface/equipment.jpg) · [See the effect of a vote](artifacts/frontier/interface/effects.jpg)
+
+![Equipment and local stock in Dallas](artifacts/frontier/interface/terminal-ledger.jpg)
 
 ## Look around in 3D
 
@@ -159,6 +164,7 @@ Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium e
 - `npm run gate0` builds and tests the small prototype.
 - `npm test` runs deterministic simulation tests and the file-based browser contract suite.
 - `node scripts/verify-controls.mjs` runs the extended interface checks in sequence and saves successful reports under `artifacts/phases/p7/`. Pass the names of individual tests to repeat them, for example `node scripts/verify-controls.mjs vote bands rig-preview`.
+- [Terminal tests](docs/TERMINAL.md#implementation-and-reproduction) check the switches, campaign clock, equipment and repeated release of the large textures in the model viewer.
 - `node scripts/verify-quiet.mjs` checks menu access with the keyboard, daily production, full map labels and a trip preview without issuing any orders.
 - `node scripts/verify-first-move.mjs` checks the first survey by keyboard in Dallas and by touch in Eden, including the planned road, travel time, visible terrain, arrival and blocked equipment transfers. The [verification notes](artifacts/phases/p7/README.md) give the Firefox and WebKit commands.
 - `node scripts/verify-fieldplay.mjs` runs the longer trade, council, fieldwork, provisioning, portrait and photography tests. It also rotates the map in all three graphics modes at desktop, portrait and landscape sizes.

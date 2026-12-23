@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "fixture": "9120e8b9d56d1f47a805a929b8f22473ada24b9049ead963945a31d02020bb0a",
+  "fixture": "a93e786cc611c68fab5ca6709aa52bd8d8838e733533e9646703b11d0b52ae33",
   "seed": 2077,
   "late": "05a021ee1304d11b",
   "records": [
@@ -19,8 +19,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 73968,
-      "digest": "88e184ee8dc3d4123f5eef7afdd58b0e8359cd2fe0750994febe95fe5b87f1cd",
-      "webp": "8a8545b4da358137a30aa00a705fed2cb12439f908a107238226a0c8d8634369"
+      "digest": "6bc22460ebad37551c15bc52ab87ac1e4beeba5baa7a2e1a16048a56768f25e5",
+      "webp": "9301f0f42f4d34827bf838caa9373266850a631a6884ba953f0b8f9bdd2331de"
     },
     {
       "id": "tex_bos",
@@ -37,8 +37,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57094,
-      "digest": "e3e3dfededd8f769c01a22350d018beca617d6c78ed34c239a083f91f4664fb3",
-      "webp": "c23f163be29d9fcd3bad41372c10b89ebf95540894935561910ecf56454f8751"
+      "digest": "885936065c37fd59b77468e791fa3edbc9c8a2f1b15940fa6af293707366fa65",
+      "webp": "8455618aa852fa0a67a55fa251decbd6988952da689545bcc87a6542eb3d8b55"
     },
     {
       "id": "lon_star",
@@ -55,8 +55,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 64720,
-      "digest": "d47be0fa99cd989a8461c51534340f32bf4120e53adc4c6161362b69dcd6fc91",
-      "webp": "0757e1fe072e196d069b573cb1912b212ac851c291e1899922891c70667e7deb"
+      "digest": "6242eb64b24b16e5419218856ac4c393f8fce658a432ceddd1d298d3054a556e",
+      "webp": "6e563d661f4e63c1d58d01e07c540e17772adf1fc998fd9de5021a2f63b082b8"
     },
     {
       "id": "lon_star",
@@ -73,8 +73,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59177,
-      "digest": "454c0b7f6f3f92db4be4ed285b9f8748c676084119f04d281310d0904df9859c",
-      "webp": "0556edaadae96f22f257e694b5b22fe7ec1b4da13656a1c251b9282cc227ec0c"
+      "digest": "2082f6803df932e7b415d0a930ebde0b87855a9e3da5e5cd5f96fb42475327e8",
+      "webp": "b681be40d4fa0aecbfc5f94ff5a761c2627c7c368bd4339a18b359b912a2f8f3"
     },
     {
       "id": "alamo",
@@ -91,8 +91,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 75600,
-      "digest": "0931c932e7d230df0d3ed189fcd730fefaa48dbcc391a590baf2adab8031b6d9",
-      "webp": "1ba5a637dadb6860037adc4c89f2c4ffe75e928e013316e2c5dfc0fbda2bfa45"
+      "digest": "302a19070f78297214704e3922b6854030cde89903d4bbb54ccfe9cb590a6975",
+      "webp": "e621386fab8768ad0f44beaf7f3a4345bed4a49b03408fa057b1bb9c2ce744e1"
     },
     {
       "id": "alamo",
@@ -109,8 +109,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59599,
-      "digest": "f0581daa67a7c3f982db738eb7dcbbfdecd444afcb4418b190ffbd2b0afb42b3",
-      "webp": "be5283d667adb190e785d0197c5b236d07632d4c72f7882df9c8b14bf9f63e64"
+      "digest": "6b48e4e203dce173f69ca859a497675174c89617e10066cb49d5fe07d6a0f62d",
+      "webp": "ee9680d0c7964edb3d340c2b7f15626c12d84d0627655c142969bfe331e2639e"
     },
     {
       "id": "austin",
@@ -127,8 +127,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 76446,
-      "digest": "11327378e44012da5248488011608b835ca36d0a7989257a4a2fbb794493923f",
-      "webp": "9da4442051b458701face5c2df24ee5c2bae7acfca0ab1be3789e6d6436b1a16"
+      "digest": "d2e271d58cad9de268bdee05ee32c7c43dc328b3549bc798e2b780094d256cce",
+      "webp": "478e887d6d4bde0258e608eccde8c43b9a08f31c14215dd2f4a59d7070d1b35d"
     },
     {
       "id": "austin",
@@ -145,8 +145,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 83764,
-      "digest": "fa79cf692a9e9fef12834d6f873ef4cc42bb5243c86fd56c4deff451d879638e",
-      "webp": "d784329fce26894e413f5cea0a0c4f9f9c5d3fb74403b71a94bfc9f6105723d8"
+      "digest": "e84bc0d4add63433396f00d9ecb46833576b2bc83c1c362b5e110b906f028d74",
+      "webp": "0149dacdf84fbe15a2dbcc4ad50db7d13ab98bd2a7fe42ce998ceef2d8e64e8a"
     },
     {
       "id": "shale",
@@ -163,8 +163,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 76463,
-      "digest": "755302786bdf93cab6f76bb11de1cfda85306e8ffbdd45bc1cce7a5608757648",
-      "webp": "84adf8b861a25c50d04e8e837a4b7e36a0e38a2c33a31aec99fec13e4382316e"
+      "digest": "1ba517db1edff22f884ab020f8e2e6eea8aa98f845e24b660a066ccae8eb047e",
+      "webp": "5800463da5826e1dd411805cff03a9cb6ec1ae47ff0fa9a26a02779e9c90e8f2"
     },
     {
       "id": "shale",
@@ -181,8 +181,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59621,
-      "digest": "2650b6bf3926bdb037ee7dd2acc025d7caec236810b2a8791b13995ca1b4c239",
-      "webp": "f3c10c5874ac42edc2e276c66bf9aaec08f509d9b2f266718b8809fbe2ded97a"
+      "digest": "d0d772a83182dac65b48a24f1c4da310fe1595fd74df6a6939372a29ea2a632f",
+      "webp": "9839027698718d2ae5b67d43c3e9cba208052cda064059fcaccc6c748d8589dc"
     },
     {
       "id": "eden",
@@ -199,8 +199,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57755,
-      "digest": "5a81ad1fc86b5a5fafdc16404b24119e22b0744a826f705dd127c1630450c8d9",
-      "webp": "394c7c12aea8e418581502ea3af4bfb39656bfd423d7fa01a160c4db993c28e8"
+      "digest": "c3369099bba1654b43b2e054bbd75f640a3450aa779ed279c86f1d028316b1fc",
+      "webp": "dbc4ab8b63449484ff3a3a50f55bdd2298e8795f43d12292d60866060154e59b"
     },
     {
       "id": "eden",
@@ -217,8 +217,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59599,
-      "digest": "4cd805b3ffcd1a8acb348d48b1748a117ecae3ee73de85ab61ecf56f76a87057",
-      "webp": "6940516d9cba2a9eec1d7ef836f226ef56fcedeea4e681e1bc531c6ffe33a35c"
+      "digest": "e6528002d9a1c6b7bbc7cdd82b7271c14c012c2c97379ce0994a7e2aa1a80e23",
+      "webp": "349d656463c34842404588773f10a01ca2a98f9bf5c139bdde970851e6fd4897"
     },
     {
       "id": "houston",
@@ -235,8 +235,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 63465,
-      "digest": "b6ba418ad14ea1c0c908f6692ae63f6cf7489ebb388107fb7015b553fcbf8610",
-      "webp": "805aba2984420613f77876e94bfc202c552830ff2e30ab446f35750c47fd8513"
+      "digest": "2345cf5be428a677f6411760fd851d923fe29f36cb58bcdf1458c7cdae8539a1",
+      "webp": "c90ea8b68c1bedf62b7311599f1b66626661b3be90791ca0bb4a3f93d37de94e"
     },
     {
       "id": "houston",
@@ -253,8 +253,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59244,
-      "digest": "1d76809f61819a59a3b5defa08cdd6ab8f2d66f9a90718c588da1b9760cbb0f5",
-      "webp": "a04ae777dc7770ba3d3c4e4f56aab98c16ec82e874ae67246de5feec6a752f2e"
+      "digest": "ca18f892fc3aef8f3459c52ac273ec4946af38987cf124be37b5e675024f3b9d",
+      "webp": "672d51a00a101459642cb8e3e67944493146ae405392bc1e5430b4832ae957c5"
     },
     {
       "id": "ironmongers",
@@ -271,8 +271,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 78614,
-      "digest": "a0fda937a9eed61553677610826cb12680214b1f7cc2472e38fccdc72f05bc9a",
-      "webp": "3a50e0979a4ffe68c0d15ac6bc8a00d3354bdc1f5c075cd07f78dae25e412ae8"
+      "digest": "4b499a3d488d030c5b5204e86e754af98e3d13eb8958787ab8ac152e8cedb2da",
+      "webp": "31db752ca8938fb9b6457b46628f3032bc2248d82fe4215875c39dccb3936af4"
     },
     {
       "id": "ironmongers",
@@ -289,8 +289,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 82731,
-      "digest": "140b2df2a5674a5caf38f1b19cc02a8d225d94a1d23d57cbe252d8705d700418",
-      "webp": "f8c566717727af01ac7a9cb9692b16c912bf9fa026445aec97fe64c8687f0687"
+      "digest": "d9157ea4fce5f72b2ec630d0ddbbb8eed44c04445a12c4b89a1ca5e2bc30afdd",
+      "webp": "9a0821a7e0e532d5a3f50f76bd5b7989999c9c75807ec50214a4e027a6da68d1"
     },
     {
       "id": "taa",
@@ -307,8 +307,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 64720,
-      "digest": "83001015f9e6775811393fa4d8d305c037252da906fc295e0d1703989ae687bc",
-      "webp": "d0d4a8b4b506e02a837c0258564f18171f4cde20b675fae681753d23837aaf11"
+      "digest": "f9477b389e9671b095c2cf48de4931759fedc4214bf6673947db1bce691d0644",
+      "webp": "0c2a875cdc22844ee7d5782d033edff997bf9366f1217cd6d955eef1d2124e98"
     },
     {
       "id": "taa",
@@ -325,8 +325,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58340,
-      "digest": "067718caed85f8239eb08276ce31e6388c538a11e8fedb61327a9280414d0c3b",
-      "webp": "669173ebb51c79226c4a1d985bb54893866777292164a71ee61eb59ddd80bfa9"
+      "digest": "502bde0661c8f6899c96515e81daf58cdc20de86b131fcbf9425238ec9612b02",
+      "webp": "05b7ca7bed83422ff576eae72ec2c4fa16116dd423faf5273f759b2f41b1c2c1"
     },
     {
       "id": "assassin",
@@ -343,8 +343,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 56746,
-      "digest": "885b5544efb9c82d1adc90137f0547dc48b8ebb62d75405797dbe80a33dce43e",
-      "webp": "1a10c15201a318ee0c5e1c35ed04428078744d1d2cb168824a663cbaa12d27d9"
+      "digest": "2f8d8ed6eeed3c6d8810d5d4e86d00959bab7fff7f4d67adc5abe45e179774d6",
+      "webp": "00315f34123b4f12e8d7d18d5da3724e20763979f5231f5256117638c47fe3b1"
     },
     {
       "id": "assassin",
@@ -361,8 +361,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58429,
-      "digest": "bd7fcde2e142d51ef15871f9ded544e588ec75f03f940eaa856dc0ce2ac3518c",
-      "webp": "7f509b62bc7b039db362edb39ba3ab068ee3edb0916c5e385e58a078ea65fc88"
+      "digest": "52e37772ba521b47bbb93992d6c3fb5d29ee1d652728bf4bf1d4e8ad81f99750",
+      "webp": "7c7ba6e350a0e992673bfd83b17b5b91babfa924ee3a0676ff7fa0eb57b1661a"
     },
     {
       "id": "carbon",
@@ -379,8 +379,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 63537,
-      "digest": "519246a92499da7b744fdb8bed03ee589f7a9a986216effc597dbd5707c0efdc",
-      "webp": "ddcb00c03fc543cefe5337d389c1838c8c7cd008beeef05cfd29b1a9d59960e8"
+      "digest": "cdf9f03b77765d0db4cb2235a0fb9301d26d809fc8ffefffcd53f26ca9a1b70e",
+      "webp": "4b8d8d53fb526213ad990a092a88b02a5192b240806638505eeb8f52bcbeea7c"
     },
     {
       "id": "carbon",
@@ -397,8 +397,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58016,
-      "digest": "30ffe5303394c1a9dfa79767820d8567a533b853f1dab5317f845afa54e03fe0",
-      "webp": "569cc3874dc6f9d3a26207783ed13ae9b4747509417b2ffa2ffa044ffdf4ec38"
+      "digest": "04679068217f17b7e28912ffc07c855c58a641858aff423d74dfcb69b1aa77da",
+      "webp": "758d49cb62c0e7d664f9d68f943d8d067cbb17659ffab397e461d29f12f7eab9"
     },
     {
       "id": "cypher",
@@ -415,8 +415,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57957,
-      "digest": "674ec8acbe1bf2e943e08993c7e7ae3611c5d3cdc49e97acdedf16aabdaf58f6",
-      "webp": "8830e2ffb391d8c2767a44ca109a2c7fa472dc5123d21b7009a63aa622aa184f"
+      "digest": "b421c4e842472e0b5f65200950a1f9ee3015b69467b1ac539235f1f5ef6ff636",
+      "webp": "c3aff70b723b216193c67d9b557bf42b0824ba2c4ef0cca7a1c17454f8fe6126"
     },
     {
       "id": "cypher",
@@ -433,8 +433,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65805,
-      "digest": "8c5ffa309fd71a218a264b31139e7be7cc9d499616de6cb0759a72431dad1108",
-      "webp": "548c31ef7069463ae575aeaa5cb0cee5e757e29ab814af206252875d2543f86e"
+      "digest": "a5b9ab467b29849447ede6802b826fcb4f9ea8f8410736518c331db34aa437a9",
+      "webp": "aed541cf9827fe67219040b60b1b291d27a1ec1c0a6f8b5577c89851010d95fd"
     },
     {
       "id": "los",
@@ -451,8 +451,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58524,
-      "digest": "b6ed93810653d9d2f29f06fc46cf86d6e10fc37234b38b85dfc0009be4204b05",
-      "webp": "25d76f7e279c9029290e182b61c9b623d8ff91e66fac9f228af5d1c346903d74"
+      "digest": "e89cef42691773af7fecf389443a9657e4fafb12ece1303da2c57b1dacc5429a",
+      "webp": "cadd635a3f013f671161de236230a8b924809f21349143faaa92d2cf7e647b9e"
     },
     {
       "id": "los",
@@ -469,8 +469,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57094,
-      "digest": "f98dca01675484e32327a0069664e5549cd453900a21b53dd1adb17e844c7f43",
-      "webp": "8cea1657662494b7e8e1cce668687e8defbb21b48802060d9278ee29eff7fa07"
+      "digest": "83e7f5871ad94c415447fb99f6c206f0ff0b48e4a9107b5390d4082a5b1853b5",
+      "webp": "a0f473b362188fdd062ef6fa49e9e942c29910f88f7163b1b64e8aac32150265"
     },
     {
       "id": "lubbock",
@@ -487,8 +487,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 56847,
-      "digest": "7053f1b7e0700457e9ce7f3fb0e1ef8bbbfb7158a926a80c22c6f85e013aa136",
-      "webp": "5aabc42a363458becf5c04ffdeda279c21121c77bfa022505b2b68fea8884535"
+      "digest": "26828e618524b6228a875b6501f381bf392d8ac3f5381727f3fd0995ed6c9e4a",
+      "webp": "c06fb1e74abb087673d3999d38657882f3ce576e826ce980cbed1981fd817192"
     },
     {
       "id": "lubbock",
@@ -505,8 +505,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65559,
-      "digest": "a1d3d2b91b11e406fdaafe37b25274ae7be7799b175740802c645c013534faaa",
-      "webp": "32f64d8baaa8d66291605b813afd9c91a6bee2fa7d84cdebbdbc40e5cd1a879f"
+      "digest": "49bc7c577c6c9f4876a02df3383cc68c82e2ed791558879b7a23716bf27b169d",
+      "webp": "f5f05266427b859a70d7d43a47cf488f3280e1d060bbb7662940db905235769d"
     },
     {
       "id": "pecos",
@@ -523,8 +523,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 64720,
-      "digest": "ccf5d04334572a428a02c0a9a67b4aacd53f0d2b029d64a9f3afdf149ca7fff8",
-      "webp": "9cce922df632a76fc5874efa531e5162e06f7ac0e8b97a114e041ff89e2f6769"
+      "digest": "519a0bbf76a74351ae3d3426b3e8fde4ab629956f5f8e18370c3d7ae94837718",
+      "webp": "cd79fa3ecd1b7cf2b30472ce84d8e95addd529730a84c347e11e666a0f654036"
     },
     {
       "id": "pecos",
@@ -541,8 +541,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65805,
-      "digest": "71b38b3a2e45a69498a7f5f7c849f7f2af2679f766e1f477b75a4535d0a1bd5e",
-      "webp": "69cc42d76ecb9688941a4414ef1129bedfd24ee89d1c12d4e26cd273df1ab152"
+      "digest": "5bd9658223f5939d8349c4796934ca32f95375e100040d1235f3a38da52cc8f7",
+      "webp": "3a007c5c6e8b4e4ec80ef23c01f1d6dad79a6799283922cd9f5ca0d47fbf581b"
     },
     {
       "id": "carthage",
@@ -559,8 +559,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 56847,
-      "digest": "b34aa35a8e86d50cb1694146ad595b0474cb62cadb4346e77dd4d0bcb1942cbe",
-      "webp": "228fbda98b87f452d124ff7fabd596adda05a914364e6532f7a1e16e178249a0"
+      "digest": "a85967b0326e535a4bb4f9d98240761087b6dc8e4ec0dbc5dcf63f1b480cb392",
+      "webp": "ec95b9ee726a9da2562c5ae5b268347e2250823f343b4783eb3001f514b94f34"
     },
     {
       "id": "carthage",
@@ -577,8 +577,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57573,
-      "digest": "cdaaeee3cc43af46b4d6201c7dd79b214d0f5bf8b0ffa9873749259fb64b27a2",
-      "webp": "d63436767ecdc7d467c3ec51bc14b6704608913ef1878a37c739f5cd366c43f6"
+      "digest": "c94ee92ec0a28e67db7bb231d0ac68c81c84b8243b0ca0080eccd966b70cbf43",
+      "webp": "d9d46e94859e3d9fe132a79836cf7b6017187ba3dd005a79e91816f9b498b70f"
     },
     {
       "id": "lodge",
@@ -595,8 +595,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57106,
-      "digest": "0306fad976592a23d3dcd7846e3206011320779c88a748ced8b72865f07edefd",
-      "webp": "21a4c89fed4dd89d57ef91396031bad1ab49b20d5d9df250fc3bdf918e03ae16"
+      "digest": "095bf8b7d37f96268dce505dd288e3340bb2e22d68b04b22fa913b0970ddd2a9",
+      "webp": "b70cdcf037321a0f322115ffa6b5ea719c3965061d88315ecb008a35e930c4b3"
     },
     {
       "id": "lodge",
@@ -613,8 +613,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59599,
-      "digest": "89db94b2fc98a34c78b0858132dbba67ad38e812e0f5715f94b57b2a8e37b400",
-      "webp": "a1cb7cfc505dbaadc955bd84cd69df23d1c0a0f9b6f4fd79ecc489964e1e9df8"
+      "digest": "9e520045dea1e4d2e3e514b0f586ac9f25e958aa58be1f6c15b15cdeb6380c02",
+      "webp": "d82ec40fbcdb3719679bf6239a1e5377634377991bf9c1a1f7f3a53aea788539"
     },
     {
       "id": "pursuant",
@@ -631,8 +631,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 63821,
-      "digest": "8d38426f0d9309f16ca44bd9b3f4069a11b9a7574c62c2c8be9077feb5973ab3",
-      "webp": "8f4537ad57c132c28c32e3ec9d62c2687e5b0b0ea9fa79b3363b96e5931f65fa"
+      "digest": "34a668da5f4f3cb4b54f75141a197927e24053c2d1860a62cdebe5c574f16f9e",
+      "webp": "25039c7b9b603f1f4e261b96c14da1253f73ca05e13962efb4a418d150f6fefb"
     },
     {
       "id": "pursuant",
@@ -649,8 +649,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 67164,
-      "digest": "548921e4187f25228bc1be5c9b669df22e73677b0badc0194b0fc312aa97731d",
-      "webp": "4c60415cd4590c1cac2cb35471651a7711fd7fe4330c80f9dd2b54313514cb70"
+      "digest": "7941853110220f174e1082827f4512c81aa888a4423a029513a1ad3cef020b3b",
+      "webp": "b96a3f0d2da478f8991cdd3c906f9dd12f57ba4a1e48fc4a2ebcbcf01f0db0fb"
     },
     {
       "id": "tubeheads",
@@ -667,8 +667,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57184,
-      "digest": "6544d1df18b13ec06da5d216ab551b8e76bd30766e4844d1dd30cf41f6133afc",
-      "webp": "526cdc22765095570cf75a4d5a167cd0cc5c73aa08f5ac35ff473cfe16b5a0b2"
+      "digest": "d061ce50c61023946fcc239aa394f0b3324f156bc8a2a3eb2685183df4c4d5ee",
+      "webp": "da9e869a4a96e04a655200a8afc260e46368181415034e1c7dd7c50a8a0a959b"
     },
     {
       "id": "tubeheads",
@@ -685,8 +685,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 68921,
-      "digest": "783a7f625aafb047e7f84fabb1aec7df262d7daf0dd7543dcac3d5be2e948121",
-      "webp": "24350fa57315699c2daae397c3e9f4997ae3d4b0b877d7267cb6422055b51f92"
+      "digest": "e50cf19311bd21b23432079e3ef9588ee1f21f562f86f709849ee0055d6bdcef",
+      "webp": "94206b51db6a58bf7e1a2c3c3f395d71f6e9f8b60265e973a9d69057fd672efc"
     },
     {
       "id": "choir",
@@ -703,8 +703,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 56962,
-      "digest": "d6bfba80bc373d846971e7cf74053063acae4f2d39ac330ad4e6e6da743e92b2",
-      "webp": "61e47a738ac389119c6db088e01ddcc02c52a7c2145206d489af9288767a5776"
+      "digest": "b4d263faafbe091e3b3521f459d98919b40af896ae48baeb718ffe2769b07074",
+      "webp": "4303a38e10c1e03e8aa37d262d4c826c7f362c0fe1d3c2f16a65484b70f37d83"
     },
     {
       "id": "choir",
@@ -721,8 +721,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59599,
-      "digest": "8dfe167e85404310162573ac1636e521d81fb5d6ee85f69f977ec51f9df56c90",
-      "webp": "c11c78cd72c8fa4f23847dcd5668a7393c7cfa053f194034e2f6755a9e2aacf7"
+      "digest": "155c49cee8296fb7cd84f5f9914191a4f7c124425d73eb7dd34be4370ee665ec",
+      "webp": "b33222bc408a5596a4c0e5f8827b17953e36b8e36c43f5340bb489e041c1e265"
     },
     {
       "id": "coalition",
@@ -739,8 +739,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 63465,
-      "digest": "dd359d9fa53877beb3c725b1eb440b617b0dd807a4e3593be6b0ed682fc4d70b",
-      "webp": "4f88009e5f56cf298ea1a71a9796a998b28948f499003cb8a475ec1943eb28c8"
+      "digest": "53b885ba58a8043944276c777ae99fc78513a48bceca2bd27994b103002b3217",
+      "webp": "d608638bfd7554c75569772f7b25df6d53d7857774e9405785ed445aa4d93f6f"
     },
     {
       "id": "coalition",
@@ -757,8 +757,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58340,
-      "digest": "8330246588d0d17170f77e47da72abe079b2250b4d78dec7644c6542f1231780",
-      "webp": "ebc51fbae41aa69282226f1e991a2edb9d7c815910083c5677b7c9493d52a24b"
+      "digest": "ddc45c956fe4e06ecec7a2d54f5878f9502f26398fe18fca9db1904946c930b1",
+      "webp": "4884ea4ca6083f7fc456cd2ef61af04544ce3ee1b4583f3a302ee63845ce209c"
     },
     {
       "id": "executives",
@@ -775,8 +775,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 75600,
-      "digest": "2fff85b5d8742de5b1b7c1028771869ea28486d1ab5a3d6f603574b544e74086",
-      "webp": "f62977a8ce5dfaf34688c4a0ab1903000bc421a3de66b60380f5b463f3f86493"
+      "digest": "bb51fd9a1a3cb7d85b56ab9e55b284b9addcf02f8b786e97998734875cf3de35",
+      "webp": "20a6ba9b91cc7f87b79c7a41ff589df0e5cd36afd158aa6e0945c4d2c328bb77"
     },
     {
       "id": "executives",
@@ -793,8 +793,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59244,
-      "digest": "edadf913f21ea85d7db143b43079393ba8627389a8c96d67e8a9ab0634669971",
-      "webp": "d392b4dd9ec4bc538d7457a4c5147adce0eb414d824e0917a02d9a8fc2b1e5f6"
+      "digest": "14b71f7cc546fe4ddc3396d2fde7208163bf3c973f4095dc6c1c4d9c686bdd8b",
+      "webp": "bc829e53b50ecf7b1b68118eaccc929bab6adc4b2069ec338d3b5cccb3693753"
     },
     {
       "id": "lastpatrol",
@@ -811,8 +811,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 56847,
-      "digest": "76522bb71f577a0dae01af03c078f05d1c2e7ac027fa54a5fe85b24b07dfb9b8",
-      "webp": "2224d463d9b4909319ab88771cad0f0141f8dce3c9ee651fe488cd6f8ca82982"
+      "digest": "440c7b3aedd855dab830e61403c9df42b725bcbcd9bb8efa6cde86a1116ed654",
+      "webp": "1f6890a8b7c2a40f9db834d422d4a9871ab03fa5e3eb7694a892dcc2f7703185"
     },
     {
       "id": "lastpatrol",
@@ -829,8 +829,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58523,
-      "digest": "02a1627c60b892194639570a4ea96886791013848a3381e6b646c8b45104dbd3",
-      "webp": "2d2e814340ae598854442ce2bfbe5f4253bbc9c1d2b98c13dd07e00f026e21bc"
+      "digest": "64adb3a2a81bbd8aee0d84e16c216302606480d02588006d37769994be5d0ff2",
+      "webp": "30cf59ee81725489b9b8db0f63279d6045244371b5b9298cd9cc39e4b7bcbcb9"
     },
     {
       "id": "patrolmen",
@@ -847,8 +847,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57106,
-      "digest": "d287e97d18e1010803e7bca8545e2428604c0c3296f4cab32906dc490f42509d",
-      "webp": "ed895dd175d506130946fdafab04ef73111bbef3b46d424e0502c53a4bcd9bae"
+      "digest": "0c9e8f4d0274634281ae5b38b641c64e83f15d36d634f57c2663eed2e30eaf20",
+      "webp": "0cad03d39c73b39d6bbdfb38fa30e875bcdb87f5974c95d1c5daceb82035cece"
     },
     {
       "id": "patrolmen",
@@ -865,8 +865,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58016,
-      "digest": "b914debfd3435be247ef914e71955f9a67d626ab24d1b681fedbf62b06003ed5",
-      "webp": "592c0c4849c22986f2106b7c1d76f7119a1469cf7612330b7935b69736e7b3ca"
+      "digest": "6f5d0b1db41cc68f423f9f6ef5dced2983c966b6c541921e72e2388620bef667",
+      "webp": "492e794a20db8455439e2eff7333f40d23ea4db714c25b771bb54ad142e90478"
     },
     {
       "id": "maws",
@@ -883,8 +883,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 56962,
-      "digest": "b0ea7d0564d89d7d619c104646eacd2c0c0e4af125f4a9b4ab0aa1e54f212b68",
-      "webp": "cb3c7e18643be7dbaf6cf5f6e9481e275e31d203bfaf75b752275ab6f834f47f"
+      "digest": "bc9f8c4fab5dcc182752a0a2e75f3d535da8b8c56dda87b7af9c8820f2728ecf",
+      "webp": "80e27bc101997e10e3ba754c674630247ea6b8d7934f1679707cd0756a1492cf"
     },
     {
       "id": "maws",
@@ -901,8 +901,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65559,
-      "digest": "04c3feaacecea411ad2735ca4b8ce780fd95abf0aa68bf954ac90d6001bc727a",
-      "webp": "ddb525ef56fb61af8450e0cbf093eaf85aa94d672bdc3d44536d5b2e64680435"
+      "digest": "9a783d9d34c6a24dd5ee3953d925ba9ee4658040a7e3939a93d3e55296fb0a7d",
+      "webp": "b036708b39d836201e04ad23aa5dd8f5a6696c0906bd7d3b9cebf43378f1e31d"
     },
     {
       "id": "bayou",
@@ -919,8 +919,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 63537,
-      "digest": "6655a3cf41f76d414c0f06eac62bad1b53a10b18e623355c7154001f532fee49",
-      "webp": "58dc50cab5077a09f13fc2a37ca8d71a6a02e6f1fb3292b6283aa98103ca154a"
+      "digest": "6cbbd9532eded7151fdeea6e8a082458766ab581c56be5d92985aad8701769c1",
+      "webp": "161ba4100b4fa5b4336aa526b7b3beafe2ad856253f615f0db98ee3dc13da996"
     },
     {
       "id": "bayou",
@@ -937,8 +937,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57481,
-      "digest": "c84497183906ac5389dbcca6ca3d02c2fb1c1f0c7f1180d9e09127bceb7aa28f",
-      "webp": "61b2504df87b4509a9f4de8b33996196e54030c9af65e987090fc93437ac6763"
+      "digest": "ddfd7859f5a14fd289ff987949966e7b74465fcddf00d0e7d2b8bf9bf77908e1",
+      "webp": "656cf6b3ce6328aed55fc5dac72cea76fc982a0cd3bd3619dde3844d12267b58"
     },
     {
       "id": "cherokee",
@@ -955,8 +955,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57184,
-      "digest": "6b62f9b02b69bf1dfce3aa34790bbbd9bc4bd957274f8ddacc3dbf0c32845e3f",
-      "webp": "3f8e3e0c43b8b7c652363de7ca3112d7a3f6af455ee88a72a070645aae8fe19f"
+      "digest": "9de23707f4ed8fa0d52503520e08dcd4a0f3fa570039e9285fffd8062aba319b",
+      "webp": "6020fec6ac2278261356f69e96b2f2f927fe6139b8cb5bee87807615f767a94d"
     },
     {
       "id": "cherokee",
@@ -973,8 +973,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59599,
-      "digest": "b241b56d74703016fd998de9e2e9f003e22a561dc19ea4980f0947f89eb0881c",
-      "webp": "8d2ac4e693733cfd8e0504db2fe48e32bed9c5c96cdb15a2c740d937cc602e33"
+      "digest": "5e6d873da71d6f75bf95d55f7bef00406c68e88203e9dab157be00b891f08cce",
+      "webp": "1e8b76971ea02c0a73118be9af60e7b807e194ca8c590a7b06708dcd354a959c"
     },
     {
       "id": "choctaw",
@@ -991,8 +991,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 55805,
-      "digest": "ef964d9ac5986f2dbefb1bf374be6c5469dc895fdcd0e952355339e0e83e1f92",
-      "webp": "84ee457fc4abf90e6db63423b5111d0a2047453084272b2731a3a933cc8da5c6"
+      "digest": "c1841c584407a6146d5c39a947a31d5dc3189b0adc1c29624877ac7cabf43e71",
+      "webp": "5edf43e14f43da3208480fbfb8862f8cea17ffbf30f486d62fd9a521f2eef3aa"
     },
     {
       "id": "choctaw",
@@ -1009,8 +1009,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65559,
-      "digest": "3153510417694d2dbc385ac6fb2fbdfbe899391018e686bfc0e1464a37885217",
-      "webp": "651b307533ad4ec38b80639caafb97a409e7b003cb6d31a027b2e33168b57fd5"
+      "digest": "15283ea6a92636d4c6267f97f11414d57c3a13b07d77fa82cd0a849ddf32afbd",
+      "webp": "c3e5fa438a3865a74891bdd546dc9c3d085d7cd2bf2a6837e233c33147190c40"
     },
     {
       "id": "desperados",
@@ -1027,8 +1027,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57755,
-      "digest": "1fa41816c3e5792754a997080fb7dd4d351157ac9735ba6a20101b36d1201ea5",
-      "webp": "3f2a7b6e1bcd9bff429e242d8bd842bf1591286df096e7d68c2e9e299258abcf"
+      "digest": "8f4a05e9db6bc198b3b7508c02ade8e09c1492e15738db53108dccd50eae6ebf",
+      "webp": "4806b55630bab75835f407df2bfc1943ba8368550ca67f116df00bbe5a209983"
     },
     {
       "id": "desperados",
@@ -1045,8 +1045,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65805,
-      "digest": "d95f446c6f5f36e5153df40241f11003e52757c63cc0547a731cf6e7b7703774",
-      "webp": "6dac3c1a102abae0faf636fe840b34c000ce2fd6997e4757a03ded2c13bff258"
+      "digest": "0cc8e3e85a6f9d952835f70207374f832ad494072f233fa48af6eee0d1258735",
+      "webp": "72678473df267f774998d8d30f01fc748abdccc326f6b51ed7ba68e794384a8d"
     },
     {
       "id": "rose",
@@ -1063,8 +1063,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 75600,
-      "digest": "5f9148f2022c9e5f653f433e78e4beb327c96e3fdc7c928133530a855dedf611",
-      "webp": "d4af74f33df6d96b6659f8ecb4931f0a04e575f904231838f6965006968df1b6"
+      "digest": "736d17ee424a2353496a8549c67a7b12b35c7d1407d130bcca08e6d7436c7de5",
+      "webp": "5e8d654e4ab541330e937a4b3ee9e1cb7f97606b2bb9b90fe7228de5849092ea"
     },
     {
       "id": "rose",
@@ -1081,8 +1081,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 58658,
-      "digest": "9b94acb49cc0db0b51c4baedf7f719a001255667e3b2a3e4983ea05fb2f22f53",
-      "webp": "015dec065f0b9118264718f48b8f766e423d56a0e6e7621c44f1f5ea053307da"
+      "digest": "9b99bbff6f7413cfc60b434e18526483fe60781e38cf3126301c00e175933890",
+      "webp": "a9209cd40a3800bcd77e900895badf7b6eb90caaa432b0e5d1ec4b6688285e06"
     },
     {
       "id": "lanius",
@@ -1099,8 +1099,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 73968,
-      "digest": "5df4c2bb669a09843be68edf8ff04306b05a237c964200fed4c542b38b15d276",
-      "webp": "a38560161debf0d3f2f80c4ae59b79c0573d41c74a41dd15f2c071e5a8d677cc"
+      "digest": "dae1868b6aa97e7c14ee826d709f86469299df2aa430bbfe698d35185ea29f5b",
+      "webp": "bd7d9f1e22acb93bece7934e78e522bbe6653b9e9906c3098478000b60c03924"
     },
     {
       "id": "lanius",
@@ -1117,8 +1117,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65819,
-      "digest": "b13666461dcc61114b05d4b4e13ec84cc7646348ec9e3bca1543ed09418d460f",
-      "webp": "61942139f4acc8f49d627015f1bc02e90f616de15c6ab14b4d573e1ca79f62a2"
+      "digest": "2ff518e7cf9780024a02dfcbad9b972985f4c67c7ee8b37b4781bb72ee6b888f",
+      "webp": "315dd286515cd183328062396a67cc0b62d3e652b6277db80fec31e44deb102c"
     },
     {
       "id": "baggers",
@@ -1135,8 +1135,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57184,
-      "digest": "601b86253cae879b83b96e4e04b7f7ec2e65c3dcbad836cd7fb19c58dcc6e51b",
-      "webp": "737f8e715a4cfe2c32b2e46f70fd2ca70f189de7e1552d78b08a61d1d1030d53"
+      "digest": "36c85de011987977ce912e615f038464a967bbbeddedf25d4a641bcaa912bc2c",
+      "webp": "e984815f3413059361f2803cf92957818ef3871f3defca2496107b9ab30c3cfd"
     },
     {
       "id": "baggers",
@@ -1153,8 +1153,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65921,
-      "digest": "f5ffe28fad9fda7eb06ee8fa5d93ac376d8931f4d04ef3b9a47167392c77b352",
-      "webp": "4843b2a962a966fda07f79481d0434a24aba9353a9c5ff0ace8391b270d2e9d8"
+      "digest": "675878d2eaca6fdc8482fc4d8099e8a514d412c22f2b54900a5177e2f06f48bb",
+      "webp": "0ce3d314b9b9d92e71f41c7b743ee00ac8960b00ab299213ee2e08d835709ddb"
     },
     {
       "id": "hand",
@@ -1171,8 +1171,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57755,
-      "digest": "9cb9f4a1b6622000004adb9757399272f6a2c57903211667b293ab1b6cfbeb5a",
-      "webp": "3c1e75d5209a02cf33b3bd8483db3e67e669b90b8c0edbf54ff380b10b238142"
+      "digest": "f22864bad218cc02359a76e236ad2b18d4f619fdcf0c683658da130ed0fba22a",
+      "webp": "29948b4a6fe8de55d3b51f37111e38a948c215796c0c555246a01df9ea3e3252"
     },
     {
       "id": "hand",
@@ -1189,8 +1189,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65819,
-      "digest": "34337494f330e3697cf5d29f4f4328e5520d8efe3b3562bf8807de8148cbfbd2",
-      "webp": "2f63193db4f2565eccedb765a217adab951b22d27d3d7ff876cd49440d6c5690"
+      "digest": "6d707b1272bbdf592b08f19615d33a58c002d33e02b10c581bfa3c8c06fdaad1",
+      "webp": "642c2a39784f645805201071dfac302fbdcdb20b6570c869d2f27ed70fa254e8"
     },
     {
       "id": "crusher",
@@ -1207,8 +1207,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 78695,
-      "digest": "7a2c9676548ebb3d06b926407b601a26982c4bdd3a3bf674179690a7ef086b33",
-      "webp": "7ba0a10cf008be5ed17dace90f0178c9ae686eb9b20428bad2af477ad971a774"
+      "digest": "8840b637463c7f5e95d4f5f75dc3a24f37eaa1cb880cacb273bdc53e5800835d",
+      "webp": "383ef3a3243bce2cad60a342ca381bc3b1333e4c39c349ce8674c23f5e106995"
     },
     {
       "id": "crusher",
@@ -1225,8 +1225,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 83764,
-      "digest": "2a181ac759b26f3a98f08d3d65d115db49a2b06efce17b67772839fcb679aa57",
-      "webp": "b5ded7ee4a0f2f4bb39c77992df590b65f74d0fe43ada1ce865bfbceef90ed21"
+      "digest": "5e75fdc552c30c186d6d81b6364a7de2b68f5e836461592470dfb08a07d94586",
+      "webp": "20e8adada6b6a1838d14acd6893ffce7f9557f333bf426715751bdfa135e44bb"
     },
     {
       "id": "painted",
@@ -1243,8 +1243,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 63821,
-      "digest": "aac0659be4ba8ae0aa0f23ce0cff1ab61ebbd738dfc4125337cc218ce19ca7b2",
-      "webp": "c1f224a753da85c9a503c5a22509c2285b7057de2f7c03ea68d257dce3771a5e"
+      "digest": "d704c5cec1c17cc927accd1e87fb89cfbe79b6327a071f94f7c8540d68bd13e5",
+      "webp": "b7fc3c985ed2765b06037909ce908c33ba6265aa62fe0ab9140777465799a6f6"
     },
     {
       "id": "painted",
@@ -1261,8 +1261,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 76102,
-      "digest": "4599e7f7b9084e9d98dc63dd52c474ec4ad2b65b6961a49821369fef9ca659d4",
-      "webp": "a8a1c65f6c1acb65b4abac4a2128c157be95350b284bffeedfca4dd34ce06f0f"
+      "digest": "7c6c5d13cd37ca097f8ec938f72d7b291c675f535520815e30b26398ddd135b1",
+      "webp": "d03e96cfd7f6d4f8cae228e86fc6702dc1909ea876b807e0063e89fdeff3357a"
     },
     {
       "id": "soviet",
@@ -1279,8 +1279,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57106,
-      "digest": "4b4281afe103a8a2017352ee0a755e246c33ea9bca6b894195b66663e383843d",
-      "webp": "796b12e6469857070b3a952a083f5b4ae5c740b4115b8fcbad13a13588ea1858"
+      "digest": "88eeed12f61c1dbd62bdb7730af3892fd22a9f8f449fa11f699fa2a7f3e23b2e",
+      "webp": "127448b109729ef7b570a391b3bf7a6bf0105e337e6248176aac1a870eb71b01"
     },
     {
       "id": "soviet",
@@ -1297,8 +1297,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65916,
-      "digest": "06cfe08e705abb66774657d26a168af963d4a0b6f4b94e38e77269de7f19a289",
-      "webp": "7ebdd91f367245d4f6d518a6ffd2646246784b8e349b17bae52040e2c60af077"
+      "digest": "d981017c2e541f95cff12619cea8e6c7560b619d6ea7cbf6b109e24789eadbed",
+      "webp": "e6aaaab654508e8c18662c152067aaac55d169d6de04777271274f10994869b0"
     },
     {
       "id": "territories",
@@ -1315,8 +1315,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 56847,
-      "digest": "a18c01d96fa5e1de927269e6718b0305e44c24f663c7286b2f7cbc47ec22eec4",
-      "webp": "6c76aea12531fb73f837a61a27069886c53992f56fbd31fdaa0da91dac68535c"
+      "digest": "65f6194aa7666db763a3da3af97aaef3737c03e3f365f0dc4d3d119010027771",
+      "webp": "58b03e4527905f86962018a3c4238cc460bda38dae2bc1359496d4ebed058146"
     },
     {
       "id": "territories",
@@ -1333,8 +1333,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 65559,
-      "digest": "76926f2fb56c995968368e7f9ca1411433085ce6d9621a63c4cf64b233f24b42",
-      "webp": "8a1b1526e896e9463cf69ae5b79326d88807239ade67592250fbce327b9fb959"
+      "digest": "48031a6fec795536b7fa8f8b97e58ebacc24c94cfcefd27638fd6c4fe14ec372",
+      "webp": "aaab5853c108c860d16ac33639cb5dd7a82501983da04e9f847298336b61ac70"
     },
     {
       "id": "enclave",
@@ -1351,8 +1351,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 75600,
-      "digest": "44bec749b6a79c4692c3eb40f7b66ab2a355b8d610282d55fa232b60cf4b8535",
-      "webp": "11a33ac0a2e5e563c1a99cb6f233d7b278dbc7de3ec8ebfbc05f09301fbb7d8c"
+      "digest": "87a4710a393e67f99e998dedc1c5c0672416ed53b8f8da1aa156976f714f5bfa",
+      "webp": "7cbe47bbd4de81e8af268150b6f97e4f6b3846955d4c13df8ca7c873b0c1ba66"
     },
     {
       "id": "enclave",
@@ -1369,8 +1369,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 76102,
-      "digest": "757ed3acb44fb50c77bc16eedccf5c30cc82457fcbefaae6945defab226b25c4",
-      "webp": "4f8c8738c5880b84dbc4502f877975a732db2b9dc842554f4aa15e9e6c508b84"
+      "digest": "baa268eb8b18e125741715880cf1f73462be95692dc4120911ba2e97afb7babc",
+      "webp": "2a9d4f8fa8077ab5e4c51c5164e3e870c2cd818b3f74616821c55f37189864c9"
     },
     {
       "id": "feast",
@@ -1387,8 +1387,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 64728,
-      "digest": "92bf72f46c5530e36039054413e6fd048308c4fc858201f0aeafc71555cbf5e5",
-      "webp": "855e7b8f937061f8b46dbfd1e874b953485dbb34dcc412748d1fd3bfac77e040"
+      "digest": "9eba954761a4a3074d763635a57898079f5d734a6382a923f8e8f3eb89d5033a",
+      "webp": "f87131f52dfe881db265a2e945888c2e1081b409ca06739455c410e90cab3d1e"
     },
     {
       "id": "feast",
@@ -1405,8 +1405,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 59599,
-      "digest": "987930fbf245070ade006aed3f13ae9dddeff37473223b04232319cd785a1498",
-      "webp": "2a78545490b00dba502553c74ca7de2a9b9fcba0d7e0f663dcb8b82f02a45bdd"
+      "digest": "3f6b09594dd06991e1ff15e6c9681c27948cf445a5947ff79357360a43e917da",
+      "webp": "aaf6ef2018e26add02553a102dc8d827e96896d8fde11dd61b6f82345e30bb57"
     },
     {
       "id": "tex_bos",
@@ -1423,8 +1423,8 @@
       "programsOK": true,
       "glError": 0,
       "covered": 73968,
-      "digest": "8f0814d0d471cdf89b6538ca61146dddf33e2d0fc110118126d7fb98b442ce8a",
-      "webp": "81f6513cd5b1449147878091fef8dddf7c882fed3ca8136777283014b5915f35"
+      "digest": "331046390b1b4be721ccc4f4017542b46bd2f9927ec57d9f3df24f7afabaac2c",
+      "webp": "d46d6a5ba419e8a5e26cecebe78786f78d0b2257d4f22ebbc43ea1af1d46f3f7"
     },
     {
       "id": "tex_bos",
@@ -1441,26 +1441,26 @@
       "programsOK": true,
       "glError": 0,
       "covered": 57094,
-      "digest": "150b4bb0e8b4472b5af24ca58e5d34462324924ddb793e614ee223c4ce2d0ccc",
-      "webp": "9ce1ec51fe27a19710345e6c8e4fd713e90f143a2862a4273243fe6653028adf"
+      "digest": "c1fb49dd1d2e6980071989f4dae37d11cec9170c80c5c37319d8b1f61f73c167",
+      "webp": "5b9bf24ef8ceaa8b4345c42707242ac75767316dc388252546590668610815fa"
     }
   ],
   "sheets": [
     {
       "name": "roster-1.jpg",
-      "sha256": "9efa44ea1fbc6e8518022bd9792601be6459cf6cece0b0b50ab3577ea0e99a04"
+      "sha256": "279f30b8c4bea4c47a5ea40a0808a3b4067cd896c94dd7155fb45007f4cda015"
     },
     {
       "name": "roster-2.jpg",
-      "sha256": "21803d4f9f79143827ed71a431ed71c6ab168aef7779a16fb57d73a66f42716d"
+      "sha256": "76e89abf5c87c75c59d387cdf7a428d01c148e6f0eaecc424c91b7246e4dfe27"
     },
     {
       "name": "roster-3.jpg",
-      "sha256": "c9cadb4f2dc355f24433a8139c976894ec01104955a9e0b879c19fb577200a13"
+      "sha256": "4c7844c797de02395d26080851be4db661373b9035c9221b75e4e063d9016d4e"
     },
     {
       "name": "roster-4.jpg",
-      "sha256": "63284c17f192ef1911a2004f98fa92f5267407ed3f4b426d46b58be4eb091e8c"
+      "sha256": "48cc363ad0b23247150d86df940d6dec4e3d64ea9ca3d4e7496847146405bf71"
     }
   ],
   "errors": [],
