@@ -1,27 +1,36 @@
-import {PI,TAU,both,sin,cos,abs,lerp,paint,metal,chrome,leather,bronze,rubber} from '../forge.mjs';
-import {dark,tyre,ferrite,lead,zinc,rim,copper,up,side,disk,nut,fins,star} from './castings.mjs';
+import {PI,TAU,both,sin,cos,abs,paint,metal,leather,bronze,rubber} from '../forge.mjs';
+import {dark,tyre,ferrite,lead,zinc,rim,up,side,disk,nut,fins,star} from './castings.mjs';
 import {green,light,shade,china,white,navy,red,amber,soot,brass,hide,lacquer,bare,seal,
-  sgn,patina,scratch,stripe,rimline,glassPort,shellEdge} from './enamel.mjs';
+  sgn,patina,flake,scratch,stripe,rimline,glassPort,shellEdge} from './enamel.mjs';
 
 // The shell is open on the outboard end. Its front corner drops over
 // the axle of the arm, then curls back up toward the outer edge.
 export function t51Cap(k,s){
   const surface=(u,v,d=0)=>{
-    const a=PI*u,f=cos(a),lift=sin(a),width=25.91+29.74*v;
-    const root=128.31+5.87*v+12.41*v*v*v;
-    const peak=166.71-2.91*v-8.93*v*v;
+    const a=PI*u,f=cos(a),lift=sin(a),width=26.45+27.44*v;
+    const root=132.26+3.57*v+15.14*v*v*v;
+    const peak=165.01-3.22*v-8.34*v*v+1.31*v**5;
     const x=width+(4.76*v-3.76)*lift+1.86*sin(PI*v)-1.83*f*f;
-    const y=root+(peak-root+d)*sgn(lift,.946)+.87*sin(PI*v);
-    const z=(20.26-4.12*v**3+d)*sgn(f,.875)-.46;
+    const y=root+(peak-root+d)*sgn(lift,.926)+.56*sin(PI*v);
+    const z=(20.06-5.12*v**3+d)*sgn(f,.91)-.26;
     return [x*s,y,z];
   };
   const sample=(u,v,d)=>surface(v,u,d);
   k.at([s*34.41,142,0],[0,0,-s*.19],()=>{
-    k.oval(soot,rubber,[-1.06*s,.88,0],[17.91,16.84,17.87]);
-    k.oval(china,bare,[s*1.59,2,.41],[16.41,14.66,18.22]);
+    k.oval(soot,rubber,[-1.06*s,.88,0],[17.69,15.98,17.61]);
+    k.oval(0xa3987f,bare,[s*1.59,1.24,.41],[15.64,13.97,17.83]);
     k.oval(shade,lacquer,[s*1.59,-2,.41],[16.13,12.11,16.41]);
     k.tube(ferrite,metal,[s*4.1,-.79,0],[s*16.41,-.79,0],11.2,9.44,24);
-    k.tube(china,bare,[s*13.62,-.79,0],[s*17.21,-.79,0],8.81,8.49,24);
+    k.tube(0x9b907c,bare,[s*13.62,-.79,0],[s*17.21,-.79,0],8.81,8.49,24);
+    // The exposed pivot stays inside the skirt of the shoulder.
+    k.at([s*12.97,-.79,0],side(s),()=>{
+      k.ring(tyre,rubber,[0,0,.27],10.04,.63);
+      k.ring(zinc,bare,[0,0,1.27],9.14,.41);
+      if(k.fine)for(let i=0;i<7;i++){
+        const a=TAU*i/7;
+        nut(k,[7.44*sin(a),7.44*cos(a),4.33],.58);
+      }
+    });
     shellEdge(k,[s*17.24,-.79,0],side(s),5);
   });
   k.sheet(lead,bare,34,14,(u,v)=>surface(u,v,-1.36));
@@ -29,27 +38,63 @@ export function t51Cap(k,s){
   for(const u of [0,1]){
     k.sheet(zinc,bare,28,1,(t,r)=>surface(u,t,r*1.36-1.36));
     rimline(k,t=>surface(u,t,.1),26,shade,.58);
-    k.sheet(ferrite,metal,22,1,(t,r)=>{
-      const q=surface(u,t,-1.71);q[1]-=2.29*r;return q;
-    });
+    const flange=(t,r)=>{
+      const q=surface(u,t,-1.03-r*.54);
+      q[1]-=(2.83+1.71*sin(t*PI))*r+.16;return q;
+    };
+    k.sheet(ferrite,metal,32,5,flange,patina);
+    rimline(k,t=>flange(t,.82),27,lead,.51);
+    rimline(k,t=>flange(t,.22),27,zinc,.38);
+    for(const a of [.26,.49,.75,.91])nut(k,flange(a,.56),.64,[0,u*PI,0]);
+    // Rolled inner lip with a separate weathered sealing strip.
+    const lip=(v,t)=>{
+      const q=surface(v,t,-2.44);q[1]-=4.02-1.81*sin(PI*v);return q;
+    };
+    if(u===0){
+      k.sheet(0x514939,bare,34,12,lip);
+      rimline(k,v=>lip(v,.98),29,rim,.51);
+    }
   }
   for(const v of [0,1]){
     k.sheet(shade,bare,32,1,(u,t)=>surface(u,v,t*1.36-1.36));
-    rimline(k,u=>surface(u,v,.02),32,green,.56);
+    rimline(k,u=>surface(u,v,.02),32,v?zinc:shade,.54);
+    rimline(k,u=>surface(u,v,-1.24),32,soot,.44);
   }
-  for(const [a,b,c] of [[.019,.058,navy],[.058,.084,china],[.084,.112,red]])stripe(k,sample,a,b,c);
+  for(const [a,b,c] of [[.009,.045,navy],[.045,.065,china],[.065,.088,red]]){
+    // Keep the stripes a consistent physical width as the shell flattens
+    // toward its turned-up point. Mirror them onto the rear.
+    for(const side of both){
+      const band=(u,r,d)=>{
+        let v=r*(1+.44*u+.41*u*u);
+        return sample(u,side===1?v:1-v,d);
+      };
+      stripe(k,band,a,b,c);
+    }
+  }
+  flake(k,surface,[[.221,.05,.041,.027],[.148,.323,.062,.022],[.465,.924,.019,.059],
+    [.369,.036,.043,.016],[.096,.3,.008,.042,.207],[.078,.839,.016,.043,.207],[.86,.23,.048,.026]]);
+  for(const u of [.263,.513,.747]){
+    const q=surface(u,.036,.21);
+    nut(k,q,.62,[-PI*u,-s*.23,0],shade);
+  }
   scratch(k,surface,51);
-  k.at([s*28.6,131.61,17.62],[.04,s*.212,-s*.1],()=>{
+  k.at([s*29.37,135.94,17.43],[.04,s*.212,-s*.1],()=>{
     k.tube(tyre,metal,[0,-7.48,-2.13],[0,3.68,-2.26],4.52,6.37);
     k.plate(soot,metal,[0,1.39,-1.1],11.91,14.17,3.98,1.43);
-    glassPort(k,[0,0,2.57],1.13);
+    glassPort(k,[0,0,2.57],1.16);
+    k.tube(soot,metal,[s*1.64,-6.19,1.59],[s*7.22,-4.94,.46],1.13,1.41);
+    k.ring(0x534632,bare,[0,0,3.62],6.02,.63);
+    if(k.fine)for(let j=0;j<6;j++){
+      const a=TAU*j/6;
+      nut(k,[6.09*sin(a),6.09*cos(a),3.96],.41);
+    }
     k.tube(zinc,metal,[-s*3.7,-7.14,-1.03],[-s*3.78,-1.49,-1.06],1.41);
   });
 }
 function emblem(k){
   // The small stamped badge sits below the centre of the breastplate.
   const tin=0xb69455;
-  k.at([0,118.6,23.21],[.061,0,0],()=>{
+  k.at([-1.84,118.42,23.34],[.061,0,0],()=>{
     for(let i=0;i<8;i++){
       const a=i*PI/4;
       k.at([0,0,0],[0,0,a],()=>{
@@ -76,14 +121,16 @@ function pan(k){
   // Loft from the lower brass flange to the cutout of the leather yoke.
   const surface=(u,v,d=0)=>{
     const a=2.93*(u-.5),s=sin(a),f=cos(a),q=abs(s);
-    const w=15.87+5.37*sin(v*2.56)+.55*sin(v*PI);
-    const h=109.61+v*27.26+4.13*q*q+5.01*q*q*v;
-    const forward=17.16+2.33*sin(v*PI)-2.74*v*v;
+    const w=17.92+6.58*sin(v*2.38)+.41*sin(v*PI);
+    const h=108.16+v*31.69+4.13*q*q+5.39*q*q*v;
+    const forward=17.16+2.33*sin(v*PI)-2.09*v*v;
     return [(w+d)*sgn(s,.87),h,3.91+(forward+d)*sgn(f,.92)];
   };
   k.sheet(light,lacquer,k.fine?52:18,k.fine?43:12,surface,patina);
   k.sheet(shade,metal,20,13,(u,v)=>surface(u,v,-1.4));
-  scratch(k,surface,27);
+  scratch(k,surface,37);
+  flake(k,surface,[[.258,.42,.033,.084],[.439,.918,.029,.029],[.739,.762,.039,.046],
+    [.645,.082,.023,.033],[.507,.577,.014,.022],[.289,.832,.025,.079],[.687,.669,.009,.068]]);
   for(const a of [0,1]){
     rimline(k,v=>surface(a,v),24,shade,.63);
     rimline(k,u=>surface(u,a),28,shade,.48);
@@ -91,18 +138,22 @@ function pan(k){
   }
   const ridge=(u,v,d=0)=>{
     const a=(u-.5)*PI;
-    return [(19.54-3.31*v+d)*sin(a),135.78+11.98*v+8.72*abs(sin(a))**1.92,
-      2.86+(16.74-6.47*v+d)*cos(a)];
+    return [(21.67-4.74*v+d)*sin(a),139.13+8.61*v+8.17*abs(sin(a))**1.92,
+      2.86+(16.78-5.91*v+d)*cos(a)];
   };
-  k.sheet(hide,leather,38,9,ridge,patina);
+  k.sheet(0x614433,leather,38,9,ridge,patina);
+  rimline(k,t=>ridge(t,.158,.119),38,0x33281d,.28);
+  if(k.fine)k.stitch(Array.from({length:29},(_,j)=>ridge(.096+.808*j/28,.247,.225)),0x977044,.095,.76);
   for(const y of [0,1])rimline(k,t=>ridge(t,y,.07),34,y?lead:brass,.39);
   for(const s of both){
-    const strap=[[s*11.91,132.72,19.44],[s*12.96,137.94,17.66],[s*14.91,144.41,13.86],[s*15.76,150.35,6.34],
+    const strap=[[s*12.56,135.11,20.04],[s*13.41,139.81,18.09],[s*15.24,145.21,14.29],[s*15.76,150.35,6.34],
       [s*16.81,152.96,-2.46],[s*16.11,149,-9.74],[s*14.54,142.16,-15.71]];
     k.strip(hide,leather,strap,3.62,[0,.36,1],zinc);
-    k.at([s*12.46,135.37,18.84],[-.44,.58*s,.017*s],()=>{
+    k.at([s*13.86,138.39,19.04],[-.44,.58*s,.017*s],()=>{
       k.plate(ferrite,metal,[0,0,0],3.66,7.91,1.91,.56);
-      k.buckle([0,.81,1.22],4.18,3.38,[0,0,0],zinc);
+      k.buckle([0,.81,1.22],4.38,3.63,[0,0,0],zinc);
+      k.plate(hide,leather,[0,.78,1.48],2.81,1.87,.57,.21);
+      k.tube(brass,bronze,[0,-.68,2.11],[0,.92,1.98],.38);
       nut(k,[0,-2.59,1.21],.64);
     });
   }
@@ -159,12 +210,13 @@ export function t51Torso(k){
     k.oval(china,bare,[s*22.47,134.89,-.71],[8.79,14.91,12.84]);
     k.oval(dark,rubber,[s*23.83,134.67,-.77],[9.61,10.64,10.21]);
     k.cable([[s*19.04,134.63,5.41],[s*22.82,124.12,1.79],[s*20.89,113.17,-4.76],[s*17,105,-6.41]],1.81,tyre,lead,.88);
-    k.edge(zinc,metal,[s*14.31,107.63,10.38],[s*27.22,125.08,9],3,3.27,.81);
+    k.edge(zinc,metal,[s*14.31,107.63,10.38],[s*27.22,125.08,9],3.6,3.61,.81);
     k.tube(lead,metal,[s*19.8,110.41,8.07],[s*25.64,121,7.46],2.63);
+    k.tube(0x735d48,metal,[s*21.03,109.16,7.17],[s*25.63,119.7,6.34],1.31,1.61);
     k.plate(soot,metal,[s*21.51,116.47,3.64],11.17,7.91,13.63,1.41,[0,0,.32*s]);
     shellEdge(k,[s*26.63,117.93,4.77],side(s),3.87);
   }
   pan(k);battery(k);
-  k.plate(china,bare,[0,109.53,18.64],26.21,3.58,4.12,1.43);
-  for(const s of both)shellEdge(k,[s*10.29,108.55,20.69],[0,s*.22,0],1.89);
+  k.plate(china,bare,[0,108.36,18.89],27.67,4.72,4.86,1.43);
+  for(const s of both)shellEdge(k,[s*10.81,108.17,21.34],[0,s*.22,0],1.89);
 }

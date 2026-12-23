@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "fixture": "a93e786cc611c68fab5ca6709aa52bd8d8838e733533e9646703b11d0b52ae33",
+  "fixture": "b332fa332f92ea058cb569c820641136b6183089b3e978ea05fbeb0a6148ced5",
   "seed": 2077,
   "late": "05a021ee1304d11b",
   "records": [
@@ -15,12 +15,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 67616,
+      "triangles": 208980,
       "programsOK": true,
       "glError": 0,
-      "covered": 73968,
-      "digest": "6bc22460ebad37551c15bc52ab87ac1e4beeba5baa7a2e1a16048a56768f25e5",
-      "webp": "9301f0f42f4d34827bf838caa9373266850a631a6884ba953f0b8f9bdd2331de"
+      "covered": 94972,
+      "digest": "b45f00a2db7fedb45000551c96cef560514cb5680818081243a3953b03ba0bba",
+      "webp": "3faa8bde88fe6a91d63d3f690e47e782fb23d8d15c6b1a3264e106871f0802fa"
     },
     {
       "id": "tex_bos",
@@ -87,12 +87,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 63320,
+      "triangles": 189830,
       "programsOK": true,
       "glError": 0,
-      "covered": 75600,
-      "digest": "302a19070f78297214704e3922b6854030cde89903d4bbb54ccfe9cb590a6975",
-      "webp": "e621386fab8768ad0f44beaf7f3a4345bed4a49b03408fa057b1bb9c2ce744e1"
+      "covered": 93690,
+      "digest": "2b6684d11b997b7a6ca9b5f3adb7b5f24f978d670cc2f0ddbde16d8dd9dd2982",
+      "webp": "3cfb810956d91d8e7fbbdf4c0f2187761a772092568e0c238c0724f19adb96ae"
     },
     {
       "id": "alamo",
@@ -771,12 +771,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 63320,
+      "triangles": 193454,
       "programsOK": true,
       "glError": 0,
-      "covered": 75600,
-      "digest": "bb51fd9a1a3cb7d85b56ab9e55b284b9addcf02f8b786e97998734875cf3de35",
-      "webp": "20a6ba9b91cc7f87b79c7a41ff589df0e5cd36afd158aa6e0945c4d2c328bb77"
+      "covered": 90074,
+      "digest": "a331ff5ffa7bb1ca4590bd0e00e59d217367695fb4179989687ee2a2c2d25cef",
+      "webp": "c3a4d8dbeb2a7d69284acc28121159853dc5688f0515689fde24184fc164e797"
     },
     {
       "id": "executives",
@@ -1059,12 +1059,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 63320,
+      "triangles": 189830,
       "programsOK": true,
       "glError": 0,
-      "covered": 75600,
-      "digest": "736d17ee424a2353496a8549c67a7b12b35c7d1407d130bcca08e6d7436c7de5",
-      "webp": "5e8d654e4ab541330e937a4b3ee9e1cb7f97606b2bb9b90fe7228de5849092ea"
+      "covered": 93690,
+      "digest": "db30747b0ce05fcadab131348ac6aa598f70663a0862ce7bcad63ee606b79536",
+      "webp": "1fd8a5c11e002ca545ce19ac6898adbfd5a5858bfb8ee2eaab2dd9954be266ad"
     },
     {
       "id": "rose",
@@ -1095,12 +1095,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 67616,
+      "triangles": 187244,
       "programsOK": true,
       "glError": 0,
-      "covered": 73968,
-      "digest": "dae1868b6aa97e7c14ee826d709f86469299df2aa430bbfe698d35185ea29f5b",
-      "webp": "bd7d9f1e22acb93bece7934e78e522bbe6653b9e9906c3098478000b60c03924"
+      "covered": 95589,
+      "digest": "bdff0eac68b44adb6ae04413a097a628de27ffe79bf8e9e8cde977578bd970b6",
+      "webp": "d44c3f50255135e07243588d572d56cca920dd1c7fa204970de93c1e7ebda9f5"
     },
     {
       "id": "lanius",
@@ -1257,12 +1257,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 67616,
+      "triangles": 187244,
       "programsOK": true,
       "glError": 0,
-      "covered": 76102,
-      "digest": "7c6c5d13cd37ca097f8ec938f72d7b291c675f535520815e30b26398ddd135b1",
-      "webp": "d03e96cfd7f6d4f8cae228e86fc6702dc1909ea876b807e0063e89fdeff3357a"
+      "covered": 98088,
+      "digest": "b5e9723c16f718e8f7d069db4cda38ef676694b92d6c2328cefc2e3c33c359e0",
+      "webp": "8a2adac520783a31c82b5f124f7535e37d75b710fc6bc8b817abf88b44880d9f"
     },
     {
       "id": "soviet",
@@ -1347,12 +1347,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 63320,
+      "triangles": 193454,
       "programsOK": true,
       "glError": 0,
-      "covered": 75600,
-      "digest": "87a4710a393e67f99e998dedc1c5c0672416ed53b8f8da1aa156976f714f5bfa",
-      "webp": "7cbe47bbd4de81e8af268150b6f97e4f6b3846955d4c13df8ca7c873b0c1ba66"
+      "covered": 90074,
+      "digest": "7e14d29b4f9c9696996609803b0681b496fb1b7366dc0f5edea0a6cd36a5c44e",
+      "webp": "8237b1b7555b6f17bdaf8dace9a7a7eb909a9ed1c60b20e61776c4dfc9aa60d0"
     },
     {
       "id": "enclave",
@@ -1365,12 +1365,12 @@
       "ribbons": 0,
       "emblem": true,
       "bird": false,
-      "triangles": 67616,
+      "triangles": 193454,
       "programsOK": true,
       "glError": 0,
-      "covered": 76102,
-      "digest": "baa268eb8b18e125741715880cf1f73462be95692dc4120911ba2e97afb7babc",
-      "webp": "2a9d4f8fa8077ab5e4c51c5164e3e870c2cd818b3f74616821c55f37189864c9"
+      "covered": 92717,
+      "digest": "84c2dfe40d69d70fc94e3a12ebc0632e5ea8a7b1d9b180e1e10c534f2f304c4b",
+      "webp": "2f522047162af168da7dcde1af7abbdd0e555880b277431b67e41e753b7fb8b4"
     },
     {
       "id": "feast",
@@ -1419,12 +1419,12 @@
       "ribbons": 5,
       "emblem": true,
       "bird": false,
-      "triangles": 69032,
+      "triangles": 210396,
       "programsOK": true,
       "glError": 0,
-      "covered": 73968,
-      "digest": "331046390b1b4be721ccc4f4017542b46bd2f9927ec57d9f3df24f7afabaac2c",
-      "webp": "d46d6a5ba419e8a5e26cecebe78786f78d0b2257d4f22ebbc43ea1af1d46f3f7"
+      "covered": 94972,
+      "digest": "151e981fda6ace65d754a90483cbf2da3685190a06af6141d43ba3c738c50a0c",
+      "webp": "72aa80d82f435c9f88f7e0165dfecffe908c9df77fe38bdbff6a985d3d7c0115"
     },
     {
       "id": "tex_bos",
@@ -1448,7 +1448,7 @@
   "sheets": [
     {
       "name": "roster-1.jpg",
-      "sha256": "279f30b8c4bea4c47a5ea40a0808a3b4067cd896c94dd7155fb45007f4cda015"
+      "sha256": "2aff36a0a6ec327e9445f7eba2bcf7d8b6383ce3e63bf57924256782632f57e5"
     },
     {
       "name": "roster-2.jpg",
@@ -1456,11 +1456,11 @@
     },
     {
       "name": "roster-3.jpg",
-      "sha256": "4c7844c797de02395d26080851be4db661373b9035c9221b75e4e063d9016d4e"
+      "sha256": "9139fa109ceda2c7c79a10086d77ba8272e2d696d5e8ac9182dd34ee94cab9d3"
     },
     {
       "name": "roster-4.jpg",
-      "sha256": "48cc363ad0b23247150d86df940d6dec4e3d64ea9ca3d4e7496847146405bf71"
+      "sha256": "5919e5c08b63d962833344aa47162c321febea66a6c5302211edf37175d958d4"
     }
   ],
   "errors": [],

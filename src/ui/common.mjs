@@ -1,6 +1,6 @@
 import {campaignText} from './endgame.mjs';
-import {looks,validLook} from '../sim/appearances.mjs';
-import {portraitIndex} from '../render/figures/kit.mjs';
+import {looks} from '../sim/appearances.mjs';
+import {portraitLook,portraitIndex} from '../render/figures/kit.mjs';
 import {sites} from '../sim/canon_texas.mjs';
 import {GEAR,RES,fmt,div} from '../sim/constants.mjs';
 import {bandsOf,bandById,capital,townAt,free} from '../sim/world.mjs';
@@ -34,8 +34,9 @@ export function meter(n,cls=''){
   return '<span class="meter '+cls+'" role="meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+Math.min(100,pct(n))+'"><i style="width:'+Math.max(0,Math.min(100,n/10))+'%"></i></span>';
 }
 export function portrait(b,cls=''){
-  if(validLook(b.look)){
-    const ids=Object.keys(looks),i=ids.indexOf(b.look);
+  const suit=portraitLook(b);
+  if(suit){
+    const ids=Object.keys(looks),i=ids.indexOf(suit);
     return '<span aria-hidden="true" class="portrait outfit '+cls+'" style="background-size:'+ids.length*100+'% 100%;background-position:'+i*100/(ids.length-1)+'% center"></span>';
   }
   if(b.id==='feast-1')return '<span aria-hidden="true" class="portrait bird '+cls+'"></span>';

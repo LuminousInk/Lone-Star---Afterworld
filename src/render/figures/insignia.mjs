@@ -39,9 +39,8 @@ export function decorations(chest,style,arm){
     matrix=chest.frame.clone().multiply(new T.Matrix4().makeTranslation(0,0,1.07));
   }
   if(heavy){
-    chest.at([24.91,142.45,1.63],[.16,.07,-.34],()=>{
-      chest.at([11.98,4.22,11.83],[-.39,.79,.22],seal);
-    });
+    if(style.armor==='t51')chest.at([36.84,148.21,18.14],[-.34,.128,.284],seal);
+    else chest.at([43.68,146.49,15.61],[-.28,.78,.18],seal);
   }else{
     // Project a normal into the tilted sleeve's cross-section. The larger
     // mutant sleeve needs its own radius to stay clear of the upper arm.
@@ -58,7 +57,7 @@ export function decorations(chest,style,arm){
   // One woven bar per earned Custom. The number of brass marks is its
   // current level, so both upgrades and new choices change the uniform.
   if(style.ribbons.length){
-    const p=heavy?[10.55,137.64,18.51]:[-9.12,132.25,15.1];
+    const p=heavy?[7.61,131.71,22.19]:[-9.12,132.25,15.1];
     chest.at(p,[-.078,heavy?.34:-.28,.032],()=>{
       const rows=Math.ceil(style.ribbons.length/2);
       chest.box(coal,metal,[0,-1.47*(rows-1),0],[10.74,rows*2.95,.91],[0,0,0],.29);

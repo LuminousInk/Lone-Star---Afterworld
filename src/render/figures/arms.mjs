@@ -1,13 +1,15 @@
-import {PI,sin,cos,axis,lerp,cloth,rubber,leather,paint,metal,copper,lamp,skin,scaleColor} from './sculpt.mjs';
-import {coal,iron,steel,edge,brass,boot,wax,ivory,oxide,ruby,amber} from './kit.mjs';
+import {sin,cos,axis,cloth,rubber,leather,paint,metal,copper,lamp,skin} from './sculpt.mjs';
+import {coal,iron,steel,brass,boot,wax,oxide,ruby,amber} from './kit.mjs';
+
+import {fieldMantle,fieldSleeve} from './atelier/power/field.mjs';
 
 function arm(k,s,j,wrist){
   const heavy=s.heavy;
-  const shoulder=[j*(heavy?24.91:21.71),142.45,1.63];
+  const shoulder=[j*(heavy?29.74:21.71),142.45,1.63];
   // The off hand rests under the long gun. Let its elbow sit behind the
   // receiver so that the forward forearm has room to reach the grip.
-  const elbow=s.armed?[j*(heavy?33.52:30.91),113+(j>0?2:0),heavy?6.65:3.91]:
-    [j*(heavy?33.3:28.3),112.5,-3.1];
+  const elbow=s.armed?[j*(heavy?36.14:30.91),113+(j>0?2:0),heavy?6.65:3.91]:
+    [j*(heavy?36.06:28.3),112.5,-3.1];
   const elbowCap=heavy?8.74:7.21;
   const sleeve=s.mutant&&!heavy?s.skinTone:s.linen;
   const clothFinish=s.mutant&&!heavy?skin:cloth;
@@ -20,12 +22,7 @@ function arm(k,s,j,wrist){
         [d*.37,start*1.14,start],[d*.61,start*.96,start*.92],[d*.77,end*1.12,end*1.2],[d*.87,end*1.08,end*1.03],[d,end,end]],.97,
         (p,a,i)=>{p[0]=p[0]*bulk+.31*sin(i+7*a);p[2]=p[2]*bulk+.34*cos(i*2+9*a)});
       if(heavy){
-        const base=upper?9.81:8.37,last=upper?8.15:5.48;
-        k.form(upper?0x5a615f:steel,metal,[[d*.19,base-.62,base-.62],[d*.235,base,base],[d*.92,last,last],[d*.956,last-.51,last-.51]],.74);
-        for(const y of [.26,.78]){
-          const r=base+(last-base)*y+.91;
-          k.tube(y===.26?brass:iron,metal,[0,y*d-1.16,0],[0,y*d+1.16,0],r,r,16);
-        }
+        fieldSleeve(k,s,j,d,upper);
       }else{
         if(!upper){
           k.form(0x52392a,leather,[[d*.43,7.11,7.11],[d*.87,5.92,5.92],[d*.93,5.21,5.21]]);
@@ -52,23 +49,10 @@ function arm(k,s,j,wrist){
     for(let x=-1;x<=1;x++)k.box(s.powered&&x===-1?amber:iron,s.powered&&x===-1?lamp:rubber,
       [elbow[0]*.95+x*1.77,elbow[1]+5.21,elbow[2]+12.92+j*x*.74],[.73,2.72,.21],[-.42,-j*.37,j*.12]);
   }
-  k.at(shoulder,[.16,.07*j,-.34*j],()=>{
-    if(!heavy){
-      k.oval(s.linen,cloth,[0,0,0],[9.57,9.52,9.2]);
-      if(s.tech||s.cowboy)k.box(wax,leather,[.31,6.66,0],[12.18,3.61,9.41],[.08,0,.27*j],1.2);
-      return;
-    }
-    k.form(iron,metal,[[-10,11.9,12.9],[-8,13,13.3],[4.56,12.45,13.82],[8,9.74,10.42],[12,5,6]],.76);
-    k.form(j>0?s.paintwork:steel,paint,[[-5.1,15,16.14,0,j*1.74],[-3.7,15.5,16.51,0,j*1.74],
-      [1.85,15.12,16.4,0,j*1.21],[7.4,12.89,14.81],[10.2,10.85,12.91],[12.2,6.26,9.97],[13.24,3,3]],.81,
-      (p,a,i)=>{if(i<3)p[1]-=Math.max(0,sin(a)*j)**3*2.55});
-    k.form(brass,copper,[[-5.73,15.2,16.3,0,j*1.74],[-5.16,15.53,16.62,0,j*1.74],[-3.65,15.68,16.68,0,j*1.74]],.82,
-      (p,a)=>{p[1]-=Math.max(0,sin(a)*j)**3*2.55});
-    for(let i=0;i<11;i++){
-      const a=-.53+i*.36,sp=t=>Math.sign(t)*Math.abs(t)**.81;
-      k.bolt([j*(1.72+15.49*sp(sin(a))),-1.46-2.55*Math.max(0,sin(a))**3,16.54*sp(cos(a))],.71,edge,[0,j*a,0]);
-    }
-    k.box(s.color,paint,[j*15.71,1.75,0],[1.2,4.3,11.31],[0,0,.31*j],.52);
+  if(heavy)fieldMantle(k,s,j);
+  else k.at(shoulder,[.16,.07*j,-.34*j],()=>{
+    k.oval(s.linen,cloth,[0,0,0],[9.57,9.52,9.2]);
+    if(s.tech||s.cowboy)k.box(wax,leather,[.31,6.66,0],[12.18,3.61,9.41],[.08,0,.27*j],1.2);
   });
   // Capture disjoint ranges directly from the sculpt. Even the smallest
   // rivet or buckle follows its own part when two meshes overlap.

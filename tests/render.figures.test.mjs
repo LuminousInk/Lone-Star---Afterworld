@@ -52,3 +52,29 @@ test('All extended headgear produces bounded, finite geometry at map and inspect
     for(const data of [k.n,k.m,k.c])assert.ok(data.every(Number.isFinite),name);
   }
 });
+
+test('Issued armor and the live portrait agree without changing equipment, the save, or a chosen look',async()=>{
+  const {portraitLook:portrait}=await import('../src/render/figures/kit.mjs');
+  const {issuePlate}=await import('../src/render/figures/atelier/power/field.mjs');
+  const families=new Set(),powered=[];
+  for(const id of FACTIONS){
+    const s=newGame(2077,id),before=serialize(s);
+    for(const b of bandsOf(s)){
+      const kit=equipmentStyle(b);
+      if(!kit.heavy)continue;
+      assert.equal(portrait(b),portrait({look:kit.armor}));
+      const p=issuePlate(kit);
+      assert.equal(p.t51===true,kit.armor==='t51');
+      assert.equal(p.forge===true,kit.armor==='foundry');
+      assert.equal(p.scout===true,kit.armor==='recon');
+      const unarmored={...b,gear:{...b.gear,powerArmor:0}};
+      assert.equal(equipmentStyle(unarmored).armor,undefined);
+      assert.notEqual(portrait(b),portrait(unarmored));
+      assert.equal(portrait({...b,look:'scout'}),portrait({look:'scout'}));
+      families.add(kit.armor);powered.push(b.id);
+    }
+    assert.equal(serialize(s),before);
+  }
+  assert.ok(powered.includes('tex_bos-1')&&powered.includes('alamo-1'));
+  assert.deepEqual([...families].sort(),['foundry','patrol','recon','t51']);
+});

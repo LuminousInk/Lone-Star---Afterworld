@@ -1,6 +1,7 @@
-import {PI,TAU,sin,cos,abs,both,metal,chrome,bronze,rubber,leather,paint,lamp} from '../forge.mjs';
-import {ferrite,zinc,rim,copper,dark,tyre,lead,cream,yellow,oxide,plate,worn,glasslight,
-  up,side,disk,nut,lampUnit,chevron,hazard,fins,jointCap,star} from './castings.mjs';
+import {PI,TAU,sin,cos,abs,both,metal,chrome,bronze,rubber,leather,paint} from '../forge.mjs';
+import {ferrite,zinc,copper,dark,tyre,lead,cream,oxide,plate,worn,glasslight,up,disk,nut,lampUnit,hazard,fins} from './castings.mjs';
+
+import {patina,flake,scratch,rimline} from './enamel.mjs';
 
 export function belt(k,p){
   k.oval(tyre,rubber,[0,90,-1.72],[20.69,13.43,13.83]);
@@ -84,32 +85,67 @@ function ventPack(k,p){
     }
   });
 }
-function sternum(k,p){
+// Separate overlapping chest pan, apron and a pair of independent latches.
+// The smaller markings are painted on its curved face and weather with it.
+function pan(k,p){
+  const surface=(u,v,d=0)=>{
+    const a=(u-.5)*2.34,f=cos(a),s=sin(a);
+    const radius=18.44+7.36*sin(v*1.88)+1.73*v;
+    return [(radius+d)*s,115.49+27.41*v+(5.69+1.12*v)*s*s,
+      4.83+(13.26+4.12*sin(v*2.67)+d)*f+1.43*f**6-.86*v*v];
+  };
+  const steel=(u,v)=>surface(u,v,-1.41);
+  k.sheet(p.trim,metal,22,11,steel);
+  k.sheet(p.main,plate,k.fine?52:17,k.fine?31:12,surface,patina);
+  for(const edge of [0,1]){
+    k.sheet(lead,metal,32,1,(u,t)=>surface(u,edge,-1.63*t));
+    rimline(k,u=>surface(u,edge),31,p.trim,edge?1.02:1.36);
+    rimline(k,u=>surface(u,edge,.64),31,zinc,.39);
+    rimline(k,v=>surface(edge,v),16,p.trim,.83);
+    k.sheet(lead,metal,19,1,(u,t)=>surface(edge,u,-1.63*t));
+  }
+  for(const s of both){
+    const x=.5+s*.207;
+    const brace=[[s*12.23,134.21,19.68],[s*13.41,142.37,17.3],[s*14.78,146.83,14.94],[s*18.14,150.16,4.81]];
+    k.strip(0x493929,leather,brace,4.91,[0,.46,1],zinc);
+    k.at(surface(x,.683,.74),[-.193,s*.42,s*.049],()=>{
+      k.plate(dark,metal,[0,0,-.16],6.21,11.39,2.73,1.07);
+      k.plate(p.trim,plate,[0,.27,1.12],5.57,9.68,1.87,.81);
+      k.buckle([0,.73,2.21],5.21,4.87,[0,0,0],zinc);
+      nut(k,[0,-3.12,2.32],.81);
+      k.plate(copper,bronze,[0,1.01,2.58],3.36,1.18,.48);
+    });
+    for(const u of [.028,.21,.333]){
+      const x=.5+s*u;
+      nut(k,surface(x,.079,.26),.68,[.211,s*u*1.77,0]);
+    }
+  }
+  flake(k,surface,[[.68,.197,.026,.038],[.243,.422,.026,.077],[.514,.821,.034,.019],
+    [.712,.24,.022,.055],[.648,.672,.017,.03],[.412,.38,.028,.05]]);
+  scratch(k,surface,39);
   if(p.forge){
-    // A sloping iron cage protects the cooling vanes and the service lock.
-    k.at([0,132.81,19.51],[-.18,0,0],()=>{
-      k.plate(p.trim,plate,[0,0,0],26.52,19.42,5.66,1.62);
-      fins(k,[0,.64,2.98],[0,0,0],20.98,10.29,7);
-      hazard(k,[0,-6.85,3],21.13,2.74);
-      for(const j of both){
-        k.edge(zinc,metal,[j*11.16,9.12,3.81],[j*8.47,-5.48,4.14],1.49,1.31,.43);
-        for(const v of both)nut(k,[j*11.42,v*8,2.91],.77);
+    k.at([0,129.17,22.96],[-.077,0,0],()=>{
+      k.plate(p.trim,plate,[0,0,0],18.44,13.21,3.07,1.24);
+      fins(k,[0,0,1.63],[0,0,0],13.33,8.82,6,zinc);
+      for(const s of both){
+        k.edge(copper,bronze,[s*9.11,4.91,1.04],[s*6.99,-6.17,1.17],1.11,1.41,.37);
+        nut(k,[s*7.66,4.97,1.96],.71);
       }
     });
   }else if(p.scout){
-    k.at([0,133.55,19.34],[-.21,0,0],()=>{
-      k.form(p.trim,plate,[[-10.69,3.26,1.62],[-5,9.14,3.27],[4,13.61,2.95],[8.54,11.54,2.14]],.49);
-      for(const y of [-4,.41,4.82])chevron(k,[0,y,3.21],(y+20)*.65,2.61,[0,0,0],y>4?p.mark:cream);
-    });
+    for(const j of [.27,.439]){
+      const n=t=>.11*(t+j);
+      k.sheet(j>.4?p.mark:cream,paint,28,4,(u,v)=>surface(.5+n(.53)*(u-.5)*2,j+v*.086-.111*abs(u-.5)*2,.108),patina);
+    }
   }else{
-    k.at([0,133.03,19.73],[-.11,0,0],()=>{
-      disk(k,p.trim,plate,-1.93,9.48,2.99,12);
-      disk(k,lead,metal,.72,8.4,1.01);
-      disk(k,p.trim,plate,1.53,7.84,.58);
-      k.ring(zinc,worn,[0,0,2.11],7.55,.36);
-      star(k,[0,0,2.26],6.66,cream);
-      for(const j of both)for(const y of both)nut(k,[j*7.19,y*5.24,1.11],.557);
-    });
+    const a=i=>i*PI/5;
+    for(let j=0;j<10;j++){
+      const mark=i=>[(i%2?.48:1)*sin(a(i)),(i%2?.48:1)*cos(a(i))];
+      const p1=mark(j),p2=mark(j+1);
+      k.sheet(cream,paint,7,7,(u,v)=>surface(.5+.114*v*((1-u)*p1[0]+u*p2[0]),
+        .451+.248*v*((1-u)*p1[1]+u*p2[1]),.101),patina);
+    }
+    k.sheet(cream,paint,64,2,(u,v)=>surface(.5+(.132+v*.009)*sin(TAU*u),.451+(.281+v*.019)*cos(TAU*u),.092),patina,true);
   }
 }
 export function torso(k,p){
@@ -128,24 +164,18 @@ export function torso(k,p){
     k.oval(ferrite,metal,[s*25.72,137.1,0],[8.39,11.07,13.21]);
     k.cable([[s*21.27,128,5],[s*20.76,119.41,9.53],[s*16,109.71,12.11],[s*12.7,102.16,12.34]],1.62,tyre,lead,.94);
     k.tube(zinc,chrome,[s*18,110.14,9.96],[s*20,123.86,9.16],1.29);
-    k.at([s*15.83,135.35,15.6],[-.238,s*.462,s*.17],()=>{
-      k.plate(p.trim,plate,[0,0,0],11.6,11.41,4.14,1.18);
-      if(s<0){
-        fins(k,[0,1.14,2.07],[0,0,0],8.61,6.13,4,zinc);
-        for(const x of both)nut(k,[x*3.89,-3.87,2.19],.55);
-      }else{
-        lampUnit(k,[0,1.11,2.31],[0,0,0],2.88,p.sight);
-        for(const j of [-1,0,1])k.stud(j===1?p.sight:oxide,j===1?lamp:paint,[2.29*j,-3.48,2.53],.68);
-      }
+    k.at([s*19.71,132.36,13.73],[-.1,s*.71,0],()=>{
+      disk(k,tyre,rubber,-1.23,4.13,3.21);
+      disk(k,p.trim,plate,1.63,3.86,1.67,12);
+      if(s>0)lampUnit(k,[0,0,3.06],[0,0,0],2.74,p.sight);
+      else nut(k,[0,0,3.26],2.04);
     });
-    k.seam(p.trim,plate,[[s*3.33,118.73,18.1],[s*10.49,119.85,16.54],[s*21.23,124.47,9.64],[s*24.34,130.23,7.1]],1.64);
-    k.seam(zinc,worn,[[s*3.33,118.73,19.31],[s*10.49,119.85,17.91],[s*21.23,124.47,10.94]],.46);
     // Braided return hoses disappear into the couplers behind the elbows.
     k.cable([[s*19.11,144.26,13.4],[s*21.34,153.2,8.01],[s*20.43,154.79,-3.71],[s*17.18,150.57,-12.71]],2.27,tyre,ferrite,1.13);
     k.tube(copper,bronze,[s*18.81,143.6,13.31],[s*20,147.09,11.71],3.29);
     k.ring(zinc,worn,[s*19.49,145.92,12.36],3.12,.37,1,[1.12,0,0]);
   }
-  sternum(k,p);ventPack(k,p);
+  pan(k,p);ventPack(k,p);
   k.tube(tyre,rubber,[0,143,0],[0,163,0],10.53);
   for(let i=0;i<5;i++)k.tube(lead,metal,[0,148+i*2,0],[0,149+i*2,0],11.11);
   const throat=(q,a)=>{q[1]+=-5.23*cos(a)+1.21*abs(sin(a))};

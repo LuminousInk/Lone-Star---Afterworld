@@ -52,11 +52,27 @@ function costume(k,kit,bind){
     k.tube(medic?cream:linen,cloth,[-19,145,-17],[19,145,-17],6.6,6.6,7);
     if(medic)for(const size of [[5,18,1],[19,5,1]])k.box(0xa83225,paint,[0,125,-24],size);
     k.box(color,paint,[9,133,heavy?19:15],[11,8,2]);
-    k.tube(scarf,cloth,[0,147,2],[0,157,2],17,12);
+    k.tube(heavy?iron:scarf,heavy?metal:cloth,[0,147,2],[0,157,2],17,12);
   });
   const spine=bind(root,'Chest',v([0,100,0]),[vest]);
   const neck=bind(spine,'Neck',v([0,53,0]),[span(()=>{
-    const mask=heavy||cover==='welding'||cover==='pressure';
+    // The smallest helmets keep the brow, breathing ports and two swept
+    // tubes. This remains one draw per group at less than 1,800 faces each.
+    if(heavy){
+      const pale=kit.armor==='t51';
+      const face=pale?0xc7ba99:shell;
+      oval(shell,metal,[0,169,1],[14,16,14]);
+      k.form(face,metal,[[151,6,5,14],[156,11,8,11],[165,12,7,9],[173,13,5,9]],.74,null,9);
+      k.box(black,metal,[0,167,15],[23,3.37,6]);
+      k.tube(steel,metal,[0,155,18],[0,155,23],4.6,4.6,7);
+      k.tube(0xc99244,lens,[pale?-6:0,178,10],[pale?-6:0,178,15],2.71,2.71,6);
+      for(const j of side){
+        k.tube(iron,metal,[j*3,155,19],[j*16,155,12],2.6,2.7,5);
+        k.tube(iron,metal,[j*16,155,12],[j*13,160,0],2.7,2.48,5);
+      }
+      return;
+    }
+    const mask=cover==='welding'||cover==='pressure';
     const brim=kit.cowboy&&!cover||cover==='derby';
     const cap=cover==='cap'||cover==='beret';
     const hat=cover==='hardhat'?0xc98530:cap||brim?hide:shell;
@@ -71,7 +87,7 @@ function costume(k,kit,bind){
     }
     if(mask||(!kit.worker&&!mutant)){
       k.box(black,metal,[0,168,14],[23,7,7]);
-      for(const s of side)k.box(heavy?0xffad48:color,lens,[s*5.7,168,18],[8,3.5,1]);
+      for(const s of side)k.box(color,lens,[s*5.7,168,18],[8,3.5,1]);
     }
     if(cover==='receiver'||cover==='broadcast'){
       k.tube(steel,metal,[13,165,0],[15,190,0],1.5,1,5);
@@ -80,11 +96,17 @@ function costume(k,kit,bind){
   })]);
   const origin=[-14,116,26],sides=[];
   for(const j of side){
-    const shoulder=[22*j,142,1.6],elbow=armed?[j*31,113,4]:[j*28,112,-3];
+    const shoulder=[(heavy?29:22)*j,142,1.6],elbow=armed?[j*(heavy?35:31),113,4]:[j*(heavy?34:28),112,-3];
     const wrist=armed?(j>0?[19,121,22]:[-15,109,22]):[j*24,89,8];
     const upper=span(()=>{
       k.tube(linen,cloth,shoulder,elbow,9.5,6.9,6);
-      oval(heavy||j===1&&!kit.worker?paintwork:linen,paint,shoulder,heavy?[15,15,16]:[10.5,10,11]);
+      if(!heavy)oval(j===1&&!kit.worker?paintwork:linen,paint,shoulder,[10.5,10,11]);
+      else{
+        k.at([j*34,145,1],[0,0,-j*.35],()=>{
+          k.form(paintwork,metal,[[-12,17,18],[-9,20,19],[6,17,17],[15,9,10],[17,2,2]],.82,null,8);
+          k.tube(0xb97d2c,lens,[-j*4,-5,15],[-j*4,-5,20],4,4,6);
+        });
+      }
     });
     const fore=span(()=>{
       oval(iron,metal,elbow,[7.7,7.5,7]);

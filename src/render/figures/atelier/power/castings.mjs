@@ -1,15 +1,15 @@
 // Shared foundry details. Local front is +Z. Each unit is one centimetre.
 // Paint, glazed glass, rubber and exposed steel have different wear rates.
-import {T,both,sin,cos,PI,TAU,v,lerp,metal,satin,rubber,chrome,paint,enamel,lamp,bronze} from '../forge.mjs';
+import {T,both,sin,cos,PI,v,lerp,metal,rubber,chrome,paint,enamel,lamp,bronze} from '../forge.mjs';
 
 export const ferrite=0x434743,zinc=0xa49983,rim=0xbbb4a0,copper=0xa2673c,rust=0x773e25,
   dark=0x292b29,tyre=0x181b1c,lead=0x626665,cream=0xd6c9a5,yellow=0xe3a642,oxide=0x8c2a21;
 export const plate=[.48,.57,.99,0],worn=[.41,.72,1,0],smoked=[.18,.38,.1,.04],glasslight=[.24,.22,.11,.91];
 export const profiles={
   t51:{main:0x6e9c81,trim:0x41544d,mark:0x903e39,sight:0xe0b04e,flash:cream,round:.86,t51:true},
-  patrol:{main:0x898981,trim:0x56666e,mark:0x9e3724,sight:0xeeb058,flash:cream,round:.83},
-  foundry:{main:0xb66c24,trim:0x434644,mark:0x1e2423,sight:0x60e2f5,flash:yellow,round:.45,forge:true},
-  recon:{main:0x3d5150,trim:0x232e33,mark:0xba4331,sight:0xff4726,flash:0xc1bc9e,round:.72,scout:true}
+  patrol:{main:0x858173,trim:0x514f48,mark:0x8d3828,sight:0xe2a251,flash:cream,round:.83},
+  foundry:{main:0x90572e,trim:0x504a40,mark:0x28251e,sight:0x60b4b3,flash:yellow,round:.748,forge:true},
+  recon:{main:0x414b47,trim:0x22282a,mark:0xba4331,sight:0xff4726,flash:0xc1bc9e,round:.72,scout:true}
 };
 export const up=[-PI/2,0,0],side=s=>[0,PI*.5*s,0];
 export const disk=(k,c,f,z,r,h,n=24)=>k.tube(c,f,[0,0,z],[0,0,z+h],r,r,n);

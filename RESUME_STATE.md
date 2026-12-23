@@ -680,3 +680,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - After 205 tests passed, the first full desktop playthrough found two pixels of vertical scroll during Map switch travel. Reserved that space within the key surround. Kept the travel distance and original control labels.
 - Both Dallas and Eden now open Map in the layout check. The first ten checks passed on five desktop, portrait and landscape viewports. Repeat the whole check on 36 sizes and the clean-directory playthrough on the revised bytes.
+
+## P3 / P7 · Issued and presentation armor
+
+- Fitted the supplied T-51 design to the campaign rig and the turntable. Refitted helmets, facepieces, gauntlets, curved chest plates, hoses, shoulder hinges and paint failure for three field variations. Powered soldiers retain the two-hand rifle grip, national seal and honors. Rigid shins and boots have independent weights. A chosen appearance still takes precedence.
+- Rebaked static visibility, the selectable portrait strip, and 80 campaign portraits. The command dock follows the actual issued armor. All four suits passed piston and contact checks at both resolutions. The field check passed 156 selections and 3,682 biped contact samples. Twelve focused tests passed, including the capped distant skins and equipment-to-portrait identity. The earlier console build passed 67 Chromium screens. The new offline file still needs a fresh release run.

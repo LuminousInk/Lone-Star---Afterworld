@@ -33,6 +33,10 @@ const covers={
   baggers:['receiver','guard'],hand:[null,'wrap'],crusher:['guard',null],
   painted:['wrap',null],soviet:['beret','guard'],territories:['guard','cap']
 };
+export function portraitLook(b){
+  if(validLook(b.look))return b.look;
+  return b.gear&&b.id!=='feast-1'?equipmentStyle(b).armor:undefined;
+}
 export function equipmentStyle(b){
   const id=portraitIndex(b),g=b.gear,faction=b.factionId;
   const bird=b.id==='feast-1';
@@ -64,6 +68,14 @@ export function equipmentStyle(b){
     kit.linen=tint(kit.linen,dye,reverse?.34:.49,reverse?.47:.32);
     kit.paintwork=tint(kit.paintwork,dye,reverse?.48:.29,.63);
     kit.scarf=tint(kit.scarf,dye,reverse?.37:.75,reverse?.39:.72);
+  }
+  if(gear){
+    const undercover=['enclave','executives','cypher','assassin'].includes(faction);
+    const furnace=['ironmongers','shale','lanius','hand','painted'].includes(faction);
+    kit.armor=faction==='tex_bos'?'t51':undercover?'recon':furnace?'foundry':'patrol';
+    const enamel={t51:0x789974,recon:0x414b47,foundry:0x90572e,patrol:0x858173};
+    kit.paintwork=faction==='tex_bos'||faction==='alamo'?enamel[kit.armor]:
+      tint(enamel[kit.armor],parseInt(color.slice(1),16),reverse?.27:.168,.65);
   }
   kit.cover=b.id.includes('-new-')?null:covers[faction]?.[+reverse]??null;
   kit.ribbons=bird?[]:b.customs.map(c=>({id:c.id,level:c.level}));

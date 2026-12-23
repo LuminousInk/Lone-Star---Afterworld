@@ -31,8 +31,17 @@ export function walker(mesh,extents,kit){
   }
   const hips=joint('Hip',null,0,92,0);
   for(let i=0;i<p.count;i++)weight[4*i]=1;
-  for(const {s,first,last} of extents){
-    const leg=bones.length,dz=s*8,x=kit.heavy?6:5;
+  for(const {s,first,last,shinStart,ankleStart} of extents){
+    if(shinStart!==undefined){
+      const leg=bones.length;
+      const thigh=joint('Hip.'+s,hips,s*11.91,-1,0);
+      const shin=joint('Knee.'+s,thigh,s*1.85,-42,2.62);
+      const ankle=joint('Ankle.'+s,shin,s*.37,-39,-2.62);
+      legs.push({s,thigh,shin,ankle,support:sole(p,ankleStart,last,0)});
+      for(let i=first;i<last;i++)index[4*i]=leg+(i<shinStart?0:i<ankleStart?1:2);
+      continue;
+    }
+    const leg=bones.length,dz=s*8,x=5;
     const thigh=joint('Hip.'+s,hips,9*s,-2,0);
     const shin=joint('Knee.'+s,thigh,s*(3+x*.62),-40.3,dz+2.7);
     const ankle=joint('Ankle.'+s,shin,s*.38*x,-39.7,-2.7);

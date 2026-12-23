@@ -1,3 +1,6 @@
+import {survivor} from '../../src/render/figures/survivor.mjs';
+import {newGame} from '../../src/sim/state.mjs';
+import {bandsOf} from '../../src/sim/world.mjs';
 import {makeLook} from '../../src/render/figures/atelier/index.mjs';
 import {T,Forge} from '../../src/render/figures/atelier/forge.mjs';
 import {profiles} from '../../src/render/figures/atelier/power/castings.mjs';
@@ -23,9 +26,11 @@ function head(id){
   const k=new Forge();helmet(k,profiles[id]);return k.bake(mat,id);
 }
 window.study=({id,angle=-.57,tilt=.092,mode='helmet',w=600,h=600,t=0,march=0})=>{
-  const o=mode==='helmet'?head(id):makeLook(id,mat,true);
+  const [nation,slot,quality]=id.split('-');
+  const o=slot?survivor(bandsOf(newGame(2077,nation))[Number(slot)-1],mat,quality!=='map'):
+    mode==='helmet'?head(id):makeLook(id,mat,true);
   const [target,span]=({western:[94,212],face:[160,72],witch:[105,235],waist:[123,139],helmet:[164,54],upper:[133,118],head:[164,52],reference:[122,135],full:[90,207],pack:[130,88],gauntlet:[96,71]})[mode];
-  bakeFigureShadow(o);
+  if(!slot)bakeFigureShadow(o);
   o.userData.pose?.(t,march);o.rotation.y=angle;scene.add(o);
   const dist=.5*span/Math.tan(12*Math.PI/180);
   key.target.position.set(0,target,0);key.position.set(-115,target+116,153);
@@ -40,7 +45,7 @@ window.study=({id,angle=-.57,tilt=.092,mode='helmet',w=600,h=600,t=0,march=0})=>
   ctx.fillStyle=gradient;ctx.fillRect(0,0,w,h);ctx.drawImage(renderer.domElement,0,0);
   const png=backdrop.toDataURL('image/png');
   let triangles=0,joints=0;
-  o.traverse(m=>{if(m.geometry){triangles+=m.geometry.index.count/3;m.geometry.dispose()}if(m.userData.pivot)joints++});
+  o.traverse(m=>{if(m.geometry){triangles+=m.geometry.index.count/3;m.geometry.dispose()}if(m.userData.pivot||m.isBone)joints++});
   scene.remove(o);
   return {png,triangles,joints,glError:renderer.getContext().getError(),
     ok:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable)};

@@ -7,6 +7,8 @@ import {makeLook} from './atelier/index.mjs';
 import {decorations} from './insignia.mjs';
 import {flock} from './flock.mjs';
 import * as T from '../../../vendor/three.module.min.js';
+import {Forge} from './atelier/forge.mjs';
+import {fieldHead} from './atelier/power/field.mjs';
 import {Sculpt} from './sculpt.mjs';
 import {equipmentStyle} from './kit.mjs';
 import {lowerBody} from './wardrobe.mjs';
@@ -26,10 +28,11 @@ export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
     return figure;
   }
   if(kit.bird)return finish(flock(kit,mat,fine));
-  const body=new T.Group(),legs=new Sculpt(fine),chest=new Sculpt(fine),head=new Sculpt(fine||kit.escort);
+  const Tool=kit.heavy?Forge:Sculpt;
+  const body=new T.Group(),legs=new Tool(fine),chest=new Tool(fine),head=new Tool(fine||kit.escort);
   lowerBody(legs,kit);torso(chest,kit);
   const grip=arms(chest,kit);
-  buildHead(head,kit);
+  if(kit.heavy)fieldHead(head,kit);else buildHead(head,kit);
   const mount=decorations(chest,kit,grip.sides[1]);
   body.name=kit.name;
   const lower=walker(legs.bake(mat,'Field kit'),legs.legGroups,kit);
@@ -43,7 +46,7 @@ export function survivor(b,mat,fine=true,onRoad=false,kit=equipmentStyle(b)){
   const frame=kit.heavy?1:kit.mutant?1.226:kit.female?.86:1;
   upper.scale.set(frame,1,kit.mutant?1.125:kit.female?.94:1);
   lower.scale.set(kit.mutant?1.162:kit.female?.915:1,1,kit.mutant?1.14:1);
-  if(kit.mutant)portrait.scale.set(1.186,1.1,1.13);
+  if(kit.mutant&&!kit.heavy)portrait.scale.set(1.186,1.1,1.13);
   if(kit.female&&!kit.heavy)portrait.scale.set(.95,.98,.96);
   neck.position.set(0,66.88,2.44);neck.add(portrait);
   shoulders.add(upper,neck);body.add(lower,shoulders);
