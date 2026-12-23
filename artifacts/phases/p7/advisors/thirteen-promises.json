@@ -1,6 +1,6 @@
 {
   "manifest": {
-    "game": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+    "game": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
     "seed": 2077,
     "origin": "eden",
     "saves": [
@@ -1135,14 +1135,14 @@
     "trade-kept": {
       "width": 1366,
       "height": 768,
-      "colors": 4045,
-      "sha256": "59b552dea8a795f76c5984713997bd84107d01e44877d8a659c55ea40f8ba9b7"
+      "colors": 4739,
+      "sha256": "db14060af87282bbef45959766328e22d5841b40920e9554de41d36cb8116243"
     },
     "legend-june": {
       "width": 1366,
       "height": 768,
-      "colors": 4762,
-      "sha256": "04f0ea583a7d3b4656a00868b0806e3396da0dd435753b371c5173e17b377135"
+      "colors": 4759,
+      "sha256": "aad04f35256a929445d44c91c92ed8d39b90772c5e7cef3affad500b71f599aa"
     }
   },
   "contracts": "e1d8fd682e83a734",

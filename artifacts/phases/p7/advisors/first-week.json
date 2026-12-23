@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "width": 390,
   "height": 844,
   "rate": 20,
@@ -422,7 +422,7 @@
   "requests": [],
   "saved": "8fd16cb2c23c782d",
   "walkFrames": 24,
-  "movie": "61a4f4a2f98d5161de5e5affbd7678a5d032dd884a3ef6f2c1b7f268bf5eaecd",
-  "bytes": 2541089,
+  "movie": "15b4c99be9119c61a82c3faae878139f6e89391701275e108f2bd9893152967c",
+  "bytes": 2540118,
   "seconds": 65.05
 }

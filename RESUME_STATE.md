@@ -639,3 +639,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Repeated all 587 model choices on the exact register deployed in version 8. Each item matched the expected character, location state, band or convoy cargo. Replayed every assignment and the return to standard kit in a clean campaign.
 - Checked the opening trip by keyboard and touch, map gestures, supplies, model playback, equipment transfers and votes. The phone panel test covered 42,298 control positions. Replaced the field guide images with captures from the final game.
+
+## P7 · Replayed the compact campaign and portable files
+
+- Used the game from public version 8 (1443762517cd). All 8,831 portable restores succeeded. Loaded the eight campaign examples for 13 browser trials and verified 32 screens. Eden reached Paradise on day 39 at 65b7fd9bb89318e6.
+- Recorded all 20 taps in the guided opening, matched 50 paired adviser years and independently imported the four Eden saves. The fourth import has all thirteen recruits at Legend rank. After changing posts and teaching a second lesson the day 156 state matched c87d155a148a94f4.
