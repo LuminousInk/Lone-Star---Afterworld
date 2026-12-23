@@ -1,0 +1,112 @@
+{
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "dial": "5d0e22592b32c2dc063ef58e52f09e32f0a2e70703d2b67b6ed2706846696159",
+  "sceneFrames": [
+    {
+      "from": 0,
+      "to": 136,
+      "shot": "a775b65d08067f2eebe922c882ee899da00f387679cf2b64c79afc862aba94f0",
+      "controls": [
+        [
+          46,
+          "F"
+        ],
+        [
+          46,
+          "E down"
+        ],
+        [
+          85,
+          "E up"
+        ],
+        [
+          85,
+          "F"
+        ],
+        [
+          89,
+          "Z down"
+        ],
+        [
+          128,
+          "Z up"
+        ]
+      ]
+    },
+    {
+      "from": 137,
+      "to": 490,
+      "shot": "349a4c9c5c570111d39df28b8f22dabe818732ee5234bf51497a00060087bb38"
+    }
+  ],
+  "images": "160b7c266acb6017d93c3b6d8818bbf5b72ebe0c91ee8678bccfd8b7af5afb2d",
+  "bytes": 3516109,
+  "sha256": "78840a344bf25da5b9dce45edd0a043c7e15511907e90cec1e73d23a1026bcf6",
+  "frames": 815,
+  "seconds": 33.958333,
+  "audio": 33.958005,
+  "chapters": [
+    [
+      0,
+      "39 NATIONS",
+      "Choose a home for your two bands."
+    ],
+    [
+      51,
+      "VIEW 3D",
+      "Select March to see both bands walk."
+    ],
+    [
+      129,
+      "THE DIAL",
+      "Turn the brass dial or swipe to change nations."
+    ],
+    [
+      245,
+      "06   EDEN",
+      "Scarlet wants to bring a vault back to life."
+    ],
+    [
+      324,
+      "01   DALLAS",
+      "The Brotherhood starts in Dallas."
+    ],
+    [
+      390,
+      "IRON SPUR",
+      "Press F to follow. Hold E to lift the camera."
+    ],
+    [
+      461,
+      "ROSE",
+      "In Bands, open Models and choose Rose."
+    ],
+    [
+      533,
+      "WACO",
+      "Survey the railhead to open a supply route."
+    ],
+    [
+      597,
+      "THE CONVOY",
+      "Send the Tech-Scribes to deliver water to Waco."
+    ],
+    [
+      667,
+      "DELIVERY",
+      "Watch the truck switch to a covered bed."
+    ],
+    [
+      718,
+      "EDEN   DAY 39",
+      "A new clinic completes the vault repairs."
+    ],
+    [
+      768,
+      "VAULT WATCH",
+      "Use Z and X to circle the band."
+    ]
+  ],
+  "capture": "Controlled presentation clock. Edited browser footage with chapter titles, captions and game sound effects.",
+  "sheet": "29c9c2125756cf7731ebad7b10630c4ddd5d3e40b86e4230726c8bcd00438528"
+}

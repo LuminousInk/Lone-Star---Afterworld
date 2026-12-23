@@ -971,3 +971,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The independent release command passed on the final game and updated reports. It verified all 26 mandatory and additional game images, 17 supplemental PNGs, Dallas and six imported checkpoints, all 50 simulation years, the 39 openings and portable campaigns, the guide, the equipment and the full model register.
 - The 27-line transcript also covers ten moments, both vault choices, advisor service, three browser engines, 50 paired years with and without recruitment, and the radio campaign that kept all thirteen promises. Verified all five HTML digests again. A second check of the active public Site found the same version 9 deployment with public access and matching source revision.
+
+## Supplement · A continuous drag from Dallas to Eden
+
+- The release replay was on GitHub at a2f250af before 08:00 Pacific. Two additional films use the unchanged public build with SHA-256 beginning 1ac99f19. Their recorded presentation clocks and added captions or touch positions are specific to the films.
+- In a 390 × 844 touch profile, each of the 83 frames in one upward drag showed the selected nation’s two models. The March clock advanced from 3.60 to 10.24 seconds during the gesture. Both models were visible throughout the 168 live views. Chrome for Testing 141 reported no console warnings, WebGL errors or external requests. The selection reached Eden without starting a game.
+- Decoded the 22.16-second portrait recording with all 277 frames and 13 game cues. The separate 815-frame tour uses F, E and F to raise the view over the Dallas wreck. Checked the two MP4 and chapter sheet digests against the copies delivered separately. The repository contains the stills and checksums.

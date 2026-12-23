@@ -1,0 +1,197 @@
+{
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "engine": "141.0.7390.54",
+  "viewport": [
+    390,
+    844
+  ],
+  "scale": 2,
+  "dimensions": [
+    720,
+    1558
+  ],
+  "frames": 277,
+  "seconds": 22.16,
+  "gestures": 10,
+  "liveFrames": 168,
+  "walkFrames": 154,
+  "trace": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "cues": 13,
+  "chapters": [
+    [
+      0,
+      "39 nations"
+    ],
+    [
+      2.24,
+      "Both bands in 3D"
+    ],
+    [
+      3.36,
+      "March"
+    ],
+    [
+      4.88,
+      "Turn both models"
+    ],
+    [
+      6.96,
+      "Slide the dial"
+    ],
+    [
+      13.84,
+      "Eden"
+    ],
+    [
+      15.68,
+      "Flags"
+    ],
+    [
+      20.64,
+      "Choose Eden"
+    ]
+  ],
+  "overlay": "Amber marks show the position of browser touch events.",
+  "capture": "Controlled presentation clock, offline Linux touch emulation",
+  "errors": 0,
+  "requests": 0,
+  "bytes": 3386106,
+  "sha256": "4881db10770c93b6184c09f3eb2ebea75f902ebc5224e7b051d50b955a40e759",
+  "uniqueDecodedWalkFrames": 154,
+  "sourceWalkFrames": 154,
+  "differentSourceWalkFrames": 145,
+  "cycleSeconds": 1.2,
+  "repeatedAtOneFullCycle": [
+    60,
+    61,
+    62,
+    89,
+    90,
+    91,
+    173,
+    174,
+    198
+  ],
+  "input": {
+    "from": 87,
+    "to": 169,
+    "upCssPixels": 85,
+    "touches": 1
+  },
+  "stages": [
+    {
+      "position": 1,
+      "id": "tex_bos",
+      "frame": 87,
+      "readAtFrame": 86,
+      "bandNames": [
+        "Paladin Patrol \"Iron Spur\"",
+        "Dallas Tech-Scribes"
+      ],
+      "figures": 2,
+      "pivotsAndBones": 34,
+      "skins": 4,
+      "triangles": 290020,
+      "secondsInMotion": 3.6
+    },
+    {
+      "position": 2,
+      "id": "lon_star",
+      "frame": 92,
+      "readAtFrame": 105,
+      "bandNames": [
+        "I-20 Caravan Guild",
+        "Lone Star Lawmen"
+      ],
+      "figures": 2,
+      "pivotsAndBones": 34,
+      "skins": 4,
+      "triangles": 148244,
+      "secondsInMotion": 5.12
+    },
+    {
+      "position": 3,
+      "id": "alamo",
+      "frame": 108,
+      "readAtFrame": 121,
+      "bandNames": [
+        "Alamo Knights",
+        "Fort Sam Salvage Scribes"
+      ],
+      "figures": 2,
+      "pivotsAndBones": 34,
+      "skins": 4,
+      "triangles": 257370,
+      "secondsInMotion": 6.4
+    },
+    {
+      "position": 4,
+      "id": "austin",
+      "frame": 124,
+      "readAtFrame": 137,
+      "bandNames": [
+        "Austin Civic Mutants",
+        "Nightkin Peacekeepers"
+      ],
+      "figures": 2,
+      "pivotsAndBones": 34,
+      "skins": 4,
+      "triangles": 124852,
+      "secondsInMotion": 7.68
+    },
+    {
+      "position": 5,
+      "id": "shale",
+      "frame": 140,
+      "readAtFrame": 153,
+      "bandNames": [
+        "Attis Warband Veterans",
+        "Stockton Vats Overseers"
+      ],
+      "figures": 2,
+      "pivotsAndBones": 34,
+      "skins": 4,
+      "triangles": 122916,
+      "secondsInMotion": 8.96
+    },
+    {
+      "position": 6,
+      "id": "eden",
+      "frame": 156,
+      "readAtFrame": 169,
+      "bandNames": [
+        "Eden Vault Watch",
+        "Eden Field Medics"
+      ],
+      "figures": 2,
+      "pivotsAndBones": 34,
+      "skins": 4,
+      "triangles": 144424,
+      "secondsInMotion": 10.24
+    }
+  ],
+  "warnings": 0,
+  "webglErrors": 0,
+  "stillFrames": [
+    27,
+    86,
+    105,
+    121,
+    137,
+    153,
+    169,
+    195,
+    211,
+    220,
+    242,
+    276
+  ],
+  "sheet": "7c5125d24a221630ec633d4e09669e8d17e0ce94ccb4d5907b8ccb2bb5a816dd"
+}

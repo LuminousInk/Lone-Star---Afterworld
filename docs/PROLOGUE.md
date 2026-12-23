@@ -10,6 +10,10 @@ Texas has 39 playable starting positions. Each detent on the dial identifies two
 
 **Try a comparison.** Open [Dallas on the dial](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations). Select **View 3D**, then **March**. Advance once with the right arrow beside the dial. Lone Star’s Caravan Guild and Lawmen replace the Dallas uniforms. Select the Lawmen to frame their equipment or use **Head** to inspect their hats and goggles. **Both** returns to the pair.
 
+**To reach Eden with one finger**, start on [01 Texan Brotherhood](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations-tex_bos) and choose **View 3D → Both → March**. Put your finger in the center of the dial and slide up. Stop when the counter reaches **06**. Both models keep walking as you pass through Lone Star, the Alamo Chapter, Austin and Shale’s Army. Select **Back** above the figures to see Eden’s flag and starting decision. Press **Choose nation** to return to the title with Eden selected.
+
+[See the gesture in twelve frames](../artifacts/frontier/dial-in-hand.jpg). The amber circle marks the touch position in the recording.
+
 ![The two Lone Star models in the live viewer on position 02](../artifacts/frontier/interface/dial-lawmen.jpg)
 
 ## How the pictures work

@@ -20,6 +20,12 @@ A separate build started without a `dist` or `.work` directory. It installed the
 
 The [short dial film](opening/dial.json) uses pointer movements and 3D frames from the browser. The [portrait reel](opening/pocket.json) holds one screenshot per nation for two seconds and verifies that all 39 MP4 chapters show the right selection. See [the capture instructions](../../../docs/PROLOGUE.md) for both methods. The [campaign flags](opening/flags.json) are drawn from the game's insignia. [First patrols](../../../docs/NATIONS.md) links to the separate OWB wiki records.
 
+### Continuous touch and the field tour
+
+In a [separate touch recording](../../frontier/dial-in-hand.json), one upward drag moved the dial from Dallas to Eden. Every one of the 83 frames during the drag showed two live figures in March. The test matched the twelve band names to the opening states and checked the animation clock at every stop. It ended at the title with Eden selected and no active game. The [twelve stills](../../frontier/dial-in-hand.jpg) include the return to the flag display and the turn to Houston and back.
+
+The [34-second tour](../../frontier/texas-in-34.json) shows the same game at the dial, on the Dallas road, at Waco and in Eden. The [chapter sheet](../../frontier/texas-in-34.jpg) includes the raised approach to Iron Spur using **F** and **E**. Both recordings advance the presentation clock between captures. The clips demonstrate controls and animation. Their frame rates do not measure performance on a phone.
+
 ## Physical controls
 
 [Chromium](terminal/chromium.json), [Firefox](terminal/firefox.json) and [WebKit](terminal/webkit.json) checked 92 selector actions apiece, including arrow-key wraparound, swipe input, the red key travel and switching to reduced motion. Compare the [title](../../frontier/interface/terminal-dallas-menu.jpg), [phone](../../frontier/interface/terminal-pocket.jpg) and [short landscape view](../../frontier/interface/terminal-landscape.jpg). The [rail test](terminal/rail-layouts.json) checked 17,892 controls across 2,088 layouts and 36 sizes. The [texture check](terminal/texture-cycle.json) confirms that closing the viewer released its large textures on all four visits.
