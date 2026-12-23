@@ -799,3 +799,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Chromium checked all positions, opening controls and 14 model views across 59 interactive screens. Verified the 28 captured PNG hashes. Put the phone progression and the Lone Star comparison in the instructions. The project page now opens with the playable Dallas selector.
 - The separate GLB audit reread the 95 exported models, checked their embedded skins and joints, and verified the motion channels. Reran both versions of the Eden tutorial in Chromium and matched 31 steps.
+
+## P7 · Fit both outfit modes at 57 window sizes
+
+- WebKit exceeded the original 90-second navigation wait while other software scenes were rendering. Repeated the complete three-engine launch without lowering process priority. WebKit, Firefox and Chromium each opened the real file and passed all 1,824 combinations of outfit, viewer mode and viewport. The 5,472 measurements have no failed layouts.
+- The earlier isolated playthrough reached Eden’s year-end state b7be92c1aeb6c483. Its last panel took too long for the animation-frame visibility probe. Retained that failure locally. The renderer and pass criteria are unchanged. Now allow a 180-second cold load, and poll the panel's computed opacity every 150 ms independently of animation frames. The new full run has matched the Dallas result on day 50.

@@ -40,7 +40,9 @@ export async function openBrowser(path,{view={width:1366,height:768},touch=false
     else if(m.type()==='warning')warnings.push(m.text());
   });
   page.on('request',r=>{if(r.url()!==pathToFileURL(resolve(path)).href&&!/^(data|blob):/.test(r.url()))requests.push(r.url())});
-  try{await page.goto(pathToFileURL(resolve(path)).href+(look?'#'+encodeURIComponent(look):''),{timeout:90000})}
+  // The 3D viewer decodes the small and full-size materials during navigation.
+  // Allow the same 180 s as the wardrobe check for a cold software-renderer load.
+  try{await page.goto(pathToFileURL(resolve(path)).href+(look?'#'+encodeURIComponent(look):''),{timeout:180000})}
   catch(e){await browser.close();throw e}
   return {browser,page,errors,warnings,requests};
 }

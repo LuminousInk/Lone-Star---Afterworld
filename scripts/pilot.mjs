@@ -62,9 +62,12 @@ export function controls(page,dir,report){
     await page.evaluate(()=>document.fonts.ready);
     // Layout may be measurable a frame before the entrance animation has
     // painted. Require fully visible panels even on a busy software GPU.
+    // Poll the computed style independently of the WebGL animation callback.
+    // A late, fully explored map can keep the compositor busy across many
+    // timer intervals. The CSS opacity and pixel checks still have to pass.
     await page.waitForFunction(()=>[...document.querySelectorAll(
       '#overlay.visible .panel, .origin-pane'
-    )].every(e=>!e.getClientRects().length||getComputedStyle(e).opacity==='1'),null,{timeout:90000});
+    )].every(e=>!e.getClientRects().length||getComputedStyle(e).opacity==='1'),null,{polling:150,timeout:180000});
     await check(name);
     const path=dir+name+'.png';
     await page.screenshot({path,animations:'disabled',timeout:125000});
