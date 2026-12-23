@@ -701,3 +701,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Generated 1,024 × 1,024 paint, surface and tangent-space normal maps for iron, leather and canvas using the field renderer’s wear algorithm. The editor version keeps the original geometry, joint hierarchy and animations. Characters use embedded textures. The 78 uniforms share an external map library to avoid duplicating it across campaigns.
 - The optional material workflow verified 16 self-contained characters and 78 uniforms using the Khronos validator. Both sets passed with zero errors or warnings. Reports, input fingerprints and map checksums are in artifacts/frontier/finish.
+
+## P4 / P5 · Campaign standards
+
+- The 39 nations have individual campaign standards made from the scenario's insignia and colors. The field uses the smaller version. The opening cloth adds a hoist, eyelets, frayed edges and a WebGL2 wind shader. Battery mode uses flat fabric. The cloth's seed does not consume any simulation draws.
+- SOURCES.md identifies all 39 wiki file records for comparison. The shared game uses original campaign standards. The offline build contains no copies of the wiki flag files.
+- node scripts/opening/colours.mjs compared a second render of every flag, checked all 39 field and all 39 weathered pixel hashes for uniqueness, and reported no external requests or errors. The color sheet and hash list are in artifacts.

@@ -1,0 +1,197 @@
+[
+  {
+    "id": "tex_bos",
+    "field": "959d58bacd2bf6e46a529d47837eb61a2bc472404ac79c627cd48071f96cc0e0",
+    "receiver": "13aa06f71d8f04f76ad73429fa3856e36865a17a9666c022f8203dd38434f57c"
+  },
+  {
+    "id": "lon_star",
+    "field": "b59c76d6ee7e4616ca1e72626c8be55de15f4916310393a46783a924864faa2a",
+    "receiver": "ceef54dac4860513347749c645f09a7547f88e637052a8c7d66182ccca368612"
+  },
+  {
+    "id": "alamo",
+    "field": "be0729dee6af2181be79570274a38741f78736e8337076f1b238785b217fcc5c",
+    "receiver": "d8a4a01e76310690c12727371cfd01b2ce1db3c56a7526d48408ae1a19b2a93d"
+  },
+  {
+    "id": "austin",
+    "field": "8ca2ed6580974148b41d8fd82a55620fc7330e24155808e82d45b706e3ab49c1",
+    "receiver": "a56797b1b9c816eb8af68b4d93055f994f0c265cb23d21164b28513593555ad6"
+  },
+  {
+    "id": "shale",
+    "field": "650676358fe1c20ebe215efaecae389842e80f9d5d424e105cf93936e5fe6627",
+    "receiver": "89114a3d4d40bf042369b741f340809921982202e884fbed47b4ef4dd64135a5"
+  },
+  {
+    "id": "eden",
+    "field": "a5cc415b3a6db9c2a5f3c21b26cfe7ad7b985eef388a7c7d3d1c55e1412563f4",
+    "receiver": "bced32b769b736c07897d0c56e938704936e9ff352c55ff40866e992619544bc"
+  },
+  {
+    "id": "houston",
+    "field": "369039ad08cee4bfc0e7ef451edf0477708a83b93428f9545e9e505eb30c3bb9",
+    "receiver": "e13fc1fcec269f2e2d6dd31650486fc32c289f7c4922434317e0fb6afdaca88b"
+  },
+  {
+    "id": "ironmongers",
+    "field": "52c526282bf3f7ceed992365d570ab85dc4349192e1abbaf79ba498997b8d20d",
+    "receiver": "1ab55753705ed59fbc76a056e10e454a46a9aef4f3d65888b3d9cb36f8480a0c"
+  },
+  {
+    "id": "taa",
+    "field": "333d985aa131658b9fba41b5c5e68b95a2ed38be253183b5010e65c05e7d60b3",
+    "receiver": "078bddce663eea559ce900a183415bcd0d36a71e93cc594ffdfe7c052f5a3a8b"
+  },
+  {
+    "id": "assassin",
+    "field": "aecd591e892edbf28a83ba2ebcee429469395407083f5aa079223c9822c5b667",
+    "receiver": "5bb326b0f0a9b90ff98f455ee06a8f7fc3fbd61522f9310f71822fd2f4453a2e"
+  },
+  {
+    "id": "carbon",
+    "field": "398e12989986ff731e350e73f812219ac1020e10c9f34c5b15dcc6ce91540d45",
+    "receiver": "98ba4f30088cb5ab620446d78e3db9ef00ad43f61fbe39885699f5eea31a5907"
+  },
+  {
+    "id": "cypher",
+    "field": "6c1f9c25466e06884d54c9495cc14f35d901e9b90cc8e384a8e7417be4d4ac69",
+    "receiver": "1fbc97a9782cdf03f706c31280dd835b0208c15714b4f2718bd215b7a18ad690"
+  },
+  {
+    "id": "los",
+    "field": "d50d6f71b0089b701f97f926c52a360778a4aed617e64b38c4dfc6f91d453167",
+    "receiver": "37cec7c960638e5f5ac1cd47951505bd38cd2fa5d405bf26fe4b84acd5197a09"
+  },
+  {
+    "id": "lubbock",
+    "field": "0dd4cbb2fdcd8ee0a74c23837caac4839ec541fffda1c40bc6063cfb6101da47",
+    "receiver": "1433c1e47c9a316aec41b303f0a3fc51581b75bb36a8fdc5fc68438d7e97c6be"
+  },
+  {
+    "id": "pecos",
+    "field": "b3d7a42d5fb05548249c4cdd4e11ddb55e70837d1a984bd5fb6d4dc450aa055d",
+    "receiver": "8577b0d9c485b7c6b9831e490f0a278491a7c245b7f2c0ed6dc894114d498dae"
+  },
+  {
+    "id": "carthage",
+    "field": "bddd57e630e4ea342b7f35423d41c02169b480ce47a2e992e606d4d4f9f06eac",
+    "receiver": "43e7d1815006411a3e089870b8856ad15943813ac9db080584f9b7fb1a4235fa"
+  },
+  {
+    "id": "lodge",
+    "field": "c1b14aa2c8cdafca364a21ddc12128efcd7067bdfff871a8c4b17bbea37068ba",
+    "receiver": "8bb9aa9e898ac57a541979d2ef79c0851b1836fc4b6654d636a703549cc923fe"
+  },
+  {
+    "id": "pursuant",
+    "field": "621bdd65ecd47676223876373683a613e05ae83921f9ec3349df97adb3b9b800",
+    "receiver": "e3599d81152c73e2433d468209b07c2e37ca48e10d3b184c1ec2d499c52cc041"
+  },
+  {
+    "id": "tubeheads",
+    "field": "baed3b0347ffe697aa4d003eb98a092967cd47e5e4ef9d3ba5c2fcfd72277250",
+    "receiver": "c3540389ce890e98896edbce8d3db87bd2c732f7f1bcf7e5f09e7a4b545a0fa0"
+  },
+  {
+    "id": "choir",
+    "field": "966d2971a1ae0ae055581391c841484915c62fbf2d1920055d897603f11ee918",
+    "receiver": "3ebd6de2a1c001b8ed03025b112d2119d6435fa97b5c714625dbb15bb59d0d59"
+  },
+  {
+    "id": "coalition",
+    "field": "d78a432e714d6b30baf350bfded4228d2852e0cd03a728b16b48f422a6c5de0a",
+    "receiver": "152ee589933615f0f61c96c0f31e1c1308cecc4335f9b9989fe4512b0dfa9dd9"
+  },
+  {
+    "id": "executives",
+    "field": "9854c7037a532e138c38536f8a0bc3c23072f5b250b8027d5f5ea7fd60a81d27",
+    "receiver": "69270b45d9c526528966d8de2527afabc628ed8e197c7e464de5c6910abe8b15"
+  },
+  {
+    "id": "lastpatrol",
+    "field": "b10b811a3ca3f9c629d92e3c8c1836245f6bb176b3a4b0bde1eb89672ccc30ed",
+    "receiver": "43b42426b14ecfb7cb74adffb51944757f45c39cd758a94bd2ca845d5e01d0e5"
+  },
+  {
+    "id": "patrolmen",
+    "field": "a7d862504d5274108b5e6c58741a7130c075687c630c48ec3536c2beae57aebd",
+    "receiver": "8191331c108078aa2d7ba0d12e6a9d27595f32a39897c7d76141f68a1ac57018"
+  },
+  {
+    "id": "maws",
+    "field": "11a549ef16e3adfc748b668f7de227cd4de632832ad7f1356e3203df8dca260f",
+    "receiver": "6fa3620f82a9b8209096c928afeef8ef6b8067352b6653c9fd4971a9503d8ff3"
+  },
+  {
+    "id": "bayou",
+    "field": "d4296458ffa74eb0c3270de8d7694c7610b1aa591ba0023cee3bed8247ddc75e",
+    "receiver": "af8e781681956a63ac0a4b707ea00da3232d11cf188d3bdb72936388600dc549"
+  },
+  {
+    "id": "cherokee",
+    "field": "3e370c57421c8d1208ed24255708e5ee18782d10274ceb5b403eb04d41996b54",
+    "receiver": "da4f7be3e22168030d89f6dcfe3a4fcc28ba7668d7b9a39020232fc465b7567c"
+  },
+  {
+    "id": "choctaw",
+    "field": "6abdeaaa5bf04a049290824350acbc99a4461057b7aa6a16db7b0e0ccc9e227f",
+    "receiver": "6350e8c2376779c402d646caf9a27495dcc031ae27e7e7778c295146e2caede8"
+  },
+  {
+    "id": "desperados",
+    "field": "5a31d355eb535ce77a6b72d542aa16c6653613a8770ca397c8c08f043bfc4d92",
+    "receiver": "2bf0f6b36ed66b9d838f314e4e4e52018b8edb32d17908d0eb45319e7bf9090f"
+  },
+  {
+    "id": "rose",
+    "field": "572dc0acadb88aaaf1b97ae07137dde47da766b596046dba04bc36e1e6de3857",
+    "receiver": "1ea8761d810240401811cb420c84ab3f5e97b1ebea012571091b6e9abb8d38c7"
+  },
+  {
+    "id": "lanius",
+    "field": "5b490429ed123cb07435e3277291ad5f9a4b316b1296f902dba528b27478e2fa",
+    "receiver": "c66620ce23a996825ba4309081b9cd5a7341ebe8546130b6bba4d9068b6a42ed"
+  },
+  {
+    "id": "baggers",
+    "field": "66db72b67c478fdb9fac32135920a9d81feb9a3c5c303553a8b8d2215d0df943",
+    "receiver": "43f34974dff7c8c5f35dba9da8bc4f568d4e48b665832be5884613b7499ff452"
+  },
+  {
+    "id": "hand",
+    "field": "cf6900dbac353f38ace2dfc235f91ceaa55ba39369961b049a4ce605ec159b9b",
+    "receiver": "269466d3188b12261cf3ec571d26d677a797c2cf6483344b80a66778c34a0750"
+  },
+  {
+    "id": "crusher",
+    "field": "a7403c656eb5e5df69c54e13f24e86548b81020d161a9b35ed40e5dc30edea66",
+    "receiver": "49a7bc437af77d75a335a16ab738d93825448bd4118b9cce2e1aeb6e2455cd24"
+  },
+  {
+    "id": "painted",
+    "field": "5ee30e050179f2ae1b19d1fe553378662d6d29546abb53075058f24ee89a2bca",
+    "receiver": "4a0cbef45fd4f8e6c6ee726ab05372055cc32a302b6eb4194ee8e90ff56b64d9"
+  },
+  {
+    "id": "soviet",
+    "field": "4d15182674d903f7445b199ecc58e4e11b898ac098af9e5ce010f23f4876c897",
+    "receiver": "d840696a4d1927e8d7f5856ed88d14d1c40c4965aee740830c50d68739886814"
+  },
+  {
+    "id": "territories",
+    "field": "e334e061492999c76d9a83fc39d57ac8dc3bdce01dc58836a02075607d00f71c",
+    "receiver": "e6bfb476b14c1473821a7e5a590f6739a229d45aab9e4868774b2dc77ca8fddc"
+  },
+  {
+    "id": "enclave",
+    "field": "6c2cbb042fb074d01643af1e3a9846b67097987ae788eccc14790693ac0557e1",
+    "receiver": "a1666945055ca5ade5478f6e0905e6e7327be423f4569b8825b96facce474ebd"
+  },
+  {
+    "id": "feast",
+    "field": "f2e236879a498bb8b58ddd877868dfaef64555a78636c3e518ca5423b3b94d0c",
+    "receiver": "5dddf93c6148c693543618722b81da867edbc25e6902252d9cd05150da484b2e"
+  }
+]

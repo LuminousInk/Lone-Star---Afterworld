@@ -1,25 +1,10 @@
 import * as T from '../../vendor/three.module.min.js';
-import {source} from '../assets/symbols.mjs';
-import {ORIGINS} from '../sim/canon_texas.mjs';
+import {drawStandard} from './standards.mjs';
 
 const fabrics=new Map();
 function insignia(faction){
-  const color=ORIGINS[faction]?.color||'#d8be86';
   const c=document.createElement('canvas');c.width=256;c.height=160;
-  const g=c.getContext('2d');
-  g.fillStyle=color;g.fillRect(0,0,256,160);
-  g.fillStyle='#191f20';g.fillRect(0,10,256,140);
-  g.fillStyle=color;g.fillRect(0,16,256,128);
-  g.fillStyle='#262623';g.fillRect(0,17,151,126);
-  g.beginPath();g.moveTo(151,16);g.lineTo(198,80);g.lineTo(151,144);g.fill();
-  const svg=source[ORIGINS[faction]?.glyph]||source['justice-star'];
-  g.save();g.translate(30,21);g.scale(.23,.23);g.fillStyle=color;
-  for(const [,path] of svg.matchAll(/ d="([^"]+)"/g))g.fill(new Path2D(path),'evenodd');
-  g.restore();
-  g.fillStyle='#201e19';g.globalAlpha=.24;
-  for(let y=0;y<c.height;y+=3)g.fillRect(0,y,256,1);
-  for(let i=0;i<77;i++)g.fillRect((33*i)%256,Math.floor((i*i*73)%160),6+i%15,.74);
-  g.fillStyle='#ffe6b4';g.globalAlpha=.65;g.fillRect(1,0,5,160);
+  drawStandard(c.getContext('2d'),faction,c.width);
   const texture=new T.CanvasTexture(c);
   texture.colorSpace=T.SRGBColorSpace;texture.anisotropy=4;
   return texture;
