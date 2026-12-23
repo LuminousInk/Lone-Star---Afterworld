@@ -1,10 +1,61 @@
 # Texas field models
 
-The five optional appearances use the same 3D meshes in the catalogue and the game. All their geometry is generated locally. The illustrations supplied by the player guided the shapes, poses and finishes. The unseen surfaces, cropped limbs, backs and animation are interpretations.
+The sixteen optional appearances use the same 3D meshes in the catalogue and the game. All their geometry is generated locally. The illustrations supplied by the player guided the shapes, poses and finishes. The unseen surfaces, cropped limbs, backs and animation are interpretations.
 
 **Rose Assaultron** opens in the **Art** view. Its orthographic camera uses a 958 × 1280 frame. The outline, seams, petals, jaw clips, chain, fingers and spiked guards turn with the model. Choose **Full** to see the boots, **Metal** for studio lighting, or **March** for the walking cycle. **Art** restores the original camera and pose. In this view the lower leg is cropped as in the drawing.
 
 **Feather scout**, **Ridge gunner**, **Halo commander** and **Signal mystic** have individual clothing, tools and moving parts. They represent band members. Equipping a model never gives its weapon or armor to the band.
+
+**T-51 pilot**, **Patrol armor**, **Foundry armor** and **Recon armor** share a powered frame with independent knee, wrist and hydraulic assemblies. The mint T-51 is based on the supplied reference. The other finishes are interpretations. Each inspection rig has 29 joints and each field rig has 17.
+
+**Red lens**, **Brass marshal**, **Red scarf**, **Geiger witch**, **Filter duelist**, **Vault ranger** and **Ash warden** join the first five designs and the T-51 pilot as [recruitable advisors](ADVISORS.md). The legendary travelers are guests in this campaign. They leave the 39 starting governments and their leaders intact.
+
+[See the full cast on one sheet](artifacts/frontier/crew-register.jpg). The fee is the cash price for recruiting each traveler. An oath can replace that payment.
+
+## Field register
+
+[Visit the live collection](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html) or download [models.html](dist/models.html) for use without a server. The register uses the game’s live meshes, pose controls and lighting. The studio prints show a separate Blender render of each exported character. They can be viewed alongside the real-time version. **Bands** gives you 78 initial uniforms, then two Dallas examples from day 143. The first route for every starting nation comes from a fresh seed 2077 game. **Places** uses terrain under each model, with switches for rural work, the Big Bend storm vault, starting districts and upgraded settlements. **Convoys** has three loads and 39 flag and paint choices.
+
+### Eight stops in the collection
+
+Select an image for a live 3D view. The captures below come from the browser. Some use a closer camera than the default.
+
+| [Marshal Calder](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#legends/marshal) | [June Mercer](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#legends/t51) |
+| --- | --- |
+| [![Marshal Calder in the 3D collection](artifacts/frontier/interface/look-marshal.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#legends/marshal) | [![June Mercer in the 3D collection](artifacts/frontier/interface/look-armor.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#legends/t51) |
+| Her field kit and the terms for joining the People office. | Inspect the mint T-51 up close. Choose **Kit** to see the tubes and shoulder plates. |
+
+| [Iron Spur](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#bands/tex_bos/0) | [Lone Star water tanker](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#convoys/lon_star/water) |
+| --- | --- |
+| [![Iron Spur in the 3D collection](artifacts/frontier/interface/look-dallas.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#bands/tex_bos/0) | [![Lone Star water tanker in the 3D collection](artifacts/frontier/interface/look-tanker.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#convoys/lon_star/water) |
+| The Brotherhood’s day-one equipment. Compare the [day 143 uniform](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#bands/dallas143/0). | Turn on motion to follow the wheels. Change the load to see the bed and cargo change. |
+
+| [Fort Hood](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/hood/original) | [Houston Space Center](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/space/original) |
+| --- | --- |
+| [![Fort Hood in the 3D collection](artifacts/frontier/interface/look-site-hood.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/hood/original) | [![Houston Space Center in the 3D collection](artifacts/frontier/interface/look-site-space.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/space/original) |
+| A tank on the old base at Killeen. | The gantry at Clear Lake. |
+
+| [Eden’s Junction](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/junction/built-eden) | [Big Bend refuge](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/bigbend/vault-refuge) |
+| --- | --- |
+| [![Eden’s Junction in the 3D collection](artifacts/frontier/interface/look-junction.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/junction/built-eden) | [![Big Bend refuge in the 3D collection](artifacts/frontier/interface/look-site-bigbend.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/bigbend/vault-refuge) |
+| Switch between the opening town and its upgraded settlement. | Compare the medical refuge with the [sealed vault](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/bigbend/vault-sealed). |
+
+### Rebuilding the register
+
+To regenerate the portraits and the register after building the game, run these commands from the project root.
+
+```sh
+node scripts/verify-figures.mjs artifacts/phases/p7/models/ .work/frontier/verify/register-portraits
+node scripts/crew/viewer.mjs dist/studio.html
+node scripts/register/build.mjs
+node scripts/register/roster.mjs .work/roster
+node scripts/register/verify.mjs .work/register chromium
+node scripts/register/verify.mjs .work/inventory chromium inventory
+node scripts/register/links.mjs .work/register-links chromium
+node scripts/crew/assignment.mjs .work/assignment chromium
+```
+
+The downloadable file includes all graphics. The register never reads campaign storage. On the website open **3D models → All models**. Pick a character, then **Use in game → Use at start**. For a nation, choose **Bands → Choose nation** instead. The link tests use a temporary server visible only on this computer to test the same relative paths.
 
 ## Campaign figures
 
@@ -33,8 +84,8 @@ The [campaign test](artifacts/frontier/crew-campaign.json) used the packed game,
 ## Controls
 
 - Drag to turn. Pinch or scroll to zoom. Shift-drag moves the framing vertically.
-- Select the figure by name, or use the previous and next arrows on a small screen.
-- Use the camera button or P for a clean portrait of any of the five figures. Save a JPG with the backdrop or a transparent PNG. The drawing view always produces 958 × 1280. The [touch test](artifacts/frontier/model-print.json) saved and decoded both files from the game.
+- Select the figure by name, or use the previous and next arrows on a small screen. On a phone you can also tap the model name to open the list. [Landscape controls](artifacts/frontier/interface/look-compact.png)
+- Use the camera button or P for a clean portrait of any of the sixteen figures. Save a JPG with the backdrop or a transparent PNG. The drawing view always produces 958 × 1280. The [touch test](artifacts/phases/p7/field/portrait.json) saved and decoded both files from the game.
 - Press 0 for Rose's Art view, 1 for the whole figure, 2 for the kit or 3 for the head. Press Space for motion, R for a turntable and M to switch finish.
 - The walking cycle lasts 1.2 seconds. Watch lasts four seconds. The step button lets you inspect one pose at a time.
 
@@ -51,7 +102,17 @@ node scripts/crew/proof.mjs
 node scripts/crew/portrait.mjs
 ```
 
-Open `.work/crew/texas-models.html` in a WebGL2 browser. The viewer accepts `#rose`, `#scout`, `#mohawk`, `#halo` and `#oracle`. It contains no saves. The pose test checks both detail levels, finite attributes, joint names, planted feet and loop continuity. The browser test checks rendering, resizing, rotation and control bounds in a clean temporary directory. See the [pose data](artifacts/frontier/crew-poses.json) and [browser run](artifacts/frontier/crew-browser.json).
+Open [studio.html](dist/studio.html) or the rebuilt `.work/crew/texas-models.html` in a WebGL2 browser. The viewer accepts all sixteen IDs, including `#rose`, `#t51`, `#marshal`, `#ranger` and `#warden`. It contains no saves. The pose test checks both detail levels, finite attributes, joint names, planted feet and loop continuity. The browser test checks rendering, resizing, rotation and control bounds in a clean temporary directory. See the [pose data](artifacts/frontier/crew-poses.json) and [browser run](artifacts/frontier/crew-browser.json).
+
+### Test another browser engine
+
+The optional browser name is the third argument to `proof.mjs`. Each trial opens a fresh local copy, switches all sixteen figures, toggles the two Rose finishes and tests a drag, a walk and a single step. It then checks the viewer at 390 × 844, 320 × 568 and 844 × 390. Linux Firefox can require a virtual display to expose WebGL2. Install the matching Playwright browsers first.
+
+```sh
+VIEW=.work/crew/texas-models.html
+node scripts/crew/proof.mjs "$VIEW" .work/crew/webkit webkit
+TEXAS_VIRTUAL_DISPLAY=1 xvfb-run -a node scripts/crew/proof.mjs "$VIEW" .work/crew/firefox firefox
+```
 
 ## Illustrated Assaultron
 
@@ -73,8 +134,10 @@ The [validation report](artifacts/frontier/rose-ink.json) compares frame 0 from 
 
 ## Editable metal exports
 
+[Export all 95 GLBs](scripts/crew/README.md#compare-the-editor-files-with-this-release) to check the complete roster. To reproduce just the original five-character Blender shoot, use the following commands.
+
 ```sh
-node scripts/crew-export.mjs .work/crew/glb
+node scripts/crew-export.mjs .work/crew/glb scout mohawk rose halo oracle
 ```
 
 Each GLB embeds a skeleton, two named clips, PBR materials and textures. It uses metres. The WebGL ink shader and the special camera belong to the viewer. The exporter skips zero-area triangles, so some GLBs have a slightly lower triangle count than the live mesh.
@@ -91,3 +154,36 @@ node scripts/crew/report.mjs .work/crew .work/crew/exports.json .work/crew/tools
 ```
 
 The [recorded exports](artifacts/frontier/crew-exports.json) include file hashes, import counts and the measured displacement when switching from Watch to March and back at a matching frame. Blender scenes and GLBs stay outside the game and the repository.
+
+## Studio motion reel
+
+In Blender, each subject stands **Watch** in close-up, then takes two strides in **March**. A moving camera frames the animated mesh at all 58 walking poses, accounting for boots, long coats, plumes and moving weapons. The collection and campaign render their own interactive WebGL scenes.
+
+Start with the five editable Blender scenes above. Copy their GLBs into the same directory. For the other eleven, add the GLBs and self-contained Blender scenes from the model packages. Use Blender 5.3 and FFmpeg with H.264 and the drawtext filter. A matching take can resume in the same folder after an interruption.
+
+```sh
+cp .work/crew/glb/*.glb .work/crew/studio/
+scene=.work/crew/studio
+film=.work/crew/film
+out=.work/crew/videos
+"$BLENDER53" -b --factory-startup --python-exit-code 1 -P scripts/crew/spotlight.py -- \
+  "$scene" "$film" --width 720 --threads 4 --samples 12
+node scripts/crew/screening.mjs "$scene" "$film" "$out" core
+"$BLENDER53" -b --factory-startup --python-exit-code 1 -P scripts/crew/spotlight.py -- \
+  "$scene" "$film" --width 720 --threads 4 --samples 12 \
+  --only flint,marshal,ribbon,witch,duelist,ranger,warden,t51,patrol,foundry,recon
+for chapter in trail armor complete; do
+  node scripts/crew/screening.mjs "$scene" "$film" "$out" "$chapter"
+done
+```
+
+For one character, pass the ID to `--only` and use that ID in place of the chapter name. The encoder checks the source GLBs, Blender scenes and recorded joint motion. The eleven additional Blender files have published hashes. A newly saved file can differ even if it looks the same.
+
+| Chapter | Subjects | Frames at 24 fps | Length |
+| --- | --- | ---: | ---: |
+| core | Five original characters | 480 | 20 s |
+| trail | Three gunslingers and four travelers | 672 | 28 s |
+| armor | T-51, Patrol, Foundry and Recon | 384 | 16 s |
+| complete | All sixteen figures | 1,536 | 64 s |
+
+Each chapter produces a 720 × 960 master, a 480 × 640 phone copy and a contact sheet. The script verifies both MP4s by decoding them, counting the frames and comparing thumbnail checksums. These files are optional. The game never fetches them.

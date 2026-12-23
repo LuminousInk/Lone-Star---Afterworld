@@ -1,5 +1,7 @@
 # Afterworld × OWB Texas
 
+**[Play in your browser](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/)** · [First week in Eden](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#learn) · [Browse the models](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html) · [Standalone character studio](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#marshal)
+
 A single-player strategy game about keeping two survivor bands alive long enough to build a Texas government. The Three.js map, campaign, art and sounds all run on your computer. The OWB setting comes from the supplied scenario and the credited wiki. The game rules, illustrations, miniatures and decisions are original adaptations.
 
 **[Gameplay guide](GAMEPLAY.md)** · [Ten campaign moments](#ten-moments-and-eight-portable-examples) · [3D characters](MODELS.md) · [Release checks](artifacts/phases/p7/README.md)
@@ -10,6 +12,8 @@ A single-player strategy game about keeping two survivor bands alive long enough
 2. Double-click the file. Use a current desktop browser with JavaScript and WebGL2 enabled. The game needs no server, sign-in, network or installation.
 3. Select **39 nations** to change your start, then **Begin campaign**. The default is the **Texan Brotherhood** in Dallas. You can change the world seed in **Settings** before starting. The default seed is **2077**.
 
+**New to strategy games?** Choose **Learn to play**. If a saved campaign is present, the button reads **Tutorial**. You spend a week with the two starting bands of Eden. Send the Watch to Brady, check their needs and decide how to recruit Mara. Your main campaign, quick save and campaign moment stay untouched. Choose **Keep playing** to use the separate **Load → Practice** slot.
+
 For a quick start, choose **Try a moment** and **03 Crusher’s ultimatum**, then **Take command**. To finish Eden’s restoration in one turn, choose **06 The last repair**. Moments have their own autosave.
 
 The game opens paused. You have one settlement and two bands. Select the portrait to switch bands or **Orders** to send the active band somewhere. Tap a town or a dot to preview the trip. Previewing a trip uses no time, fuel or food.
@@ -19,26 +23,41 @@ The game opens paused. You have one settlement and two bands. Select the portrai
 | Daily production and weather | The supply totals at the top |
 | Bands, equipment, convoys and production | **Manage** |
 | Ideas, laws, objectives and reports | **Manage** |
+| Recruitable guests, their promises and offices | **Manage → Advisors** or **N** |
 | More place names, highway shields and rivers | **Map → All labels** |
 | Your saves and export options | **Settings → Campaign files** |
 
-The desktop layout targets 1366 × 768 at 100% browser zoom. On a phone, tap a disabled command to see what it needs. Drag the map to pan, pinch to zoom, twist to rotate and slide two fingers to tilt. Touch support has been tested in Chrome emulation. Performance on a physical phone depends on the device. If a work or school browser blocks local files, open the download with a personal browser that permits them. For a WebGL2 warning, check that the browser has hardware acceleration enabled.
+The desktop layout targets 1366 × 768 at 100% browser zoom. On a phone, tap a disabled command to see what it needs. Drag the map to pan, pinch to zoom, twist to rotate and slide two fingers to tilt. The first excursion has been tested under touch emulation in Chromium, Firefox and WebKit. Performance on a physical phone depends on the device. If a work or school browser blocks local files, open the download with a personal browser that permits them. For a WebGL2 warning, check that the browser has hardware acceleration enabled.
 
-![Texas around Dallas on the first morning](artifacts/gate3/dallas.png)
+![Texas around Dallas on the first morning](artifacts/frontier/interface/map.jpg)
+
+**First moves** · [Plan the Dallas patrol](artifacts/frontier/interface/tex_bos-plan.jpg) · [Start in Eden on a phone](artifacts/frontier/interface/eden-plan.jpg) · [Read the supply forecast](artifacts/frontier/interface/stores.jpg)
+
+**Decisions** · [Choose a Custom](artifacts/frontier/interface/phone-320.jpg) · [Transfer five rifles](artifacts/frontier/interface/equipment.jpg) · [See the effect of a vote](artifacts/frontier/interface/effects.jpg)
 
 ## Look around in 3D
 
-Select a band and press **F** to follow it on the ground. On a phone, open **Map → Photo mode** and tap your band’s name. Press **V** for the camera, choose a lighting preset and press **H** to hide the controls. Use **P** to take a photograph. Shift-drag to turn and tilt the camera around the miniature. Try this on a water convoy to watch the tanker's wheels move along the road. Press **V** again and **Home** to return to your capital. For a closer look at a band’s field kit, press **B** and select **Inspect miniature**. Drag to rotate or choose **Full**, **Kit** or **Head**.
+Select a band and press **F** to follow it on the ground. On a phone, open **Map → Photo mode** and tap your band’s name. Press **V** for the camera, choose a lighting preset and press **H** to hide the controls. Use **P** to take a photograph. Shift-drag to turn and tilt the camera around the miniature. Try this on a water convoy to watch the tanker's wheels move along the road. Press **V** again and **Home** to return to your capital. For a closer look at a band’s field kit, press **B** and select **Inspect**. Drag to rotate or choose **Full**, **Kit** or **Head**.
 
 [See the full state](artifacts/gate3/01-shrouded-texas-3d.png) · [Inspect a miniature](artifacts/gate3/armor-turntable.png) · [Follow a convoy](artifacts/gate3/convoy-on-the-road.png) · [Compare Eden before](artifacts/phases/p7/origins/eden-base.png) and [after restoration](artifacts/phases/p7/origins/paradise.png)
 
-Choose **3D models** on the title screen to try the five [optional field models](MODELS.md). **Art** restores the illustrated pose. **Use at start** equips your first band when you begin a new campaign. Select **Bands → Models** during the game to change the figure or return to the standard kit. Ink and Metal finishes travel with the band in saved games.
+Choose **3D models** on the title screen to try the sixteen [optional field models](MODELS.md). **Art** restores the illustrated pose. **Use at start** equips your first band when you begin a new campaign. Select **Bands → Models** during the game to change the figure or return to the standard kit. Ink and Metal finishes travel with the band in saved games.
 
 ![Rose and her escorts outside Dallas](artifacts/frontier/rose-ground.jpg)
 
 On the standard rotating miniature, look for your government's insignia on the shoulder. Each colored ribbon represents a Custom and its brass marks show the level. Power armor, weapons and supplies change as the band's inventory changes. The convoy's tank gives way to a covered bed after the water is unloaded.
 
 The [first roster sheet](artifacts/phases/p7/models/roster-1.jpg) includes the five core campaigns, Eden and the Houston Rockets. [Sheet two](artifacts/phases/p7/models/roster-2.jpg) and [sheet three](artifacts/phases/p7/models/roster-3.jpg) show the remaining regional starts and most expeditions. [Sheet four](artifacts/phases/p7/models/roster-4.jpg) pairs the last nine starts with the Texan Brotherhood on day 143. All 80 images use the game's 3D figures. They share base meshes, with variations in clothing, gear, colors and badges.
+
+## Advisors and the model browser
+
+![All 16 cast and armor models, with advisor roles and fees](artifacts/frontier/crew-register.jpg)
+
+[Meet all thirteen travelers](ADVISORS.md). Each can offer a service in **Field**, **People** or **Works**. Appoint one per post. Choose a retainer or a promise, then decide when to rotate the advisor out. At 10 days of service they can teach one band in your capital. At 30 days their effect reaches its highest rank.
+
+[Download the field register](dist/models.html) for a separate offline 3D collection. Select **Bands** for 39 starting pairs and two veteran uniforms, **Places** for any of 126 locations, or **Convoys** to compare cargo designs. The register never opens a save. On the hosted version, **Choose nation** selects the nation on the title screen. You still decide whether to start a campaign.
+
+**Want to recruit everyone?** [Thirteen Promises](ADVISORS.md#try-thirteen-promises) starts you in a restored Eden with thirteen radio contacts and no retainers paid. Choose your own offers or jump to day 155 with all thirteen travelers at Legend rank. Back up your campaign before importing an example.
 
 ## Choosing a campaign
 
@@ -58,7 +77,7 @@ Choose **Eden** on the first page of the nation list to lead Scarlet at Junction
 ## A first patrol from Dallas
 
 - Choose **Find Waco** in the briefing. The dashed line previews the trip. Check the fuel cost and select **Explore** to send Iron Spur. Choose **Play** to let time run or press **Next day** twice. The Brazos opens a new research branch. Open **Manage → Ideas** to fund a project with capital scrap and caps.
-- Scavenge Waco Railhead for three days. Gear travels with the band. Spare supplies stay in a field cache. The Dallas Tech-Scribes can bring water and collect salvage in a convoy.
+- Scavenge Waco Railhead for three days. Gear travels with the band. Spare supplies stay in a field cache. Send the Dallas Tech-Scribes with water. To keep the salvage in Waco, use the default **Leave existing supplies here for other crews** setting. Clear that box to collect the cache on the return trip.
 - Watch the field log and choose a response when the council meets. Explore Killeen, then salvage Fort Hood for workshop plans. At 100 Pride, open **Bands** and choose a Custom. A tradition improves up to level III.
 - Build up your food and water before sending everyone out. Hover over each capital resource for production and demand. The equipment ledger shows **local** stocks. A remote band uses its pack, foraging and caches.
 - Open **Equipment**. Choose a transfer size of 1 or 5. The plus button gives gear to the band. The minus button returns it to the local stock. A transfer takes effect immediately.
@@ -71,7 +90,7 @@ Press **R** to hear what a band wants from its leader. A pledge can involve a vo
 
 The 84 rural locations offer field work. Restoring a site takes time and scrap. Its output stays in the local cache for a passing crew or a collection convoy. Dismantling it gives one immediate load. Survey carefully and you may find the unmarked storm vault below one of three collapsed depots.
 
-Select a trade node from **Campaign objective** for a route from the current frontier. The planner shows which part of your route still needs surveying, the condition of your gear, what you can sell and how to gain a charter.
+Select a trade node from **Manage → Goals** for a route from the current frontier. The planner shows which part of your route still needs surveying, the condition of your gear, what you can sell and how to gain a charter.
 
 ## Controls
 
@@ -87,6 +106,7 @@ Select a trade node from **Campaign objective** for a route from the current fro
 | M / Home / V | Texas overview, capital or photo mode. |
 | F / H / P in photo mode | Find the band, hide the controls or capture a JPG. |
 | R | Hear a band proposal or check an active pledge. |
+| N | Meet an advisor, assign a post or check a promise. |
 | Space / Enter / 1, 2, 4 | Pause or resume, advance one day from the map or run at the chosen speed. The speed button cycles through 1×, 2× and 4× while paused. |
 | B / G / C / I / L / J | Bands, equipment, convoys, ideas, laws or field log. |
 | H / Escape | Field manual, back or settings. Council crises require a decision. |
@@ -98,15 +118,17 @@ Settings include amber, green and high-contrast themes, scanlines, audio and pau
 
 Nutrition, hydration, shelter, trust, standing, security and medicine affect motivation. Drought, combat and injuries change the weights. The band inspector shows those weights alongside the bars. Laws favor different norms. Coercion can maintain combat discipline at the cost of trust and armed mutiny risk.
 
-- **Build a republic.** Hold or charter three of the five major trade nodes for 30 consecutive days while averaging at least 60 motivation. You must be independent of tribute. Shale's campaign uses the same threshold for control of Texas.
-- **Defeat the Dominion.** When the ultimatum arrives between days 90 and 150, resist or pay 20 caps every 30 days. The objective panel lets you renounce tribute. Take Fort Stockton after mobilization to stop Shale and CALIX. As Shale, face the coalition in Dallas.
+- **Unite Texas.** Hold or charter three of the five major trade nodes for 30 consecutive days with average motivation of at least 60. Stay independent throughout. This forms the Provisional Republic for most governments. Shale rules Texas under his own banner.
+- **Take the opposing capital.** Between days 90 and 150, Shale and CALIX demand tribute. Resist and take Fort Stockton after mobilization. Playing as Shale reverses the conflict. Rusk demands an indemnity and the military target is Dallas. Accepting either offer costs 20 caps every 30 days. Open **Manage → Goals** to end payments and go to war.
 - **Lead at year end.** If no one has united Texas, the highest leadership score on day 365 wins. Nodes, towns, survivors, morale, discovery, research and renown count. Losing all bands or settlements ends your campaign.
 
 Press **J** to read the field log. **Dispatches** shows the latest reports. **Decisions** records how you answered each council and the effects of your choice. **Battles** shows your last twelve engagements, with the attacker on the left and defender on the right. A target symbol jumps to the site. After a victory or loss, **Review map** keeps the log available.
 
 ## Saves and privacy
 
-Open the disk icon and choose **Export save**. The resulting `.owb-save.json` can be loaded through **Import file** on another computer. Keep a copy before starting a new campaign, moving the HTML or clearing site data. There are separate autosaves for a regular campaign and the last moment played. The manual slot is shared. Importing a file or loading a manual save resumes as a regular campaign. If a browser denies local storage, saves work in memory until you close or reload the tab. Use **Save codes** to copy or paste a portable Base64 text version. Export a file before closing. Portable save files are local JSON with a version and a checksum. Keep them private. Older 42-region owb-3d.save.v1 files are checked before the 84 new places are added. Keep the original export if you need to play on an older build.
+Open the disk icon and choose **Export save**. The resulting `.owb-save.json` can be loaded through **Import file** on another computer. A browser keeps its saves on this device. Making the game public does not publish your campaign. Use an export to switch between the website and the offline file, and keep a copy before clearing browser data or replacing a campaign.
+
+The main campaign, your latest moment and your practice game each have their own autosave. The manual slot is shared. Importing a file or loading a manual save resumes as a regular campaign. If a browser denies local storage, saves work in memory until you close or reload the tab. Use **Save codes** to copy or paste a portable Base64 text version. Export a file before closing. Portable save files are local JSON with a version and a checksum. Keep them private. Older 42-region owb-3d.save.v1 files are checked before the 84 new places are added. Keep the original export if you need to play on an older build.
 
 ## Ten moments and eight portable examples
 
@@ -114,18 +136,32 @@ On the title screen, **Try a moment** or **Load → Play a campaign moment** ope
 
 ![The ten playable starting positions](artifacts/frontier/moments.jpg)
 
+If you have the field pack, extract it and open **FIELD-GUIDE.html**. [Preview the field guide](artifacts/frontier/interface/field-guide.jpg). It includes the four extra saves in **Eden/** for Thirteen Promises. It shows the first journey from Dallas and has a **Play** link for each of the ten moments. Choose **Show consequences** to reveal the outcome of that decision. Keep the guide beside the extracted `play` folder so its links work offline.
+
 The optional [save guide](docs/START-HERE.txt) covers eight campaign positions, from Iron Spur's first Custom to both sides of the Dominion ultimatum. To try a position from the example pack, export your current campaign first. Choose **Load**, then **Import file** and select a numbered file in the extracted `saves` folder. For a short look at Eden, open **06** and press **Next day** once.
 
 The source includes the example generator. After building the same release, run `node scripts/examples.mjs` from the project root. The script follows legal game orders to create eight portable files under `.work/councils/saves/`. Personal save files stay out of version control.
 
 ## Project and verification
 
+The new release checks run against the packed HTML, copied into an empty temporary folder.
+
+- `node scripts/verify-advisors.mjs` exercises the thirteen dossiers, model viewer, appointment and teaching controls. It checks the treasury and compares decisions against a second simulation.
+- `node scripts/verify-primer.mjs` plays both hiring methods and both votes while checking the main autosave, quick save, moment and practice slots.
+- `node scripts/check-advisor-layout.mjs` measures 126 screens at ten viewport sizes.
+- `node scripts/crew/fittings.mjs` captures each model panel and measures its controls at 57 sizes. [See the landscape layout](artifacts/frontier/interface/look-compact.png).
+- `node scripts/promises.mjs` replays the [Eden challenge](ADVISORS.md#try-thirteen-promises) from the start. Run `node scripts/verify-promises.mjs` to test the contracts and import all four files.
+- `node scripts/sweep-advisors.mjs` compares campaign years with and without recruitment. Its output includes ordinary stopping games with repeated save and load.
+- [Model browser build and tests](MODELS.md#field-register) cover the separate HTML collection.
+
 Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium executable. In a checkout, run `npm ci`, then `npm run build`. The build embeds all scripts, shaders, geography, fonts, illustrations, sounds and notices. Set `CHROMIUM` to an executable that permits local files if needed.
 
 - `npm run gate0` builds and tests the small prototype.
 - `npm test` runs deterministic simulation tests and the file-based browser contract suite.
+- `node scripts/verify-controls.mjs` runs the extended interface checks in sequence and saves successful reports under `artifacts/phases/p7/`. Pass the names of individual tests to repeat them, for example `node scripts/verify-controls.mjs vote bands rig-preview`.
 - `node scripts/verify-quiet.mjs` checks menu access with the keyboard, daily production, full map labels and a trip preview without issuing any orders.
-- `node scripts/verify-first-move.mjs` checks the first survey by keyboard in Dallas and by touch in Eden, including the planned road, travel time, arrival and blocked equipment transfers.
+- `node scripts/verify-first-move.mjs` checks the first survey by keyboard in Dallas and by touch in Eden, including the planned road, travel time, visible terrain, arrival and blocked equipment transfers. The [verification notes](artifacts/phases/p7/README.md) give the Firefox and WebKit commands.
+- `node scripts/verify-fieldplay.mjs` runs the longer trade, council, fieldwork, provisioning, portrait and photography tests. It also rotates the map in all three graphics modes at desktop, portrait and landscape sizes.
 - `node scripts/verify-vote.mjs` checks cancellation, both bands’ predicted reactions, the vote cooldown and a five-rifle transfer in each direction.
 - `node scripts/verify-bands.mjs` checks small-screen decisions and returning from a Need with keyboard focus and scrolling intact.
 - `node scripts/verify-rig-preview.mjs` checks the Watch and March controls without advancing campaign time.
@@ -141,6 +177,10 @@ Only developers rebuilding the game need Node.js and a WebGL2-capable Chromium e
 - `node scripts/audit-gameplay.mjs` verifies the actual consequences of the decisions in the gameplay guide.
 - `node scripts/verify-touch.mjs` runs the portrait and landscape touch campaign. `node scripts/verify-touch-layout.mjs` measures smaller layouts.
 - `node scripts/check-release.mjs` uses Node alone to check the released HTML and PNG checksums. It replays the recorded browser orders, late-game saves and all 50 simulated years without rewriting the reports.
+- `python3 scripts/pack-field.py` creates a player pack with the illustrated field guide, a saves-only ZIP and an archive of the six required PNGs. Run the example generator and browser checks first. The packer checks game, save and picture hashes and reopens every archive to compare the contents.
+- `node scripts/verify-guide.mjs .work/pack/extracted` checks five layouts, expanded and collapsed text, the practice link and all ten local campaign links after extraction.
+- `node scripts/capture-opening.mjs` records a portrait walkthrough from the 39-nation menu to the Vault Watch in Brady. It captures real touch events in Chromium emulation and marks each tap. Both recording scripts use a controlled animation clock and require FFmpeg.
+- `node scripts/capture-opening.mjs .work/week lesson` follows Mara through recruitment, service, teaching the medics and the first vote. It opens **Manage → Advisors** and records her 3D inspection in the saved practice game.
 - `node scripts/capture-tabletop.mjs` is an optional way to record a silent 3D tour. It needs a desktop Chromium executable and FFmpeg with libx264. The script steps the animation clock, captures the game's WebGL canvas and encodes the frames at 24 fps in `.work/tabletop/`. It does not measure real-time performance.
 
 See [RESUME_STATE.md](RESUME_STATE.md) for actual gate results, [SOURCES.md](SOURCES.md) for the Texas field archive, and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for asset and software credits.

@@ -3,6 +3,7 @@
 // Launch from the project root with ffmpeg available for MP4 export.
 import {openBrowser} from './browser.mjs';
 import {assertRenderer} from './measure.mjs';
+import {controls} from './pilot.mjs';
 import {newGame,serialize} from '../src/sim/state.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
 import {issue} from '../src/sim/commands.mjs';
@@ -21,19 +22,25 @@ if(list.some(f=>f.endsWith('.jpg')))throw Error('Choose an empty output folder f
 const session=await openBrowser(file);
 const {browser,page,errors,warnings,requests}=session;
 const log={sha256:createHash('sha256').update(await readFile(file)).digest('hex'),width,height,rate,
-  scenes:[],browser:browser.version(),errors,warnings,requests};
-let frame=0;
+  scenes:[],actions:[],browser:browser.version(),errors,warnings,requests};
+let frame=0,mirror=newGame(2077,'tex_bos');
 const counter=i=>String(i).padStart(4,'0');
-const click=async sel=>page.evaluate(sel=>{
-  const el=[...document.querySelectorAll(sel)].find(e=>e.getClientRects().length&&e.closest('#main,#overlay'));
-  if(!el||el.disabled)throw Error('Control unavailable '+sel);
-  el.click();
-},sel);
-const act=async name=>click('[data-do="'+name+'"]');
-const day=async()=>assert.ok(await page.evaluate(()=>__OWB_3D__.step()));
+// Like the campaign test, open folded map actions before using them.
+const {click,act}=controls(page,dir,log);
+async function compare(command){
+  const hash=await page.evaluate(()=>__OWB_3D__.hash());
+  assert.equal(hash,stateHash(mirror),'Campaign mismatch at frame '+frame);
+  log.actions.push({frame,day:mirror.day,hash,command});
+}
+const day=async()=>{
+  assert.ok(await page.evaluate(()=>__OWB_3D__.step()));
+  assert.ok(tick(mirror));await compare(null);
+};
 const order=async command=>{
   const res=await page.evaluate(c=>__OWB_3D__.command(c),command);
   assert.ok(res.ok,res.reason);
+  assert.ok(issue(mirror,command).ok);
+  await compare(command);
 };
 async function warm(n=6,ms=135){
   for(let i=0;i<n;i++)await page.evaluate(d=>window.drawFrame(d,false),ms);
@@ -41,13 +48,25 @@ async function warm(n=6,ms=135){
 async function scene(name){
   const sample=await page.evaluate(()=>({stats:__OWB_3D__.stats(),hash:__OWB_3D__.hash(),day:__OWB_3D__.state().day}));
   assertRenderer(sample.stats);
+  assert.equal(sample.day,mirror.day);
+  assert.equal(sample.hash,stateHash(mirror));
   log.scenes.push({name,frame,...sample});
   console.log('Frame',frame,name,'day',sample.day,sample.hash);
 }
 async function shoot(n,ms,key=null){
   if(key)await page.keyboard.down(key);
   for(let i=0;i<n;i++){
-    const url=await page.evaluate(d=>window.drawFrame(d,true),ms);
+    // A newly selected lighting probe can still be decoding from its
+    // embedded bytes. A skipped draw is not a usable video frame.
+    // A high-detail close-up may keep a software GPU busy for more
+    // than an entire polling deadline. Finish its synchronous readback
+    // before deciding whether the renderer skipped the frame.
+    let url;
+    for(let attempt=0;attempt<100&&!url;attempt++){
+      url=await page.evaluate(d=>window.drawFrame(d,true),ms);
+      if(!url)await page.evaluate(()=>new Promise(r=>setTimeout(r,40)));
+    }
+    assert.ok(url?.startsWith('data:image/jpeg;base64,'),'Frame did not render '+frame);
     const jpeg=Buffer.from(url.split(',')[1],'base64');
     assert.ok(jpeg.length>28000,'Empty frame '+frame);
     if(frame%24===0)console.log('Capturing',frame);
@@ -59,6 +78,7 @@ async function shoot(n,ms,key=null){
 async function paradise(){
   // Replay the published Eden playthrough with the same order timing.
   const record=JSON.parse(await readFile('artifacts/phases/p7/eden.json','utf8'));
+  assert.equal(record.sha256,log.sha256);
   const s=newGame(record.seed,'eden');
   for(const {day,...command} of record.commands){
     while(s.day<day)assert.ok(tick(s));
@@ -66,7 +86,7 @@ async function paradise(){
   }
   const last=record.stages.at(-1);
   while(s.day<last.day)assert.ok(tick(s));
-  assert.equal(stateHash(s),last.hash);
+  assert.equal(stateHash(s),last.hash);mirror=s;
   await act('settings');await act('menu');await act('load');
   await page.locator('#upload').setInputFiles({name:'eden.owb-save.json',mimeType:'application/json',buffer:Buffer.from(serialize(s))});
   await page.waitForFunction(h=>__OWB_3D__.hash()===h,last.hash,{polling:100,timeout:60000});
@@ -80,15 +100,22 @@ try{
     window.requestAnimationFrame=cb=>{queue.set(++sequence,cb);return sequence};
     window.cancelAnimationFrame=id=>queue.delete(id);
     window.drawFrame=(ms,capture)=>{
+      const before=capture&&__OWB_3D__.stats()?.frames;
       now+=ms;
       const batch=queue;queue=new Map();
       for(const cb of batch.values())cb(now);
-      if(capture)return document.getElementById('tabletop').toDataURL('image/jpeg',.963);
+      if(capture&&__OWB_3D__.stats()?.frames>before)
+        return document.getElementById('tabletop').toDataURL('image/jpeg',.963);
     };
   });
   await act('settings');await click('[data-detail="full"]');await act('close');
   await act('begin');await warm(3);
   await act('dismiss');await act('tools');await act('overview');await warm();
+  await page.waitForFunction(()=>{
+    const s=__OWB_3D__.stats();
+    if(s?.frames>=2)return true;
+    window.drawFrame(135,false);return false;
+  },null,{polling:24,timeout:120000});
   await scene('Texas');await shoot(16,38);
   await act('home');await shoot(30,14);
   await scene('Dallas');await page.keyboard.press('f');await shoot(43,15);
@@ -108,8 +135,8 @@ try{
   await scene('The road south');await shoot(11,32);await day();await shoot(19,35);
   await day();await scene('Waco Railhead');await shoot(34,37);
   assert.ok(await page.evaluate(()=>__OWB_3D__.state().factions.tex_bos.seen.includes('waco')));
-  await click('[data-band="tex_bos-2"]');
-  await order({type:'Convoy',bandId:'tex_bos-2',targetRegionId:'waco',item:'water',amount:10});
+  await act('tray:bands');await click('[data-band="tex_bos-2"]');
+  await order({type:'Convoy',bandId:'tex_bos-2',targetRegionId:'waco',item:'water',amount:10,leaveCache:true});
   await shoot(12,33);await page.keyboard.press('f');await shoot(32,21);
   await scene('Water convoy');await day();await shoot(26,29);
   await day();await shoot(12,25,'z');await shoot(13,32);

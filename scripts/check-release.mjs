@@ -8,7 +8,16 @@ import {newGame,serialize,deserialize} from '../src/sim/state.mjs';
 import {issue} from '../src/sim/commands.mjs';
 import {tick,observeDay} from '../src/sim/tick.mjs';
 import {playBot} from '../src/sim/ai.mjs';
+import {EDEN_STAGES} from '../src/sim/origins.mjs';
+import {FACTIONS,ORIGINS} from '../src/sim/canon_texas.mjs';
 import {checkArt,checkExamples,checkEmbedded} from './check-art.mjs';
+import {showdown} from '../src/ui/endgame.mjs';
+import {checkInterface} from './check-interface.mjs';
+import {checkCampaign,checkPressure} from './check-campaign.mjs';
+import {checkFieldplay} from './check-fieldplay.mjs';
+import {checkAdvisors} from './check-advisors.mjs';
+import {checkRegister} from './register/check.mjs';
+import {checkPromises} from './promises.mjs';
 
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const evidence='artifacts/gate3/';
@@ -49,7 +58,7 @@ console.log('Bundle and',Object.keys(report.pictures).length,'PNG checksums matc
 
 // Replay every UI command and compare at every clock stop, including the
 // verdict at the end of day 50, which does not increment the date.
-let s=newGame(2077,'tex_bos'),i=0;
+let s=newGame(2077,'tex_bos'),i=0,storm=false;
 for(const {label,day,hash:expected} of report.checks){
   if(label==='clock'){
     do{assert.ok(tick(s))}while(s.day<day);
@@ -60,7 +69,9 @@ for(const {label,day,hash:expected} of report.checks){
     assert.equal(cmd.type,label);assert.equal(sent,day);assert.ok(issue(s,cmd).ok);
   }
   assert.equal(s.day,day);assert.equal(stateHash(s),expected,'Day '+day+' '+label);
+  if(expected===report.pressure.hash){checkPressure(s,report.pressure,'Rad-storm');storm=true}
 }
+assert.ok(storm,'Storm hash absent from the Dallas replay');
 assert.equal(i,report.commands.length);assert.equal(stateHash(s),report.dallas.hash);
 assert.ok(s.result.victory&&s.result.cause==='republic'&&s.factions.tex_bos.unionDays===30);
 assert.equal(report.checkpoints.length,6);
@@ -72,8 +83,10 @@ for(const entry of report.checkpoints){
   for(const {cmd,hash:expected} of entry.commands){
     assert.ok(issue(x,cmd).ok);assert.equal(stateHash(x),expected);
   }
+  if(entry.crisis==='coalition')assert.equal(entry.target,showdown(x).seat);
   if(entry.outcome){
     assert.ok(tick(x));assert.equal(stateHash(x),entry.outcome.hash);
+    if(x.result.cause==='dominion')assert.equal(entry.caption,showdown(x).victory);
   }
 }
 console.log('Replayed',i,'orders,',report.checks.length,'Dallas checkpoints and',report.checkpoints.length,'late-game imports.');
@@ -94,6 +107,18 @@ for(const [index,row] of annual.runs.entries()){
   assert.ok(ms<300&&originalTime<300);
   assert.deepEqual(simulated,expected,'Annual observation '+row.seed);
 }
+// Preserve slower measurements alongside the isolated run. The wall clock
+// can vary on a shared runner, but the simulated decisions must not.
+const samples=JSON.parse(await readFile('artifacts/phases/p7/timing-samples.json','utf8'));
+const expectedRows=hash(JSON.stringify(annual.runs.map(({ms,...r})=>r)));
+assert.deepEqual(samples.seeds,annual.runs.map(r=>r.seed));
+for(const sample of samples.samples){
+  assert.equal(sample.simulationSha256,expectedRows);
+  assert.equal(sample.ms.length,samples.seeds.length);
+  assert.ok(sample.ms.every(x=>Number.isFinite(x)&&x>0));
+  assert.equal(sample.outsideBudget,sample.ms.filter(ms=>ms>=300).length);
+}
+assert.deepEqual(samples.samples.at(-1).ms,annual.runs.map(r=>r.ms));
 let days=0;
 for(const run of sweep.runs){
   assert.ok(run.ms<300&&run.stats.customs>=2&&run.stats.ideas&&run.stats.crises);
@@ -122,21 +147,49 @@ async function supplement(name){
   return data;
 }
 const origins=await supplement('origins'),eden=await supplement('eden'),portable=await supplement('portable');
-assert.equal(origins.selections.length,39);assert.equal(new Set(origins.titles).size,39);
+for(const r of [origins,eden])assert.deepEqual([...r.errors,...r.warnings,...r.requests],[]);
+assert.equal(origins.selections.length,39);
+assert.deepEqual(origins.titles,FACTIONS);
+assert.deepEqual(new Set(origins.selections.map(p=>p.id)),new Set(FACTIONS));
+assert.ok(origins.minContrast>=4.5);
+assert.ok(origins.bird.model.startsWith('feast/')&&origins.bird.triangles>50000);
+for(const scene of [origins.renderer,eden.renderer,origins.bird,...origins.figures]){
+  assert.ok(scene.webgl2&&scene.programsOK&&!scene.glError);
+}
 for(const pick of origins.selections){
+  assert.equal(pick.home,ORIGINS[pick.id].home);
   const x=newGame(2077,pick.id);
   while(x.day<=6&&!x.crisis)assert.ok(tick(x));
   assert.equal(x.crisis.id,pick.decision);
   assert.ok(issue(x,{type:'CrisisChoice',choice:pick.index}).ok);
   assert.equal(stateHash(x),pick.hash);
+  assert.equal(x.factions[pick.id].legacy,pick.legacy);
 }
 const vault=newGame(eden.seed,'eden');
-for(const {day,...cmd} of eden.commands){
-  while(vault.day<day)assert.ok(tick(vault));
-  assert.ok(issue(vault,cmd).ok);
+assert.equal(eden.origin,'eden');
+assert.deepEqual(eden.stages.map(stage=>stage.day),[1,3,4,6,39]);
+assert.deepEqual(eden.stages.map(stage=>stage.name),EDEN_STAGES);
+let stage=0,order=0;
+for(let day=1;day<=39;day++){
+  // The browser recorded each discovery on arrival, before any orders that day.
+  if(day>1)assert.ok(tick(vault));
+  assert.equal(vault.day,day);
+  if(eden.stages[stage]?.day===day){
+    const record=eden.stages[stage];
+    assert.equal(record.index,stage++);
+    assert.deepEqual(record.seen,vault.factions.eden.seen);
+    assert.equal(stateHash(vault),record.hash);
+    assert.equal(stateHash(deserialize(serialize(vault))),record.hash);
+  }
+  assert.equal(vault.factions.eden.eden,stage-1);
+  while(eden.commands[order]?.day===day){
+    const {day:issued,...cmd}=eden.commands[order++];
+    assert.ok(issue(vault,cmd).ok,'Invalid Eden order on day '+issued);
+  }
 }
-while(vault.day<eden.stages.at(-1).day)assert.ok(tick(vault));
-assert.equal(vault.factions.eden.eden,4);assert.equal(stateHash(vault),eden.stages.at(-1).hash);
+assert.equal(stage,5);
+assert.equal(order,eden.commands.length);
+assert.equal(stateHash(vault),eden.stages.at(-1).hash);
 assert.ok(portable.pass&&portable.restores>portable.days&&portable.crises&&portable.travel);
 assert.deepEqual(portable.verdicts.map(r=>r.id),origins.titles);
 for(const record of portable.verdicts){
@@ -144,7 +197,13 @@ for(const record of portable.verdicts){
   while(!x.result&&x.day<=365){playBot(x);assert.ok(tick(x))}
   assert.equal(stateHash(x),record.hash);
 }
-console.log('Confirmed all 39 opening decisions, Eden restoration and the 39 portable-save verdicts.');
+console.log('Confirmed all 39 opening decisions, all five Eden stages and the 39 portable-save verdicts.');
 
 await checkArt(report,origins,eden);
 await checkExamples(report,eden);
+await checkCampaign(report);
+await checkInterface(report.sha256);
+await checkFieldplay(report.sha256);
+await checkAdvisors(report.sha256);
+await checkRegister(report.sha256);
+await checkPromises(report.sha256);

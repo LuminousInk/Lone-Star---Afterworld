@@ -663,3 +663,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 ## P7 · Checked every starting nation on the public game
 
 - Opened all 39 starts across 326 screens and replayed the Eden restoration to day 39. The final hash was 65b7fd9bb89318e6. The campaign file used for this check was the version 8 public game.
+
+## Public build 8 • final replay and camera record
+
+- The clean offline game matched the 30 Dallas orders, 50 Dallas checks, six late campaigns and 18,250 annual day steps. The independent audit also verified all 39 governments, 13 advisor promises, older saves, all 587 gallery choices and the 95 rig records.
+- Recorded all ten camera positions and transitions in 491 frames at 24 fps. Decoded the full recording and both smaller H.264 copies. Verified 491 distinct thumbnail hashes per copy. The separate, longer Blender character film is still rendering.
+- Rechecked the phone lesson, field guide and portable positions. The playthrough, procedure and reports are under artifacts/phases/p7. The next build updates terminal hardware and field materials.

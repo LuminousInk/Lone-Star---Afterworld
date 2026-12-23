@@ -1,7 +1,22 @@
-Matched the five image files, five fonts and 3D head geometry inside the HTML.
-Bundle and 24 PNG checksums match.
-Replayed 30 orders, 49 Dallas checkpoints and 6 late-game imports.
+Matched 27 images, 5 fonts, terrain relief, 3D head geometry and shadow data inside the HTML.
+Bundle and 26 PNG checksums match.
+Replayed 30 orders, 50 Dallas checkpoints and 6 late-game imports.
 Replayed 18250 days and all first-verdict and year-end hashes.
-Confirmed all 39 opening decisions, Eden restoration and the 39 portable-save verdicts.
-Confirmed 80 uniform records, 4 roster sheets, 17 supplemental PNGs and 9 recorded 3D scenes.
-Confirmed 8 examples, including both outcomes of 5 councils.
+Confirmed all 39 opening decisions, all five Eden stages and the 39 portable-save verdicts.
+Verified the orbit and ground camera, 252 camp sites and 84 moving workers.
+Checked 95 rig records against the combined editor export digest.
+Verified the 16 studio meshes in 78 offline captures.
+Confirmed 80 uniform records, 4 roster sheets, 17 supplemental PNGs and 10 recorded 3D scenes.
+Confirmed 8 examples, including both outcomes of 5 councils and both payment agreements.
+Replayed 10 campaign moments, both Big Bend outcomes, the Austin needs and the main save. Confirmed the ten field guide links.
+Replayed first surveys, law preview and equipment transfers. Verified the rig and band controls, touch reload and 6678 responsive layouts.
+Replayed promises, provisioning, Greenville, the Austin charter, both camera assignments and the nine display trials.
+Checked the contacts, costs, initial effects and promises in the advisor handbook.
+Matched three slots and a portable save made by the previous public game, including a journey in progress.
+Matched all 20 taps from the Eden lesson through the 3D advisor inspection.
+Replayed 21 advisor checkpoints and 31 practice steps, including separate saves in all three browsers.
+Matched 50 paired campaign years, including 50 saved advisor outcomes across 39 nations.
+Replayed sixteen outfit changes, all four armor reloads and the return to standard kit.
+All sixteen models fit at 57 sizes in both modes across three browser engines.
+Verified all 587 collection options, 80 band portraits and the three browser handoffs.
+Replayed thirteen promises, an Austin water trade and four portable checkpoints through day 155.
