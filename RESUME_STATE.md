@@ -522,3 +522,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 ## Traveling crew exports
 
 - Validated the Ash Warden, Geiger Witch, Filter Duelist and Vault Ranger exports with the Khronos validator and Blender 5.3.1. Saved the studio portraits and package hashes. The four GLB files retain 15 or 19 joints per rig and both clips.
+
+## Advisor balance trial
+
+- Replayed 50 matched pairs of 365-day observations across the 39 starts. In each pair the two bots shared a seed, start and strategy. Only one recruited, posted and taught with advisors. The regular stopping games matched all 50 advisor verdict hashes after interleaved save and load.
+- In this sample, the advisor bot won 21 times and the baseline won 17. The bot paid 50 retainers, kept 80 promises and repaired 20 breaches. The trial covered all thirteen recruits. Treat the difference as descriptive, not a measured human advantage.

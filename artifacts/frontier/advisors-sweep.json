@@ -1,0 +1,2589 @@
+{
+  "report": {
+    "seeds": 50,
+    "daysPerWorld": 365,
+    "pairedWorldDays": 36500,
+    "nations": 39,
+    "restored": 50,
+    "withAdvisors": 21,
+    "withoutAdvisors": 17,
+    "changedWinners": 30,
+    "hired": 150,
+    "taught": 150,
+    "legends": 150,
+    "contracts": {
+      "paid": 50,
+      "oath": 0,
+      "kept": 80,
+      "broken": 0,
+      "settled": 20
+    },
+    "recruits": {
+      "scout": 10,
+      "flint": 10,
+      "mohawk": 10,
+      "duelist": 10,
+      "ribbon": 10,
+      "rose": 13,
+      "oracle": 13,
+      "t51": 12,
+      "ranger": 12,
+      "marshal": 13,
+      "halo": 13,
+      "witch": 12,
+      "warden": 12
+    }
+  },
+  "runs": [
+    {
+      "seed": 2077,
+      "nation": "tex_bos",
+      "advisers": {
+        "winner": "tex_bos",
+        "won": true,
+        "cause": "republic",
+        "day": 150,
+        "hash": "79d7033ea085004b",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 147,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 142,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 122,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 7,
+        "customs": 17,
+        "crises": 10,
+        "yearHash": "1bf4d760d782b5c8"
+      },
+      "baseline": {
+        "winner": "tex_bos",
+        "won": true,
+        "cause": "republic",
+        "day": 150,
+        "hash": "9f2e0af620cdc079",
+        "posts": [],
+        "ideas": 7,
+        "customs": 17,
+        "crises": 10,
+        "yearHash": "3fdafdad091726a2"
+      },
+      "restored": "79d7033ea085004b"
+    },
+    {
+      "seed": 2078,
+      "nation": "lon_star",
+      "advisers": {
+        "winner": "lon_star",
+        "won": true,
+        "cause": "dominion",
+        "day": 155,
+        "hash": "05d6e234f8020a5b",
+        "posts": [
+          {
+            "id": "duelist",
+            "days": 150,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 149,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "oracle",
+            "days": 143,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 10,
+        "customs": 23,
+        "crises": 11,
+        "yearHash": "d31f46d05d01aaeb"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": true,
+        "cause": "republic",
+        "day": 191,
+        "hash": "f55bbbb811682b92",
+        "posts": [],
+        "ideas": 10,
+        "customs": 24,
+        "crises": 11,
+        "yearHash": "527e80b30913c1a1"
+      },
+      "restored": "05d6e234f8020a5b"
+    },
+    {
+      "seed": 2079,
+      "nation": "alamo",
+      "advisers": {
+        "winner": "alamo",
+        "won": true,
+        "cause": "dominion",
+        "day": 170,
+        "hash": "480e749bd73ffc35",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 168,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 159,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 150,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 10,
+        "customs": 22,
+        "crises": 7,
+        "yearHash": "eaf7edb5a2ddd823"
+      },
+      "baseline": {
+        "winner": "alamo",
+        "won": true,
+        "cause": "republic",
+        "day": 158,
+        "hash": "7cab5498b8f1c42d",
+        "posts": [],
+        "ideas": 10,
+        "customs": 16,
+        "crises": 7,
+        "yearHash": "858986a34c86a97d"
+      },
+      "restored": "480e749bd73ffc35"
+    },
+    {
+      "seed": 2080,
+      "nation": "austin",
+      "advisers": {
+        "winner": "austin",
+        "won": true,
+        "cause": "republic",
+        "day": 154,
+        "hash": "3b1375d37e243fe5",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 152,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 132,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 132,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 10,
+        "customs": 21,
+        "crises": 5,
+        "yearHash": "44e073c7b6403eea"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": true,
+        "cause": "republic",
+        "day": 151,
+        "hash": "cb04a444689a7059",
+        "posts": [],
+        "ideas": 10,
+        "customs": 16,
+        "crises": 5,
+        "yearHash": "611906d0098aec4d"
+      },
+      "restored": "3b1375d37e243fe5"
+    },
+    {
+      "seed": 2081,
+      "nation": "shale",
+      "advisers": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "collapse",
+        "day": 175,
+        "hash": "50f049bc306d2c2d",
+        "posts": [
+          {
+            "id": "marshal",
+            "days": 172,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "rose",
+            "days": 172,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 168,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 19,
+        "crises": 9,
+        "yearHash": "c1223c87233621a9"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": true,
+        "cause": "dominion",
+        "day": 216,
+        "hash": "e7bd39df0222cfbf",
+        "posts": [],
+        "ideas": 9,
+        "customs": 38,
+        "crises": 7,
+        "yearHash": "1cca59425589eaed"
+      },
+      "restored": "50f049bc306d2c2d"
+    },
+    {
+      "seed": 2082,
+      "nation": "eden",
+      "advisers": {
+        "winner": "eden",
+        "won": true,
+        "cause": "republic",
+        "day": 245,
+        "hash": "3fd9863838998818",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 241,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 239,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 217,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 27,
+        "crises": 7,
+        "yearHash": "afce1e63a49b56b8"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 248,
+        "hash": "bf8d580d1082ad4c",
+        "posts": [],
+        "ideas": 8,
+        "customs": 26,
+        "crises": 7,
+        "yearHash": "27c878a2bef98b8a"
+      },
+      "restored": "3fd9863838998818"
+    },
+    {
+      "seed": 2083,
+      "nation": "houston",
+      "advisers": {
+        "winner": "houston",
+        "won": true,
+        "cause": "dominion",
+        "day": 242,
+        "hash": "10fedf30b9b15597",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 240,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "duelist",
+            "days": 237,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 228,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 10,
+        "customs": 27,
+        "crises": 6,
+        "yearHash": "548b0ea3be769ebc"
+      },
+      "baseline": {
+        "winner": "houston",
+        "won": true,
+        "cause": "dominion",
+        "day": 165,
+        "hash": "9f8bc7a72803d783",
+        "posts": [],
+        "ideas": 10,
+        "customs": 19,
+        "crises": 6,
+        "yearHash": "2dd2587ab62de5fa"
+      },
+      "restored": "10fedf30b9b15597"
+    },
+    {
+      "seed": 2084,
+      "nation": "ironmongers",
+      "advisers": {
+        "winner": "ironmongers",
+        "won": true,
+        "cause": "dominion",
+        "day": 277,
+        "hash": "018cbe0ddc84854b",
+        "posts": [
+          {
+            "id": "ranger",
+            "days": 259,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 257,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 248,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 22,
+        "crises": 10,
+        "yearHash": "4ff3af351aaddff2"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 320,
+        "hash": "14fafc52bec77817",
+        "posts": [],
+        "ideas": 8,
+        "customs": 28,
+        "crises": 12,
+        "yearHash": "0ee8bd61954857c2"
+      },
+      "restored": "018cbe0ddc84854b"
+    },
+    {
+      "seed": 2085,
+      "nation": "taa",
+      "advisers": {
+        "winner": "taa",
+        "won": true,
+        "cause": "republic",
+        "day": 158,
+        "hash": "1c8d4a604eaef65d",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 156,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "rose",
+            "days": 155,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 150,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 19,
+        "crises": 8,
+        "yearHash": "b6d4fe4eceb9a77e"
+      },
+      "baseline": {
+        "winner": "taa",
+        "won": true,
+        "cause": "republic",
+        "day": 157,
+        "hash": "f62677f93708d4e8",
+        "posts": [],
+        "ideas": 8,
+        "customs": 18,
+        "crises": 6,
+        "yearHash": "a4012c1ab8a3a68f"
+      },
+      "restored": "1c8d4a604eaef65d"
+    },
+    {
+      "seed": 2086,
+      "nation": "assassin",
+      "advisers": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "collapse",
+        "day": 177,
+        "hash": "19c2332a851c5255",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 176,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 172,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 172,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 11,
+        "yearHash": "52052dedb02dc3da"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 210,
+        "hash": "9ac027b06ae8d6cb",
+        "posts": [],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 12,
+        "yearHash": "04a264e5ea3a91ba"
+      },
+      "restored": "19c2332a851c5255"
+    },
+    {
+      "seed": 2087,
+      "nation": "carbon",
+      "advisers": {
+        "winner": "carbon",
+        "won": true,
+        "cause": "republic",
+        "day": 281,
+        "hash": "a2b187fe16062a6b",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 279,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 264,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 253,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 27,
+        "crises": 9,
+        "yearHash": "7eb2d155e9f3b250"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 329,
+        "hash": "64349d4ad7081c73",
+        "posts": [],
+        "ideas": 8,
+        "customs": 27,
+        "crises": 12,
+        "yearHash": "95ca872c71149ec9"
+      },
+      "restored": "a2b187fe16062a6b"
+    },
+    {
+      "seed": 2088,
+      "nation": "cypher",
+      "advisers": {
+        "winner": "cypher",
+        "won": true,
+        "cause": "dominion",
+        "day": 269,
+        "hash": "cd15d77bb2748f16",
+        "posts": [
+          {
+            "id": "duelist",
+            "days": 264,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 253,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 244,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 25,
+        "crises": 10,
+        "yearHash": "e8589f781b386074"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "year",
+        "day": 365,
+        "hash": "3d1610e4e6598267",
+        "posts": [],
+        "ideas": 7,
+        "customs": 26,
+        "crises": 11,
+        "yearHash": "3d1610e4e6598267"
+      },
+      "restored": "cd15d77bb2748f16"
+    },
+    {
+      "seed": 2089,
+      "nation": "los",
+      "advisers": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 250,
+        "hash": "2390ead644395bac",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 247,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 244,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 230,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 9,
+        "customs": 37,
+        "crises": 11,
+        "yearHash": "d79bb8d941e4bfe8"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "year",
+        "day": 365,
+        "hash": "3f3cf01454eb736b",
+        "posts": [],
+        "ideas": 9,
+        "customs": 39,
+        "crises": 12,
+        "yearHash": "3f3cf01454eb736b"
+      },
+      "restored": "2390ead644395bac"
+    },
+    {
+      "seed": 2090,
+      "nation": "lubbock",
+      "advisers": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 174,
+        "hash": "63a2b18132380094",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 172,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "oracle",
+            "days": 170,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 157,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 7,
+        "customs": 17,
+        "crises": 8,
+        "yearHash": "dc123dbc53b9a1c5"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 191,
+        "hash": "4357b0d26c7534f7",
+        "posts": [],
+        "ideas": 8,
+        "customs": 17,
+        "crises": 8,
+        "yearHash": "62fcc44ec2bdca62"
+      },
+      "restored": "63a2b18132380094"
+    },
+    {
+      "seed": 2091,
+      "nation": "pecos",
+      "advisers": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 187,
+        "hash": "4fcbf46cc19fdab1",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 185,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 177,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 175,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 14,
+        "crises": 9,
+        "yearHash": "16b488b8cb5793f4"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 242,
+        "hash": "790ea480c436382b",
+        "posts": [],
+        "ideas": 8,
+        "customs": 16,
+        "crises": 8,
+        "yearHash": "5a6f0d4cf0bef438"
+      },
+      "restored": "4fcbf46cc19fdab1"
+    },
+    {
+      "seed": 2092,
+      "nation": "carthage",
+      "advisers": {
+        "winner": "carthage",
+        "won": true,
+        "cause": "dominion",
+        "day": 247,
+        "hash": "acec86b80e9d6f2b",
+        "posts": [
+          {
+            "id": "warden",
+            "days": 233,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 231,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 219,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 6,
+        "yearHash": "234e2e1e9b49b0ab"
+      },
+      "baseline": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 252,
+        "hash": "75b5670887a4276f",
+        "posts": [],
+        "ideas": 7,
+        "customs": 18,
+        "crises": 6,
+        "yearHash": "6bf239ab5aba4849"
+      },
+      "restored": "acec86b80e9d6f2b"
+    },
+    {
+      "seed": 2093,
+      "nation": "lodge",
+      "advisers": {
+        "winner": "lodge",
+        "won": true,
+        "cause": "republic",
+        "day": 214,
+        "hash": "68e75b35119d93f6",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 211,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 208,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "duelist",
+            "days": 208,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 12,
+        "yearHash": "874f31c985652d3d"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 177,
+        "hash": "803300fd809cb355",
+        "posts": [],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 13,
+        "yearHash": "4bb9411116fdb755"
+      },
+      "restored": "68e75b35119d93f6"
+    },
+    {
+      "seed": 2094,
+      "nation": "pursuant",
+      "advisers": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 214,
+        "hash": "deae08cbfb472358",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 213,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 195,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 194,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 22,
+        "crises": 5,
+        "yearHash": "c0fcc0c1ecd87039"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 220,
+        "hash": "a6d5c765f827c303",
+        "posts": [],
+        "ideas": 8,
+        "customs": 22,
+        "crises": 5,
+        "yearHash": "ae380ccffbbf3291"
+      },
+      "restored": "deae08cbfb472358"
+    },
+    {
+      "seed": 2095,
+      "nation": "tubeheads",
+      "advisers": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 208,
+        "hash": "d5d57366674f9735",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 206,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "scout",
+            "days": 206,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 193,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 7,
+        "customs": 18,
+        "crises": 11,
+        "yearHash": "0ff23b5a56d801f5"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 213,
+        "hash": "903a87e359008ebe",
+        "posts": [],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 13,
+        "yearHash": "5462dd231d29f767"
+      },
+      "restored": "d5d57366674f9735"
+    },
+    {
+      "seed": 2096,
+      "nation": "choir",
+      "advisers": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 195,
+        "hash": "4cb55b9c2f09fd6a",
+        "posts": [
+          {
+            "id": "flint",
+            "days": 185,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 179,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 170,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 11,
+        "yearHash": "9bcca73893fa1e36"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 216,
+        "hash": "db5db2e1a06e2784",
+        "posts": [],
+        "ideas": 8,
+        "customs": 22,
+        "crises": 10,
+        "yearHash": "d6361da8119d4e27"
+      },
+      "restored": "4cb55b9c2f09fd6a"
+    },
+    {
+      "seed": 2097,
+      "nation": "coalition",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 197,
+        "hash": "8cf79f6c4d647809",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 194,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 187,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 169,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 19,
+        "crises": 12,
+        "yearHash": "2fd6357b5ea81f6c"
+      },
+      "baseline": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 221,
+        "hash": "1c4a0cadc80e4496",
+        "posts": [],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 12,
+        "yearHash": "25e63461bb177116"
+      },
+      "restored": "8cf79f6c4d647809"
+    },
+    {
+      "seed": 2098,
+      "nation": "executives",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 281,
+        "hash": "54588279e1d9d020",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 279,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 275,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "duelist",
+            "days": 275,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 25,
+        "crises": 10,
+        "yearHash": "c70709b5ff6417fb"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 169,
+        "hash": "79e9f36fa52c3a94",
+        "posts": [],
+        "ideas": 8,
+        "customs": 16,
+        "crises": 12,
+        "yearHash": "9981175cee3becae"
+      },
+      "restored": "54588279e1d9d020"
+    },
+    {
+      "seed": 2099,
+      "nation": "lastpatrol",
+      "advisers": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 228,
+        "hash": "e876382557eccda5",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 226,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 217,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 212,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 24,
+        "crises": 10,
+        "yearHash": "716a76b1e4cbf9ec"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 197,
+        "hash": "ac7a18a072849e84",
+        "posts": [],
+        "ideas": 8,
+        "customs": 18,
+        "crises": 9,
+        "yearHash": "3efd9d12e0c9fecb"
+      },
+      "restored": "e876382557eccda5"
+    },
+    {
+      "seed": 2100,
+      "nation": "patrolmen",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 199,
+        "hash": "6bb36227fd5ce906",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 197,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 177,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 174,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 7,
+        "customs": 20,
+        "crises": 7,
+        "yearHash": "a0b57c6ef4da4d85"
+      },
+      "baseline": {
+        "winner": "patrolmen",
+        "won": true,
+        "cause": "year",
+        "day": 365,
+        "hash": "12ee332c5c96e685",
+        "posts": [],
+        "ideas": 10,
+        "customs": 30,
+        "crises": 10,
+        "yearHash": "12ee332c5c96e685"
+      },
+      "restored": "6bb36227fd5ce906"
+    },
+    {
+      "seed": 2101,
+      "nation": "maws",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "collapse",
+        "day": 218,
+        "hash": "29e746831dcc8c20",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 215,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 212,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 208,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 19,
+        "crises": 7,
+        "yearHash": "230cd1d9117691ee"
+      },
+      "baseline": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 242,
+        "hash": "0766b9c415773744",
+        "posts": [],
+        "ideas": 8,
+        "customs": 18,
+        "crises": 9,
+        "yearHash": "4b77e3fb071b293f"
+      },
+      "restored": "29e746831dcc8c20"
+    },
+    {
+      "seed": 2102,
+      "nation": "bayou",
+      "advisers": {
+        "winner": "bayou",
+        "won": true,
+        "cause": "republic",
+        "day": 155,
+        "hash": "e71f281dccb953b3",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 153,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 141,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 132,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 22,
+        "crises": 8,
+        "yearHash": "bc647423b238a7c9"
+      },
+      "baseline": {
+        "winner": "bayou",
+        "won": true,
+        "cause": "republic",
+        "day": 289,
+        "hash": "c449be7fc881e020",
+        "posts": [],
+        "ideas": 8,
+        "customs": 39,
+        "crises": 9,
+        "yearHash": "0e73f7a84c949e48"
+      },
+      "restored": "e71f281dccb953b3"
+    },
+    {
+      "seed": 2103,
+      "nation": "cherokee",
+      "advisers": {
+        "winner": "cherokee",
+        "won": true,
+        "cause": "republic",
+        "day": 168,
+        "hash": "51d4ac72342b1c95",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 166,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 159,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "duelist",
+            "days": 151,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 6,
+        "customs": 17,
+        "crises": 9,
+        "yearHash": "5a2f1fc7e367bfba"
+      },
+      "baseline": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "collapse",
+        "day": 177,
+        "hash": "423a2103cc96dcd9",
+        "posts": [],
+        "ideas": 8,
+        "customs": 16,
+        "crises": 10,
+        "yearHash": "bed4b308293ee7c0"
+      },
+      "restored": "51d4ac72342b1c95"
+    },
+    {
+      "seed": 2104,
+      "nation": "choctaw",
+      "advisers": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "collapse",
+        "day": 258,
+        "hash": "2225749b84c5ab3b",
+        "posts": [
+          {
+            "id": "ribbon",
+            "days": 238,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 237,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 233,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 17,
+        "crises": 9,
+        "yearHash": "b1baf3abb6cefc49"
+      },
+      "baseline": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 268,
+        "hash": "33226134a39ddd89",
+        "posts": [],
+        "ideas": 8,
+        "customs": 16,
+        "crises": 10,
+        "yearHash": "7677990cf61189a3"
+      },
+      "restored": "2225749b84c5ab3b"
+    },
+    {
+      "seed": 2105,
+      "nation": "desperados",
+      "advisers": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 200,
+        "hash": "3776eef06a22411e",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 198,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "rose",
+            "days": 197,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 195,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 17,
+        "crises": 11,
+        "yearHash": "6115dc273f3f81a4"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 205,
+        "hash": "bf91f6e6771c874e",
+        "posts": [],
+        "ideas": 6,
+        "customs": 14,
+        "crises": 11,
+        "yearHash": "cb7f8ee77911b32d"
+      },
+      "restored": "3776eef06a22411e"
+    },
+    {
+      "seed": 2106,
+      "nation": "rose",
+      "advisers": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 164,
+        "hash": "7e916ce4a1c4882a",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 162,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 148,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 139,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 7,
+        "customs": 15,
+        "crises": 8,
+        "yearHash": "902466d1de84cb1c"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 202,
+        "hash": "5e846a987e7bf97e",
+        "posts": [],
+        "ideas": 8,
+        "customs": 18,
+        "crises": 10,
+        "yearHash": "66909e6788a40c6f"
+      },
+      "restored": "7e916ce4a1c4882a"
+    },
+    {
+      "seed": 2107,
+      "nation": "lanius",
+      "advisers": {
+        "winner": "shale",
+        "won": false,
+        "cause": "republic",
+        "day": 262,
+        "hash": "50cc5e2ff254d294",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 260,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 251,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 234,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 9,
+        "yearHash": "0b6733939527fb6e"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 194,
+        "hash": "d18ffe31c323954a",
+        "posts": [],
+        "ideas": 8,
+        "customs": 15,
+        "crises": 8,
+        "yearHash": "75faf7c780721a19"
+      },
+      "restored": "50cc5e2ff254d294"
+    },
+    {
+      "seed": 2108,
+      "nation": "baggers",
+      "advisers": {
+        "winner": "tex_bos",
+        "won": false,
+        "cause": "republic",
+        "day": 361,
+        "hash": "238f9a75c781417f",
+        "posts": [
+          {
+            "id": "duelist",
+            "days": 356,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 350,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 336,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 23,
+        "crises": 9,
+        "yearHash": "c35f1e1bcaa0d69a"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 209,
+        "hash": "57c4a162497fa049",
+        "posts": [],
+        "ideas": 7,
+        "customs": 15,
+        "crises": 8,
+        "yearHash": "0d16d46d90fad7e8"
+      },
+      "restored": "238f9a75c781417f"
+    },
+    {
+      "seed": 2109,
+      "nation": "hand",
+      "advisers": {
+        "winner": "hand",
+        "won": true,
+        "cause": "dominion",
+        "day": 116,
+        "hash": "88dc96d47fd2216e",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 113,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 109,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 96,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 10,
+        "customs": 14,
+        "crises": 6,
+        "yearHash": "59a5f61e8b87e4ba"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 109,
+        "hash": "11f732529309481a",
+        "posts": [],
+        "ideas": 10,
+        "customs": 12,
+        "crises": 9,
+        "yearHash": "5d528bfaafe125cc"
+      },
+      "restored": "88dc96d47fd2216e"
+    },
+    {
+      "seed": 2110,
+      "nation": "crusher",
+      "advisers": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 219,
+        "hash": "144d0f4a98974879",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 217,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "oracle",
+            "days": 217,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 194,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 8,
+        "yearHash": "a23d2c71daeb82cf"
+      },
+      "baseline": {
+        "winner": "crusher",
+        "won": true,
+        "cause": "dominion",
+        "day": 313,
+        "hash": "194ebff97cf86eb9",
+        "posts": [],
+        "ideas": 11,
+        "customs": 39,
+        "crises": 11,
+        "yearHash": "728fcf2b3ff835e3"
+      },
+      "restored": "144d0f4a98974879"
+    },
+    {
+      "seed": 2111,
+      "nation": "painted",
+      "advisers": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 169,
+        "hash": "ea6a369c595557c9",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 168,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 164,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 158,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 23,
+        "crises": 10,
+        "yearHash": "8dd25e9b4840e07b"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 161,
+        "hash": "f833b6b1353a47a2",
+        "posts": [],
+        "ideas": 8,
+        "customs": 25,
+        "crises": 10,
+        "yearHash": "c4d11737ccdf5263"
+      },
+      "restored": "ea6a369c595557c9"
+    },
+    {
+      "seed": 2112,
+      "nation": "soviet",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 171,
+        "hash": "97e50791e755e16c",
+        "posts": [
+          {
+            "id": "warden",
+            "days": 146,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 146,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 143,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 7,
+        "customs": 13,
+        "crises": 9,
+        "yearHash": "5fd28665a7f51140"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 271,
+        "hash": "b42dafb6878ba584",
+        "posts": [],
+        "ideas": 7,
+        "customs": 17,
+        "crises": 10,
+        "yearHash": "ce894087ffcf1825"
+      },
+      "restored": "97e50791e755e16c"
+    },
+    {
+      "seed": 2113,
+      "nation": "territories",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 246,
+        "hash": "c2de0afa81bf97ef",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 243,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 240,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "duelist",
+            "days": 240,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 25,
+        "crises": 7,
+        "yearHash": "02e40e2be815e129"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 205,
+        "hash": "35de01c97ca2613e",
+        "posts": [],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 8,
+        "yearHash": "0fa01a5278979bec"
+      },
+      "restored": "c2de0afa81bf97ef"
+    },
+    {
+      "seed": 2114,
+      "nation": "enclave",
+      "advisers": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 290,
+        "hash": "3bdc3fc3d86cb6e2",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 288,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 284,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 270,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 25,
+        "crises": 9,
+        "yearHash": "3fdf390eb1adb2bc"
+      },
+      "baseline": {
+        "winner": "enclave",
+        "won": true,
+        "cause": "republic",
+        "day": 188,
+        "hash": "ebb9f444f9ef7ca5",
+        "posts": [],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 8,
+        "yearHash": "46c017ddf80bafcd"
+      },
+      "restored": "3bdc3fc3d86cb6e2"
+    },
+    {
+      "seed": 2115,
+      "nation": "feast",
+      "advisers": {
+        "winner": "feast",
+        "won": true,
+        "cause": "year",
+        "day": 365,
+        "hash": "54a04bab94cca792",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 363,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "scout",
+            "days": 363,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 353,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 34,
+        "crises": 11,
+        "yearHash": "54a04bab94cca792"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 197,
+        "hash": "53683227d84ce1ab",
+        "posts": [],
+        "ideas": 7,
+        "customs": 25,
+        "crises": 10,
+        "yearHash": "fa3628334928d1cb"
+      },
+      "restored": "54a04bab94cca792"
+    },
+    {
+      "seed": 2116,
+      "nation": "tex_bos",
+      "advisers": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 187,
+        "hash": "416a41c838bb8901",
+        "posts": [
+          {
+            "id": "flint",
+            "days": 171,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 165,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 162,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 13,
+        "yearHash": "20dcfd5d23a78885"
+      },
+      "baseline": {
+        "winner": "tex_bos",
+        "won": true,
+        "cause": "republic",
+        "day": 172,
+        "hash": "c4d386dce5800676",
+        "posts": [],
+        "ideas": 8,
+        "customs": 16,
+        "crises": 13,
+        "yearHash": "0863286e030d5fc0"
+      },
+      "restored": "416a41c838bb8901"
+    },
+    {
+      "seed": 2117,
+      "nation": "lon_star",
+      "advisers": {
+        "winner": "alamo",
+        "won": false,
+        "cause": "republic",
+        "day": 197,
+        "hash": "3dd222113792c9cc",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 194,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 191,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 169,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 10,
+        "customs": 20,
+        "crises": 10,
+        "yearHash": "53ab0b0dab9de56d"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": true,
+        "cause": "republic",
+        "day": 148,
+        "hash": "dbc2fd484db923a8",
+        "posts": [],
+        "ideas": 10,
+        "customs": 15,
+        "crises": 7,
+        "yearHash": "f02efefa6de9e1f4"
+      },
+      "restored": "3dd222113792c9cc"
+    },
+    {
+      "seed": 2118,
+      "nation": "alamo",
+      "advisers": {
+        "winner": "alamo",
+        "won": true,
+        "cause": "republic",
+        "day": 153,
+        "hash": "7ea27dff40e87ce5",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 151,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "duelist",
+            "days": 147,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 146,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 10,
+        "customs": 18,
+        "crises": 6,
+        "yearHash": "f43a9c180e969975"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 188,
+        "hash": "a631821fb9b3336a",
+        "posts": [],
+        "ideas": 9,
+        "customs": 23,
+        "crises": 6,
+        "yearHash": "2bf0d251c366f18a"
+      },
+      "restored": "7ea27dff40e87ce5"
+    },
+    {
+      "seed": 2119,
+      "nation": "austin",
+      "advisers": {
+        "winner": "austin",
+        "won": true,
+        "cause": "republic",
+        "day": 149,
+        "hash": "4c280e49f4c8961c",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 147,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 138,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 130,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 9,
+        "customs": 18,
+        "crises": 11,
+        "yearHash": "7942841f1b9e692e"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": true,
+        "cause": "republic",
+        "day": 146,
+        "hash": "609b08201eaaccc0",
+        "posts": [],
+        "ideas": 10,
+        "customs": 15,
+        "crises": 10,
+        "yearHash": "5195fdcadec600fc"
+      },
+      "restored": "4c280e49f4c8961c"
+    },
+    {
+      "seed": 2120,
+      "nation": "shale",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "collapse",
+        "day": 225,
+        "hash": "6aea49c69d4ccde8",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 223,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 208,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ranger",
+            "days": 208,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 22,
+        "crises": 9,
+        "yearHash": "16d5e4c0eb82e5e8"
+      },
+      "baseline": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 188,
+        "hash": "32f05f207ee0b3ac",
+        "posts": [],
+        "ideas": 8,
+        "customs": 16,
+        "crises": 9,
+        "yearHash": "fb262c748e86338b"
+      },
+      "restored": "6aea49c69d4ccde8"
+    },
+    {
+      "seed": 2121,
+      "nation": "eden",
+      "advisers": {
+        "winner": "eden",
+        "won": true,
+        "cause": "republic",
+        "day": 181,
+        "hash": "b941508198899575",
+        "posts": [
+          {
+            "id": "rose",
+            "days": 178,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 175,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 173,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 8,
+        "yearHash": "4b54a4a5c667e666"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 189,
+        "hash": "94659cea566e2ee5",
+        "posts": [],
+        "ideas": 8,
+        "customs": 21,
+        "crises": 7,
+        "yearHash": "e087f76dc4aebd0c"
+      },
+      "restored": "b941508198899575"
+    },
+    {
+      "seed": 2122,
+      "nation": "houston",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 182,
+        "hash": "28772a68c5739e4c",
+        "posts": [
+          {
+            "id": "oracle",
+            "days": 180,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "halo",
+            "days": 176,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "mohawk",
+            "days": 154,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 6,
+        "yearHash": "9a5959c2fab69e25"
+      },
+      "baseline": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 201,
+        "hash": "496149405b4d63ed",
+        "posts": [],
+        "ideas": 8,
+        "customs": 23,
+        "crises": 7,
+        "yearHash": "e278e4439f739b46"
+      },
+      "restored": "28772a68c5739e4c"
+    },
+    {
+      "seed": 2123,
+      "nation": "ironmongers",
+      "advisers": {
+        "winner": "lon_star",
+        "won": false,
+        "cause": "republic",
+        "day": 261,
+        "hash": "045bb9e22a824f20",
+        "posts": [
+          {
+            "id": "witch",
+            "days": 259,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "t51",
+            "days": 249,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "duelist",
+            "days": 238,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 20,
+        "crises": 8,
+        "yearHash": "cc9409de702d1a84"
+      },
+      "baseline": {
+        "winner": "shale",
+        "won": false,
+        "cause": "collapse",
+        "day": 135,
+        "hash": "15ec4d63c0badf59",
+        "posts": [],
+        "ideas": 7,
+        "customs": 10,
+        "crises": 7,
+        "yearHash": "0b675bde805504ed"
+      },
+      "restored": "045bb9e22a824f20"
+    },
+    {
+      "seed": 2124,
+      "nation": "taa",
+      "advisers": {
+        "winner": "taa",
+        "won": true,
+        "cause": "republic",
+        "day": 211,
+        "hash": "1803167838fb2120",
+        "posts": [
+          {
+            "id": "ranger",
+            "days": 197,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "ribbon",
+            "days": 191,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "warden",
+            "days": 188,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 33,
+        "crises": 10,
+        "yearHash": "099c25f5803894e7"
+      },
+      "baseline": {
+        "winner": "taa",
+        "won": true,
+        "cause": "republic",
+        "day": 148,
+        "hash": "be8059a0b733e4f3",
+        "posts": [],
+        "ideas": 10,
+        "customs": 21,
+        "crises": 7,
+        "yearHash": "e245bcf5db090afc"
+      },
+      "restored": "1803167838fb2120"
+    },
+    {
+      "seed": 2125,
+      "nation": "assassin",
+      "advisers": {
+        "winner": "austin",
+        "won": false,
+        "cause": "republic",
+        "day": 199,
+        "hash": "12e6f9ce02b32879",
+        "posts": [
+          {
+            "id": "scout",
+            "days": 198,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "rose",
+            "days": 196,
+            "terms": "settled",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "marshal",
+            "days": 194,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 7,
+        "customs": 20,
+        "crises": 11,
+        "yearHash": "c7a63095608e665a"
+      },
+      "baseline": {
+        "winner": "assassin",
+        "won": true,
+        "cause": "republic",
+        "day": 157,
+        "hash": "dc45c46e94699d0e",
+        "posts": [],
+        "ideas": 8,
+        "customs": 18,
+        "crises": 9,
+        "yearHash": "c74f92ee343d28e3"
+      },
+      "restored": "12e6f9ce02b32879"
+    },
+    {
+      "seed": 2126,
+      "nation": "carbon",
+      "advisers": {
+        "winner": "carbon",
+        "won": true,
+        "cause": "republic",
+        "day": 221,
+        "hash": "415b0814b5b8145a",
+        "posts": [
+          {
+            "id": "halo",
+            "days": 215,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "oracle",
+            "days": 208,
+            "terms": "paid",
+            "rank": 2,
+            "taught": true
+          },
+          {
+            "id": "flint",
+            "days": 205,
+            "terms": "kept",
+            "rank": 2,
+            "taught": true
+          }
+        ],
+        "ideas": 8,
+        "customs": 38,
+        "crises": 12,
+        "yearHash": "b39008d7a957cac7"
+      },
+      "baseline": {
+        "winner": "carbon",
+        "won": true,
+        "cause": "republic",
+        "day": 153,
+        "hash": "592b6c435477531b",
+        "posts": [],
+        "ideas": 8,
+        "customs": 23,
+        "crises": 11,
+        "yearHash": "d9423da4dd3454d9"
+      },
+      "restored": "415b0814b5b8145a"
+    }
+  ]
+}
