@@ -931,3 +931,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The public branch advanced to 6bee5bc4 at 15:16 UTC. Checked all five file IDs and the version 9 receipt against the independent export, including the eight-save archive. The release HTML has not changed.
 - The comparison table still showed the timings from an earlier build. Recomputed the seed limits, observed days, means, maxima and highest winner shares from all five JSON reports. Both named 50-seed runs passed. The table links to the complete log, including 37 over-budget years in 1,000 measurements. Verified the seed and duration of the one miss in the latest 150 observations.
 - The guide now shows how to run local comparisons without overwriting the recorded results. Checked all 320 relative documentation references.
+
+## P7 · Follow Eden from the dial to Brady
+
+- Recorded a new 390 × 844 Chromium touch session using the released game. Measured the additional Browse tap, selected Eden, surveyed Brady and opened the ground camera for a photograph. The 13 touch locations fit and all six recorded states matched. The preview spent nothing and taking the picture preserved f916b1605d79fe02.
+- The silent 1,473,002-byte clip decoded as 380 frames at 20 fps. Matched the video digest, checked eight shots visually and corrected the old count in the guide. The recording uses emulated touch and a controlled clock.

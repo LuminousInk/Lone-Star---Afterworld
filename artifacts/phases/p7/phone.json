@@ -1,88 +1,94 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "width": 390,
   "height": 844,
   "rate": 20,
-  "frames": 375,
+  "frames": 380,
   "taps": [
     {
       "id": "nations",
       "x": 195,
-      "y": 590,
+      "y": 464,
       "frame": 20
+    },
+    {
+      "id": "nationList",
+      "x": 99,
+      "y": 803,
+      "frame": 25
     },
     {
       "id": "Eden",
       "x": 194,
-      "y": 539,
-      "frame": 45
+      "y": 502,
+      "frame": 50
     },
     {
       "id": "select:eden",
-      "x": 194,
-      "y": 774,
-      "frame": 77
+      "x": 272,
+      "y": 799,
+      "frame": 82
     },
     {
       "id": "begin",
-      "x": 145,
-      "y": 725,
-      "frame": 97
+      "x": 195,
+      "y": 624,
+      "frame": 102
     },
     {
       "id": "scout:brady",
-      "x": 81,
+      "x": 78,
       "y": 593,
-      "frame": 134
+      "frame": 139
     },
     {
       "id": "Explore",
       "x": 195,
       "y": 696,
-      "frame": 174
+      "frame": 179
     },
     {
       "id": "day",
-      "x": 338,
+      "x": 342,
       "y": 818,
-      "frame": 197
+      "frame": 202
     },
     {
       "id": "day",
-      "x": 338,
+      "x": 342,
       "y": 818,
-      "frame": 226
+      "frame": 231
     },
     {
       "id": "tools",
-      "x": 324,
+      "x": 325,
       "y": 25,
-      "frame": 255
+      "frame": 260
     },
     {
       "id": "photo",
       "x": 269,
       "y": 169,
-      "frame": 273
+      "frame": 278
     },
     {
       "id": "focusBand",
       "x": 75,
       "y": 811,
-      "frame": 293
+      "frame": 298
     },
     {
       "id": "shutter",
       "x": 191,
       "y": 811,
-      "frame": 331
+      "frame": 336
     }
   ],
   "stops": [
     {
       "label": "Briefing",
-      "frame": 102,
+      "frame": 107,
       "hash": "1f600c58ee5ca3a9",
       "day": 1,
       "webgl2": true,
@@ -98,7 +104,7 @@
     },
     {
       "label": "Preview",
-      "frame": 164,
+      "frame": 169,
       "hash": "1f600c58ee5ca3a9",
       "day": 1,
       "webgl2": true,
@@ -114,7 +120,7 @@
     },
     {
       "label": "Departing",
-      "frame": 179,
+      "frame": 184,
       "hash": "f2676897df5ba3a1",
       "day": 1,
       "webgl2": true,
@@ -130,7 +136,7 @@
     },
     {
       "label": "On the road",
-      "frame": 226,
+      "frame": 231,
       "hash": "516f76cca1932b2d",
       "day": 2,
       "webgl2": true,
@@ -146,7 +152,7 @@
     },
     {
       "label": "Arrival",
-      "frame": 255,
+      "frame": 260,
       "hash": "f916b1605d79fe02",
       "day": 3,
       "webgl2": true,
@@ -162,7 +168,7 @@
     },
     {
       "label": "Vault Watch in Brady",
-      "frame": 375,
+      "frame": 380,
       "hash": "f916b1605d79fe02",
       "day": 3,
       "webgl2": true,
@@ -180,5 +186,5 @@
   "errors": [],
   "warnings": [],
   "requests": [],
-  "movie": "e053c22652cdc5f78a9a8129abbadc462e66f13ac25eacafa17d4143b5ef4b93"
+  "movie": "104454ef45642118e3ae551d3efe141ed47c2f2471aae440966d0e4f6c010098"
 }
