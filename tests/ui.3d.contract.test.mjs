@@ -33,7 +33,7 @@ test('file-based WebGL2 boot, six featured origins including Eden, themes, panel
     await page.evaluate(()=>document.fonts.ready);await measure('Title');
     const featured=[...CORE,'eden'];
     assert.equal(await page.locator('.nation-switch:visible').count(),1);
-    await action('nations');
+    await action('nations');await action('nationList');
     assert.deepEqual(await page.locator('[data-preview]:visible').evaluateAll(items=>items.slice(0,6).map(el=>el.dataset.preview)),featured);
     await action('close');
     if(capture){
@@ -47,7 +47,7 @@ test('file-based WebGL2 boot, six featured origins including Eden, themes, panel
     }
     await action('close');
     for(const id of [...featured.slice(1),'tex_bos']){
-      await action('nations');await button('[data-preview="'+id+'"]');await action('select:'+id);await action('begin');
+      await action('nations');await action('nationList');await button('[data-preview="'+id+'"]');await action('select:'+id);await action('begin');
       await page.waitForFunction(id=>window.__OWB_3D__.ui().modal==='briefing'&&window.__OWB_3D__.state().player===id,id);
       const start=await page.evaluate(()=>({hash:__OWB_3D__.hash(),ui:__OWB_3D__.ui()}));
       assert.equal(start.hash,stateHash(newGame(2077,id)));assert.equal(start.ui.region,ORIGINS[id].home);

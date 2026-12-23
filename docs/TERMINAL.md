@@ -4,9 +4,14 @@ The left screen shows Texas. The smaller green display selects a government. Gol
 
 ## Start
 
-1. Tap the nation name to see all 39 starts. On the title screen, swipe the green display, scroll over the name or use ↑ and ↓ to cycle. Choosing a nation still leaves time to inspect its brief.
-2. **Settings** changes the world seed shown below the artwork. Try **2077** to follow the worked examples. The button with the dice rolls a new seed. **3D models** previews the first band.
-3. **Begin campaign** starts the selected nation. **Learn to play** opens a separate practice in Eden. **Load game** accepts a saved campaign, and **Continue** returns to the latest campaign if a local save exists.
+1. Select the artwork or the green display to [open the dial](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations). Swipe either screen, scroll over it or use ↑ and ↓ to cycle without opening the dial.
+2. Turn the brass rim or drag the center of the knob. The arrow keys move one position. Home and End take you to either end of the roster. Every position shows two starting bands, their campaign standard and the decision facing the leader.
+3. Select **Browse** or press **/** to search for a nation, leader, short tag or town. Try `Törni`, `torni`, `Eden` or `HRO`. Select a match to return to the dial. **Esc** clears your search, then closes Browse.
+4. **View 3D** brings both live models onto the turntables. Drag to rotate. Select a band to inspect its kit or head. **Both** restores the pair. Turn the dial to compare another nation without leaving the viewer.
+5. **Choose nation** returns to the title. **Settings** changes the world seed below the artwork. **3D models** lets you change the first band's outfit. This keeps the second band's actual uniform and both bands' original abilities.
+6. **Begin campaign** opens your chosen start. Pick **Guide me** for a live introduction. **Play tutorial** opens a separate week of practice in Eden. **Load game** accepts a saved campaign, and **Continue** returns to the latest campaign if a local save exists.
+
+To share a starting position, use `#nations-eden` for the dial on Eden or `#nation-eden` for the title with Eden selected. Both work with the offline HTML too. These links only change the selection before starting a game. See [Opening artwork and checks](PROLOGUE.md) for how the portraits, dial and flags are made.
 
 ## In the field
 

@@ -1,0 +1,51 @@
+# The opening and the nation dial
+
+Texas has 39 playable starting positions. Each detent on the dial identifies two actual starting bands. The large figures in the illustration are independent Blender Cycles renders of their campaign rigs, with seven weapon poses and individual camera directions. They depict members of the bands. The leader's name on the display identifies the person you answer to.
+
+**View 3D** opens the same two uniforms in Three.js. Rotate them, examine details or play the watch and march cycles. The choice of band can change the camera. A new nation always puts both bands back on the two stands. The title can also show a chosen first-band appearance. If you change the first uniform the other band keeps its national colors.
+
+**Browse** puts the searchable roster on its own screen. It filters by name, leader, tag, location or specialty. Closing the list returns to the detent you started from, even after a search with no matches. Nothing in the dial makes an order, consumes a simulation draw, advances time or changes a campaign save.
+
+## How the pictures work
+
+- **Lighting** comes from a low sun and a cool fill on the armor, cloth and leather. The insignia are taken from the actual field model. A two-arm inverse kinematics pass keeps the palms on the rifle. The pose is applied to an export copy. The in-game animations still use the original rig.
+- **The south approach** is a 3D set with a broken interchange, five wrecks, sagging power lines, fire-damaged loading docks, Reunion Tower and a modeled skyline. A deterministic ray march through a 3D noise field makes the clouds over the sun. The skyline and cloud image are composited into a single plate before packaging. The title keeps the plate still while lit ash drifts across the glass.
+- **The flags** use original campaign insignia. The wind shader deforms the free edge of a subdivided cloth mesh and calculates normals from the displaced surface. The stitching and holes stay attached to it. The background map uses a simplified version of the same designs. The battery setting uses the stationary fabric. [Wiki file references](../SOURCES.md) and [all 39 designs](../artifacts/frontier/interface/campaign-flags.jpg) are available separately.
+- **The mechanical controls** use rendered enamel and brass. The outer ring measures angular displacement across 39 detents. Dragging the middle moves linearly in either direction. A swipe on the scene, arrows, mouse wheel and keyboard work without a circular gesture. The knob stays mounted during changes so the pointer remains captured.
+- **The game file** contains the finished artwork. Loading screens and changing selections require no downloads. WebGL2 is needed for the 3D viewer and campaign.
+
+## Optional new artwork
+
+Use the repository root. Leave the checked-in art in place for a normal `npm run build`. Only the steps below need Blender's Python module, NumPy, a C++ compiler with OpenMP and ImageMagick. Node and the browser dependencies are covered in the project README. The optional glTF validator is installed outside the project.
+
+Start with the original standard GLBs produced by the [character tools](../scripts/crew/README.md). Put the sixteen detailed GLBs in the `CHARACTERS` directory and all seventy-eight original uniform GLBs in `UNIFORMS`. The validator folder contains `node_modules/gltf-validator`. The tools check the inputs against the tracked export hashes before replacing material references. Set `BLENDER_PYTHON` to a Python interpreter that can import `bpy` and `numpy`. Set `MAGICK=magick` for ImageMagick 7 if the `convert` command is unavailable.
+
+```sh
+F=.work/frontier/finish
+D=.work/frontier/first-light
+node scripts/crew/finish/surfaces.mjs "$F/tiles"
+for mode in cast uniforms library
+do
+  node scripts/crew/finish/kit.mjs "$CHARACTERS" "$UNIFORMS" "$F/tiles" "$F/issued" "$VALIDATOR" "$mode"
+done
+python3 scripts/crew/finish/pack.py "$F/issued" "$F/exports"
+node scripts/opening/make-art.mjs "$D" seals near far guests
+node scripts/opening/make-art.mjs "$D" keys sky city
+node scripts/opening/make-art.mjs "$D" pack
+```
+
+The final command writes an inspection copy under `$D/art`. It checks uniqueness of the 78 national portraits, 16 optional appearances and two dial components. Inspect the alpha edges and facial lighting before copying `cast/` and `texas.webp` into `src/ui/art/` and rebuilding. Different CPU architectures, Blender builds, image encoders and denoisers can produce small pixel differences. Normal builds work from the same committed WebPs.
+
+## Verify the receiver
+
+```sh
+npm run build
+node scripts/opening/colours.mjs .work/standards
+node scripts/opening/fit.mjs .work/layout chromium
+node scripts/opening/verify.mjs dist/owb-texas-3d.html .work/dial chromium
+node scripts/terminal/film.mjs dist/owb-texas-3d.html .work/film dial
+```
+
+The first check renders every flag in two sizes and repeats the worn version. The layout pass measures the actual interface styles with a test harness, leaving WebGL to the next check. The interaction test copies the final HTML to an empty directory and exercises the title, knob, search, cancellation, navigation, selection and live 3D viewer. It reads the renderer's GL result and counts colored pixels on both sides of the stage. A hidden model or an empty stand fails this check.
+
+The optional recording needs FFmpeg and ffprobe. It captures the real browser controls, ZzFX cues and 3D frames one at a time. It advances the presentation clock between frames so slow software rendering can complete each picture. The resulting video demonstrates the controls. It is not a frame rate benchmark.

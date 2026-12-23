@@ -41,15 +41,26 @@
  background:linear-gradient(90deg,#060d0ed9,#080d0f7a 28%,transparent 61%),
            linear-gradient(0deg,#090b0bd4,transparent 38%,transparent 82%,#080c0b77)
 }
-.embers{
-  opacity:.64;background:radial-gradient(ellipse 2px 1.7px at 12% 77%,#ffe3a0,transparent),
-    radial-gradient(ellipse 1.5px 1.4px at 71% 21%,#ffaf33,transparent),
-    radial-gradient(ellipse 1px 1px at 30% 50%,#ffdf9e,transparent);
-  background-size:417px 297px,379px 251px,207px 141px
+.screen-control{position:absolute;inset:0;z-index:1;cursor:pointer;touch-action:pan-y pinch-zoom}
+.embers{opacity:.72;overflow:hidden}
+.embers i{
+  position:absolute;width:var(--fleck);height:calc(1.5 * var(--fleck));border-radius:50%;
+  background:#ffda87;box-shadow:0 0 2px 1px #ff6e1f99,0 0 7px 1px #ff530859;
+  opacity:.73;rotate:34deg
 }
 @media(prefers-reduced-motion:no-preference){
- .embers{animation:drift 25s linear infinite}
- @keyframes drift{to{background-position:-417px -297px,-379px -251px,-207px -141px}}
+ body:not(.playing) .embers i{animation-name:cinder;animation-timing-function:linear;animation-iteration-count:infinite}
+ body:has(#overlay.visible) #main .embers i{animation-play-state:paused}
+ @keyframes cinder{
+  0%{translate:0 2cqh;opacity:0}
+  7%{opacity:.74}
+  36%{translate:calc(var(--gust)*.2) calc(var(--rise)*-.36);opacity:.43}
+  43%{opacity:1}
+  61%{translate:calc(var(--gust)*.56) calc(var(--rise)*-.53);opacity:.53}
+  72%{opacity:.18}
+  83%{opacity:.56}
+  100%{translate:var(--gust) calc(var(--rise)*-1);opacity:0}
+ }
 }
 .tube-glass:before{
   content:"";z-index:1;border-radius:inherit;opacity:0;

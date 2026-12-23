@@ -49,7 +49,7 @@ const research=async idea=>{
   await check(idea);await send(order('Research',{idea}));await act('close');
 };
 try{
-  await act('nations');await click('[data-preview="eden"]');await act('select:eden');await act('begin');
+  await act('nations');await act('nationList');await click('[data-preview="eden"]');await act('select:eden');await act('begin');
   await wait(()=>__OWB_3D__.ui().modal==='briefing');await act('dismiss');
   await checkHash();await stage(0);
   await act('workshop');await click('[data-tab="build"]');

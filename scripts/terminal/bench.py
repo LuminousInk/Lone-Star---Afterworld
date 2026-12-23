@@ -284,6 +284,49 @@ def press(down=False):
     if not down:ring(0,.003,z-.008,.661,.024,crimson)
 
 
+def radio_scale():
+    # Stamped inset cup, 39 stops. The knobs align to zero at twelve.
+    disc(0,0,.146,1.59,.32,black,.082,160)
+    disc(0,0,.201,1.543,.37,scale,.054,160)
+    ring(0,0,.194,1.529,.047,steel)
+    ring(0,0,.204,1.47,.031,brass)
+    disc(0,0,.213,1.441,.22,rubber,.041,160)
+    ring(0,0,.22,1.172,.022,oxide)
+    for i in range(39):
+        a=2*pi*i/39
+        long=i%3==0
+        u,v=sin(a),cos(a)
+        s=1.226 if long else 1.326
+        bar(u*s,v*s,u*1.401,v*1.401,.227,.062 if long else .037,.022,cream if long else edge,.008,.003)
+        if not i%13:
+            disc(u*1.173,v*1.173,.249,.054,.083,crimson)
+    disc(0,0,.25,1.106,.17,cut,.022)
+
+
+def tuning():
+    # Knurled metal edge and slightly recessed Bakelite face.
+    disc(0,0,.315,1.046,.33,rubber,.065,128)
+    disc(0,0,.414,.991,.271,scale,.044,128)
+    ring(0,0,.389,.967,.043,iron)
+    for i in range(32):
+        a=2*pi*i/32
+        x,y=sin(a),cos(a)
+        block(.916*x,.916*y,.494,.169,.26,.30,oxide,.051,.036,-a)
+    disc(0,0,.522,.871,.24,black,.057,128)
+    ring(0,0,.499,.804,.054,rim)
+    disc(0,0,.507,.764,.153,scale,.037)
+    ring(0,0,.511,.696,.017,brass)
+    disc(0,0,.582,.646,.291,casing,.119)
+    dome(0,0,.501,.626,.133,black)
+    # Raised pointer rotates with the drum.
+    block(0,.018,.687,.392,1.509,.313,rubber,.123,.058)
+    block(0,.015,.723,.301,1.436,.246,steel,.095,.049)
+    block(0,.017,.738,.245,1.384,.091,oxide,.087,.041)
+    block(0,.462,.759,.114,.505,.057,cream,.023,.012)
+    disc(0,.724,.769,.087,.103,orange,.021)
+    ring(0,-.417,.744,.064,.015,brass)
+    disc(0,-.417,.745,.056,.028,cut,.019)
+
 def vent():
     for i,(w,dy) in enumerate(((2.7,.395),(3.48,.0),(2.7,-.395))):
         block(0,dy-.023,.066,w,.193,.137,scale,.092,.049)
@@ -523,6 +566,8 @@ outputs=[('screw',fastener,96,96,2),('red',press,192,192,2),('down',lambda:press
 outputs.extend([('scrapRifles',scrap_rifle,392,192,9.95),('laserRifles',laser_rifle,392,192,9.95)])
 outputs.extend([('ammo',ammo_crate,392,192,10.35),('fuel',fuel_can,392,192,9.38),
                 ('medStims',stims,392,192,9.37),('scrapBikes',motorcycle,392,192,10.48)])
+if 'drum' in parts or 'scale' in parts:
+    outputs.extend([('scale',radio_scale,240,240,3.24),('drum',tuning,198,198,2.17)])
 for name,builder,w,h,unit in outputs:
     if 'all' not in parts and name not in parts:continue
     for o in list(scene.objects):

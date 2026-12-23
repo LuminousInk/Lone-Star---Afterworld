@@ -717,3 +717,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Measured two matching Flint poses using Blender 5.3.1 with unchanged scene, animation, lens, origin, light transport and denoising. FFmpeg measured Watch at 35.61 dB and 0.981218 SSIM and March at 37.14 dB and 0.986637 SSIM. The record carries the scene, poses and frame digests.
 - Keep twelve samples per pixel on the five core takes and Flint. Use six denoised samples per pixel on the remaining ten characters. This affects the separate video only. Each film still checks every frame, pose coverage, source scene, rig, duration and both video encodes. The core film passed against the original studio record. Additional chapters are still rendering.
+
+## Show both starting bands and simplify the nation dial
+
+- Give every nation a pair of campaign portraits and an original, weathered standard. Render each portrait separately from the campaign rig. The two actual 3D figures can be inspected together, turned, paused, marched or examined one at a time. Redraw the search list only when Browse opens.
+- The 39-position control accepts the angled throw of the rim, a drag at its center, a swipe on the art, arrow keys or a wheel. The title now selects the same pair. Link directly with #nations or #nations-eden. Preserve the selected model and keep previews separate from saves and the simulation.
+- Chromium exercised all 39 illustrated positions, 59 checks and 14 live figure checks in the design pass. On the narrowest phones, the live viewer previously allowed an internal scroll. The revised compact layouts put the dial in reach without scrolling. Full offline verification of the packed release follows separately.

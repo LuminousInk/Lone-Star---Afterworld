@@ -34,7 +34,7 @@ const capture=async name=>{
 try{
   await page.evaluate(()=>document.fonts.ready);
   await inspect('cover');await capture('cover');
-  await act('nations');
+  await act('nations');await act('nationList');
   for(let i=0;i<4;i++){
     await inspect('register '+i);
     report.titles.push(...await page.locator('[data-preview]').evaluateAll(rows=>rows.map(el=>el.dataset.preview)));
@@ -52,7 +52,7 @@ try{
   await act('close');await act('settings');await act('audio');await act('close');
   for(const id of ['eden',...FACTIONS.filter(id=>id!=='eden')]){
     const o=ORIGINS[id],ref=newGame(2077,id);
-    await act('nations');
+    await act('nations');await act('nationList');
     await page.locator('#nation-search').fill(o.name);
     await button('[data-preview="'+id+'"]');
     await inspect(id+' preview');

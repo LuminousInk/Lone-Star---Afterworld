@@ -1,4 +1,4 @@
-import {parts} from './terminal/resources.mjs';
+import {parts,portraits} from './terminal/resources.mjs';
 // A read-only summary check for the additional evidence that accompanies P7.
 // The primary offline tests capture the images. These checks also work from
 // the source archive, without Chrome, a 3D context or installed dependencies.
@@ -28,6 +28,7 @@ async function summary(name){
 export async function checkEmbedded(html){
   const types={webp:'image/webp',png:'image/png',woff2:'font/woff2'};
   const expected={
+    'src/ui/art/cast':portraits.map(id=>id+'.webp').join(' '),
     'src/ui/art/terminal':parts.map(p=>p+'.webp').join(' '),
     'src/ui/art':'bands.webp dispatches.webp flock.webp outfits.webp texas.webp wear.png',
     'vendor/fonts':'anton-400.woff2 barlow-condensed-600.woff2 barlow-condensed-700.woff2 barlow-semi-condensed-500.woff2 ibm-plex-mono-500.woff2 tomorrow-700.woff2',

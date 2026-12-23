@@ -83,7 +83,7 @@ export async function checkInterface(sha256){
   assert.equal(phone.sha256,sha256);
   assert.deepEqual([phone.width,phone.height,phone.rate],[390,844,20]);
   const route=plans.routes.find(r=>r.player==='eden');
-  assert.deepEqual(phone.taps.map(t=>t.id),['nations','Eden','select:eden','begin','scout:brady','Explore','day','day','tools','photo','focusBand','shutter']);
+  assert.deepEqual(phone.taps.map(t=>t.id),['nations','nationList','Eden','select:eden','begin','scout:brady','Explore','day','day','tools','photo','focusBand','shutter']);
   assert.ok(phone.taps.every(t=>t.x>=0&&t.y>=0&&t.x<phone.width&&t.y<phone.height));
   const staging=newGame(2077,'eden'),bandId=bandsOf(staging)[0].id;
   assert.ok(issue(staging,{type:'Move',targetRegionId:route.targetRegionId,bandId}).ok);

@@ -33,7 +33,7 @@ async function capture(name,mode,actual){
 try{
   let s=newGame(2077,'shale');
   const id='shale-1';
-  await act('nations');await click('[data-preview="shale"]');await act('select:shale');
+  await act('nations');await act('nationList');await click('[data-preview="shale"]');await act('select:shale');
   await act('begin');await wait(()=>__OWB_3D__.ui().modal==='briefing');await act('dismiss');
   await wait(()=>__OWB_3D__.stats().frames>=2);
   assert.equal(await hash(),stateHash(s));

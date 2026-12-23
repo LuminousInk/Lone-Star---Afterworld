@@ -28,7 +28,7 @@ const slots=()=>page.evaluate(()=>Object.fromEntries(['auto','manual','moment','
 const goMenu=async()=>{await act('settings');await act('menu')};
 try{
   assert.equal(await page.locator('[data-do="learn"]').count(),0);
-  await act('nations');await click('[data-preview="eden"]');await act('select:eden');await act('begin');
+  await act('nations');await act('nationList');await click('[data-preview="eden"]');await act('select:eden');await act('begin');
   await wait(()=>__OWB_3D__.ui().modal==='briefing');await act('dismiss');
   const s=newGame(2077,'eden');
   assert.equal(await hash(),stateHash(s));

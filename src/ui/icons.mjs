@@ -1,6 +1,7 @@
 import {ORIGINS} from '../sim/canon_texas.mjs';
 import {source} from '../assets/symbols.mjs';
 const paths={
+  cube:'M12 2 21 7 21 17 12 22 3 17 3 7ZM3 7 12 12 21 7M12 12V22M7.5 4.5 16.5 9.5',
   sound:'M3 9h4l5-4v14l-5-4H3z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14',
   mute:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',
   settings:'M3 6h8m4 0h6M3 12h3m4 0h11M3 18h12m4 0h2 M11 4h4v4h-4zM6 10h4v4H6zM15 16h4v4h-4z',

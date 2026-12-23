@@ -82,7 +82,7 @@ try{
   await page.waitForFunction(()=>Number(document.querySelector('dialog canvas')?.dataset.frame)>0);
   await ward('wear').tap();
   const tap=name=>page.locator('[data-do="'+name+'"]:visible').first().tap();
-  await tap('nations');await page.locator('#nation-search').fill('Eden');
+  await tap('nations');await tap('nationList');await page.locator('#nation-search').fill('Eden');
   await page.locator('[data-preview=eden]').tap();await tap('select:eden');
   await tap('begin');
   await page.waitForFunction(()=>__OWB_3D__.ui().modal==='briefing');

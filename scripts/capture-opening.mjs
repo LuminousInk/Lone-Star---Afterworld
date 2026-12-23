@@ -94,7 +94,7 @@ try{
 }
 
 async function opening(){
-  await tap('nations');await shoot(20);
+  await tap('nations');await tap('nationList');await shoot(20);
   await tap('Eden','[data-preview="eden"]');await shoot(27);
   await tap('select:eden');await shoot(15);
   await tap('begin');await step(60);

@@ -16,11 +16,13 @@ Those are examples from the announced design. The Texas campaign below has a fix
 
 You can pause at any time. The map is there to answer two questions. Who can go out today? What do they need to get home safely?
 
-On the title screen, choose **Learn to play**. If you have a saved game, the same button reads **Tutorial**. You lead Eden, a settlement in Junction. Your Vault Watch can scout while the Field Medics keep working at home. A band is a group of people with a leader, priorities and gear. Sending the Watch to Brady costs a unit of fuel. Two clicks on **Next day** bring them there.
+On the title screen, choose **Play tutorial**. If you have a saved game, the same button reads **Tutorial**. You lead Eden, a settlement in Junction. Your Vault Watch can scout while the Field Medics keep working at home. A band is a group of people with a leader, priorities and gear. Sending the Watch to Brady costs a unit of fuel. Two clicks on **Next day** bring them there.
 
 Look at what happened to shelter. When people are sleeping outside, decent supplies alone may not keep them happy. Surveying also earns Pride, and at 100 Pride the band gets three possible Customs. The choice can change how useful the group is on a future trip.
 
 You now have a call from Mara Quill. Pay ten caps or promise to keep scouting. Appoint her to Field. She can help every newly discovered location earn more Pride. The next road crosses a river, which gives your society a new research option. When the council meets, decide if food today matters more than faster research later.
+
+Want to start with your own people? Select the title illustration. Turn the dial or use **Browse**, then **Choose nation → Begin campaign → Guide me**. Your first expedition uses the actual band and roads you chose. On arrival, the guide shows a need that fell and how much Pride your band gained. Supplies you spend come from this campaign. You can stop at any time and reopen the guide in the Field manual.
 
 A full campaign has no fixed order of tasks. Leave time to resupply, hear your bands and decide which problems can wait. Under **Manage → Goals**, choose a route toward the trade nodes. Under **Manage → Advisors**, [choose the people you want to rely on](ADVISORS.md).
 

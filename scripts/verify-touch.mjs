@@ -48,7 +48,7 @@ async function shot(id){
 try{
   await page.evaluate(async()=>{await document.fonts.ready});
   await shot('cover');
-  await tap('nations');await query('#nation-search').tap();await page.keyboard.type('Eden');
+  await tap('nations');await tap('nationList');await query('#nation-search').tap();await page.keyboard.type('Eden');
   assert.equal(await page.locator('#nation-search:focus').count(),1);
   await query('[data-preview=eden]').tap();
   assert.equal(await query('.nation-preview h3').textContent(),'Eden');

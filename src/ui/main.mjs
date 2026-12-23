@@ -6,7 +6,7 @@ import {tick} from '../sim/tick.mjs';
 import {issue,explain} from '../sim/commands.mjs';
 import {FACTIONS,ORIGINS,REGIONS,sites} from '../sim/canon_texas.mjs';
 import {reports} from './reports.mjs';
-import {revealNation,filterNations} from './catalog.mjs';
+import {resizeIndex,tunePicture,tuneTo,browseNations,filterNations,muster,stepNation} from './catalog.mjs';
 import {linkedMoment,enterMoment} from './moments.mjs';
 import {chooseModel,wardrobe} from './wardrobe.mjs';
 import {lead} from './advisors.mjs';
@@ -29,12 +29,14 @@ import {panel,destinations} from './panels.mjs';
 import {sprite} from './icons.mjs';
 import {btn,chosen,currentTown,bname} from './common.mjs';
 import {sound,switchSound} from './sfx.mjs';
-import {connectSelector} from './selector.mjs';
+import {connectSelector,connectDial} from './selector.mjs';
 const DAY_MS=1200;
 import {read,store,decodeCampaign,saveLocal,loadLocal,exportCampaign,importCampaign} from './storage.mjs';
 
 const $=id=>document.getElementById(id);
 const main=$('main'),modal=$('overlay'),canvas=$('tabletop'),markers=$('markers');
+import {signalFlag} from '../render/signal-flag.mjs';
+const signal=signalFlag();
 const focusPath=navigation(main,modal);
 document.body.insertAdjacentHTML('afterbegin',sprite());
 const u={origin:'tex_bos',seed:2077,theme:'amber',detail:'auto',muted:false,crt:true,pauseOrder:true,political:false,labels:false,
@@ -90,8 +92,7 @@ function open(name,remember=false,tab=''){
   if(name==='workshop')u.town=tab==='capital'?s.factions[s.player].capital:currentTown(s,u)?.regionId;
   if(name==='archive')u.file='';
   if(name==='nations'){
-    u.preview=u.origin;u.group='all';u.query='';
-    u.page=Math.floor(FACTIONS.indexOf(u.origin)/PAGE);
+    tuneTo(u,u.origin);u.muster=false;u.recruit=0;
   }
   if(name==='route'||name==='convoy'){
     u.abandon=false;u.leaveCache=true;
@@ -134,9 +135,16 @@ function render(){
   modal.innerHTML=u.modal?panel(s,u):'';
   modal.classList.toggle('visible',!!u.modal);
   modal.dataset.modal=u.modal;
+  signal.attach(u.modal==='nations'?modal:null,u.detail==='battery');
   const stage=modal.querySelector('.figure-stage');
-  if(stage){studio??=portraitStudio();studio.attach(stage,chosen(s,u))}
-  else studio?.hide();
+  if(stage){
+    studio??=portraitStudio();
+    if(s)studio.attach(stage,chosen(s,u));
+    else{
+      const bands=muster(u);
+      studio.attach(stage,bands[u.recruit],bands[1-u.recruit],u.recruit);
+    }
+  }else studio?.hide();
   const site=modal.querySelector('.site-stage');
   if(site){shed??=inspection();shed.attach(site,u.region,site.dataset.mode)}
   else shed?.hide();
@@ -335,6 +343,31 @@ function coachAction(id){
     open(tip.action);
   }
 }
+function tune(amount,latch=true){
+  if(s||u.modal!=='nations'||u.browse||!amount)return;
+  if(latch)audio('latch');
+  const selecting=document.activeElement?.classList.contains('choose-here');
+  tunePicture(modal,u,amount);
+  if(u.muster){
+    const bands=muster(u);
+    studio.attach(modal.querySelector('.figure-stage'),bands[u.recruit],bands[1-u.recruit],u.recruit);
+    studio.control('whole');
+  }
+  signal.attach(modal,u.detail==='battery');
+  if(selecting)modal.querySelector('.choose-here').focus({preventScroll:true});
+}
+connectDial(modal,tune,FACTIONS.length);
+function flipIndex(search=false){
+  browseNations(u);
+  resizeIndex(u,innerWidth,innerHeight);render();
+  const frame=modal.querySelector('.catalog');
+  frame.scrollTop=0;
+  const sel=u.browse?(search?'#nation-search':'.nation-option[aria-pressed=true]'):'#dial';
+  frame.querySelector(sel)?.focus({preventScroll:true});
+}
+window.addEventListener('resize',()=>{
+  if(u.modal==='nations'&&u.browse&&resizeIndex(u,innerWidth,innerHeight))render();
+});
 function act(id,initial=''){
   if(!id)return;
   if(u.lesson){if(id.startsWith('learn:'))lessonAction(id.slice(6));return}
@@ -403,7 +436,26 @@ function act(id,initial=''){
     open(id,!!u.modal);return;
   }
   if(id==='nations'){open(id);return}
-  if(id==='nationList'){revealNation(modal,true);return}
+  if(id==='nationList'){flipIndex();return}
+  if(id==='tune:prev'||id==='tune:next'){tune(id==='tune:prev'?-1:1,false);return}
+  if(!s&&u.modal==='nations'&&id.startsWith('muster:')){
+    if(id==='muster:open'){u.recruit=0;u.muster=true}
+    else if(id==='muster:close')u.muster=false;
+    else{
+      u.recruit=Number(id.slice(7));
+      tunePicture(modal,u,0);
+      const bands=muster(u);
+      studio.attach(modal.querySelector('.figure-stage'),bands[u.recruit],bands[1-u.recruit],u.recruit);
+      if(studio.stats().zoom===0)studio.control('kit');
+      return;
+    }
+    render();
+    const frame=modal.querySelector('.catalog');
+    frame.scrollTop=0;
+    if(id.endsWith(':open')||id.endsWith(':close'))frame.querySelector('.visual-mode')?.focus({preventScroll:true});
+    return;
+  }
+  if(id.startsWith('turn:')){studio?.control(id.slice(5));return}
   if(id.startsWith('select:')&&!s){
     u.origin=id.slice(7);close(true);return;
   }
@@ -441,7 +493,6 @@ function act(id,initial=''){
   if(id==='model'||id==='council'){open(id,true);return}
   if(id==='fieldHere'){u.region=chosen(s,u).regionId;open('field',true);return}
   if(id.startsWith('rotateSite:')){shed?.turn(id.endsWith('left')?.48:-.48);return}
-  if(id.startsWith('turn:')){studio?.control(id.slice(5));return}
   if(id==='review'){u.review=true;close(true);return}
   if(id==='verdict'){u.review=false;open('ending');return}
   if(id==='fileNext'||id==='filePrev')return;
@@ -479,7 +530,10 @@ document.addEventListener('click',e=>{
   else if(a.band){u.tray='';selectBand(a.band);render()}
   else if(a.inspect){selectBand(a.inspect,false);open('band')}
   else if(a.group){u.group=a.group;u.page=0;u.preview='';u.query='';render()}
-  else if(a.preview){u.preview=a.preview;render();revealNation(modal)}
+  else if(a.preview){
+    tuneTo(u,a.preview);render();modal.querySelector('.catalog').scrollTop=0;
+    modal.querySelector('.choose-here').focus({preventScroll:true});
+  }
   else if(a.idea){u.idea=a.idea;render()}
   else if(a.tab!=null){u.tab=a.tab;u.page=0;render()}
   else if(a.detail){u.detail=a.detail;applyPrefs();render()}
@@ -487,7 +541,11 @@ document.addEventListener('click',e=>{
   else if(a.speed!=null){u.tray='';setSpeed(Number(a.speed));render()}
 });
 document.addEventListener('input',e=>{
-  if(e.target.id==='nation-search')filterNations(s,u,modal,e.target.value);
+  if(e.target.id==='nation-search'){
+    studio?.hide();
+    filterNations(s,u,modal,e.target.value);
+    modal.querySelector('.catalog').scrollTop=0;
+  }
   if(e.target.id==='seed'){
     e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);
     u.seed=Math.min(4294967295,Number(e.target.value));if(Number(e.target.value)>u.seed)e.target.value=u.seed;
@@ -512,6 +570,52 @@ document.addEventListener('keydown',e=>{
     return;
   }
   if(e.key==='Tab'){focusPath.cycle(e);return}
+  if(u.modal==='nations'&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+    if(e.key==='Escape'){
+      if(u.muster){e.preventDefault();act('muster:close');return}
+      if(u.browse){
+        e.preventDefault();
+        if(e.target.id==='nation-search'&&e.target.value){
+          e.target.value='';filterNations(s,u,modal,'');
+        }else flipIndex();
+        return;
+      }
+    }
+    if(e.isComposing)return;
+    if(e.target.id==='nation-search'&&['Enter','ArrowDown'].includes(e.key)){
+      const first=modal.querySelector('.nation-option');
+      if(first){e.preventDefault();if(e.key==='Enter')first.click();else first.focus()}
+      return;
+    }
+    if(!/INPUT|SELECT|TEXTAREA|CANVAS/.test(e.target.tagName)){
+      if(e.key==='/'){
+        e.preventDefault();
+        if(!u.browse)flipIndex(true);else modal.querySelector('#nation-search').focus();
+        return;
+      }
+      if(e.key==='Enter'&&e.target.id==='dial'){
+        e.preventDefault();modal.querySelector('.choose-here').click();return;
+      }
+      if(/^Arrow(Up|Down|Left|Right)$|^Page(Up|Down)$|^Home$|^End$/.test(e.key)){
+        e.preventDefault();
+        if(!u.browse){
+          const i=FACTIONS.indexOf(u.preview);
+          tune({ArrowUp:1,ArrowDown:-1,ArrowLeft:-1,ArrowRight:1,
+            PageUp:-PAGE,PageDown:PAGE,Home:-i,End:FACTIONS.length-i-1}[e.key]);
+        }else{
+          const grid=modal.querySelector('.nation-grid');
+          const columns=getComputedStyle(grid).gridTemplateColumns.split(' ').length;
+          if(e.target.dataset.preview)u.preview=e.target.dataset.preview;
+          if(stepNation(u,e.key,columns)){
+            audio('latch');render();
+            const active=modal.querySelector('.nation-option[aria-pressed=true]');
+            active.focus({preventScroll:true});active.scrollIntoView({block:'nearest'});
+          }
+        }
+        return;
+      }
+    }
+  }
   if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.intel)act('intel');else if(u.tray)act('fold');else if(u.tools)act('tools');else if(u.review)act('verdict');else open('settings');return}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&s){e.preventDefault();act('saveLocal');return}
@@ -557,11 +661,11 @@ function cycleNation(delta){
   const n=FACTIONS.length;
   u.origin=FACTIONS[(FACTIONS.indexOf(u.origin)+delta%n+n)%n];
   audio('latch');
-  // Only replace the text and insignia. This retains focus and pointer capture.
+  // Keep the live selector in place to retain focus and pointer capture.
   const fresh=document.createElement('template');
   titleStamp=titleScreen(u,recent);
   fresh.innerHTML=titleStamp;
-  for(const key of ['.operator-line','.title-dossier p','.station-number']){
+  for(const key of ['.operator-line','.title-dossier p','.station-number','.company']){
     main.querySelector(key).replaceWith(fresh.content.querySelector(key));
   }
   main.querySelector('#select-origin').setAttribute('aria-label',fresh.content.querySelector('#select-origin').getAttribute('aria-label'));
@@ -581,6 +685,10 @@ function openTitleLink(){
   const key=location.hash.slice(1),moment=linkedMoment(key);
   if(key==='learn')act('learn');
   else if(moment)open('moments',false,moment);
+  else if(key==='nations'||key.startsWith('nations-')&&FACTIONS.includes(key.slice(8))){
+    if(key!=='nations')u.origin=key.slice(8);
+    open('nations');
+  }
   else if(key.startsWith('nation-')&&FACTIONS.includes(key.slice(7))){
     u.origin=key.slice(7);render();
   }

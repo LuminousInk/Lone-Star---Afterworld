@@ -1,0 +1,99 @@
+// Re-check the packaged pictures and interaction evidence in a fresh
+// clone. The browser is only needed to generate the original records.
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+import {FACTIONS} from '../../src/sim/canon_texas.mjs';
+import {portraits} from '../terminal/resources.mjs';
+import {lineup} from './lineup.mjs';
+const sum=data=>createHash('sha256').update(data).digest('hex');
+const root='artifacts/phases/p7/opening/';
+const read=async name=>JSON.parse(await readFile(root+name+'.json','utf8'));
+const checksum=x=>assert.match(x,/^[a-f0-9]{64}$/);
+const exact=(record,hash,engine)=>{
+  assert.equal(record.game??record.sha256,hash,'Opening verification is stale');
+  if(engine)assert.equal(record.engine,engine);
+  assert.deepEqual([record.errors,record.warnings,record.requests],[[],[],[]]);
+};
+export function checkReceiver(record,hash,engine){
+  exact(record,hash,engine);
+  assert.ok(record.shortcut);
+  assert.equal(record.scope,engine==='chromium'?'all':'physical');
+  if(record.scope==='all'){
+    assert.deepEqual(record.assets.map(row=>row.id),FACTIONS);
+    const designs=new Set();
+    for(const {flag,id,images,front} of record.assets){
+      checksum(flag);designs.add(flag);
+      assert.equal(front,lineup[id][0]);
+      assert.deepEqual(images.map(x=>x.id),['far-'+id,id]);
+      assert.ok(images.every(({width,height})=>width>400&&height>360));
+    }
+    assert.equal(designs.size,FACTIONS.length);
+  }
+  const sizes=['1366x768','390x844'];
+  for(const size of sizes){
+    const [w,h]=size.split('x').map(Number);
+    for(const tag of ['cover','receiver','both','uniform','second','detail','lawmen','list','garden','selected']){
+      const name=size+'-'+tag,info=record.checks.find(c=>c.name===name);
+      assert(info&&info.controls>0);
+      assert.deepEqual(info.scroll,[w,h]);
+      assert.ok(record.photos[name].colors>70);
+      checksum(record.photos[name].sha256);
+    }
+    const rig=tag=>record.rigs[size+'-'+tag];
+    for(const tag of ['both','uniform','second','detail','paired-again','first-again','lawmen']){
+      const v=rig(tag),pair=['both','paired-again','lawmen'].includes(tag);
+      const origin=tag==='lawmen'?'lon_star':'tex_bos';
+      assert.equal(v.visible,pair?2:1);
+      assert(v.model.startsWith(origin+'/')&&v.partner.startsWith(origin+'/'));
+      assert.notEqual(v.model,v.partner);
+      assert.equal(v.zoom,pair?0:tag==='detail'?2:1);
+      assert(v.triangles>10000);
+      if(pair)assert(Math.min(...v.counts)>75&&Math.min(...v.tones)>24);
+      assert(v.counts[0]+v.counts[1]>275&&Math.max(...v.tones)>64);
+      checksum(v.still);
+    }
+    assert.equal(rig('uniform').model,rig('second').partner);
+    assert.equal(rig('second').model,rig('first-again').partner);
+    assert.notEqual(rig('uniform').still,rig('second').still);
+  }
+}
+export async function auditOpening(hash){
+  const paths=await read('flags');
+  assert.deepEqual(paths.map(f=>f.id),FACTIONS);
+  for(const k of ['field','receiver']){
+    const values=paths.map(r=>r[k]);values.forEach(checksum);
+    assert.equal(new Set(values).size,FACTIONS.length);
+  }
+  const bytes=await Promise.all(portraits.map(id=>readFile('src/ui/art/cast/'+id+'.webp')));
+  assert.equal(new Set(bytes.map(sum)).size,96);
+  let tests=0,positions=0;
+  for(const engine of ['chromium','webkit','firefox']){
+    const report=await read('receiver-'+engine);
+    checkReceiver(report,hash,engine);
+    tests+=report.checks.length;
+    const layout=await read('layout-'+engine);
+    exact(layout,hash,engine);
+    assert.equal(layout.failures,0);
+    assert(layout.screens['1366x768']&&layout.screens['320x568']&&layout.screens['390x844']);
+    let count=0,controls=0;
+    for(const screen of Object.values(layout.screens)){
+      assert.deepEqual(screen.failures,[]);
+      assert.equal(screen.fixtures,FACTIONS.length*4+3);
+      assert.equal(screen.maxX,0);
+      assert(screen.maxY<=1);
+      count+=screen.fixtures;
+      controls+=screen.controls;
+    }
+    assert.equal(layout.probes,count);assert.equal(layout.controls,controls);
+    assert.ok(count>=1590);positions+=count;
+  }
+  const video=await read('dial');
+  exact(video,hash);
+  assert.equal(video.cut,'dial');
+  assert.deepEqual(video.stations,['tex_bos','tex_bos','tex_bos','lon_star','lon_star','alamo','austin','shale','eden']);
+  assert.ok(video.bursts.length>=5&&video.frames>=160);
+  assert.equal(video.frames,video.movie.seconds*video.rate);
+  checksum(video.movie.sha256);
+  console.log('Confirmed 39 paired starts, all flags,',tests,'interactive views and',positions,'opening layouts.');
+}

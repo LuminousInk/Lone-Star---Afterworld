@@ -68,7 +68,7 @@ const panelShot=async name=>{
 const advisor=(advisor,task,extra={})=>issueUI(order('Advisor',{advisor,task,...extra}));
 page.setDefaultTimeout(125000);
 try{
-  await act('nations');await click('[data-preview="eden"]');await act('select:eden');await act('begin');
+  await act('nations');await act('nationList');await click('[data-preview="eden"]');await act('select:eden');await act('begin');
   await wait(()=>__OWB_3D__.ui().modal==='briefing');await act('dismiss');
   await wait(()=>__OWB_3D__.stats().frames>=3);await sync('start');
   await act('tray:nav');await check('Manage campaign');await act('advisors');

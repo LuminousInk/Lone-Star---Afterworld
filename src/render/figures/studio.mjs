@@ -44,11 +44,16 @@ export function portraitStudio(){
     const m=new T.Mesh(new T.CylinderGeometry(r-.8,r,h,72),new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.34}));
     m.position.y=y;m.receiveShadow=true;stand.add(m);
   }
+  const spare=stand.clone();spare.visible=false;scene.add(spare);
+  let partner=null,side=-1;
   let figure=null,visible=false,drag=null,frames=0,dirty=0,rotation=-.42,tilt=.065,zoom=0,prev=0,frameId=0,stage;
   const minimal=matchMedia('(prefers-reduced-motion: reduce)');
   let running=false,walking=false,elapsed=0,controls=null;
   const tally={bones:0,skins:0};
   function showMotion(){
+    for(const [idx,mode] of ['whole','kit','head'].entries()){
+      stage?.parentElement?.querySelector('[data-do="turn:'+mode+'"]')?.setAttribute('aria-pressed',String(zoom===idx));
+    }
     if(!controls)return;
     for(const name of ['march','watch']){
       controls.querySelector('[data-do="turn:'+name+'"]').setAttribute('aria-pressed',String((name==='march')===walking));
@@ -58,14 +63,15 @@ export function portraitStudio(){
   function clean(){
     if(!figure)return;
     figure.removeFromParent();
+    partner?.removeFromParent();
     const owned=new Set();
-    figure.traverse(m=>{
+    for(const unit of [figure,partner])unit?.traverse(m=>{
       if(m.isSkinnedMesh)owned.add(m.skeleton);
       if(m.geometry)owned.add(m.geometry);
       if(m.material&&m.material!==mat&&!m.material.userData.keep)owned.add(m.material);
     });
     for(const asset of owned)asset.dispose();
-    figure=null;
+    figure=partner=null;
   }
   function draw(now){
     frameId=0;
@@ -76,7 +82,7 @@ export function portraitStudio(){
       if(w>0&&h>0){
         const ratio=renderer.getPixelRatio();
         if(canvas.width!==Math.floor(w*ratio)||canvas.height!==Math.floor(h*ratio))renderer.setSize(w,h,false);
-        camera.aspect=w/h;camera.updateProjectionMatrix();
+        camera.aspect=w/h;
         const hero=zoom===0,{bird,look}=figure.userData.style;
         const dist=look==='witch'?(hero?Math.max(545,368/camera.aspect):zoom===1?Math.max(312,251/camera.aspect):Math.max(181,163/camera.aspect)):
           look?(hero?Math.max(look==='oracle'?516:474,(look==='rose'?306:327)/camera.aspect):
@@ -85,12 +91,36 @@ export function portraitStudio(){
         const target=look==='witch'?[102,143,174][zoom]:look?(hero?(look==='oracle'?102:91):zoom===1?135:166):bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
         const forward=bird?[-4,20,34][zoom]:!look&&zoom===1?10:0;
         const x=look==='rose'&&hero?-10:forward*Math.sin(rotation),z=forward*Math.cos(rotation);
-        camera.position.set(x,target+dist*Math.sin(tilt),z+dist*Math.cos(tilt));camera.lookAt(x,target,z);
-        figure.rotation.y=rotation;
+        let centre=target,span=dist,tx=x,tz=z;
+        // The dial changes the entire company. The two foreground pads never
+        // exchange places when the player looks at just one uniform.
+        const both=partner&&hero;
+        // The selected figure can be yesterday's hidden companion. Restore
+        // the active mesh before deciding whether to show its partner.
+        figure.visible=true;
+        if(partner)partner.visible=!!both;
+        spare.visible=!!both;
+        const half=both?T.MathUtils.clamp(camera.aspect*41,64,110):0;
+        if(both){
+          const styles=[figure,partner].map(o=>o.userData.style);
+          const broad=styles.some(s=>s.bird||s.look);
+          const tall=styles.some(s=>['witch','oracle'].includes(s.look));
+          centre=tall?101:88;
+          span=Math.max(tall?541:broad?504:457,(2*half+(broad?178:139))*2.14/camera.aspect);
+          tx=tz=0;
+          partner.position.x=spare.position.x=-side*half;
+          partner.rotation.y=rotation+side*.31+.25;
+        }
+        figure.position.x=stand.position.x=side*half;
+        figure.rotation.y=both?rotation-side*.31+.25:rotation;
+        camera.position.set(tx,centre+span*Math.sin(tilt),tz+span*Math.cos(tilt));
+        camera.lookAt(tx,centre,tz);
+        camera.far=Math.max(1000,span+460);camera.updateProjectionMatrix();
         // Advance by animation time, never simulation time. Limit skips
         // when a software renderer or restored tab misses several frames.
         if(running&&prev)elapsed+=Math.min(.095,Math.max(0,(now-prev)/1000));
         figure.userData.pose(elapsed,walking?1:0);
+        if(both)partner.userData.pose(elapsed+(walking?.21:.73),walking?1:0);
         renderer.render(scene,camera);frames++;prev=now;
       }
       dirty=0;
@@ -118,7 +148,7 @@ export function portraitStudio(){
   canvas.addEventListener('lostpointercapture',()=>{drag=null;canvas.classList.remove('turning')});
   canvas.addEventListener('wheel',e=>{
     e.preventDefault();e.stopPropagation();
-    zoom=T.MathUtils.clamp(zoom-Math.sign(e.deltaY),0,2);redraw();
+    zoom=T.MathUtils.clamp(zoom-Math.sign(e.deltaY),0,2);showMotion();redraw();
   },{passive:false});
   function control(action){
     if(['motion','step','watch','march'].includes(action)){
@@ -128,43 +158,57 @@ export function portraitStudio(){
         walking=action==='march';elapsed=walking?.24:0;
         running=running||!minimal.matches;
       }
-      prev=0;showMotion();
+      prev=0;
     }else if(action==='reset')reset();
     else if(action==='left'||action==='right')rotation+=(action==='left'?-1:1)*.71;
     else if(['whole','kit','head'].includes(action))zoom=['whole','kit','head'].indexOf(action);
-    redraw();
+    showMotion();redraw();
   }
   canvas.addEventListener('keydown',e=>{
     const command=({ArrowLeft:'left',ArrowRight:'right',Home:'reset',ArrowUp:'head',ArrowDown:'whole',' ':'motion','.':'step',m:'march',w:'watch'})[e.key];
     if(command){e.preventDefault();e.stopPropagation();control(command)}
   });
-  function attach(el,b){
+  function attach(el,b,other=null,slot=0){
     const appearing=!visible,preview=el.parentElement.querySelector('.preview-bar');
-    const transition=appearing||!!controls!==!!preview;
+    const transition=appearing||!!controls!==!!preview||!!other!==!!partner;
     visible=true;stage=el;controls=preview;
     const style=equipmentStyle(b);
-    if(figure?.userData.style.key!==style.key){
-      const prev=figure?.userData.style.look;
+    const switchSides=other&&partner?.userData.style.key===style.key&&
+      figure?.userData.style.key===equipmentStyle(other).key;
+    const changed=figure?.userData.style.key!==style.key||transition||
+      (other&&partner?.userData.style.key!==equipmentStyle(other).key);
+    if(switchSides){
+      [partner,figure]=[figure,partner];
+    }else if(changed){
+      const previousLook=figure?.userData.style.look;
       clean();figure=survivor(b,mat);scene.add(figure);
-      tally.bones=tally.skins=0;
-      figure.traverse(o=>{
-        if(o.isSkinnedMesh)tally.skins++;
-        if(o.isBone||o.userData.pivot)tally.bones++;
-      });
-      if(style.look!==prev)reset();
+      if(other){partner=survivor(other,mat);scene.add(partner)}
+      else partner=null;
+      if(style.look!==previousLook||partner)reset();
     }
+    side=slot===1?1:-1;
+    tally.bones=tally.skins=0;
+    for(const unit of [figure,partner])unit?.traverse(o=>{
+      if(o.isSkinnedMesh)tally.skins++;
+      if(o.isBone||o.userData.pivot)tally.bones++;
+    });
+    canvas.setAttribute('aria-label',(partner?'Both starting bands':'3D survivor')+'. Drag to turn, scroll to zoom.');
+    const shadowLimit=partner?216:109;
+    Object.assign(key.shadow.camera,{left:-shadowLimit,right:shadowLimit,top:partner?190:95,bottom:partner?-218:-110});
+    key.shadow.camera.updateProjectionMatrix();
     if(transition){
       reset();elapsed=prev=0;walking=false;
       running=!minimal.matches&&(!software||!!controls);
     }
-    showMotion();
-    el.append(canvas);observer.disconnect();observer.observe(el);redraw();
+    if(canvas.parentElement!==el){el.append(canvas);observer.disconnect();observer.observe(el)}
+    showMotion();redraw();
   }
   function hide(){
     visible=false;running=false;drag=controls=null;observer.disconnect();canvas.remove();
     if(frameId)cancelAnimationFrame(frameId);frameId=0;
   }
-  const stats=()=>({frames,visible,rotation,tilt,zoom,motion:{...tally,running,walking,elapsed},model:figure?.userData.style.key,ink:!!figure?.userData.style.ink,webgl2:gl instanceof WebGL2RenderingContext,
+  const stats=()=>({frames,visible,rotation,tilt,zoom,companion:partner?.userData.style.key,
+    displayed:visible?Number(!!figure?.visible)+Number(!!partner?.visible):0,motion:{...tally,running,walking,elapsed},model:figure?.userData.style.key,ink:!!figure?.userData.style.ink,webgl2:gl instanceof WebGL2RenderingContext,
     triangles:renderer.info.render.triangles,draws:renderer.info.render.calls,shaders:renderer.info.programs.length,
     programsOK:renderer.info.programs.every(p=>!p.diagnostics||p.diagnostics.runnable),
     width:canvas.width,height:canvas.height,glError:gl.getError()});

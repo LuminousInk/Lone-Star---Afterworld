@@ -1,6 +1,6 @@
 # Afterworld × OWB Texas
 
-**[Play in your browser](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/)** · [First week in Eden](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#learn) · [Browse the models](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html) · [Standalone character studio](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#marshal)
+**[Play in your browser](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/)** · [Turn the nation dial](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations) · [First week in Eden](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#learn) · [Browse the models](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html) · [Standalone character studio](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#marshal)
 
 A single-player strategy game about keeping two survivor bands alive long enough to build a Texas government. The Three.js map, campaign, art and sounds all run on your computer. The OWB setting comes from the supplied scenario and the credited wiki. The game rules, illustrations, miniatures and decisions are original adaptations.
 
@@ -10,13 +10,15 @@ A single-player strategy game about keeping two survivor bands alive long enough
 
 1. Save **[owb-texas-3d.html](dist/owb-texas-3d.html)** anywhere on your computer. On GitHub, choose **Download raw file** in the file viewer. If you downloaded a ZIP, extract the HTML first.
 2. Double-click the file. Use a current desktop browser with JavaScript and WebGL2 enabled. The game needs no server, sign-in, network or installation.
-3. Select **39 nations** to change your start, then **Begin campaign**. The default is the **Texan Brotherhood** in Dallas. You can change the world seed in **Settings** before starting. The default seed is **2077**.
+3. Select **39 nations**, turn the dial or **Browse**, then press **Choose nation**. Select **Begin campaign** when ready. The default is the **Texan Brotherhood** in Dallas. You can change the world seed in **Settings** before starting. The default seed is **2077**.
 
-**New to strategy games?** Choose **Learn to play**. If a saved campaign is present, the button reads **Tutorial**. You spend a week with the two starting bands of Eden. Send the Watch to Brady, check their needs and decide how to recruit Mara. Your main campaign, quick save and campaign moment stay untouched. Choose **Keep playing** to use the separate **Load → Practice** slot.
+**New to strategy games?** Choose **Play tutorial**. If a saved campaign is present, the button reads **Tutorial**. You spend a week with the two starting bands of Eden. Send the Watch to Brady, check their needs and decide how to recruit Mara. Your main campaign, quick save and campaign moment stay untouched. Choose **Keep playing** to use the separate **Load → Practice** slot.
 
 For a quick start, choose **Try a moment** and **03 Crusher’s ultimatum**, then **Take command**. To finish Eden’s restoration in one turn, choose **06 The last repair**. Moments have their own autosave.
 
-On the steel terminal, the green screen shows the selected nation. Swipe or scroll over it to cycle through starts, or select the nation to read the full list. The red switches respond anywhere on their metal plates.
+For your own start, select **Guide me** on the opening brief. You can play through your first survey, watch what happens to the band and learn where to find its equipment, ideas and goals. These orders count in the campaign.
+
+On the steel terminal, swipe or scroll over either screen to change nations. Select the artwork to open the dial. **View 3D** lets you turn both live models, look at one up close and compare the next pair without closing the viewer. The red switches respond anywhere on their metal plates.
 
 The game opens paused. You have one settlement and two bands. Select the portrait to switch bands or **Orders** to send the active band somewhere. Tap a town or a dot to preview the trip. Previewing a trip uses no time, fuel or food.
 
@@ -66,7 +68,7 @@ The [first roster sheet](artifacts/phases/p7/models/roster-1.jpg) includes the f
 
 ## Choosing a campaign
 
-Select **39 nations** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The map links 126 locations by 332 routes. Your first settlement is the only place surveyed at the start. Named stops indicate up to four directions from your active band. Dots are other possible destinations.
+Select **39 nations → Browse** to search for a nation, leader, tag or home settlement. Five main governments have mobile bands in each campaign. A chosen additional government joins as a sixth. Other local groups appear through markets, garrisons, road encounters and field reports. The map links 126 locations by 332 routes. Your first settlement is the only place surveyed at the start. Named stops indicate up to four directions from your active band. Dots are other possible destinations.
 
 - **Original five** gives you Edward J. Rusk in Dallas, Cho Bang in Abilene, Kathrine Törni in San Antonio, Mayor Keats in Austin or Shale in Fort Stockton.
 - **Texas** adds 14 in-state starts including Eden, the Houston Rockets and the Ironmongers. Each additional start has its own opening decision with a lasting effect.
@@ -77,7 +79,7 @@ See [Texas sources](SOURCES.md) for the roster, revision numbers and differences
 
 ## Restoring Eden
 
-Choose **Eden** on the first page of the nation list to lead Scarlet at Junction. Your vault starts under a red canopy. Send the Vault Watch to Austin and the Field Medics to Fort Stockton, then Odessa. Visit all three in any order. The vault needs its own water tower, and a surviving band must see the end of a drought or rad-storm to open the research path from Cistern Rationing to Rad-Scrubber Clinics. Keep Junction until the repair finishes. Tap the active band’s portrait to find the restoration stage below your objective.
+Turn the dial to **06** or [open Eden directly](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations-eden) to lead Scarlet at Junction. Your vault starts under a red canopy. Send the Vault Watch to Austin and the Field Medics to Fort Stockton, then Odessa. Visit all three in any order. The vault needs its own water tower, and a surviving band must see the end of a drought or rad-storm to open the research path from Cistern Rationing to Rad-Scrubber Clinics. Keep Junction until the repair finishes. Tap the active band’s portrait to find the restoration stage below your objective.
 
 ## A first patrol from Dallas
 

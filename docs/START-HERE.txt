@@ -10,7 +10,7 @@ Open play/owb-texas-3d.html in a browser with WebGL2 enabled.
 
 FIRST CAMPAIGN
 
-Choose Learn to play, or Tutorial if you already have a campaign.
+Choose Play tutorial, or Tutorial if you already have a campaign.
 Your two groups start in Junction. Send the Watch to Brady, advance
 two days, and look at which need fell the most. The medics stay home.
 When Mara calls, a promise to scout lets you save your caps.
@@ -38,8 +38,11 @@ Choose Try a moment and Take command. The ten positions are inside
 the game, so they work offline. Choose Resume moment to pick up
 the latest one. Continue returns to your main campaign.
 
-For a new campaign, select 39 nations or begin with Dallas. Settings lets
-you change the world seed. Eden is on the first page of nations.
+For a new campaign, tap either title screen. Turn the dial, swipe, or use
+Browse to search by nation, leader or town. Eden is number 06. Choose
+View 3D to see both starting bands, then tap Choose nation. Settings
+changes the world seed. Begin campaign opens your briefing. Guide me
+walks you through an expedition using your own bands and supplies.
 In the Dallas briefing, choose Find Waco, then Explore and Play.
 Your band stops at Waco on day three with the default seed and settings.
 

@@ -102,12 +102,67 @@ async function checkpoint(name){
   assert.equal(r.hash,stateHash(s));
   assert.ok(r.program&&r.gl===0&&r.frames>0);
 }
+// Use real pointer events on the rim. The player can see the knob,
+// the flags, both bands and the flashing units drum track the same station.
+async function turnRim(from,to,frames=7){
+  const {x,y,r}=await page.evaluate(()=>{
+    const b=document.querySelector('#dial').getBoundingClientRect();
+    return {x:b.x+b.width/2,y:b.y+b.height/2,r:b.width*.39};
+  });
+  const point=async n=>{
+    const a=2*Math.PI*n/FACTIONS.length;
+    await page.mouse.move(x+r*Math.sin(a),y-r*Math.cos(a));
+  };
+  await point(from);
+  await page.mouse.down();
+  log.actions.push({action:'dial',from,to,at:log.frames});
+  for(let t=0;t<frames;t++){
+    await point(from+(to-from)*(1-Math.cos(Math.PI*(t+1)/frames))*.5);
+    await run(1);
+  }
+  await page.mouse.up();
+  await station(to);
+}
+async function station(index,live=false){
+  const v=await page.evaluate(()=>{
+    const game=window.__OWB_3D__,u=game.ui(),f=game.figure();
+    const flag=document.querySelector('.radio-mark canvas');
+    return {active:u.preview,models:document.querySelectorAll('.broadcast [data-portrait]').length,
+      dial:Number(document.getElementById('dial').getAttribute('aria-valuenow')),
+      glError:flag?.getContext('webgl2')?.getError(),visible:f?.displayed,program:f?.programsOK,
+      frame:f?.frames,gl:f?.glError,state:game.state()};
+  });
+  assert.equal(v.active,FACTIONS[index]);assert.equal(v.dial,index+1);assert.equal(v.state,null);
+  if(live)assert.ok(v.visible===2&&v.program&&v.frame>0&&v.gl===0);
+  else{assert.equal(v.models,2);assert.equal(v.glError,0)}
+  log.stations.push(v.active);
+  console.log('At',log.frames,'tuned to',v.active,live?'studio':'receiver');
+}
+async function compare(){
+  await advance(0);await run(20);
+  await control('nations');await run(12);await station(0);
+  await control('muster:open');await run(8);await station(0,true);
+  const movement=await page.evaluate(()=>__OWB_3D__.figure().motion.elapsed);
+  await control('turn:march');await run(22);await station(0,true);
+  const rig=await page.evaluate(()=>__OWB_3D__.figure());
+  assert.ok(rig.motion.walking&&rig.motion.elapsed!==movement);
+  await control('tune:next');await run(16);await station(1,true);
+  await control('muster:close');await run(13);await station(1);
+  for(let i=1;i<5;i++){
+    await turnRim(i,i+1);
+    await run(i===4?23:13);
+  }
+  await control('select:eden');
+  await page.mouse.move(0,height-1);
+  await run(23);
+  const now=await status();assert.equal(now.station,'eden');assert.equal(now.hash,null);
+}
 async function chooseNation(){
   assert.equal(FACTIONS[0],'tex_bos');assert(FACTIONS.includes('eden'));
   await advance(0);await run(6);await hold(24);
   await control('nations');
-  await run(4);await hold(17);
-  await control('preview','[data-preview=eden]');
+  await run(5);await station(0);await hold(17);
+  await turnRim(0,5,18);
   await run(4);await hold(21);
   await control('select:eden');
   const now=await status();assert.equal(now.station,'eden');assert.equal(now.hash,null);
@@ -162,7 +217,7 @@ async function depart(){
 }
 try{
   await setup();
-  await chooseNation();
+  if(cut==='dial')await compare();else await chooseNation();
   if(cut==='route')await depart();
   samples=await page.evaluate(()=>window.exposure.bursts);
   assert.deepEqual([...errors,...warnings,...requests],[]);

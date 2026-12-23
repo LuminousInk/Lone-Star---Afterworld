@@ -73,7 +73,7 @@ export function fitArms(articulation,kit,spine,bind,mount){
   const goal=new T.Vector3(),delta=new T.Vector3();
   const angle=new T.Euler(),orientation=new T.Quaternion(),wristQ=new T.Quaternion();
   const load=kit.heavy?.76:1;
-  return (time,w)=>{
+  return (time,w,stance)=>{
     const idle=time*PI/2,step=time*PI/0.6,still=1-w;
     const breath=still*sin(idle),survey=still*(1-cos(idle))*.5;
     const stride=w*sin(step),lift=w*sin(step*2-.4);
@@ -82,6 +82,12 @@ export function fitArms(articulation,kit,spine,bind,mount){
         .52*survey+1.47*w-.65*stride).multiplyScalar(load);
       orientation.setFromEuler(angle.set(.024*breath+.044*stride,
         load*(-.067*survey+.044*stride),load*(.019*breath+.057*survey-.039*lift+.024*w),'YXZ'));
+      // A display pose specifies the frame of the rifle. Reuse both
+      // elbow solvers so neither glove floats off the stock in a portrait.
+      if(stance){
+        delta.set(...stance.shift);
+        orientation.setFromEuler(angle.set(...stance.euler,'YXZ'));
+      }
       weapon.position.copy(anchor).add(delta);
       weapon.quaternion.copy(orientation);
       for(const limb of limbs){

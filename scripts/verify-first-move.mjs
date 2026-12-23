@@ -50,7 +50,7 @@ async function journey(player,width,height,touch){
   try{
     await page.evaluate(()=>document.fonts.ready);
     if(!report.assets)report.assets=await checkArtLoad(page);
-    await act('nations');await choose('[data-preview="'+player+'"]');
+    await act('nations');await act('nationList');await choose('[data-preview="'+player+'"]');
     await act('select:'+player);await act('begin');
     await wait(()=>__OWB_3D__.ui().modal==='briefing');
     record.initial=await hash();assert.equal(record.initial,stateHash(s));

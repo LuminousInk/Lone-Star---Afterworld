@@ -3,6 +3,37 @@ import {btn,iconBtn,esc} from './common.mjs';
 import {icon,crest} from './icons.mjs';
 import {counter,fasteners,grille} from './mechanism.mjs';
 
+// The camera follows the front file. Picking a guest changes the first
+// band only, even in a formation led by the second crew.
+export const frontTwo=new Set('houston ironmongers assassin pecos carthage pursuant tubeheads lastpatrol patrolmen desperados baggers hand painted territories enclave'.split(' '));
+export function company(id,outfit){
+  const far='far-'+id;
+  const one=frontTwo.has(id)?far:id,two=frontTwo.has(id)?id:far;
+  const first=outfit?'look-'+outfit.look:one;
+  return frontTwo.has(id)?[first,two]:[two,first];
+}
+// A few windblown cinders. Positions depend only on the illustration,
+// never on simulation randomness or the player’s save.
+function ash(){
+  let pieces='';
+  for(let i=0;i<24;i++){
+    const scale=i%6===1?1.75:i%3===1?1.2:.83;
+    pieces+=`<i style="left:${(i*79+7)%113-16}%;bottom:${(i*29+5)%66}%;--rise:${20+(i*36)%50}cqh;--gust:${7+(i*11)%22}cqw;--fleck:${scale}px;animation-duration:${5.4+(i*4.811)%6}s;animation-delay:-${(i*.81+1.9)%9}s"></i>`;
+  }
+  return `<span class="embers" aria-hidden="true">${pieces}</span>`;
+}
+const embers=ash();
+export function morning(id,outfit){
+  const [far,near]=company(id,outfit);
+  return `<span class="horizon" aria-hidden="true"></span>
+    <span class="daybreak" aria-hidden="true"></span>
+    <span class="company" aria-hidden="true" data-company="${id}">
+      <span class="outrider" data-portrait="${far}"></span>
+      <span class="standard-bearer" data-portrait="${near}"></span>
+    </span>
+    <span class="blowback" aria-hidden="true"></span>${embers}`;
+}
+
 export function titleScreen(u,recent){
   const o=ORIGINS[u.origin];
   const short={rose:'Rose',mohawk:'Gunner',oracle:'Mystic',halo:'Halo',scout:'Scout',
@@ -20,10 +51,11 @@ export function titleScreen(u,recent){
   <div class="tube-deck">
     <div class="tube-frame">
       <div class="tube-glass">
-        <div class="hero-paint"></div><div class="hero-fade"></div><div class="embers"></div>
+        ${morning(u.origin,u.outfit)}
         <header class="wordmark">
       <h1><span>AFTERWORLD</span><small><i></i>${icon('star')}<em>×</em> OWB TEXAS ${icon('star')}<i></i></small></h1>
         </header>
+        <label class="screen-control" aria-hidden="true" for="select-origin"></label>
       </div>
     </div>
     <div class="utility">
