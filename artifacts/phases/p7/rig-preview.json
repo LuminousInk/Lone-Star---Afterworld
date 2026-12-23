@@ -1,9 +1,9 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
   "poses": {
     "watch": {
-      "frames": 5,
+      "frames": 6,
       "visible": true,
       "rotation": -0.42,
       "tilt": 0.065,
@@ -13,7 +13,7 @@
         "skins": 2,
         "running": false,
         "walking": false,
-        "elapsed": 0.28500000000000003
+        "elapsed": 0.38
       },
       "model": "tex_bos/0//0/1/1/1/1/1/0/1",
       "ink": false,
@@ -37,7 +37,7 @@
         "skins": 2,
         "running": false,
         "walking": true,
-        "elapsed": 0.7149999999999999
+        "elapsed": 0.6199999999999999
       },
       "model": "tex_bos/0//0/1/1/1/1/1/0/1",
       "ink": false,
@@ -61,7 +61,7 @@
         "skins": 2,
         "running": false,
         "walking": true,
-        "elapsed": 0.7566666666666665
+        "elapsed": 0.6616666666666665
       },
       "model": "tex_bos/0//0/1/1/1/1/1/0/1",
       "ink": false,
@@ -129,20 +129,20 @@
     "watch": {
       "width": 1366,
       "height": 768,
-      "colors": 4079,
-      "sha256": "d9a926eda0c4ffccb15c7ce5e2192f747548c90ab46e5f859c85a6056d702984"
+      "colors": 4070,
+      "sha256": "520be2ab7f2330cc4dcd4dd65004500ad768cf4eed70e53bc58a0ad2942d39bf"
     },
     "march": {
       "width": 1366,
       "height": 768,
-      "colors": 4109,
-      "sha256": "97755a0ae7a0df73516e22540e10e5b48d34548c8f438550dc5b7428d126dbd3"
+      "colors": 4093,
+      "sha256": "d5ac36ec3c228d1588ff7770e08309bf6cf803a3a3fd1cb39f94feefcd19acdb"
     },
     "grip": {
       "width": 1366,
       "height": 768,
-      "colors": 5956,
-      "sha256": "6cb65846bec18344002224fc3fa3e02da0f00ceb0829f646987a0cb3d04ef6e7"
+      "colors": 5974,
+      "sha256": "66bbb2d5eaf3d64860d2d5ceff2486ad769be85b6c44b4963a1694861c2f6074"
     }
   },
   "end": "98981acb5588d1e8"

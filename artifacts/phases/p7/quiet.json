@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -106,19 +106,19 @@
       "width": 1366,
       "height": 768,
       "colors": 9212,
-      "sha256": "3343e7e7a492ea13d7f19d59a3ad891274b4e93be8039fc167363c0eae8628d2"
+      "sha256": "d39f4f1d143939ef50dd30b77a9861e1711473d3db471fc1b6ea2ff5ac7e3901"
     },
     "stores": {
       "width": 1366,
       "height": 768,
       "colors": 7323,
-      "sha256": "b2d81abd0a05f8586cf8b8ba943331c9846091fee405685d495dc89dc18dce50"
+      "sha256": "d265868e5349d7924a2bfa60ae34817486befa8bbfafb851195870d8ebe317b3"
     },
     "all-labels": {
       "width": 1366,
       "height": 768,
-      "colors": 9474,
-      "sha256": "ab1db791b382bf3f24f7390514fb573ea8e9668f5ccb4958e13535a3e62c9a7b"
+      "colors": 9471,
+      "sha256": "5b6bdcea4453d39234799d28d5688d5a6484a58db6bf5afeec08be4c8355d82f"
     }
   },
   "map": {
@@ -142,6 +142,8 @@
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
+    "renderWidth": 1366,
+    "renderHeight": 768,
     "lighting": "sunset",
     "webgl2": true,
     "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",

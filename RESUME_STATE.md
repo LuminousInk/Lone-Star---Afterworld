@@ -485,3 +485,7 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 ## P7 · Individual opening portraits
 
 - Rendered each of the two starting models at all 39 origins and both survivors from the day-143 Texas save. Each new WebP digest identifies the exact pose used for the matching PNG. The 78 opening views remain distinct and all four contact sheets match the earlier captures.
+
+## P7 · Compact panels on the current surface
+
+- The current build passed 790 desktop layout fixtures, 6,678 fixtures at six smaller sizes and the controls for the quiet map, vote, band transfer and motion inspector. The gait test reached a different pose after a single step with the campaign unchanged.

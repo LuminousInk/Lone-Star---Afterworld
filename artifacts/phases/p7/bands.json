@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1bf5cd051b9489cbd7b681fd91f033c08843e63a118cdc1d62edce1d4718424c",
+  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
   "day": 9,
   "initial": "4d689a0054af28e1",
   "effects": [
@@ -29,8 +29,8 @@
     "bands": {
       "width": 1366,
       "height": 768,
-      "colors": 2958,
-      "sha256": "c334fae078acbe0373eb39cf8d214454c9311caa51906b8b07eb189bb174a9d6"
+      "colors": 2963,
+      "sha256": "ca9f6c912c8d5801d490eb29b79a69f359ca7805cf3898e5dce97dfc966b777d"
     }
   },
   "phones": [
