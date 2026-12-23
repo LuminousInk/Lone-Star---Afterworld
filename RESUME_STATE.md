@@ -895,3 +895,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Captured the Dallas keyboard trip to Waco and Eden’s touch trip to Brady in Chrome for Testing. All eight images matched the measured frames. All 32 terrain samples were populated in each and the surface never resized on arrival. The ending hashes matched Firefox and WebKit.
 - Refreshed the map, supplies, vote, equipment, small-screen band and model views. Stepping the animation and returning from the gear inspection preserved 98981acb5588d1e8. Exercised JPEG and PNG export and checked both portrait and landscape views.
+
+## P7 · Render all 587 gallery options
+
+- Chose every entry and variation in the running Chromium model collection at 55% raster scale. Verified 16 characters, 80 uniforms, 374 location scenes and 117 convoy combinations. Each drew geometry with linked shaders and zero WebGL errors. The separate full-size tours on all three engines covered 23 scenes and 24 layouts apiece.
+- The printed roster still used the four previous suit pictures. Regenerated its last row and verified that the other twelve pictures were unchanged. The data, photographs and 3D collection agree again. Rechecked the four public paths, all 80 band portraits and the 16 outfit changes.
