@@ -1,3 +1,4 @@
+import {priorityNeed,teachingNeed} from './need-priority.mjs';
 import {progress} from './council.mjs';
 import {icon} from './icons.mjs';
 import {sites} from '../sim/canon_texas.mjs';
@@ -22,6 +23,7 @@ export function inspect(s,u){
   // A shortfall in a heavily weighted need matters more to motivation
   // than a larger deficit in a low priority one. Explain that need first.
   const key=priorityNeed(b,w);
+  const tip=u.guide?.page==='equipment'&&u.guide.band===b.id?teachingNeed(b,w):'';
   const help=key?btn('improve:'+key,'Improve '+key,'next','link','Open causes and available actions'):'';
   const identity=`<div class="identity-row">
       <h3>${esc(b.prominentLeader.name)}</h3>
@@ -35,7 +37,7 @@ export function inspect(s,u){
     ${b.traumas.length?'<div class="profile-note memories"><b>Memories & traumas</b>'+b.traumas.map(esc).join(' · ')+'</div>':''}`;
   const needs=`<section class="needs">
     <div class="band-section"><h4>Needs</h4>${help||'<small>Score · weight</small>'}</div>
-    ${NEEDS.map(k=>`<button type="button" class="need" data-do="need:${k}" aria-label="${title(k)} · ${pct(b.needs[k])} of 100 · weight ${w[k]}. View causes and actions." ${hint(notes[k]+' Weight ×'+w[k]+' in motivation.')}><span>${title(k)}</span>${meter(b.needs[k],b.needs[k]<450?'red':b.needs[k]<650?'amber':'green')}<b>${pct(b.needs[k])}</b><small class="${w[k]>=4?'bad':''}">×${w[k]}</small>${icon('next')}</button>`).join('')}
+    ${NEEDS.map(k=>`<button type="button" class="need${tip===k?' coached-need':''}" data-do="need:${k}" aria-label="${title(k)} · ${pct(b.needs[k])} of 100 · weight ${w[k]}. View causes and actions." ${hint(notes[k]+' Weight ×'+w[k]+' in motivation.')}><span>${title(k)}</span>${meter(b.needs[k],b.needs[k]<450?'red':b.needs[k]<650?'amber':'green')}<b>${pct(b.needs[k])}</b><small class="${w[k]>=4?'bad':''}">×${w[k]}</small>${icon('next')}</button>`).join('')}
     <div class="relations">
       ${b.resentment?'<small class="bad">Resentment · '+pct(b.resentment)+'%</small>':''}
       <div class="button-row dense">
@@ -53,11 +55,6 @@ export function inspect(s,u){
     ${needs}</div>
     <div class="custom-wrap${b.offers.length?' offered':''}"><div class="band-section"><h4>${b.offers.length?'Choose a Custom':'Customs'}</h4>${b.offers.length?'<small>Spend 100 Pride</small>':''}</div>${customs}</div>`,
     'big inspect-panel',focusBand(s,u));
-}
-export function priorityNeed(b,weights){
-  const cost=k=>(1000-b.needs[k])*weights[k];
-  const atRisk=NEEDS.filter(k=>b.needs[k]<650);
-  return atRisk.reduce((worst,k)=>!worst||cost(k)>cost(worst)?k:worst,'');
 }
 function customOption(s,b,id){
   const rank=level(b,id),info=CUSTOMS[id],mastered=rank===3;

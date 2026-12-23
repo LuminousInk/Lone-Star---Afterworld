@@ -8,7 +8,8 @@ import {regionAt,onLand,worldPoint,centers} from './texas_mesh.mjs';
 export function tabletop(canvas,terrain,handlers){
   const camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.035,80);
   const focus=new T.Vector3(),dest=new T.Vector3(),lock=new T.Vector3();
-  let tracking=null;
+  let tracking=null,trackAngle=0;
+  const aim=new T.Vector2(),drift=new T.Vector2();
   let distance=18.8,zoom=18.8,pitch=62,tilt=62,yaw=0,azimuth=0,atOverview=false,multi=null;
   const held=new Set(),ray=new T.Raycaster(),pointer=new T.Vector2();
   function resize(){
@@ -36,6 +37,14 @@ export function tabletop(canvas,terrain,handlers){
     }
     zoom=T.MathUtils.clamp(zoom,tracking?.userData.axles?.4:.064,Math.max(23,chartDistance()));
     if(tracking){
+      // Ease into a three-quarter view on reaching camp. If the player
+      // has orbited independently, respect the framing they chose.
+      const d=tracking.userData;
+      if(!d.axles&&Number.isFinite(d.angle)&&d.angle!==trackAngle){
+        if(Math.cos(azimuth-trackAngle)>.99999)
+          azimuth=d.angle+Math.round((yaw-d.angle)/(Math.PI*2))*Math.PI*2;
+        trackAngle=d.angle;
+      }
       dest.copy(tracking.position);dest.y+=tracking.userData.axles?.087:chest(zoom);
     }else dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom)+.016*(1-T.MathUtils.smoothstep(zoom,.12,.55));
     tilt=T.MathUtils.clamp(tilt,1.5,73);
@@ -91,13 +100,24 @@ export function tabletop(canvas,terrain,handlers){
     if(!obj)return;
     atOverview=false;tracking=obj;lock.copy(obj.position);zoom=cameraRange(obj,camera.aspect);tilt=obj.userData.axles?9.2:4.2;
     const angle=obj.userData.axles?.63:obj.userData.angle;
+    trackAngle=angle;
     azimuth=angle+Math.round((yaw-angle)/(Math.PI*2))*Math.PI*2;
     clamp();
     if(immediate){focus.copy(dest);distance=zoom;pitch=tilt;yaw=azimuth;update(0)}
   }
+  // Keep the tracked figure in the uncovered part of the glass, including
+  // in landscape. A small change of gaze preserves the physical lens.
+  function compose(box){
+    aim.set(0,0);
+    if(!box||!tracking)return;
+    const w=canvas.clientWidth,h=canvas.clientHeight;
+    const span=Math.tan(camera.fov*Math.PI/360);
+    if(w&&h)aim.set(Math.atan((box.top+box.bottom-h)*span/h),
+      Math.atan((box.left+box.right-w)*span/h));
+  }
   function changeZoom(delta){atOverview=false;zoom*=delta;if(zoom>3.5)tracking=null;tilt+=Math.log(delta)*10.5;clamp()}
   function moving(){
-    if(interacting())return true;
+    if(interacting()||drift.distanceToSquared(aim)>1e-6)return true;
     if(held.size&&handlers.enabled()){
       for(const code of held)if(/^Key[WASDZXQE]$/.test(code))return true;
     }
@@ -156,7 +176,11 @@ export function tabletop(canvas,terrain,handlers){
         eye.y=Math.max(eye.y,focus.y+(y-focus.y)/k);
       }
     }
-    camera.lookAt(focus);camera.updateMatrixWorld();
+    if(!tracking)aim.set(0,0);
+    drift.lerp(aim,damp);
+    camera.lookAt(focus);
+    if(drift.lengthSq()>1e-9){camera.rotateY(drift.y);camera.rotateX(drift.x)}
+    camera.updateMatrixWorld();
   }
   function screen(v) {
     const pt=v.clone().project(camera);
@@ -234,5 +258,5 @@ export function tabletop(canvas,terrain,handlers){
   addEventListener('blur',()=>held.clear());
   resize();overview(true);
   function following(id){return !!id&&tracking?.userData.band===id}
-  return {camera,update,screen,resize,interacting,moving,center,plan,follow,following,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
+  return {camera,update,screen,resize,interacting,moving,center,plan,compose,follow,following,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
 }

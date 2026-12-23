@@ -39,18 +39,18 @@ function lessonContent(s,l){
   const recruit=s.advisors?.roster.scout,idea=s.factions.eden.ideas.find(x=>x.id==='irrigation');
   switch(l.step){
     case 'junction':return [0,'Start with two bands',
-      `You lead Eden. Each band is a group of people who travel, work and make demands together. Leave the medics in Junction and send the Watch to explore Brady.`,
+      `You lead Eden. Keep your people alive and unite Texas. Bands travel and work together. Leave the medics home in Junction and tap Brady on the map to send the Watch.`,
       faces(bands),stepButton('send','Send the Watch to Brady','arrow'),
-      'This practice run leaves your main save alone.'];
+      'Practice only. Your campaign save stays safe.'];
     case 'enroute':return [0,'Orders take time',
-      `The Watch packed ${l.fuel} fuel. Their bikes spent one as they left. The trip takes two days, and the clock is paused until you advance it.`,
-      reading(watch),nextDay(),'In a campaign, Play runs the clock. Pause to plan.'];
+      `The bikes just used 1 of your ${l.fuel} fuel. The trip takes two days. You can plan as long as you like while paused. Advance one day now.`,
+      reading(watch),nextDay(),'Next day advances once. Play runs the clock.'];
     case 'arrive':return [0,'One day to Brady',
       'A band on the road has to eat, drink and sleep. Finding safe shelter is harder away from home. Watch what changes when they arrive.',
       reading(watch),nextDay()];
     case 'needs':return [1,'What fell the most?',
-      'The Watch has reached Brady. Each band has seven needs. Compare these three before and after the trip. Tap the one that dropped.',
-      '',needButtons(l,watch),l.hint?'Food and water rose. Look at where they slept.':'Low needs can hurt motivation and health.'];
+      'The Watch made it. Seven needs affect each band’s motivation. Compare the readings before and after travel. Pick the one that fell.',
+      '',needButtons(l,watch),l.hint?'Food and water rose. Look at where they slept.':'Motivation affects work and combat. Check the trend before a long trip.'];
     case 'contact':return [2,'A voice on the radio',
       `Shelter fell from ${fmt(l.initial.shelter)} to ${fmt(watch.needs.shelter)}. The survey earned Pride and a call from a scout. Mara will join if you pay or promise to survey another place by day ${s.day+13}.`,
       mara(),stepButton('oath','Promise to scout','check')+stepButton('paid','Pay 10 caps','bottle-cap',''),
@@ -60,11 +60,11 @@ function lessonContent(s,l){
       mara(),stepButton('appoint','Appoint to Field','star'),
       'Find her later under Manage → Advisors. A post can change hands after 3 days.'];
     case 'next':return [2,'A second survey',
-      `The road to Ballinger crosses the Colorado River. ${recruit.terms==='oath'?'Reaching Ballinger will keep your promise to Mara.':'The Watch will benefit from Mara’s trail marks.'}`,
+      `Tap Ballinger on the map. The route crosses the Colorado River. ${recruit.terms==='oath'?'Reaching Ballinger will keep your promise to Mara.':'The Watch will benefit from Mara’s trail marks.'}`,
       reading(watch),stepButton('send','Send the Watch to Ballinger','arrow'),
       'On the full map, select a band and tap a nearby marker to explore.'];
     case 'crossing':return [3,'Follow the river',
-      'A new place can give your people an idea for solving a problem back home. One day into this trip, the Watch is still looking for a crossing.',
+      'An Idea is a project you can research. What your people discover shapes which projects they can try. The Watch is looking for a river crossing.',
       reading(watch),nextDay()];
     case 'river':return [3,'One day to Ballinger',
       `The Watch is carrying ${watch.gear.fuel} fuel. Find a crossing and your people might learn how to put river water to work.`,
@@ -87,7 +87,7 @@ function lessonContent(s,l){
     case 'crisis':return [4,esc(s.crisis.title),esc(s.crisis.canonContext),'',practiceVote(s)];
     case 'finish':return [5,l.choice?'The farms come first':'The records are safe',
       (l.choice?'Your towns produce more food.':'Your next research projects will finish sooner.')+
-      ' You can keep playing as Eden. To form a republic, control or charter 3 of 5 trade nodes and keep average motivation at 60 or more for 30 straight days without paying tribute.',
+      ' Keep playing to learn the main controls with Eden. Your long-term goal is to unite three trade nodes and keep motivation at 60 for 30 days without paying tribute.',
       reading(watch),stepButton('keep','Keep playing','arrow')+stepButton('exit','Title screen','back',''),
       `${read('practice')?'Keep playing replaces your prior practice save.':'Keep playing creates a separate practice save.'} Return through Load → Practice.`];
     default:throw Error('Unknown first-week step');
@@ -96,8 +96,8 @@ function lessonContent(s,l){
 export function primer(s,u){
   const l=u.lesson,[index,title,copy,details,actions,foot]=lessonContent(s,l);
   return `<aside class="first-week" data-step="${l.step}" aria-label="Learn to play">
-    <header>${crest('eden')}<strong>Eden</strong><span>Day ${s.day}</span>
-      <button data-do="learn:exit" aria-label="Exit lesson">Exit ${icon('close')}</button></header>
+    <header>${crest('eden')}<strong>Eden tutorial</strong><span>Day ${s.day}</span>
+      <button data-do="learn:exit" aria-label="Exit lesson" title="Exit lesson">${icon('close')}</button></header>
     <div class="practice-track" aria-hidden="true">${chapter.map((_,i)=>'<i class="'+(i<=index?'passed':'')+'"></i>').join('')}</div>
     <article aria-live="polite">
       <small class="practice-index">${index+1} / ${chapter.length} &nbsp; ${chapter[index]}</small>

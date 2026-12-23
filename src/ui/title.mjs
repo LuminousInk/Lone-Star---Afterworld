@@ -50,7 +50,7 @@ export function titleScreen(u,recent){
       ${recent?key('continue','Continue · Day '+recent.day,'continue'):''}
       ${key('begin','Begin campaign','start')}
       ${key('load','Load game','load-title','Load campaign')}
-      ${key('learn',recent?'Tutorial':'Learn to play','sample learn')}
+      ${key('learn',recent?'Tutorial':'Play tutorial','sample learn')}
       ${key('moments',recent?'Moments':'Try a moment','sample')}
     </div>
     </div>

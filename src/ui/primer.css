@@ -93,17 +93,91 @@
  .practice-contact .portrait{width:36px}
  .practice-vote small{margin:2px 0 0}
 }
-@media (orientation:landscape) and (max-height:350px) and (min-width:560px){
- .first-week{width:min(437px,60vw)}
+@media (orientation:landscape) and (max-height:365px) and (min-width:518px){
  .first-week article{padding-block:6px}
  .first-week h2{font-size:23px}
  .practice-track i{height:2px}
-}
-@media (orientation:landscape) and (max-height:350px) and (min-width:560px){
- .first-week{right:6px;bottom:auto;top:50%;transform:translateY(-50%);width:min(426px,70vw);max-height:calc(100dvh - 8px)}
+ .first-week{right:6px;bottom:auto;top:50%;transform:translateY(-50%);width:min(426px,74vw);max-height:calc(100dvh - 8px)}
  .first-week header{padding:0 8px 0 13px}
  .first-week p{font-size:15px}
  .practice-choices{margin-top:8px}
  .practice-reading,.practice-crews,.practice-contact{margin-top:6px;padding-top:6px}
  .practice-foot{margin-top:5px}
+}
+
+/* An opt-in tutorial for a live campaign. It retracts whenever a drawer
+   opens, leaving the order and the price in their usual positions. */
+.field-coach{
+  position:absolute;z-index:4;right:max(18px,env(safe-area-inset-right,0px));
+  bottom:calc(var(--base-line) + 17px);width:clamp(300px,26vw,366px);
+  max-height:calc(var(--free) - 15px);overflow-y:auto;overscroll-behavior:contain;
+  background-color:#433f32;background-image:var(--enamel);background-size:620px;
+  color:var(--paper);border-radius:9px;padding:6px;
+  box-shadow:inset 0 1px 1px #fff7ca8c,inset 0 -2px 2px #121009,0 0 0 2px #12120d,0 5px 1px #15120ad6,0 9px 27px #0808058a
+}
+.coach-panel{
+  padding:9px 15px 14px;background:radial-gradient(ellipse at 17% 0,#1e291f77,transparent 73%),var(--base);
+  box-shadow:inset 0 3px 6px #000,inset 0 -1px 0 #93876f,inset 0 0 0 1px #080b06;border-radius:6px
+}
+.coach-header{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:30px}
+.coach-header>span{
+  color:var(--monitor);text-transform:uppercase;font:500 13px/1.1 var(--mono);
+  letter-spacing:.065em;text-shadow:0 0 8px #8cfc674d
+}
+.coach-header .square{height:32px;width:35px;border:0;color:var(--muted);background:none;box-shadow:none;margin:-2px -6px 0 0}
+.coach-header .square:hover{color:var(--lit)}
+.coach-header .square .ico{height:15px}
+.coach-panel h2{font:600 26px/1.05 var(--heading);margin:1px 0 7px;color:var(--lit);letter-spacing:0;text-transform:none}
+.coach-panel h2:focus{outline:none}
+.coach-panel p{margin:0;font:500 17px/1.27 var(--body);color:var(--paper)}
+.field-coach .coach-action{
+  width:100%;justify-content:center;margin:12px 0 0;min-height:40px;line-height:1.1;
+  background-color:var(--accent);background-image:var(--cap-art);background-size:cover,391px;
+  background-blend-mode:normal,soft-light;border:1px solid #080b06;border-radius:4px;
+  box-shadow:var(--cap-light),0 1px 0 1px #020504;color:var(--ink);text-shadow:0 1px 0 #ffffea58
+}
+.coach-action:hover{filter:brightness(1.16)}
+#markers .map-pin.guided-pin{
+  background:#221c0c;color:#ffefa9;font:700 18px/1 var(--heading);padding:6px 11px;
+  min-height:38px;border:2px solid var(--accent);border-radius:3px;z-index:4;
+  box-shadow:0 1px 3px #000,0 0 0 2px #080802d1,0 0 14px #fad15c78
+}
+#markers .guided-pin i{background:var(--accent);box-shadow:0 0 6px var(--accent)}
+#markers .guided-pin:hover{background:#372b11}
+.guide-cost{
+  color:var(--monitor);font:500 16px/1.21 var(--body);margin:0 0 3px;grid-column:1/-1;flex-basis:100%;
+  padding:7px 9px;background:#080d09;border-left:2px solid var(--monitor)
+}
+.guide-cost .ico{width:13px;height:13px;vertical-align:-1px}
+body:has(.field-coach[data-topic="travel"]) .hud-bottom button.advance{
+  outline:2px solid var(--lit);outline-offset:2px
+}
+.inspect-panel .needs .coached-need{
+  color:var(--lit);background-color:#81511842;box-shadow:inset 3px 0 0 var(--accent),inset 0 0 0 1px #f6bd5360
+}
+.manual-coach{margin:11px 0 14px}
+@media (max-width:680px),(max-height:555px){
+  .field-coach{right:max(10px,env(safe-area-inset-right,0px));width:min(360px,calc(100% - 20px));bottom:calc(var(--base-line) + 10px);padding:4px}
+  .coach-panel{padding:6px 11px 10px}
+  .coach-panel h2{font-size:23px;margin:0 0 5px}
+  .coach-panel p,.guide-cost{font-size:15px;line-height:1.18}
+  .coach-header{min-height:27px}
+  .coach-header>span{font-size:12px}
+  .field-coach .coach-action{min-height:36px;margin-top:8px;font-size:16px}
+}
+@media (max-height:477px) and (orientation:landscape){
+  .field-coach{width:min(347px,49vw);max-height:calc(var(--free) - 4px)}
+  .coach-panel{padding:4px 11px 9px}
+  .coach-panel h2{font-size:21px}
+}
+#main .first-week header strong,#main .first-week header span{white-space:nowrap}
+#main .first-week header button[data-do="learn:exit"]{
+  flex:0 0 40px;width:40px;height:40px;min-height:40px;padding:0;justify-content:center
+}
+@media(max-width:360px),(max-height:465px){
+  #main .first-week header{padding-inline:12px 7px;gap:6px}
+  #main .first-week header .crest{width:20px;height:20px}
+  #main .first-week header strong{font-size:18px}
+  #main .first-week header span{padding-left:7px;margin-left:2px;font-size:14px}
+  #main .first-week header button[data-do="learn:exit"]{width:35px;height:35px;min-height:35px;flex-basis:35px}
 }

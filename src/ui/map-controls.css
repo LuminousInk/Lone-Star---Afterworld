@@ -149,7 +149,9 @@
  .resource small{display:none}
  .resources{gap:22px}
  .identity b{max-width:240px}
- .nav-toggle i{position:absolute;top:0;right:-2px}
+ .nav-toggle:has(i) .ico{display:none}
+ .nav-toggle:has(i){gap:4px}
+ .nav-toggle i{line-height:17px;min-width:16px}
 }
 @media(max-width:950px){
  :root{--pad:9px;--dock:360px;--bar:52px;--foot:59px}
@@ -221,7 +223,7 @@
 @media(max-width:390px){
  .hud-bottom{column-gap:5px}
  .nav-toggle{font-size:16px;min-width:72px;gap:5px}
- .nav-toggle i{right:-5px;min-width:15px;line-height:15px}
+ .nav-toggle i{min-width:15px;line-height:15px}
  .hud-bottom nav button{padding:7px 9px;font-size:17px}
  .time-row .btn{margin:0;padding-inline:8px}
  .time-row button,.time-row button.transport{min-width:39px}
@@ -268,6 +270,8 @@
 @media(max-height:510px) and (max-width:720px){
  .nav-toggle{font-size:0;width:39px;min-width:39px;gap:0}
  .nav-toggle .ico{width:22px;height:22px}
+ .nav-toggle:has(i) .ico{display:block;position:relative;right:4px}
+ .nav-toggle i{position:absolute;top:0;right:0;line-height:14px;min-width:13px}
  .time-row .today{margin-right:2px;min-width:52px}
  .time-row button,.time-row button.transport{min-width:36px}
  .time-row .btn{font-size:15px;padding-inline:7px}

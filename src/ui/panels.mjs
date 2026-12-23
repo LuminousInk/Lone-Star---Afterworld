@@ -41,7 +41,7 @@ function briefing(s,u){
     <div class="story-copy">
       <p>${esc(o.briefing)}</p>
       <p class="first-order"><strong>${esc(bname(b))}</strong> is ready. ${target?'Preview the road to '+esc(sites(target))+', then choose Explore.':'Choose a destination to send them out.'} Use Next day or Play to travel.</p>
-      <div class="button-row">${target?btn('scout:'+target,'Find '+esc(sites(target)),'pin','primary'):''}${btn('dismiss','View map','map',target?'':'primary')}${btn('help','Field manual','book-cover','link')}</div>
+      <div class="button-row">${target?btn('scout:'+target,'Find '+esc(sites(target)),'pin','primary'):''}${btn('dismiss','View map','map',target?'':'primary')}${btn('guide:on','Guide me','book-cover','guide-begin','Tutorial with your chosen nation')}</div>
     </div>`,'story briefing','',true);
 }
 function workshop(s,u){
@@ -301,6 +301,7 @@ function help(s,u){
     ${tabs(manual.map((m,i)=>[String(i),m[0]]),String(manual.indexOf(item)))}
     ${!s&&item===manual[0]?'<div class="manual-section"><h3>Choose a nation</h3><p>Select the green display to browse nations. Swipe across it, scroll or press ↑ and ↓ to cycle through them. The number under the artwork is your world seed. Change it in Settings.</p></div>':''}
     ${[1,3,5].map(i=>'<div class="manual-section"><h3>'+item[i]+'</h3><p>'+item[i+1]+'</p></div>').join('')}
+    ${s&&!s.result&&item===manual[0]?'<div class="manual-coach">'+btn(u.guide?'guide:off':'guide:on',u.guide?'End tutorial':'Start campaign tutorial','book-cover')+'</div>':''}
     <div class="bottom-row">${btn('archive','Texas field archive','book-cover','link')}${btn('close','Understood','check','primary')}</div>`,'manual');
 }
 function credits(){

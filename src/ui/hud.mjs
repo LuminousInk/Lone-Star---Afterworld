@@ -1,3 +1,4 @@
+import {guideTip} from './guide.mjs';
 import {showdown,campaignText} from './endgame.mjs';
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
 import {supplyStrip} from './supply-strip.mjs';
@@ -82,8 +83,11 @@ function sector(s,u,b){
     actions='<div class="order-text">'+esc(status(b))+'<br>Next report in '+b.order.daysLeft+'d</div>'+meter(1000-Math.floor(b.order.daysLeft*1000/b.order.legDays));
   }else if(!here){
     if(alert)actions+='<button class="road-alert" data-do="route">'+icon('warn')+'<span>'+esc(alert)+' Review packs</span></button>';
+    if(u.guide?.page==='survey'&&!known&&trip){
+      actions+='<div class="guide-cost">'+icon('wheat')+' Left on arrival (est.) · '+fmt(trip.pack.rations)+' rations and '+fmt(trip.pack.water)+' water.</div>';
+    }
     actions+=cmd('Move',(known?'Move band':'Explore')+duration,'footsteps','primary',{},path?
-      'Route via '+path.map(sites).join(' → ')+'\\n'+trip.fuel+' fuel · '+fmt(trip.pack.rations)+' rations and '+fmt(trip.pack.water)+' water projected.'+(alert?'\\n'+alert:''):'');
+      'Route via '+path.map(sites).join(' → ')+'\\n'+trip.fuel+' fuel · '+fmt(trip.pack.rations)+' rations and '+fmt(trip.pack.water)+' water left on arrival (est.).'+(alert?'\\n'+alert:''):'');
   }
   else{
     if(known&&r.site)actions+=btn('field',area.field?'Inspect site':'Field work & salvage','gear-hammer','primary');
@@ -119,6 +123,21 @@ function sector(s,u,b){
       ${actions}
     </div>
   </section>`;
+}
+export function fieldGuide(s,u){
+  if(!u.guide||u.modal||u.tray||u.tools)return '';
+  const lesson=guideTip(s,u.guide);
+  if(!lesson)return '';
+  const {title,body,caption,icon:mark,number,count}=lesson;
+  return `<aside class="field-coach" data-topic="${u.guide.page}" aria-label="Campaign tutorial">
+    <div class="coach-panel" aria-live="polite">
+      <div class="coach-header"><span>Tutorial ${number>count?'complete':number+' / '+count}</span>
+        ${iconBtn('guide:off','close','End tutorial')}</div>
+      <h2 tabindex="-1">${esc(title)}</h2>
+      <p>${esc(body)}</p>
+      ${btn(u.guide.page==='travel'&&u.guide.focused?'day':'guide:try',esc(caption),mark,'coach-action')}
+    </div>
+  </aside>`;
 }
 export function hud(s,u){
   const f=s.factions[s.player],o=ORIGINS[f.id],t=capital(s),b=chosen(s,u);
@@ -180,5 +199,5 @@ export function hud(s,u){
       <button class="pace" data-do="pace" aria-label="Change speed to ${next}×" ${hint('Clock · '+pace+'×\nClick for '+next+'× · Scroll or press 1, 2, 4')}><span>${pace}×</span></button>
       ${btn('day','Next day','skip','advance','Advance one day · Enter')}
     </div>
-  </footer>`;
+  </footer>${fieldGuide(s,u)}`;
 }

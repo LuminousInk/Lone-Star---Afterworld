@@ -19,11 +19,13 @@ import {icon} from '../ui/icons.mjs';
 import {REGIONS,ORIGINS,REGION_IDS,HOSTILES,factionName} from '../sim/canon_texas.mjs';
 import {bandById,townAt,frontier,explored} from '../sim/world.mjs';
 
+import {activeSurvey,teaching} from '../ui/guide.mjs';
+
 function labels(container,cam,hooks){
   let stamps=[],key='',location,band,player=null,exclusion=[],compass;
   function measure(){
     compass=document.getElementById('north-needle');
-    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.flyout,.review-bar,.hud-bottom,.hud-top')].filter(el=>el.offsetWidth).map(el=>{
+    exclusion=[...document.querySelectorAll('.hud-left,.hud-right,.flyout,.review-bar,.hud-bottom,.hud-top,.field-coach,.first-week')].filter(el=>el.offsetWidth).map(el=>{
       const {x,y,width,height}=el.getBoundingClientRect();
       return {x:x+width/2,y:y+height/2,w:width/2+3,h:height/2+3};
     });
@@ -33,7 +35,9 @@ function labels(container,cam,hooks){
     const f=s.factions[s.player];
     location=ui.region;band=bandById(s,ui.band);player=f;
     const ids=REGION_IDS.filter(id=>explored(f,id)||frontier(f,id));
-    const k=[f.id,location,band?.regionId,band?.id,ui.political,ui.labels,f.capital,...ids.map(id=>id+explored(f,id)+townAt(s,id)?.owner+s.regions[id].cleared)].join('/');
+    const training=teaching(ui.lesson)?ui.lesson.to:null;
+    const guide=training||(activeSurvey(ui.guide)&&!ui.tray&&!ui.modal&&!ui.photo?ui.guide.target:null);
+    const k=[f.id,location,guide,training,!!ui.lesson,band?.regionId,band?.id,ui.political,ui.labels,f.capital,...ids.map(id=>id+explored(f,id)+townAt(s,id)?.owner+s.regions[id].cleared)].join('/');
     if(key===k)return;key=k;container.replaceChildren();stamps=[];
     const add=(el,p,prio,config={})=>{
       container.append(el);stamps.push({el,p,prio,...config});
@@ -44,7 +48,7 @@ function labels(container,cam,hooks){
       const r=REGIONS[id],known=explored(f,id),t=known&&townAt(s,id),capital=f.capital===id,selected=location===id;
       const enemy=known&&(HOSTILES.includes(id)&&!s.regions[id].cleared||t&&f.wars.includes(t.owner));
       const own=known&&t&&t.owner===f.id;
-      const point=!all&&!known&&!selected&&!local.has(id);
+      const point=id!==guide&&!all&&!known&&!selected&&!local.has(id);
       const el=document.createElement('button');
       el.type='button';el.dataset.region=id;
       el.className='map-pin'+(known?' known':' unknown')+(selected?' selected':'')+(t?' city':'')+(enemy?' hostile':'')+(own?' friendly':'')+(point?' point':'');
@@ -53,15 +57,21 @@ function labels(container,cam,hooks){
       const mark=!known?'':icon(capital?'star':enemy?'warn':t?'home':ruin?'gear-hammer':'pin');
       const title=(!known?'Unsurveyed · ':t?factionName(t.owner)+' · ':'')+r.name;
       el.setAttribute('aria-label',title);
-      if(point)el.dataset.tip=title;
+      if(id===guide){
+        el.classList.add('guided-pin');
+        el.setAttribute('aria-label',training?'Send the Watch to '+r.name:'Preview a survey of '+r.name);
+      }else if(ui.lesson){
+        el.setAttribute('aria-disabled','true');el.tabIndex=-1;el.style.pointerEvents='none';
+      }
+      if(point&&!ui.lesson)el.dataset.tip=title;
       el.innerHTML='<i aria-hidden="true">'+mark+'</i><span>'+r.name+'</span>';
       el.addEventListener('click',()=>hooks.select({region:id}));
       el.addEventListener('dblclick',()=>cam.center(id,2.7));
       el.addEventListener('mouseenter',e=>hooks.hover({region:id},e));
       el.addEventListener('mouseleave',()=>hooks.hover(null));
       const p=worldPoint(id,t?.34:ruin?.233:.113);
-      add(el,p,selected?115:capital?110:own?94:known&&t?79:ruin?54:known?49:local.has(id)?39:band&&REGIONS[band.regionId].links.includes(id)?38:15,
-        {id,known,city:!!t,force:capital||selected,base:worldPoint(id,.04)});
+      add(el,p,id===guide?126:selected?115:capital?110:own?94:known&&t?79:ruin?54:known?49:local.has(id)?39:band&&REGIONS[band.regionId].links.includes(id)?38:15,
+        {id,known,city:!!t,force:capital||selected||id===guide,base:worldPoint(id,.04)});
       if(t&&ui.political){
         const [x,z]=anchors[id],banner=document.createElement('span');banner.className='faction-banner';
         banner.textContent=ORIGINS[t.owner]?.short||'Independent';banner.style.color=ORIGINS[t.owner]?.color||'#fff';
@@ -151,6 +161,17 @@ export function createScene(canvas,container,hooks) {
   const cam=tabletop(canvas,map.terrain,events),pins=labels(container,cam,events);
   let lastPlan='';
   function frameOrders(){
+    const card=ui?.guide&&!ui.tray&&!ui.modal&&cam.following(ui.guide.band)&&document.querySelector('.field-coach');
+    let empty;
+    if(card){
+      const r=card.getBoundingClientRect();
+      if(r.left<innerWidth*.62){
+        const top=document.querySelector('.hud-top').getBoundingClientRect().bottom;
+        const foot=document.querySelector('.hud-bottom').getBoundingClientRect().top;
+        empty=clearBoard(innerWidth,innerHeight,r,top+8,foot-6);
+      }
+    }
+    cam.compose(empty);
     if(ui?.lesson){
       const card=document.querySelector('.first-week');
       if(card){
@@ -160,6 +181,18 @@ export function createScene(canvas,container,hooks) {
         if(key!==lastPlan){lastPlan=key;cam.plan(from,to,box)}
       }
       return;
+    }
+    if(activeSurvey(ui?.guide)&&!ui.modal&&!ui.tray&&!ui.tools&&!ui.photo){
+      const coach=document.querySelector('.field-coach');
+      const b=bandById(current,ui.guide.band);
+      if(coach&&b){
+        const top=document.querySelector('.hud-top').getBoundingClientRect().bottom;
+        const foot=document.querySelector('.hud-bottom').getBoundingClientRect().top;
+        const box=clearBoard(innerWidth,innerHeight,coach.getBoundingClientRect(),top+8,foot-6);
+        const key=['guide',b.regionId,ui.guide.target,innerWidth,innerHeight,...Object.values(box)].join('/');
+        if(key!==lastPlan){lastPlan=key;cam.plan(b.regionId,ui.guide.target,box)}
+        return;
+      }
     }
     const drawer=ui?.tray==='orders'&&!ui.modal&&document.querySelector('.hud-right.drawn');
     const b=drawer&&bandById(current,ui.band);

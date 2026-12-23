@@ -42,15 +42,14 @@ export function practice(s,l,action){
     case 'contact':
       if(['oath','paid'].includes(action))return advisor('hire','seat',{terms:action});
       break;
-    case 'seat':if(action==='appoint')return advisor('appoint','next',{});
-      break;
-    case 'next':
-      if(action==='send'){
-        const result=travel('ballinger','crossing');
+    case 'seat':
+      if(action==='appoint'){
+        const result=advisor('appoint','next',{});
         if(result.ok){l.from='brady';l.to='ballinger'}
         return result;
       }
       break;
+    case 'next':if(action==='send')return travel('ballinger','crossing');break;
     case 'crossing':if(action==='day')return advance('river');break;
     case 'river':if(action==='day')return advance('idea');break;
     case 'idea':if(action==='research')return submit({type:'Research',idea:'irrigation'},'credit');break;

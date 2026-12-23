@@ -1,3 +1,4 @@
+import {perimeter,stopOutside,detour,forward} from './footpath.mjs';
 import {previewPath} from './preview-path.mjs';
 import {pathMarker} from './path-marker.mjs';
 import {edenCanopy} from './foliage.mjs';
@@ -5,7 +6,7 @@ import * as T from '../../vendor/three.module.min.js';
 import {REGIONS} from '../sim/canon_texas.mjs';
 import {vaultAt} from '../sim/vault.mjs';
 import {townAt,explored} from '../sim/world.mjs';
-import {ground,berths,townScale} from './geo.mjs';
+import {ground,berths,townScale,onLand} from './geo.mjs';
 import {suspend} from './suspension.mjs';
 import {worldPoint,roadPoint} from './texas_mesh.mjs';
 import {squad,lit,surface,Kit} from './miniatures.mjs';
@@ -80,7 +81,7 @@ export function makeEntities(scene,environment){
     return obj;
   }
   function refresh(s,ui){
-    const f=s.factions[s.player],paths=[],alarmlist=[];
+    const f=s.factions[s.player],paths=[],alarmlist=[],walls=[];
     selected=ui.band;photo=ui.photo;
     preview.set(previewPath(s,ui));
     for(const o of objects.values())o.userData.active=false;
@@ -100,6 +101,7 @@ export function makeEntities(scene,environment){
         const obj=set('place-'+id,type,()=>place(id,t,a,time,vault,environment,marks),marks);
         obj.userData.region=id;
         obj.scale.setScalar(townScale[id]);
+        walls.push({x:obj.position.x,z:obj.position.z,r:perimeter(obj.userData.place.kind,townScale[id])});
       }
     }
     const counts={};
@@ -122,6 +124,7 @@ export function makeEntities(scene,environment){
       const [px,pz]=berths[b.regionId][i%2];
       to.x=px+(i%2?1:-1)*Math.floor(i/2)*.105;
       to.z=pz+.158*Math.floor(i/2);
+      let barriers=walls;
       if(moving){
         const end=worldPoint(o.route[0]);
         const progress=.11+.88*(1-o.daysLeft/o.legDays);
@@ -137,6 +140,11 @@ export function makeEntities(scene,environment){
         }else {
           const [x,z]=roadPoint(b.regionId,o.route[0],progress);
           to.lerp(new T.Vector3(x,0,z),Math.min(1,progress*3));
+          // Leave room around the pin before the terrain is revealed.
+          // Use the same allowance for every unknown place.
+          if(!explored(f,o.route[0]))barriers=[...walls,{x:end.x,z:end.z,r:.236}];
+          const safe=stopOutside(to,barriers,onLand);
+          to.x=safe.x;to.z=safe.z;
         }
         obj.rotation.y=Math.atan2(end.x-start.x,end.z-start.z);
         if(ours||o.type==='Attack'&&o.targetRegionId===s.factions[s.player].capital){
@@ -157,7 +165,12 @@ export function makeEntities(scene,environment){
       obj.userData.slot=i;
       to.y=ground(to.x,to.z)+(truck?0:.004);
       obj.userData.region=b.regionId;obj.userData.band=ours?b.id:null;
-      if(!obj.userData.dest||justLoaded||obj.position.distanceTo(to)>2.6)obj.position.copy(to);
+      const last=obj.userData.dest;
+      if(!last||justLoaded||obj.position.distanceTo(to)>2.6){
+        obj.position.copy(to);obj.userData.detour=null;
+      }else if(!truck&&(Math.abs(to.x-last.x)>.00001||Math.abs(to.z-last.z)>.00001)){
+        obj.userData.detour=detour(obj.position,to,barriers,onLand);
+      }
       obj.userData.dest=to;obj.userData.moving=moving;
       obj.scale.setScalar(ours?1:.76);
     }
@@ -179,7 +192,11 @@ export function makeEntities(scene,environment){
       if(!d.dest)continue;
       const {x:x0,z:z0}=g.position;
       const rate=distance<.44&&!d.axles?3.15:4.2;
-      g.position.lerp(d.dest,1-Math.exp(-dt*rate));
+      const falloff=Math.exp(-dt*rate);
+      if(d.detour){
+        forward(g.position,d.detour,falloff);
+        if(d.detour.left<.0001){g.position.copy(d.dest);d.detour=null}
+      }else g.position.lerp(d.dest,1-falloff);
       const {x,z}=g.position;
       if(d.axles)d.clearance=suspend(g,ground,x-x0,z-z0);
       else{

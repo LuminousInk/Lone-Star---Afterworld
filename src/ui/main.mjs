@@ -23,6 +23,7 @@ import {photoBar,photoAction} from './photography.mjs';
 import {navigation} from './focus.mjs';
 import {explainTouch,hideTip,showTip} from './tooltips.mjs';
 import {compactDisplay} from './command-dock.mjs';
+import {guideStart,guideOrder,guideTick,guideVisited,guideTip,teaching} from './guide.mjs';
 import {hud} from './hud.mjs';
 import {panel,destinations} from './panels.mjs';
 import {sprite} from './icons.mjs';
@@ -80,6 +81,7 @@ function close(force=false){
 }
 function open(name,remember=false,tab=''){
   if(s?.crisis&&name!=='crisis')return;
+  guideVisited(u.guide,name);
   if(remember&&u.modal)modalHistory.push({modal:u.modal,tab:u.tab,page:u.page});
   else modalHistory=[];
   setSpeed(0);u.modal=name;u.tab=tab;u.page=0;
@@ -101,7 +103,7 @@ function open(name,remember=false,tab=''){
 function render(){
   const previous=focusPath.snapshot();
   hideTip();
-  main.inert=!!u.modal;markers.inert=!!u.modal||!!u.lesson;
+  main.inert=!!u.modal;markers.inert=!!u.modal||!!u.lesson&&!teaching(u.lesson);
   document.body.classList.toggle('playing',!!s);
   document.body.classList.toggle('diorama',!!u.photo);
   if(!s||u.photo||u.review||u.speed)u.tray='';
@@ -141,7 +143,11 @@ function render(){
   focusPath.restore(previous,u.modal,modalHistory.length);
 }
 function select(hit){
-  if(!s||u.modal||u.lesson)return;
+  if(!s||u.modal)return;
+  if(u.lesson){
+    if(teaching(u.lesson)&&hit.region===u.lesson.to)lessonAction('send');
+    return;
+  }
   // Tapping outside a menu dismisses it without selecting an unseen place.
   if(u.tools||['stores','nav'].includes(u.tray)){u.tools=false;u.tray='';render();return}
   if(hit.band&&bandById(s,hit.band)?.factionId===s.player)u.band=hit.band;
@@ -164,7 +170,7 @@ function hover(hit,e){
 function start(state,brief=true,inMoment=false,training=null){
   setSpeed(0);
   const previous={origin:u.origin,seed:u.seed,outfit:u.outfit};
-  Object.assign(u,{inMoment,lesson:training?.lesson,practice:!!training,prior:training?previous:null,origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
+  Object.assign(u,{inMoment,guide:null,lesson:training?.lesson,practice:!!training,prior:training?previous:null,origin:state.player,seed:state.seed,band:bandsOf(state)[0]?.id,
     region:state.factions[state.player].capital||ORIGINS[state.player].home,
     legend:'',pupil:'',modal:brief?'briefing':'',tray:'',tools:false,intel:'',review:false,photo:false,idea:null,political:false,purchase:'',cargo:'water',amount:10,relocate:true,briefed:!brief});
   modalHistory=[];
@@ -187,7 +193,7 @@ function start(state,brief=true,inMoment=false,training=null){
 function goMenu(){
   autosave();setSpeed(0);scene?.active(false);s=null;u.modal='';u.review=false;u.photo=false;
   if(u.practice&&u.prior)Object.assign(u,u.prior);
-  u.lesson=null;u.practice=false;u.prior=null;
+  u.guide=null;u.lesson=null;u.practice=false;u.prior=null;
   saved();render();
 }
 function lessonAction(action){
@@ -202,6 +208,7 @@ function lessonAction(action){
   }
   if(continuing){
     u.lesson=null;u.region=chosen(s,u).regionId;u.legend='scout';
+    u.guide=guideStart(s,u.band,true);
     scene.cam.center(u.region,4.6);render();autosave();
     if(!u.storageWarn)toast('Practice continues. Use Load → Practice to return.',4000);
     return;
@@ -228,7 +235,9 @@ function oneDay(){
   const units=bandsOf(s).map(b=>[b.id,b.order.type,b.offers.length,b.regionId,b.pledge?.key]);
   const battleCount=s.battles[0]?.day;
   if(!tick(s))return false;
-  let stop=false;
+  const walking=u.guide?.page==='travel';
+  u.guide=guideTick(s,u.guide);
+  let stop=walking&&u.guide?.page!=='travel';
   for(const [id,order,offers,loc,pledge] of units){
     const band=bandById(s,id);
     if(!band){stop=true;continue}
@@ -260,6 +269,7 @@ function oneDay(){
 function execute(cmd){
   const result=issue(s,cmd);
   if(!result.ok){toast(campaignText(s,result.reason));return result}
+  guideOrder(s,u.guide,cmd);
   if(workOrder(cmd)||['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
     const b=bandById(s,cmd.bandId);
     u.modal='';u.tray='';modalHistory=[];audio('march');
@@ -293,9 +303,42 @@ function change(field,v){
   if(field==='cargo'||field==='dest')u.purchase='';
   render();
 }
+function coachAction(id){
+  setSpeed(0);
+  if(id==='guide:off'){
+    u.guide=null;
+    if(u.modal==='help')close(true);else render();
+    return;
+  }
+  if(id==='guide:on'){
+    u.guide=guideStart(s,u.band);
+    u.tray='';u.tools=false;u.briefed=true;close(true);
+    main.querySelector('.coach-panel h2')?.focus({preventScroll:true});
+    return;
+  }
+  const g=u.guide,tip=guideTip(s,g);
+  if(!tip||u.modal)return;
+  const b=bandById(s,g.band);
+  if(tip.action==='done'){
+    u.guide=null;
+    if(scene.cam.following(b.id))scene.cam.center(b.regionId,4.6);
+    render();audio('chime');return;
+  }
+  u.band=b.id;u.region=b.regionId;u.tray='';
+  if(tip.action==='survey'){
+    u.region=g.target;u.tray='orders';render();
+    main.querySelector('.orders .primary:not(:disabled)')?.focus({preventScroll:true});
+  }else if(tip.action==='travel'){
+    g.focused=true;scene.focusBand(g.band);render();
+  }else{
+    if(tip.action==='ideas')u.idea=null;
+    open(tip.action);
+  }
+}
 function act(id,initial=''){
   if(!id)return;
   if(u.lesson){if(id.startsWith('learn:'))lessonAction(id.slice(6));return}
+  if(s&&id.startsWith('guide:')){coachAction(id);return}
   if(!s&&id==='learn'){
     const week=firstWeek();start(week.state,false,false,week);return;
   }
@@ -463,6 +506,9 @@ document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]'))return;
   if(u.lesson){
     if(e.key==='Escape'){e.preventDefault();lessonAction('exit')}
+    if(e.key==='Enter'&&!e.repeat&&!e.target.closest('button')&&main.querySelector('[data-do="learn:day"]')){
+      e.preventDefault();lessonAction('day');
+    }
     return;
   }
   if(e.key==='Tab'){focusPath.cycle(e);return}

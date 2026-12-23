@@ -690,3 +690,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Rebuilt the four standalone power suits and the campaign export set after revising the heavy field rig. Updated the portable model checksums and the four workshop renders. These are optional editor files outside the HTML.
 - Workshop output includes rigged models, turnable .blend scenes and full-resolution plates for the heavy suits. The 39 nation packs each contain two starting uniforms.
+
+## A first expedition with the player's own bands
+
+- The opening console offers the existing Eden practice and a live guide. In a campaign the six checkpoints read actual scout availability, travel, depleted supplies, band condition, equipment, ideas and objectives. Guide navigation is interface state and never spends resources or issues an order. The first-week panel and HUD remain available afterward.
+- Routed field figures around surveyed buildings and kept coastal approaches on land. Updated the close camera and gave map pins keyboard and pointer activation.
+- Ten focused guide, camera and route tests pass. The live-guide browser trials on Chromium desktop and Firefox at 390 × 844 walked from the menu to the end and matched the independent simulation at 4a786b4bd0b8631a. Full release tests will run against the final build.
