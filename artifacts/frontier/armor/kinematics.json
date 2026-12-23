@@ -1,0 +1,573 @@
+{
+  "units": "cm",
+  "suits": {
+    "t51": {
+      "inspection": {
+        "triangles": 199468,
+        "joints": 29,
+        "parts": 29,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 145,
+            "lowest": 0.0599,
+            "support": 0.0599,
+            "lift": [
+              0.0599,
+              0.0599
+            ],
+            "centralClearance": 4.138855,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.030474,
+                "overlap": 3.635853,
+                "clearance": 8.809443,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.034231,
+                "overlap": 4.173324,
+                "clearance": 8.268214,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 0,
+                "overlap": 7.28657,
+                "clearance": 5.642832,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 0,
+                "overlap": 6.872374,
+                "clearance": 12.948109,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 0,
+                "overlap": 6.12059,
+                "clearance": 6.808812,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 0,
+                "overlap": 7.1056,
+                "clearance": 12.714882,
+                "aligned": true
+              }
+            }
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 145,
+            "lowest": 0.008899,
+            "support": 0.0599,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.699454,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 5.08709,
+                "overlap": 3.047897,
+                "clearance": 4.794414,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 1.137513,
+                "overlap": 6.76645,
+                "clearance": 11.916519,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 5.014617,
+                "overlap": 3.054743,
+                "clearance": 4.860042,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 1.138562,
+                "overlap": 6.766603,
+                "clearance": 11.915318,
+                "aligned": true
+              }
+            }
+          }
+        }
+      },
+      "map": {
+        "triangles": 47222,
+        "joints": 17,
+        "parts": 17,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 49,
+            "lowest": 0.0613,
+            "support": 0.0613,
+            "lift": [
+              0.0613,
+              0.0613
+            ],
+            "centralClearance": 4.116173,
+            "loop": true,
+            "pistons": {}
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 49,
+            "lowest": 0.008898,
+            "support": 0.0613,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.860857,
+            "loop": true,
+            "pistons": {}
+          }
+        }
+      }
+    },
+    "patrol": {
+      "inspection": {
+        "triangles": 182528,
+        "joints": 29,
+        "parts": 29,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 145,
+            "lowest": 0.0599,
+            "support": 0.0599,
+            "lift": [
+              0.0599,
+              0.0599
+            ],
+            "centralClearance": 4.138855,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.030474,
+                "overlap": 3.635853,
+                "clearance": 8.809443,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.034231,
+                "overlap": 4.173324,
+                "clearance": 8.268214,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 0,
+                "overlap": 7.28657,
+                "clearance": 5.642832,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 0,
+                "overlap": 6.872374,
+                "clearance": 12.948109,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 0,
+                "overlap": 6.12059,
+                "clearance": 6.808812,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 0,
+                "overlap": 7.1056,
+                "clearance": 12.714882,
+                "aligned": true
+              }
+            }
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 145,
+            "lowest": 0.008899,
+            "support": 0.0599,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.699454,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 5.08709,
+                "overlap": 3.047897,
+                "clearance": 4.794414,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 1.137513,
+                "overlap": 6.76645,
+                "clearance": 11.916519,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 5.014617,
+                "overlap": 3.054743,
+                "clearance": 4.860042,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 1.138562,
+                "overlap": 6.766603,
+                "clearance": 11.915318,
+                "aligned": true
+              }
+            }
+          }
+        }
+      },
+      "map": {
+        "triangles": 37040,
+        "joints": 17,
+        "parts": 17,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 49,
+            "lowest": 0.0613,
+            "support": 0.0613,
+            "lift": [
+              0.0613,
+              0.0613
+            ],
+            "centralClearance": 4.116173,
+            "loop": true,
+            "pistons": {}
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 49,
+            "lowest": 0.008898,
+            "support": 0.0613,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.860857,
+            "loop": true,
+            "pistons": {}
+          }
+        }
+      }
+    },
+    "foundry": {
+      "inspection": {
+        "triangles": 178442,
+        "joints": 29,
+        "parts": 29,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 145,
+            "lowest": 0.0599,
+            "support": 0.0599,
+            "lift": [
+              0.0599,
+              0.0599
+            ],
+            "centralClearance": 4.138855,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.030474,
+                "overlap": 3.635853,
+                "clearance": 8.809443,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.034231,
+                "overlap": 4.173324,
+                "clearance": 8.268214,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 0,
+                "overlap": 7.28657,
+                "clearance": 5.642832,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 0,
+                "overlap": 6.872374,
+                "clearance": 12.948109,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 0,
+                "overlap": 6.12059,
+                "clearance": 6.808812,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 0,
+                "overlap": 7.1056,
+                "clearance": 12.714882,
+                "aligned": true
+              }
+            }
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 145,
+            "lowest": 0.008899,
+            "support": 0.0599,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.699454,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 5.08709,
+                "overlap": 3.047897,
+                "clearance": 4.794414,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 1.137513,
+                "overlap": 6.76645,
+                "clearance": 11.916519,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 5.014617,
+                "overlap": 3.054743,
+                "clearance": 4.860042,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 1.138562,
+                "overlap": 6.766603,
+                "clearance": 11.915318,
+                "aligned": true
+              }
+            }
+          }
+        }
+      },
+      "map": {
+        "triangles": 31914,
+        "joints": 17,
+        "parts": 17,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 49,
+            "lowest": 0.0613,
+            "support": 0.0613,
+            "lift": [
+              0.0613,
+              0.0613
+            ],
+            "centralClearance": 4.116173,
+            "loop": true,
+            "pistons": {}
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 49,
+            "lowest": 0.008898,
+            "support": 0.0613,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.860857,
+            "loop": true,
+            "pistons": {}
+          }
+        }
+      }
+    },
+    "recon": {
+      "inspection": {
+        "triangles": 185412,
+        "joints": 29,
+        "parts": 29,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 145,
+            "lowest": 0.0599,
+            "support": 0.0599,
+            "lift": [
+              0.0599,
+              0.0599
+            ],
+            "centralClearance": 4.138855,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.030474,
+                "overlap": 3.635853,
+                "clearance": 8.809443,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.034231,
+                "overlap": 4.173324,
+                "clearance": 8.268214,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 0,
+                "overlap": 7.28657,
+                "clearance": 5.642832,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 0,
+                "overlap": 6.872374,
+                "clearance": 12.948109,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 0,
+                "overlap": 6.12059,
+                "clearance": 6.808812,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 0,
+                "overlap": 7.1056,
+                "clearance": 12.714882,
+                "aligned": true
+              }
+            }
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 145,
+            "lowest": 0.008899,
+            "support": 0.0599,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.699454,
+            "loop": true,
+            "pistons": {
+              "Elbow.R": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Elbow.L": {
+                "stroke": 0.382963,
+                "overlap": 3.725374,
+                "clearance": 8.367434,
+                "aligned": true
+              },
+              "Heel.R": {
+                "stroke": 5.08709,
+                "overlap": 3.047897,
+                "clearance": 4.794414,
+                "aligned": true
+              },
+              "Knee.R": {
+                "stroke": 1.137513,
+                "overlap": 6.76645,
+                "clearance": 11.916519,
+                "aligned": true
+              },
+              "Heel.L": {
+                "stroke": 5.014617,
+                "overlap": 3.054743,
+                "clearance": 4.860042,
+                "aligned": true
+              },
+              "Knee.L": {
+                "stroke": 1.138562,
+                "overlap": 6.766603,
+                "clearance": 11.915318,
+                "aligned": true
+              }
+            }
+          }
+        }
+      },
+      "map": {
+        "triangles": 37612,
+        "joints": 17,
+        "parts": 17,
+        "clips": {
+          "Watch": {
+            "seconds": 4,
+            "samples": 49,
+            "lowest": 0.0613,
+            "support": 0.0613,
+            "lift": [
+              0.0613,
+              0.0613
+            ],
+            "centralClearance": 4.116173,
+            "loop": true,
+            "pistons": {}
+          },
+          "March": {
+            "seconds": 1.2,
+            "samples": 49,
+            "lowest": 0.008898,
+            "support": 0.0613,
+            "lift": [
+              6.710999,
+              6.710999
+            ],
+            "centralClearance": 2.860857,
+            "loop": true,
+            "pistons": {}
+          }
+        }
+      }
+    }
+  }
+}

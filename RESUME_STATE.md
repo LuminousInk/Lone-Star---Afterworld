@@ -494,3 +494,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replayed the five stages of Eden under seed 2077. The day-39 hash is 65b7fd9bb89318e6. The three renderer captures and actual orders travel with the report.
 - The owner-only Site published version 5 from the offline build recorded above. Both the saved commit and the deployment matched the verified archive. Access remained limited to the owner.
+
+## Power armor · Mechanical checks
+
+- Built the T-51 suit from the supplied front three-quarter illustration, completing the unseen legs and backpack as interpretations. Added Patrol, Foundry and Recon as original designs. These are visual assets for the next build.
+- Measured all six telescoping actuators, knee and heel alignment, support under each foot and the loop seam for Watch and March on all four armor rigs. Corrected an initial 0.6 cm separation between the heel pin and barrel by increasing their overlap. Each heel retains at least 3.05 cm of engagement on the measured gait.
