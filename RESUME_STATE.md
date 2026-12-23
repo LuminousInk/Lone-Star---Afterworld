@@ -910,3 +910,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replayed all 17 Eden orders. Two independent browser profiles produced the same council, screens and five milestone hashes, reaching Paradise on day 39 at 65b7fd9bb89318e6. The repeat run retained all three PNGs. Camera timing slightly changed the captured dust and water.
 - Verified the orbit and ground camera on the same campaign build. Examined 372 near and distant settlement models, 252 camp centers and 84 moving workers across ten field site types. The settlement records reproduced exactly.
+
+## P7 · Connect the printed headshots to the actual equipment icons
+
+- Rebuilt the close-up sheet from the current helmets. The 12 guest photographs stayed identical. Recaptured all 16 head views in WebGL and compared the 480-pixel PNGs and 4,096 × 256 texture to their sources. The atlas matched byte for byte.
+- Both the portrait generator and the print check now use the same packing function. Repeated the print with the previous helmets and confirmed it stopped before writing a sheet. The latest proof passed the full collection check.

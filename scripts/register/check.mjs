@@ -28,6 +28,10 @@ export async function compareData(page,game){
   const index=await evidence('roster');
   assert.equal(index.sha256,digest(await readFile('artifacts/frontier/crew-register.jpg')));
   assert.deepEqual(new Set(Object.keys(index.images)),new Set(Object.keys(looks)));
+  const closeups=await evidence('portraits');
+  assert.equal(closeups.sha256,digest(await readFile('artifacts/frontier/crew-portraits.jpg')));
+  assert.equal(closeups.gamePortraits,digest(await readFile('src/ui/art/outfits.webp')));
+  assert.deepEqual(new Set(Object.keys(closeups.images)),new Set(Object.keys(looks)));
   for(const item of [...data.entries,data.veterans])for(const [index,band] of item.bands.entries()){
     const {image,cover,equipment}=band;
     const r=records.find(r=>r.id===band.factionId&&r.day===(item.day||1)&&r.position===index);

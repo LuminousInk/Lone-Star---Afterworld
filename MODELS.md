@@ -40,6 +40,17 @@ Select an image for a live 3D view. The captures below come from the browser. So
 | [![Eden’s Junction in the 3D collection](artifacts/frontier/interface/look-junction.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/junction/built-eden) | [![Big Bend refuge in the 3D collection](artifacts/frontier/interface/look-site-bigbend.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/bigbend/vault-refuge) |
 | Switch between the opening town and its upgraded settlement. | Compare the medical refuge with the [sealed vault](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html#places/bigbend/vault-sealed). |
 
+### Checking the printed portraits
+
+The [close-up sheet](artifacts/frontier/crew-portraits.jpg) and the [full outfit sheet](artifacts/frontier/crew-register.jpg) show all sixteen designs. Their print order groups similar characters. The game uses a separate order for its icons.
+
+To check the close-ups, render the 480 × 480 originals and rebuild the contact sheet. The second command packs the photographs in the game’s order and verifies the resulting texture against the shipped file. It stops if a picture comes from another build. Both commands write to the working directory.
+
+```sh
+node scripts/crew/stamps.mjs .work/stamps/outfits.webp .work/stamps/heads
+node scripts/register/roster.mjs .work/close-ups .work/stamps/heads
+```
+
 ### Rebuilding the register
 
 The [80 source portraits](artifacts/phases/p7/models/portraits) include the two Dallas uniforms from day 143. Each has its own checksum in the [model report](artifacts/phases/p7/models/report.json). Run `npm run check:build` to reproduce the five downloads with those portraits. Use `npm run build:all` to replace the five files in `dist` after a change.

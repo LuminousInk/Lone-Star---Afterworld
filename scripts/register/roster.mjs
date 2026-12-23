@@ -1,5 +1,6 @@
 // A printable index of all sixteen models, rendered from the same studio
 // photographs as the offline catalog. There is no 3D or network dependency.
+import {packHeads} from '../crew/pack-heads.mjs';
 import {terminalSkin} from '../terminal/resources.mjs';
 import {openBrowser} from '../browser.mjs';
 import {mkdtemp,readFile,writeFile,mkdir,readdir,rm} from 'node:fs/promises';
@@ -13,7 +14,7 @@ const [out='.work/roster',portraits]=process.argv.slice(2);
 const width=portraits?1696:1440;
 const folder=await mkdtemp(join(tmpdir(),'texas-roster-')),pageFile=join(folder,'roster.html');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const images={},cards=[],fonts=[];
+const images={},heads={},cards=[],fonts=[];
 const ids=['scout','mohawk','rose','oracle','flint','marshal','ribbon','ranger',
   'halo','witch','duelist','warden','t51','patrol','foundry','recon'];
 assert.deepEqual(new Set(ids),new Set(Object.keys(looks)));
@@ -25,6 +26,7 @@ for(const file of await readdir('vendor/fonts')){
 for(const id of ids){
   const bytes=await readFile(portraits?join(portraits,id+'.png'):'artifacts/frontier/studio/'+id+'.jpg');
   images[id]=hash(bytes);
+  if(portraits)heads[id]=bytes.toString('base64');
   const recruit=LEGENDS[id],label=recruit?recruit.name:looks[id];
   cards.push(`<article>
     <img src="data:image/${portraits?'png':'jpeg'};base64,${bytes.toString('base64')}" alt="${looks[id]}">
@@ -98,11 +100,19 @@ try{
     return {bad,photos:document.images.length,height:document.body.offsetHeight};
   });
   assert.deepEqual(fit.bad,[]);assert.equal(fit.photos,16);
+  let gamePortraits;
+  if(portraits){
+    // The print order groups like designs. Equipment icons use appearance order.
+    const encoded=await page.evaluate(packHeads,Object.keys(looks).map(id=>heads[id]));
+    gamePortraits=hash(Buffer.from(encoded,'base64'));
+    assert.equal(gamePortraits,hash(await readFile('src/ui/art/outfits.webp')),
+      'These heads do not reproduce the current in-game portraits.');
+  }
   await page.setViewportSize({width,height:fit.height});
   const picture=join(out,'roster.jpg');
   await page.screenshot({path:picture,quality:92,fullPage:true});
   for(const check of [errors,warnings,requests])assert.deepEqual(check,[]);
-  const report={sha256:hash(await readFile(picture)),width,height:fit.height,images};
+  const report={sha256:hash(await readFile(picture)),width,height:fit.height,images,gamePortraits};
   await writeFile(join(out,'roster.json'),JSON.stringify(report,null,2)+'\n');
   console.log(fit,report.sha256);
 }finally{await browser.close();await rm(folder,{recursive:true,force:true})}

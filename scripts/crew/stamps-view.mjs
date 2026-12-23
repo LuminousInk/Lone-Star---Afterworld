@@ -8,16 +8,5 @@ window.portrait={
     gallery.act('face');
     for(const command of pose)gallery.act(command);
   },
-  stats:()=>gallery.stats(),
-  async pack(images,size){
-    const sheet=document.createElement('canvas');
-    sheet.width=size*images.length;sheet.height=size;
-    const ctx=sheet.getContext('2d',{alpha:false});
-    ctx.imageSmoothingQuality='high';
-    for(const [i,src] of images.entries()){
-      const img=new Image();img.src='data:image/png;base64,'+src;await img.decode();
-      ctx.drawImage(img,i*size,0,size,size);
-    }
-    return sheet.toDataURL('image/webp',.94).split(',')[1];
-  }
+  stats:()=>gallery.stats()
 };

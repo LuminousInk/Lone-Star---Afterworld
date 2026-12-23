@@ -1,5 +1,6 @@
 // Regenerate the optional-model portraits from the actual 3D gallery.
 // The finished WebP atlas ships with the game. No browser is needed at build time.
+import {packHeads} from './pack-heads.mjs';
 import {inline} from '../bundle.mjs';
 import {openBrowser} from '../browser.mjs';
 import {tmpdir} from 'node:os';
@@ -39,7 +40,7 @@ try{
       images.push(bytes.toString('base64'));
       console.log(id,stats.triangles);
     }
-    const atlas=await page.evaluate(img=>window.portrait.pack(img,256),images);
+    const atlas=await page.evaluate(packHeads,images);
     assert.deepEqual([...requests,...warnings,...errors],[]);
     await mkdir(join(out,'..'),{recursive:true});
     await writeFile(out,Buffer.from(atlas,'base64'));
