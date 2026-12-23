@@ -9,49 +9,49 @@
       "name": "idle",
       "frames": [
         {
-          "ms": 19526,
+          "ms": 12483,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
           "yaw": 0
         },
         {
-          "ms": 10190,
+          "ms": 7119,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
           "yaw": 0
         },
         {
-          "ms": 7757,
+          "ms": 7505,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
           "yaw": 0
         },
         {
-          "ms": 9028,
+          "ms": 5427,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
           "yaw": 0
@@ -62,76 +62,76 @@
       "name": "orbit",
       "frames": [
         {
-          "ms": 3889,
+          "ms": 3132,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 149,
-          "triangles": 431230,
+          "triangles": 431606,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.24811194689752092
+          "yaw": 0.24839529386929218
         },
         {
-          "ms": 6455,
+          "ms": 5454,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 151,
-          "triangles": 467492,
+          "triangles": 467868,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.48051307675388977
+          "yaw": 0.48080286723214666
         },
         {
-          "ms": 4610,
+          "ms": 4892,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 152,
-          "triangles": 478984,
+          "triangles": 479360,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.7125257094098775
+          "yaw": 0.7128157028114507
         },
         {
-          "ms": 6646,
+          "ms": 5307,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 153,
-          "triangles": 478374,
+          "triangles": 478750,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.9445261072461262
+          "yaw": 0.9448161070382993
         },
         {
-          "ms": 4780,
+          "ms": 4147,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 154,
-          "triangles": 476350,
+          "triangles": 476726,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 1.1765261197750576
+          "yaw": 1.1768161197684879
         },
         {
-          "ms": 2464,
+          "ms": 4872,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 157,
-          "triangles": 478391,
+          "triangles": 478767,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 1.4085261201696273
+          "yaw": 1.4088161201693956
         }
       ]
     },
@@ -139,88 +139,88 @@
       "name": "return",
       "frames": [
         {
-          "ms": 13194,
+          "ms": 7038,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
-          "calls": 148,
-          "triangles": 430750,
+          "calls": 149,
+          "triangles": 431210,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.05212420578965382
+          "yaw": 0.05167370430328422
         },
         {
-          "ms": 4126,
+          "ms": 2965,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 147,
-          "triangles": 429406,
+          "triangles": 429782,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.001641531164820166
+          "yaw": 0.001627343663668443
         },
         {
-          "ms": 7905,
+          "ms": 3937,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.00005169622297843644
+          "yaw": 0.00005124942048161845
         },
         {
-          "ms": 10027,
+          "ms": 5128,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 0.0000016280528371991057
+          "yaw": 0.000001613981827158088
         },
         {
-          "ms": 11043,
+          "ms": 5656,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 5.1271754259835475e-8
+          "yaw": 5.082862038080744e-8
         },
         {
-          "ms": 7656,
+          "ms": 7606,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 1.6146851777879147e-9
+          "yaw": 1.600729702369307e-9
         },
         {
-          "ms": 8681,
+          "ms": 8531,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 146,
-          "triangles": 429404,
+          "triangles": 429780,
           "range": 4.6,
           "pitch": 47,
-          "yaw": 5.0850770780245974e-11
+          "yaw": 5.0411275396623827e-11
         }
       ]
     },
@@ -228,88 +228,88 @@
       "name": "approach",
       "frames": [
         {
-          "ms": 18227,
+          "ms": 12229,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
-          "calls": 122,
-          "triangles": 681062,
-          "range": 0.21795610315971015,
-          "pitch": 5.358907907467945,
-          "yaw": -0.5182750354818642
+          "calls": 114,
+          "triangles": 1051241,
+          "range": 0.18599203530647834,
+          "pitch": 5.055164101047353,
+          "yaw": -0.5220555038639189
         },
         {
-          "ms": 11875,
-          "width": 1366,
-          "height": 768,
-          "renderWidth": 683,
-          "renderHeight": 384,
-          "calls": 112,
-          "triangles": 647539,
-          "range": 0.09984072507281108,
-          "pitch": 4.236497121029378,
-          "yaw": -0.5322448297628132
-        },
-        {
-          "ms": 10336,
+          "ms": 13777,
           "width": 1366,
           "height": 768,
           "renderWidth": 683,
           "renderHeight": 384,
           "calls": 112,
-          "triangles": 647539,
-          "range": 0.09612095474275364,
-          "pitch": 4.2011493923156875,
-          "yaw": -0.5326847760858487
+          "triangles": 1040147,
+          "range": 0.09883409077036726,
+          "pitch": 4.226931413181998,
+          "yaw": -0.5323638868606192
         },
         {
-          "ms": 8912,
+          "ms": 9011,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 111,
-          "triangles": 647537,
-          "range": 0.09600380918954553,
-          "pitch": 4.2000361974495,
-          "yaw": -0.5326986311765723
+          "triangles": 1040145,
+          "range": 0.09608925312631642,
+          "pitch": 4.200848142496968,
+          "yaw": -0.5326885255134607
         },
         {
-          "ms": 14139,
+          "ms": 22561,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 111,
-          "triangles": 647537,
-          "range": 0.09600011996160435,
-          "pitch": 4.200001139954855,
-          "yaw": -0.5326990675105724
+          "triangles": 1040145,
+          "range": 0.09600281082054271,
+          "pitch": 4.20002671028402,
+          "yaw": -0.5326987492561129
         },
         {
-          "ms": 12447,
+          "ms": 21542,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 111,
-          "triangles": 647537,
-          "range": 0.09600000377791296,
-          "pitch": 4.2000000359002385,
-          "yaw": -0.5326990812519014
+          "triangles": 1040145,
+          "range": 0.09600008852028438,
+          "pitch": 4.2000008411785466,
+          "yaw": -0.5326990712292141
         },
         {
-          "ms": 13815,
+          "ms": 18913,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 111,
-          "triangles": 647537,
-          "range": 0.09600000011897662,
-          "pitch": 4.200000001130595,
-          "yaw": -0.5326990816846527
+          "triangles": 1040145,
+          "range": 0.09600000278774139,
+          "pitch": 4.2000000264909705,
+          "yaw": -0.5326990813690113
+        },
+        {
+          "ms": 17977,
+          "width": 1366,
+          "height": 768,
+          "renderWidth": 1366,
+          "renderHeight": 768,
+          "calls": 111,
+          "triangles": 1040145,
+          "range": 0.09600000008779346,
+          "pitch": 4.200000000834272,
+          "yaw": -0.5326990816883408
         }
       ]
     },
@@ -317,38 +317,38 @@
       "name": "close",
       "frames": [
         {
-          "ms": 25043,
+          "ms": 36243,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 111,
-          "triangles": 647537,
-          "range": 0.096000000000118,
-          "pitch": 4.200000000001121,
-          "yaw": -0.5326990816987104
+          "triangles": 1040145,
+          "range": 0.09600000000008707,
+          "pitch": 4.200000000000828,
+          "yaw": -0.532699081698714
         },
         {
-          "ms": 15572,
+          "ms": 19542,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 111,
-          "triangles": 647537,
-          "range": 0.09600000000000372,
-          "pitch": 4.200000000000036,
-          "yaw": -0.5326990816987239
+          "triangles": 1040145,
+          "range": 0.09600000000000275,
+          "pitch": 4.200000000000026,
+          "yaw": -0.532699081698724
         },
         {
-          "ms": 12835,
+          "ms": 20356,
           "width": 1366,
           "height": 768,
           "renderWidth": 1366,
           "renderHeight": 768,
           "calls": 111,
-          "triangles": 647537,
-          "range": 0.09600000000000011,
+          "triangles": 1040145,
+          "range": 0.09600000000000009,
           "pitch": 4.200000000000001,
           "yaw": -0.5326990816987244
         }
@@ -368,7 +368,7 @@
     "revision": "170",
     "glError": 0,
     "calls": 146,
-    "triangles": 429404,
+    "triangles": 429780,
     "geometries": 55,
     "textures": 35,
     "camera": {
@@ -419,7 +419,7 @@
     "eden": -1
   },
   "final": {
-    "frames": 42,
+    "frames": 44,
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
@@ -431,15 +431,15 @@
     "revision": "170",
     "glError": 0,
     "calls": 111,
-    "triangles": 647537,
-    "geometries": 117,
-    "textures": 47,
+    "triangles": 1040145,
+    "geometries": 125,
+    "textures": 44,
     "camera": {
       "distance": 0.096,
       "pitch": 4.2,
       "yaw": -0.5326990816987244
     },
-    "shaders": 38,
+    "shaders": 39,
     "programsOK": true,
     "flora": {
       "oaks": 903,

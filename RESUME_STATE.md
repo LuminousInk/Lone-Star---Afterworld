@@ -905,3 +905,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Played both a continuous campaign and a campaign restored every morning for each of the 39 origins. Counted 8,831 restorations, 8,182 days, 346 councils and 5,695 travel states. All ending hashes agreed. The only difference in the previous version’s report is the HTML checksum.
 - The camera moved and settled on all nine combinations of graphics mode and screen size. The 1366 × 768 automatic setting used 683 × 384 during movement and restored full resolution at rest. Replayed promises, provisioning, field work, the trade charter and both camera assignments.
+
+## P7 · Repeat the Paradise restoration and check moving cameras
+
+- Replayed all 17 Eden orders. Two independent browser profiles produced the same council, screens and five milestone hashes, reaching Paradise on day 39 at 65b7fd9bb89318e6. The repeat run retained all three PNGs. Camera timing slightly changed the captured dust and water.
+- Verified the orbit and ground camera on the same campaign build. Examined 372 near and distant settlement models, 252 camp centers and 84 moving workers across ten field site types. The settlement records reproduced exactly.
