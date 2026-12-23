@@ -1,11 +1,11 @@
 import * as T from '../../../vendor/three.module.min.js';
 import {abrasion} from '../abrasion.mjs';
-export function equipmentFinish(illustrated=false){
+export function equipmentFinish(illustrated=false,surface=abrasion){
   const mat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.68,metalness:.23});
   mat.userData.occlude=!illustrated;
   // Title-only sessions do not need to allocate a model texture.
   mat.onBeforeCompile=shader=>{
-    shader.uniforms.patina={value:abrasion()};
+    shader.uniforms.patina={value:surface()};
     const varying='varying float vRecess;varying vec4 vFinish;varying vec3 vLocal;varying vec3 vAxis;\n';
     const fields=illustrated?'':'attribute float cavity;\n';
     shader.vertexShader=fields+'attribute vec4 finish;\n'+varying+shader.vertexShader.replace(

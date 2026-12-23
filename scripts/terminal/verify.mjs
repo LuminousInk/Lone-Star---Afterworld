@@ -79,6 +79,16 @@ export async function checkTerminal(sha,dir='artifacts/phases/p7/terminal'){
     const report=JSON.parse(await readFile(join(dir,engine+'.json'),'utf8'));
     verifyTerminalRun(report,sha,engine);
   }
+  const memory=JSON.parse(await readFile(join(dir,'texture-cycle.json'),'utf8'));
+  assert.equal(memory.sha256,sha);
+  assert.deepEqual([...memory.errors,...memory.requests],[]);
+  assert.deepEqual(memory.cycles.map(c=>c.id),['t51','scout','rose','t51']);
+  for(const {contexts,pending,allocations} of memory.cycles){
+    assert.equal(contexts,1);assert.equal(pending,0);
+    assert.ok(allocations.every(a=>a.released));
+    assert.equal(allocations.filter(a=>a.width===1024&&a.height===1024&&a.levels===11).length,1);
+    assert.ok(allocations.some(a=>a.width===2048&&a.height===2048));
+  }
   const fit=JSON.parse(await readFile(join(dir,'rail-layouts.json'),'utf8'));
   assert.equal(fit.sha256,sha);assert.equal(fit.sameBuild,true);
   assert.deepEqual([fit.errors,fit.warnings,fit.requests],[[],[],[]]);

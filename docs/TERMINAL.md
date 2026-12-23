@@ -60,7 +60,10 @@ node scripts/terminal/check.mjs dist/owb-texas-3d.html .work/steel-check chromiu
 node scripts/terminal/check.mjs dist/owb-texas-3d.html .work/steel-webkit webkit cover
 node scripts/terminal/check.mjs dist/owb-texas-3d.html .work/steel-firefox firefox cover
 node scripts/verify-touch-layout.mjs .work/steel-layout terminal
+node scripts/terminal/texture-cycle.mjs dist/owb-texas-3d.html .work/steel-memory
 node scripts/terminal/film.mjs dist/owb-texas-3d.html .work/steel-film route
 ```
+
+The texture lifetime check opens and closes the 3D viewer four times from the title, using touch input in Chromium at 390×844. It records creation and deletion of the large WebGL textures on the inspection canvas. The viewer owns its 1024×1024 wear texture and 2048×2048 shadow map. It releases both when closed. The original wear pixels remain available for the campaign. This measures explicit WebGL releases. Total GPU and browser memory depend on the device.
 
 The optional recording uses Chromium, FFmpeg and FFprobe. It captures the actual controls, WebGL scene and generated sound, advancing presentation time between recorded frames. The separate browser check runs the normal clock.

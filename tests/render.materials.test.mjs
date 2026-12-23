@@ -101,4 +101,26 @@ test('Metal and Ink share one data texture with separate lighting programs',()=>
     assert.equal(shader.fragmentShader.includes('float strength=vFinish.z*.53;'),mat===ink);
     mat.dispose();
   }
-})
+});
+
+test('A temporary outfit inspection can release metal and ink without releasing the campaign texture',()=>{
+  const field=abrasion();
+  const temporary=field.clone();
+  assert.equal(temporary.image.data,field.image.data);
+  assert.notEqual(temporary,field);
+  let fieldReleases=0,localReleases=0;
+  const release=()=>{fieldReleases++};
+  field.addEventListener('dispose',release);
+  temporary.addEventListener('dispose',()=>{localReleases++});
+  const surface=()=>temporary;
+  for(const mat of [equipmentFinish(false,surface),illustratedFinish(surface)]){
+    const shader={...T.ShaderLib.standard,uniforms:{}};
+    mat.onBeforeCompile(shader);
+    assert.equal(shader.uniforms.patina.value,temporary);
+    mat.dispose();
+  }
+  temporary.dispose();
+  field.removeEventListener('dispose',release);
+  assert.equal(fieldReleases,0);
+  assert.equal(localReleases,1);
+});

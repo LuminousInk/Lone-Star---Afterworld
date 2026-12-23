@@ -4,6 +4,7 @@ import {makeLook,looks} from './index.mjs';
 import {illustratedFinish,strokes} from './ink.mjs';
 import {illustration,reference} from './rose/illustration.mjs';
 import {applyVisibility} from '../visibility.mjs';
+import {abrasion} from '../../abrasion.mjs';
 import {equipmentFinish} from '../finish.mjs';
 import {studioLights} from '../studio.mjs';
 
@@ -28,7 +29,12 @@ export function stage(canvas,onChange){
   const floor=new T.Mesh(new T.CircleGeometry(202,64).rotateX(-PI/2),new T.ShadowMaterial({opacity:.55}));
   floor.receiveShadow=true;floor.position.y=-.049;scene.add(floor);
   const prints=new T.OrthographicCamera(-1,1,1,-1,.25,1900);
-  const paints=[illustratedFinish(),equipmentFinish(),illustration()];
+  // The wardrobe reuses its canvas, but closes its own WebGLRenderer.
+  // Share the pixels with the field, never the field's GPU handle. A
+  // texture held by a live uniform keeps the renderer disposal listener.
+  let tile;
+  const surface=()=>tile??=abrasion().clone();
+  const paints=[illustratedFinish(surface),equipmentFinish(false,surface),illustration()];
   const events=new AbortController(),pointers=new Map();
   const state={id:'',angle:0,tilt:0,crop:0,material:0,walking:false,spin:false,paused:!!software||reduced(),
     zoom:1,offset:0,frame:0,clock:0};
@@ -201,7 +207,7 @@ export function stage(canvas,onChange){
   return {select,act,stats,picture,release,dispose(){
     closed=true;cancelAnimationFrame(raf);events.abort();resize.disconnect();
     clear();floor.geometry.dispose();floor.material.dispose();paints.forEach(m=>m.dispose());
-    key.shadow.dispose();renderer.resetState();renderer.dispose();
+    tile?.dispose();key.shadow.dispose();renderer.resetState();renderer.dispose();
     // Leave the context alive for the next inspection, with a minimal back buffer.
     canvas.width=canvas.height=1;
     delete canvas.dataset.frame;
