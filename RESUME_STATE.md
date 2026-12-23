@@ -804,3 +804,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - WebKit exceeded the original 90-second navigation wait while other software scenes were rendering. Repeated the complete three-engine launch without lowering process priority. WebKit, Firefox and Chromium each opened the real file and passed all 1,824 combinations of outfit, viewer mode and viewport. The 5,472 measurements have no failed layouts.
 - The earlier isolated playthrough reached Eden’s year-end state b7be92c1aeb6c483. Its last panel took too long for the animation-frame visibility probe. Retained that failure locally. The renderer and pass criteria are unchanged. Now allow a 180-second cold load, and poll the panel's computed opacity every 150 ms independently of animation frames. The new full run has matched the Dallas result on day 50.
+
+## P7 · Play from the clean file through both endings and the year review
+
+- The 24,811,118-byte single-file build 1ac99f19 passed all 230 tests. Chromium opened it locally with SwiftShader and completed 67 screens, 1,133 control checks and all 50 Dallas replay checkpoints. The least text contrast measured was 7.07 to 1. No overflow, external requests, console errors or warnings, or GL errors were recorded.
+- Dallas formed the Republic on day 50 (102a8e583fd82ed4). Replayed six late saves including the CALIX demand and Eden’s last day. The decision audit matched all 30 orders. Stored 26 captures, including the six required PNGs, in artifacts/gate3.
+- Extracted the two-file starter and verified both SHA-256 sums, the 40 local entry links and the Eden selection on a phone-sized screen.
