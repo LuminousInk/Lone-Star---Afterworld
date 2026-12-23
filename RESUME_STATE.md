@@ -946,3 +946,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Selected Rose in the Dallas inspector and placed the Ink model on the map with two escorts. The ground camera turned 1.097 radians. All seven screens fit and the renderer reported linked programs and zero GL errors. Reloading kept ce31d44c653eda44. The Metal variant changed the hash and removing the assignment returned to the original 98981acb5588d1e8.
 - Repeated eight renderer fixtures, including all 126 map anchors, shroud reveal, a departing water tanker, a returning supply truck and the two states of the Eden canopy. Refreshed all five PNGs and inspected the selector, band panel and two ground camera positions.
+
+## P7 · Match the ten recorded scenes to the released campaign
+
+- Captured 491 frames from the game with a controlled animation clock and offline WebGL2. Dallas starts at 98981acb5588d1e8, the water reaches Waco on day 6 at 4c00938af5dcc678 and a separate restoration in Eden ends at 65b7fd9bb89318e6. The simulation replay matched the commands and all ten shots. No failed shaders, console warnings, page errors or external asset requests.
+- Both MP4s decoded into 491 distinct thumbnails and the full-size copy matched the recording. When inspecting the approach to Dallas I saw the low camera cross a wreck between frames 72 and 84. The original capture here preserves that behavior. A separate sample will use the tilt controls on the same release.

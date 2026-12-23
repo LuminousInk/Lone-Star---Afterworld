@@ -1,5 +1,5 @@
 {
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "width": 1280,
   "height": 720,
   "rate": 24,
@@ -20,7 +20,7 @@
         "revision": "170",
         "glError": 0,
         "calls": 34,
-        "triangles": 132002,
+        "triangles": 132378,
         "geometries": 52,
         "textures": 35,
         "camera": {
@@ -89,7 +89,7 @@
         "revision": "170",
         "glError": 0,
         "calls": 147,
-        "triangles": 442960,
+        "triangles": 443336,
         "geometries": 84,
         "textures": 35,
         "camera": {
@@ -158,9 +158,9 @@
         "revision": "170",
         "glError": 0,
         "calls": 111,
-        "triangles": 647537,
+        "triangles": 1040145,
         "geometries": 139,
-        "textures": 46,
+        "textures": 45,
         "camera": {
           "distance": 0.10966003848978394,
           "pitch": 4.321930113298844,
@@ -248,9 +248,9 @@
         "revision": "170",
         "glError": 0,
         "calls": 170,
-        "triangles": 1402261,
+        "triangles": 1512141,
         "geometries": 156,
-        "textures": 43,
+        "textures": 42,
         "camera": {
           "distance": 0.09600000069801494,
           "pitch": 4.200000006230512,
@@ -338,9 +338,9 @@
         "revision": "170",
         "glError": 0,
         "calls": 146,
-        "triangles": 429404,
+        "triangles": 429780,
         "geometries": 147,
-        "textures": 46,
+        "textures": 45,
         "camera": {
           "distance": 4.597165909229632,
           "pitch": 46.973068586818,
@@ -409,9 +409,9 @@
         "revision": "170",
         "glError": 0,
         "calls": 148,
-        "triangles": 430172,
+        "triangles": 430548,
         "geometries": 147,
-        "textures": 46,
+        "textures": 45,
         "camera": {
           "distance": 4.599999728888079,
           "pitch": 46.999997423714426,
@@ -487,7 +487,7 @@
         "calls": 140,
         "triangles": 430909,
         "geometries": 154,
-        "textures": 44,
+        "textures": 43,
         "camera": {
           "distance": 0.6188140447357139,
           "pitch": 9.28350148211735,
@@ -532,10 +532,10 @@
           "vehicles": [
             {
               "load": "water",
-              "clearance": 0.0000033543272085767573,
-              "laneOffset": 0.001962378342765019,
+              "clearance": 0.0000033542364412941783,
+              "laneOffset": 0.001962225547321579,
               "axles": 3,
-              "rotation": 4.890210806523193
+              "rotation": 4.875503056602779
             }
           ],
           "objects": 5,
@@ -574,7 +574,7 @@
         "calls": 138,
         "triangles": 428404,
         "geometries": 151,
-        "textures": 44,
+        "textures": 43,
         "camera": {
           "distance": 0.6100000136652621,
           "pitch": 9.200000129460387,
@@ -619,7 +619,7 @@
           "vehicles": [
             {
               "load": "supplies",
-              "laneOffset": 0.000004087413838937886,
+              "laneOffset": 0.000004087095582874121,
               "axles": 3,
               "rotation": 0
             }
@@ -660,7 +660,7 @@
         "calls": 215,
         "triangles": 610269,
         "geometries": 169,
-        "textures": 46,
+        "textures": 45,
         "camera": {
           "distance": 4.16,
           "pitch": 47,
@@ -753,7 +753,7 @@
         "calls": 141,
         "triangles": 747783,
         "geometries": 205,
-        "textures": 59,
+        "textures": 58,
         "camera": {
           "distance": 0.10638459013218395,
           "pitch": 4.309365270092882,
@@ -931,5 +931,5 @@
   "warnings": [],
   "requests": [],
   "frames": 491,
-  "movieSha256": "acefaa020a04e2de4ad80e9730417b486a96559b5c7d60a5ed063090363fe160"
+  "movieSha256": "4b2327414d3999df61d32a633bb4f0638cf50618ac0fe34804a85c7e9f7a92e0"
 }
