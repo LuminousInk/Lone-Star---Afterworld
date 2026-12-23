@@ -86,6 +86,34 @@ export async function checkAssignments(sha256){
   assert.deepEqual(records.pictures.map(p=>p.id),['t51','recon','marshal','warden']);
   console.log('Replayed sixteen outfit changes, all four armor reloads and the return to standard kit.');
 }
+// The two states are the opening menu and the longest band label in use.
+// Restore the layout coverage without including a browser in the download.
+export async function checkFittings(sha256){
+  let coverage;
+  for(const engine of ['chromium','firefox','webkit']){
+    const rec=await evidence('fitting-'+engine);
+    clean(rec);
+    assert.equal(rec.engine,engine);
+    assert.equal(rec.sha256,sha256);
+    assert.equal(rec.fixtureOnly,false);
+    assert.equal(rec.localNavigation,'measure.html');
+    assert.deepEqual(rec.requests,[]);assert.deepEqual(rec.failures,[]);
+    const sizes=new Set(rec.checks.map(r=>r.size.join('x')));
+    assert.equal(rec.checks.length,sizes.size);
+    assert(sizes.size>=57);
+    for(const required of ['320x568','568x320','390x844','844x390','1366x768','1920x1080']){
+      assert(sizes.has(required),engine+' '+required);
+    }
+    if(coverage)assert.deepEqual(sizes,coverage);
+    coverage=sizes;
+    for(const {models,longest} of rec.checks){
+      assert.equal(models,Object.keys(looks).length);
+      assert(longest.trim().length>5);
+    }
+    assert.equal(rec.measured,2*sizes.size*Object.keys(looks).length);
+  }
+  console.log('All sixteen models fit at',coverage.size,'sizes in both modes across three browser engines.');
+}
 export async function checkRegister(sha256){
   await checkAssignments(sha256);
   const page=await readFile('dist/models.html','utf8');

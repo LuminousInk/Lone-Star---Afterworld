@@ -602,3 +602,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Played a continuous campaign from the vault in Junction to day 155. All thirteen travelers agreed to a promise in place of a retainer. The Austin water trade closed the final contract on day 48. After refusing Shale and rotating the three posts, each traveler reached Legend with their lesson still available.
 - Exported four positions, reproduced the ZIP twice, checked every file and re-imported all four in Chromium. Verified 34 screens at 1366 × 768 and the same hashes in the browser and the rules engine. Checked teaching the Medics with Rose and the Watch with June.
 - Included a route card, a spoiler break and the autosave warning. These are generated game positions. The public build keeps personal campaigns in the browser.
+
+## P7 · Compact phone model controls
+
+- Fixed the bottom edge of Standard kit on a 568 × 320 landscape phone. Put the two actions side by side and tightened spacing for other low screens. The separate studio shares this stylesheet. A direct comparison showed the game and studio differ from the public version only by that CSS, and the model register differs by its linked build checksum.
+- Captured the actual panel for each of the sixteen looks in Chromium, Firefox and WebKit. Resized the rendered markup at 57 sizes using the opening menu and longest starting band label. All 5,472 layouts passed. The real touch run also saved two photos, started Eden with Rose, and continued an existing save unchanged.
+- Kept the public build active while testing the new files. The candidate game checksum is 1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da.

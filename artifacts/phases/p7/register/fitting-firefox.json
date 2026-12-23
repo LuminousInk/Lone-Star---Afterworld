@@ -1,0 +1,470 @@
+{
+  "engine": "firefox",
+  "browser": "142.0.1",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "fixtureOnly": false,
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "size": [
+        568,
+        320
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        640,
+        320
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        640,
+        360
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        740,
+        360
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        844,
+        390
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        915,
+        412
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        896,
+        414
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        320,
+        568
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        360,
+        640
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        375,
+        667
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        390,
+        844
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        412,
+        915
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        430,
+        932
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        600,
+        800
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        768,
+        1024
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        800,
+        600
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        820,
+        676
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        970,
+        676
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1024,
+        768
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1280,
+        720
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1366,
+        768
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1536,
+        864
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1920,
+        1080
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1280,
+        676
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1536,
+        690
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1920,
+        705
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1024,
+        780
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1024,
+        781
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        960,
+        784
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1366,
+        790
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1280,
+        800
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1440,
+        810
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        768,
+        783
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        960,
+        600
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        480,
+        320
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        720,
+        405
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        810,
+        540
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1180,
+        820
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        980,
+        840
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1101,
+        840
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1366,
+        840
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1536,
+        840
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1680,
+        840
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1920,
+        840
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        2560,
+        854
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1101,
+        676
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1101,
+        721
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1101,
+        769
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1439,
+        725
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1440,
+        676
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1366,
+        721
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1366,
+        675
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        768,
+        1280
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        1024,
+        1366
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        540,
+        720
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        393,
+        852
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    },
+    {
+      "size": [
+        852,
+        393
+      ],
+      "models": 16,
+      "longest": "Fort Sam Salvage Scribes"
+    }
+  ],
+  "failures": [],
+  "localNavigation": "measure.html",
+  "measured": 1824
+}
