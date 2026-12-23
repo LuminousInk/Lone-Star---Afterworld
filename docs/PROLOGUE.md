@@ -6,6 +6,12 @@ Texas has 39 playable starting positions. Each detent on the dial identifies two
 
 **Browse** puts the searchable roster on its own screen. It filters by name, leader, tag, location or specialty. Closing the list returns to the detent you started from, even after a search with no matches. Nothing in the dial makes an order, consumes a simulation draw, advances time or changes a campaign save.
 
+![From the title to the dial and both figures in the 3D viewer at 390 × 844](../artifacts/frontier/interface/dial-phones.jpg)
+
+**Try a comparison.** Open [Dallas on the dial](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations). Select **View 3D**, then **March**. Advance once with the right arrow beside the dial. Lone Star’s Caravan Guild and Lawmen replace the Dallas uniforms. Select the Lawmen to frame their equipment or use **Head** to inspect their hats and goggles. **Both** returns to the pair.
+
+![The two Lone Star models in the live viewer on position 02](../artifacts/frontier/interface/dial-lawmen.jpg)
+
 ## How the pictures work
 
 - **Lighting** comes from a low sun and a cool fill on the armor, cloth and leather. The insignia are taken from the actual field model. A two-arm inverse kinematics pass keeps the palms on the rifle. The pose is applied to an export copy. The in-game animations still use the original rig.

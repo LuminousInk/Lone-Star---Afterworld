@@ -1,5 +1,5 @@
 {
-  "game": "5f4769bc876df9038efff73eee18dea325fe800d450f6ff0fe8d8bdc71272246",
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "engine": "chromium",
   "browser": "141.0.7390.54",
   "scope": "all",
@@ -1233,8 +1233,8 @@
     "1366x768-lawmen": {
       "width": 1366,
       "height": 768,
-      "colors": 15427,
-      "sha256": "ec4ec5a6038da003dfbf7acecfd026a201e2f7dd26ce1e1ab27bfb7e49a41757"
+      "colors": 15439,
+      "sha256": "21dac8865376c6c3baad6c5c4fa48731e4d1e6f68d556fc805d6a1f692a7f729"
     },
     "1366x768-list": {
       "width": 1366,
@@ -1275,14 +1275,14 @@
     "390x844-uniform": {
       "width": 390,
       "height": 844,
-      "colors": 8903,
-      "sha256": "ad4a7e5e493e12371a08103f746e5bf5d47f9c81f2d3afe075b81ad044a60802"
+      "colors": 8904,
+      "sha256": "bcbc85ff5ae705181fd36ef50ff5ef52fe37f54f07240b6a1753d4444433f315"
     },
     "390x844-second": {
       "width": 390,
       "height": 844,
-      "colors": 8203,
-      "sha256": "f49522a30f8b512da4cb2080b7d51b2070a8e6c9fc2c11e5144d7c0d93bf62ce"
+      "colors": 8207,
+      "sha256": "ac91ae3068317beca5d3994d9cdec6301db9fd925e3eb0aa39cd7488cb498fd4"
     },
     "390x844-detail": {
       "width": 390,
@@ -1293,8 +1293,8 @@
     "390x844-lawmen": {
       "width": 390,
       "height": 844,
-      "colors": 7681,
-      "sha256": "744d944ae6456eb868c22945d026887206495f2b58669dc9db08e1a244682b62"
+      "colors": 7691,
+      "sha256": "7231d5689a671289becdf89f74a11f5792cba4bc3452414453ef7a6b7e8a7598"
     },
     "390x844-list": {
       "width": 390,
@@ -1419,14 +1419,14 @@
       "triangles": 148244,
       "zoom": 0,
       "counts": [
-        10553,
+        10549,
         9101
       ],
       "tones": [
-        943,
-        804
+        935,
+        813
       ],
-      "still": "383b3d7af6d96eb4d6fce3125375d0cdb7e3efad9981a99841a5899ebadc1f43"
+      "still": "dc3e7aaca9e8c8cb2bf21c38eb29b37859f50a8df131572be8a6419137531ede"
     },
     "390x844-both": {
       "visible": 2,
@@ -1531,14 +1531,14 @@
       "triangles": 148244,
       "zoom": 0,
       "counts": [
-        3162,
-        2807
+        3164,
+        2805
       ],
       "tones": [
-        561,
-        466
+        567,
+        473
       ],
-      "still": "bdd11cd86f6f5d305a494db247fc17689b0465be6f78d91f265a1aac61b0d7fa"
+      "still": "abac6831268bf00ec795a9d729baeaeae34b052a0ed6326983a581d7dfcfc1a6"
     }
   },
   "wheel": "mouse",

@@ -2,6 +2,8 @@
 
 **[Play in your browser](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/)** · [Turn the nation dial](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations) · [First week in Eden](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#learn) · [Browse the models](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html) · [Standalone character studio](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#marshal)
 
+[![The Texan Brotherhood pair, their campaign flag and the nation dial](artifacts/frontier/interface/dial-receiver.jpg)](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations)
+
 A single-player strategy game about keeping two survivor bands alive long enough to build a Texas government. The Three.js map, campaign, art and sounds all run on your computer. The OWB setting comes from the supplied scenario and the credited wiki. The game rules, illustrations, miniatures and decisions are original adaptations.
 
 **[Gameplay guide](GAMEPLAY.md)** · [Terminal controls](docs/TERMINAL.md) · [All 16 portraits](artifacts/frontier/crew-portraits.jpg) · [Ten campaign moments](#ten-moments-and-eight-portable-examples) · [3D characters](MODELS.md) · [Release checks](artifacts/phases/p7/README.md)

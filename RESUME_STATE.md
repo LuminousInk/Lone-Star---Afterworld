@@ -794,3 +794,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The WebGL viewer visited all 39 positions on the revised file. Confirmed both silhouettes, gear and joint counts and saved 39 pairs as transparent PNGs. Firefox completed 2,385 opening checks across 15 screen sizes and 27,890 controls with no overflow.
 - Added an optional export from the inspection sheet for all 78 textures, clean and worn. All 78 PNG hashes matched their recorded checksums. Reopened the two flag archives and the band archive and compared every file. The clean flags alone use under a megabyte compressed.
+
+## P7 · Check the dial on a phone and at the desktop target
+
+- Chromium checked all positions, opening controls and 14 model views across 59 interactive screens. Verified the 28 captured PNG hashes. Put the phone progression and the Lone Star comparison in the instructions. The project page now opens with the playable Dallas selector.
+- The separate GLB audit reread the 95 exported models, checked their embedded skins and joints, and verified the motion channels. Reran both versions of the Eden tutorial in Chromium and matched 31 steps.
