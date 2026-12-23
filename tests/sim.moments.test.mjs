@@ -25,6 +25,25 @@ test('Every campaign moment is a deterministic playable position with independen
   }
   assert.throws(()=>playMoment('__proto__'),/Unknown campaign/);
 });
+test('The Waco tanker leaves the original cache for the crews in both Dallas moments',()=>{
+  const s=playMoment('waco'),truck=bandsOf(s)[1];
+  const cache=structuredClone(s.regions.waco.cache);
+  assert.ok(cache.scrap>0&&cache.caps>0);
+  assert.equal(truck.order.leaveCache,true);
+  cache.water+=truck.order.cargo.water;
+  const restored=deserialize(serialize(s));
+  for(const campaign of [s,restored]){
+    assert.ok(tick(campaign)&&tick(campaign));
+    assert.ok(bandsOf(campaign)[1].order.returning);
+    // Iron Spur eats 1.1 rations before leaving. The Tech-Scribes eat 0.8
+    // on arrival. Food is consumed locally even when pickup is disabled.
+    assert.deepEqual(campaign.regions.waco.cache,{...cache,rations:cache.rations-11-8});
+    assert.equal(bandsOf(campaign)[1].order.cargo.scrap,0);
+  }
+  assert.equal(stateHash(restored),stateHash(s));
+  assert.deepEqual(playMoment('houston').regions.waco.cache,{...cache,rations:0});
+});
+
 test('Ten entries lead to the promised decisions and discoveries',()=>{
   const d=playMoment('waco'),[a,b]=bandsOf(d);
   assert.equal(b.order.type,'Convoy');assert.equal(b.order.cargo.water,100);

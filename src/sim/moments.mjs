@@ -32,7 +32,9 @@ export function playMoment(id){
   const council=choice=>send('CrisisChoice',{choice});
   const custom=crew=>send('Custom',{bandId:crew.id,custom:crew.offers[0]});
   const study=idea=>send('Research',{idea});
-  const ship=targetRegionId=>send('Convoy',{bandId:b.id,targetRegionId,item:'water',amount:10,purchase:null});
+  const ship=(targetRegionId,options={})=>send('Convoy',{
+    bandId:b.id,targetRegionId,item:'water',amount:10,purchase:null,...options
+  });
   if(id==='calix'||id==='shale'){
     while(s.day<day){playBot(s);until(s.day+1)}
   }else if(id==='vault'){
@@ -54,7 +56,9 @@ export function playMoment(id){
     send('Equip',{bandId:a.id,item:'powerArmor',amount:1});
     send('Build',{regionId:'dallas',item:'farm'});
     trip(a,'waco');until(3);study('irrigation');trip(a,'waco','Scavenge');
-    until(6);ship('waco');until(7);council(1);trip(a,'hood');
+    // The Dallas patrol keeps the original Waco cache for the next crew.
+    // Use the same checkbox setting as the convoy in the portable saves.
+    until(6);ship('waco',{leaveCache:true});until(7);council(1);trip(a,'hood');
     if(day>7){
       until(9);custom(a);trip(a,'hood','Scavenge');until(12);council(1);
       trip(a,'austin');until(14);council(1);custom(a);trip(a,'austin','Parley');

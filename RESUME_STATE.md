@@ -438,3 +438,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Replayed all ten built-in moments, the separate main and moment autosaves, both Big Bend outcomes and the Austin needs under drought, storm and coercion. Opening a moment left the main save unchanged. Thirteen phone screens passed at 390 × 844 and 844 × 390 with no console, renderer or network errors. All testing used emulation.
 - The portrait recording followed Eden from the nation list through the order preview, both days of the journey and the ground camera at Brady. The recording and first-order trials agreed on all six campaign checkpoints. The touch trial restored the same final hash from a manual save. Verified 12 taps, 375 encoded frames at 20 fps and 18.75 seconds of H.264 playback.
 - A separate comparison caught a difference between the portable campaign examples and two built-in moments. The normal browser convoy left the Waco cache in place. The moment collected it, changing Dallas stock by the Houston assault. Keep the full comparison in place and fix the starting order before final release.
+
+## V5 · Match the Waco relief stop across entry points
+
+- A Waco discrepancy found by the release replay came from an implicit collection of salvage in the built-in convoy. Both the day-nine decision and the later Houston expedition now leave that cache in Waco, matching the player walkthrough and its existing portable files.
+- Reproduced the missing order flag with a failing regression. All 13 focused simulation and rendering checks now pass. Audited all ten playable moments. The example builder now compares full decoded states as well as hashes for each of its eight files.

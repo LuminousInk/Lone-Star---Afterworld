@@ -3,6 +3,7 @@
 // Only generated positions are written, always under the ignored .work/ tree.
 import {newGame,serialize,deserialize} from '../src/sim/state.mjs';
 import {stateHash} from '../src/sim/hash.mjs';
+import {playMoment,MOMENTS} from '../src/sim/moments.mjs';
 import {bandsOf} from '../src/sim/world.mjs';
 import {issue,explain} from '../src/sim/commands.mjs';
 import {tick} from '../src/sim/tick.mjs';
@@ -25,7 +26,13 @@ async function save(file,s,title,expected){
   assert.equal(s.result,null);
   if(expected)assert.equal(stateHash(s),expected);
   const data=serialize(s);
-  assert.equal(stateHash(deserialize(data)),stateHash(s));
+  const portable=deserialize(data),moment=MOMENTS[list.length];
+  assert.equal(stateHash(portable),stateHash(s));
+  // Keep two independent routes to each sample. Changes in interface
+  // defaults must never silently diverge from the built-in scene.
+  const builtIn=playMoment(moment.id);
+  assert.equal(stateHash(portable),stateHash(builtIn),file+' starting position');
+  assert.deepEqual(portable,deserialize(serialize(builtIn)),file+' inventory and orders');
   file+='.owb-save.json';
   const item={file,title,origin:s.player,day:s.day,seed:s.seed,council:s.crisis?.title||null,hash:stateHash(s),sha256:hash(data)};
   if(s.crisis)for(const choice of [0,1])assert.equal(explain(s,{type:'CrisisChoice',choice}),'');
