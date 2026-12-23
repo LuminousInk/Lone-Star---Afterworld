@@ -1,3 +1,4 @@
+import {researchFee} from '../sim/legends.mjs';
 import {showdown} from './endgame.mjs';
 import {laws,vote} from './statutes.mjs';
 import {firstSurvey} from './first-orders.mjs';
@@ -112,7 +113,7 @@ function ideas(s,u){
          <h3>${item.name}</h3><p>${item.effects}</p>
          <small>Found at ${esc(item.source)}</small>
          ${sub('Research cost')}
-         <div class="resources-mini">${mini('scrap',fmt(item.cost.scrap))}${mini('caps',fmt(item.cost.caps))}<span class="mini">${icon('time')}${Math.max(1,item.cost.days-(f.legacy==='science'?2:0))}d</span></div>
+         <div class="resources-mini">${mini('scrap',fmt(item.cost.scrap))}${mini('caps',fmt(researchFee(s,f,item)))}<span class="mini">${icon('time')}${Math.max(1,item.cost.days-(f.legacy==='science'?2:0))}d</span></div>
          ${command(s,{type:'Research',idea:item.id},item.researched?'Researched':f.research?.id===item.id?'In progress':'Start research','light-bulb','primary full')}
          <small>${esc(explain(s,{type:'Research',idea:item.id})||'Paid from '+sites(f.capital)+' stores.')}</small>`:
           '<h3>Bring back a field report</h3><p>Ideas grow out of your journeys. Send a band to a major river or a trade partner to uncover your first project.</p>'+btn('route','Plan a journey','map','primary full')}

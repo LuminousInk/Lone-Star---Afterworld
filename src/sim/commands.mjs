@@ -9,6 +9,8 @@ import {openVault,vaultReason} from './vault.mjs';
 import {startWork} from './repair.mjs';
 import {dispatch} from './orders.mjs';
 import {charterHolder,charterCost} from './markets.mjs';
+import {advisorReason,advisorOrder} from './advisors.mjs';
+import {researchFee} from './legends.mjs';
 import {validLook} from './appearances.mjs';
 import {afterVote,adopt,pride,openingNeeds,luxury} from './bands.mjs';
 import {crisisReason,resolveCrisis} from './crises.mjs';
@@ -33,6 +35,7 @@ export function explain(s,c,id=s.player){
     return Number.isInteger(c.choice)?crisisReason(s,s.crisis.choices[c.choice]):'Choose a response.';
   }
   if(s.crisis&&id===s.player)return 'Resolve the council crisis first.';
+  if(c.type==='Advisor')return advisorReason(s,c,id);
   if(c.type==='Law'){
     if(!Number.isInteger(c.slot)||!Number.isInteger(c.choice)||!LAW_DEFS[c.slot]?.[2]?.[c.choice])return 'Unknown statute.';
     if(f.policyDay>s.day)return 'Council reconvenes on day '+f.policyDay+'.';
@@ -42,7 +45,7 @@ export function explain(s,c,id=s.player){
   }
   if(c.type==='Research'){
     const i=f.ideas.find(x=>x.id===c.idea);
-    return researchReason(f,i)||(home.stock.scrap<i.cost.scrap||home.stock.caps<i.cost.caps?'Insufficient scrap or caps in the capital.':'');
+    return researchReason(f,i)||(home.stock.scrap<i.cost.scrap||home.stock.caps<researchFee(s,f,i)?'Insufficient scrap or caps in the capital.':'');
   }
   if(c.type==='Resist')return s.dominion.tribute&&id===s.player?'':'No tribute agreement in force.';
   if(['Build','Manufacture'].includes(c.type)){
@@ -158,6 +161,7 @@ export function issue(s,c,id=s.player){
   if(reason)return {ok:false,reason};
   const b=bandById(s,c.bandId),f=s.factions[id],home=capital(s,id);
   switch(c.type){
+    case 'Advisor':advisorOrder(s,c);break;
     case 'CrisisChoice':resolveCrisis(s,c.choice);break;
     case 'Law':{
       const slot=makeSlot(c.slot,c.choice);
@@ -168,7 +172,7 @@ export function issue(s,c,id=s.player){
     }
     case 'Research':{
       const i=f.ideas.find(i=>i.id===c.idea);
-      home.stock.scrap-=i.cost.scrap;home.stock.caps-=i.cost.caps;
+      home.stock.scrap-=i.cost.scrap;home.stock.caps-=researchFee(s,f,i);
       f.research={id:i.id,daysLeft:Math.max(1,i.cost.days-(f.legacy==='science'?2:0))};
       log(s,id,'Research started · '+i.name+'.','idea');break;
     }

@@ -1,4 +1,5 @@
 import {vaultAt} from './vault.mjs';
+import {validAdvisors} from './advisors.mjs';
 import {validLook} from './appearances.mjs';
 // Portable campaigns contain data only. A valid checksum catches accidents,
 // but it is not proof that the embedded data fits this version of the game.
@@ -117,6 +118,7 @@ export function validate(s){
       unique(f.ideas.map(i=>i.id))&&
       (f.research===null||integer(f.research.daysLeft,1,10)&&f.ideas.some(i=>i.id===f.research.id&&i.unlocked&&!i.researched));
   }),'societies');
+  expect(validAdvisors(s),'advisors');
   expect(['Drought','Clear','Rad-storm'].includes(s.weather.type)&&numbers(s.weather,['next','left'])&&
     s.dominion.id===(s.player==='shale'?'tex_bos':'shale')&&numbers(s.dominion,['day','next','attacks']),'world clock');
   expect(list(s.effects,e=>event(e.type)&&integer(e.due))&&list(s.history,h=>event(h.id)&&integer(h.day,1,365))&&

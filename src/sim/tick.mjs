@@ -10,6 +10,7 @@ import {think} from './ideas.mjs';
 import {events,climate} from './crises.mjs';
 import {aiTurn} from './ai.mjs';
 
+import {advisorDay} from './advisors.mjs';
 export const PHASES=['climate','rival orders','production','travel','sustenance','research','collapse','events','union','verdict'];
 function collapse(s){
   s.bands=s.bands.filter(b=>b.pop>=10);
@@ -77,6 +78,8 @@ function daysWork(s){
   // 6. Research
   for(const f of Object.values(s.factions))if(f.alive)think(s,f);
   if(s.player==='eden')restoreEden(s);
+  // Settle promises after production, surveys, daily needs and research.
+  if(s.advisors)advisorDay(s);
   // 7. Remove lost governments and settle seats
   collapse(s);
   // 8. Crises only interrupt at day boundaries

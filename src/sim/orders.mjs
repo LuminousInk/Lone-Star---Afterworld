@@ -1,3 +1,4 @@
+import {bonus} from './legends.mjs';
 import {sites} from './canon_texas.mjs';
 import {idle,inventory} from './constants.mjs';
 import {log,townAt,explored} from './world.mjs';
@@ -58,7 +59,7 @@ export function advanceOrder(s,b){
     b.regionId=o.route.shift();o.travelled.push(prev);
     const fresh=!explored(f,b.regionId);
     discover(s,b,b.regionId);
-    if(fresh){credit(b,'survey');pride(s,b,35,'explore')}
+    if(fresh){credit(b,'survey');pride(s,b,35+bonus(s,'scout',f.id),'explore')}
     if(o.type==='Convoy')intercept(s,b,o);
   }
   if(o.route.length){beginLeg(b,o);return}

@@ -1,3 +1,4 @@
+import {bonus} from './legends.mjs';
 import {REGIONS,MILITARY,HOSTILES,MINORS,sites} from './canon_texas.mjs';
 import {U,RES,STOCK,GEAR,div,percentage,knows,law,level,inventory,clamp} from './constants.mjs';
 import {townAt,assetsAt,capital,log,bandsOf,remember,addTown,severCharters} from './world.mjs';
@@ -39,6 +40,11 @@ export function production(s,t){
     result.rations=Math.max(0,result.rations+[-10,-5,0,12,42][f.eden]);
     if(f.eden===4)result.water+=24;
   }
+  if(home&&t.owner===s.player&&s.advisors){
+    result.scrap+=bonus(s,'t51');
+    const plots=bonus(s,'ranger');
+    result.water+=plots;result.rations+=plots;
+  }
   if(operating(r)){
     const field=fieldOutput(s,fieldAt(t.regionId),knows(f,'depots'));
     for(const k in field)result[k]+=field[k];
@@ -73,15 +79,16 @@ export function scavenge(s,b){
   const area=s.regions[loc],r=REGIONS[loc];
   if(area.salvage<=0){log(s,id,'Nothing remained at '+sites(loc)+'.');return}
   area.salvage--;credit(b,'salvage');
-  const large=!!r.ruin,bonus=100+(knows(f,'reclamation')?20:0)+(f.legacy==='salvage'?30:0)+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
+  const large=!!r.ruin,recovery=100+(knows(f,'reclamation')?20:0)+(f.legacy==='salvage'?30:0)+level(b,'scav')*25+(b.prominentLeader.trait==='Scribe'?25:0);
   const gear=[2+roll(s,'world',6),large?1+roll(s,'world',4):0,0,roll(s,'world',4),6+roll(s,'world',9),5+roll(s,'world',7),1+roll(s,'world',3)];
   if(MILITARY.includes(loc)){gear[2]=2+roll(s,'world',6);trigger(s,id,'military',r.ruin)}
   if(loc==='sam')gear[6]+=10;
   if(loc==='galveston')gear[5]+=19;
   if(loc==='space')gear[1]+=6;
   const loot=inventory([14,15,large?26:11,large?17:6],gear);
-  for(const k of STOCK)loot[k]=percentage(loot[k],bonus);
+  for(const k of STOCK)loot[k]=percentage(loot[k],recovery);
   if(law(f,'tribe'))loot.scrap+=U(2);
+  loot.scrap+=U(bonus(s,'rose',f.id));
   const message=[Math.floor(loot.scrap/10)+' scrap',loot.ammo+' ammo',loot.powerArmor?loot.powerArmor+' suits':loot.medStims+' stims'].join(', ');
   const home=townAt(s,loc)?.owner===id;
   if(!home){
@@ -123,7 +130,7 @@ export function settle(s,b,o){
 export const ambushRisk=(s,b,loc)=>{
   const r=s.regions[loc];
   return clamp((HOSTILES.includes(loc)&&!r.cleared?68:div(r.threat,2))+
-    (r.raid?24:0)-patrol(s,loc)-level(b,'guard')*9-(s.factions[b.factionId].legacy==='escort'?15:0)-(b.prominentLeader.trait==='Caravaneer'?5:0),0,95);
+    (r.raid?24:0)-patrol(s,loc)-bonus(s,'ribbon',b.factionId)-level(b,'guard')*9-(s.factions[b.factionId].legacy==='escort'?15:0)-(b.prominentLeader.trait==='Caravaneer'?5:0),0,95);
 };
 export function intercept(s,b,o){
   const loc=b.regionId,area=s.regions[loc],f=s.factions[b.factionId];

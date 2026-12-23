@@ -1,3 +1,4 @@
+import {bonus} from '../sim/legends.mjs';
 import {NEEDS,fmt,knows} from '../sim/constants.mjs';
 import {REGIONS,sites} from '../sim/canon_texas.mjs';
 import {assetsAt,townAt,free} from '../sim/world.mjs';
@@ -16,7 +17,7 @@ const symbols={nutrition:'wheat',hydration:'water-drop',shelter:'barracks-tent',
 export function explainNeed(s,b,k){
   const f=s.factions[b.factionId],loc=b.regionId,t=townAt(s,loc),a=s.regions[loc];
   const home=t?.owner===f.id,atHome=home&&!b.order.route,duty=free(b),local=atHome?assetsAt(s,loc,b.factionId):a.cache;
-  const social=socialTargets(f,b,atHome?t:null),storm=s.weather.type==='Rad-storm';
+  const social=socialTargets(f,b,atHome?t:null,s),storm=s.weather.type==='Rad-storm';
   const card={facts:[],actions:[],reason:'',advice:''};
   const fact=(name,n)=>card.facts.push([name,n]);
   const jump=(page,name,glyph)=>card.actions.push(btn('advice:'+page,name,glyph,'tiny'));
@@ -38,6 +39,7 @@ export function explainNeed(s,b,k){
     const roof=hasRoof(a)&&!b.order.route&&(!t||home);
     fact('Shelter',atHome?(t.buildings.includes('walls')?'Walls':'Settlement'):roof?a.vault==='refuge'?'Storm refuge':'Restored site':'Exposed');
     fact('Weather',s.weather.type);
+    if(!atHome&&bonus(s,'flint',f.id))fact('Cold camps','+'+bonus(s,'flint',f.id));
     fact('Rad-Scrubber Clinics',knows(f,'clinics')?'Active':'Unavailable');
     card.reason=storm?'A rad-storm makes shelter five times as important.':'Settlements and working field sites protect people from storms.';
     card.advice=atHome?'Walls improve shelter and help defend the settlement.':roof?'Stay here during a storm to reduce injuries. A moving band remains exposed.':'A restored site or a drained vault shelters the band while it rests there.';

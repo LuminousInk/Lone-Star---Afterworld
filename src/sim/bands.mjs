@@ -1,3 +1,4 @@
+import {bonus} from './legends.mjs';
 import {U,div,clamp,percentage,NEEDS,CUSTOMS,law,level,knows} from './constants.mjs';
 import {bandsOf,log,remember,townAt,free} from './world.mjs';
 import {hasRoof} from './field.mjs';
@@ -47,16 +48,18 @@ export function afterVote(b,before,after){
   const [prev,next]=legalOpinion(b,[before,after]),delta=next-prev;
   return {trust:clamp(b.needs.trust+delta),standing:clamp(b.needs.standing+div(delta,2))};
 }
-export function socialTargets(f,b,town){
+export function socialTargets(f,b,town,s=null){
   const opinion=legalOpinion(b,f.laws).reduce((a,n)=>a+n,0);
   const friend=town?.owner===f.id,council=f.council===b.id;
   const mutant=b.coreNorms.some(n=>/Mutant|Attis/.test(n));
   const ostracism=mutant?(law(f,'purge')?410:law(f,'segregate')?65:0):0;
   const integration=knows(f,'integration')&&!law(f,'purge')?120:0;
   const merit=law(f,'merit')?(free(b)?-70:95):0;
+  const influence=s?.advisors&&!b.isDominated?U(bonus(s,'warden',f.id)):0;
+  const honors=s?.advisors&&!free(b)?U(bonus(s,'halo',f.id)):0;
   return {
-    trust:clamp(590+opinion+b.loyalty+(f.legacy==='council'?100:0)+(council?35:0)+integration-ostracism-(b.isDominated?415:0)),
-    standing:clamp(480+div(opinion,2)+merit+(council?160:0)+(friend?100:0)+b.privilege-div(ostracism,2)-(b.isDominated?180:0))
+    trust:clamp(590+influence+opinion+b.loyalty+(f.legacy==='council'?100:0)+(council?35:0)+integration-ostracism-(b.isDominated?415:0)),
+    standing:clamp(480+honors+div(opinion,2)+merit+(council?160:0)+(friend?100:0)+b.privilege-div(ostracism,2)-(b.isDominated?180:0))
   };
 }
 // Seed needs from the actual camp, existing council and carried kit. No extra
@@ -147,12 +150,13 @@ export function sustain(s,b) {
   const nutrition=eat(f,b,r,'rations',d.rations,stock,atHome);
   const hydration=eat(f,b,r,'water',d.water,stock,atHome);
   const storm=s.weather.type==='Rad-storm',walls=atHome&&t.buildings.includes('walls');
-  const {trust,standing}=socialTargets(f,b,atHome?t:null);
+  const {trust,standing}=socialTargets(f,b,atHome?t:null,s);
   const security=(atHome?840:shelter?789:670)+(walls?80:0)+(b.gear.ammo?35:-125)-area.threat*5-
     (area.raid?355:0)-(b.inCombat?190:0)-(HOSTILES.includes(loc)&&!area.cleared?210:0);
   const wants={nutrition,hydration,trust,standing,security:clamp(security),
     shelter:clamp((atHome?(walls?980:830):shelter?785:555)-(storm?atHome||shelter?115:345:0)),
     medicine:clamp((b.gear.medStims?800:310)+(atHome&&stock.medStims?100:0)+(knows(f,'clinics')?100:0))};
+  if(!atHome&&s.advisors)wants.shelter=clamp(wants.shelter+U(bonus(s,'flint',f.id)));
   for(const k of NEEDS)needs[k]=approach(needs[k],wants[k],k==='trust'?32:k==='standing'?45:140);
   let harm=0;
   if(nutrition<600||hydration<600){
@@ -169,6 +173,7 @@ export function sustain(s,b) {
     if(!atHome&&!shelter)remember(b,'Rad-Scarred');
   }
   let heal=(atHome?10:shelter?6:2)+(f.legacy==='clinic'?10:0)+level(b,'medic')*10+(knows(f,'clinics')?10:0);
+  if(!b.hunger&&s.advisors)heal+=bonus(s,'witch',f.id);
   if(b.health<740&&b.gear.medStims&&s.day%3===0&&b.hunger<2){
     b.gear.medStims--;heal+=b.prominentLeader.trait==='Medic'?155:100;pride(s,b,6,'recover');
   }
@@ -181,6 +186,7 @@ export function sustain(s,b) {
     if(law(f,'warlord'))b.resentment+=6;
   }else if(b.motivation<250||needs.trust<100)b.resentment+=25;
   else b.resentment=Math.max(0,b.resentment-14);
+  if(!b.hunger&&s.advisors)b.resentment=Math.max(0,b.resentment-bonus(s,'marshal',f.id));
   const chance=revoltChance(b.resentment);
   if(chance===100||(chance&&roll(s,'events',100)<chance)){revolt(s,b,t);return}
   if(b.resentment>=520&&b.resentment<550)log(s,f.id,b.name+' is close to armed revolt.','danger',loc);

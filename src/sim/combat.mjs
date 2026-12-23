@@ -1,3 +1,4 @@
+import {bonus as officeBonus} from './legends.mjs';
 import {clamp,div,level,knows,law,GEAR,idle} from './constants.mjs';
 import {HOSTILES,sites,isMutant,factionName} from './canon_texas.mjs';
 import {townAt,bandsOf,log,remember,declareWar,resettle,severCharters,capital} from './world.mjs';
@@ -19,8 +20,10 @@ export function power(s,b,defense=false,enemy=null){
   const armor=div(suits*GEAR.powerArmor.power*(100+(f.legacy==='drill'?25:0)+20*level(b,'drill')+(b.prominentLeader.trait==='Paladin'?12:0)),100);
   const base=b.pop*(isMutant(f.id)?4:2)+(b.factionId==='feast'?b.pop*6:0)+weapons+armor+Math.min(g.scrapBikes,b.pop)*2;
   const will=b.isDominated?Math.max(620,b.motivation):b.motivation;
+  const training=defense?officeBonus(s,'duelist',f.id):
+    weapons&&g.ammo?officeBonus(s,'mohawk',f.id):0;
   const bonus=defense?(knows(f,'doctrine')?15:0):((f.legacy==='raiding'?15:0)+level(b,'raider')*10+(law(f,'warlord')?12:0)+(b.prominentLeader.trait==='Warlord'?12:0));
-  let strength=div(base*(500+div(b.health,2))*(400+div(will*6,10))*(100+bonus-(f.id==='eden'&&!f.eden?18:0)+(isMutant(enemy)&&g.ammo&&knows(f,'heavy')?35:0)),100000000)
+  let strength=div(base*(500+div(b.health,2))*(400+div(will*6,10))*(100+bonus+training-(f.id==='eden'&&!f.eden?18:0)+(isMutant(enemy)&&g.ammo&&knows(f,'heavy')?35:0)),100000000)
     +(defense?level(b,'sentinel')*35:0);
   // Each exhausted supply needed by this loadout applies its own 45% penalty.
   for(const item of shortages(b))strength=div(strength*55,100);

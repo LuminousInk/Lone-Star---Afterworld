@@ -512,3 +512,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The two additional studios export the same articulated models used in the game. All seven passed the near and distant pose, contact and loop probes. The trio also passed validation and Blender reimport. The updated gallery prepares sixteen outfit stamps and 1,360,407 bytes of baked visibility.
 - An early stride pushed the Warden’s knee through the robe and a subsequent attempt caught the back hem on the ground. The separate left and right panels now follow the working leg. scripts/crew/clearance.mjs measures 161 Watch and 193 March poses at both detail levels. Sampled lower-body radial clearance above 19 cm exceeded 2 cm, the hem stayed at least 2.47 cm high and the two grip centers remained registered. This is a sampled geometry test, not a cloth simulation.
 - All five appearance tests pass with the larger set. All sixteen looks and both finishes round-trip. The live public version and committed offline release remain v5 while the advisor mechanics and fresh integration checks are in progress.
+
+## Public model studio and campaign advisors
+
+- Published the public studio at /studio.html with 16 rigged looks. ChatGPT Sites version 6 kept the version 5 game at the root. Verified the studio file with 26 checks per engine on Chromium, Firefox and WebKit.
+- Added 13 optional recruits drawn from supplied designs. Achievements and radio calls open two paths to contracts. Three offices govern service bonuses, trust and instruction. Original guest stories remain separate from nation history.
+- All 181 tests passed against the simulation changes, including thirteen advisor cases. The campaign browser build still needs its advisor screens and release checks.
