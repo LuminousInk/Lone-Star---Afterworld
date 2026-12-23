@@ -3,7 +3,7 @@
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {FACTIONS} from '../../src/sim/canon_texas.mjs';
+import {FACTIONS,ORIGINS} from '../../src/sim/canon_texas.mjs';
 import {portraits} from '../terminal/resources.mjs';
 import {lineup} from './lineup.mjs';
 import {handbook} from './handbook.mjs';
@@ -158,6 +158,21 @@ export async function auditOpening(hash){
     assert.equal(layout.probes,count);assert.equal(layout.controls,controls);
     assert.ok(count>=1590);positions+=count;
   }
+  const reel=await read('pocket');
+  exact(reel,hash);checksum(reel.audio);
+  assert.deepEqual([reel.width,reel.height,reel.scale,reel.hold],[390,844,2,2]);
+  assert.deepEqual(reel.stops.map(s=>s.id),FACTIONS);
+  assert.equal(new Set(reel.stops.map(s=>s.jpg)).size,FACTIONS.length);
+  for(const [i,s] of reel.stops.entries()){
+    assert.equal(s.n,i+1);assert.equal(s.name,ORIGINS[s.id].name);
+    assert(s.controls>4&&s.cues.length>0&&s.cues.every(n=>n>500));
+    checksum(s.jpg);
+    assert(s.error>=0&&s.error<6&&s.error<s.other,s.name+' image mismatch');
+  }
+  const movie=reel.movie;checksum(movie.sha256);
+  assert.deepEqual([movie.width,movie.height,movie.rate],[390,844,12]);
+  assert.equal(movie.chapters,FACTIONS.length);
+  assert.equal(movie.seconds,movie.chapters*reel.hold);
   const video=await read('dial');
   exact(video,hash);
   assert.equal(video.cut,'dial');

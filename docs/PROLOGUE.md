@@ -53,6 +53,7 @@ node scripts/opening/companies.mjs dist/owb-texas-3d.html .work/live-pairs
 node scripts/opening/roll.mjs .work/live-pairs dist/owb-texas-3d.html
 node scripts/opening/handbook.mjs
 node scripts/terminal/film.mjs dist/owb-texas-3d.html .work/film dial
+node scripts/opening/pocket.mjs .work/pocket
 ```
 
 The first check renders every flag in two sizes and repeats the worn version. The layout pass measures the actual interface styles with a test harness, leaving WebGL to the next check. The interaction test copies the final HTML to an empty directory and exercises the title, knob, search, cancellation, navigation, selection and live 3D viewer. It reads the renderer's GL result and counts colored pixels on both sides of the stage. A hidden model or an empty stand fails this check.
@@ -80,6 +81,10 @@ done
 ```
 
 The build combines the two Blender portraits, original flag and geographic position for each starting band pair. It writes a self-contained guide, a reproducible scouting log, images and three small verification records. The `layout` option reuses local scouting and art files for CSS development. A fresh build needs no previous output. In the release checks, the scouting script runs again directly from the simulation and compares the complete record with all three browser digests.
+
+The portrait reel in `.work/pocket/all-39.mp4` is a chaptered sequence of actual phone screenshots. Each nation stays on screen for two seconds. The first chapter is Dallas, the sixth is Eden and the last is the Final Feast. The key sounds come from the presses that took the screenshots. Play the dial film above to see the moving knob and the 3D viewer in action.
+
+The pocket tool checks every chapter against all 39 screenshots. It decodes the first frame of the chapter, scales the screenshots and video to 180 × 390 and compares the RGB values at every seventh byte. The matching screenshot must have the least mean absolute error, below 6 on a 0–255 scale. `pocket.json` reports that error and the closest other value for every chapter.
 
 ## Personal flags
 

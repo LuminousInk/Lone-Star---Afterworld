@@ -6,6 +6,12 @@ The [clean-directory report](../../gate3/report.json) identifies the exact HTML 
 
 The game passed 230 tests. The isolated browser run checked 1,133 controls and 67 screens, saved 26 PNGs, and matched 50 Dallas checkpoint hashes. No layout overflow, console warnings, script errors, WebGL errors or requests for external assets were recorded.
 
+## Both figures on the dial
+
+[Chromium](opening/receiver-chromium.json), [WebKit](opening/receiver-webkit.json) and [Firefox](opening/receiver-firefox.json) recorded 109 interactive views. The [39 pairs](opening/pairs.json) check counts both silhouettes from the rendered WebGL canvas, without the sky or terrain behind them. Each engine also exercised 159 combinations at 15 viewport sizes, totaling 7,155 layout checks across the three engines.
+
+The [short dial film](opening/dial.json) uses pointer movements and 3D frames from the browser. The [portrait reel](opening/pocket.json) holds one screenshot per nation for two seconds and verifies that all 39 MP4 chapters show the right selection. See [the capture instructions](../../../docs/PROLOGUE.md) for both methods. The [campaign flags](opening/flags.json) are drawn from the game's insignia. [First patrols](../../../docs/NATIONS.md) links to the separate OWB wiki records.
+
 ## Browser playthrough
 
 The browser opened a new temporary folder containing only the HTML. Screenshots and save downloads went elsewhere. The test checked that the original and isolated HTML bytes were unchanged at the end. Each captured screen was checked for visible controls outside the viewport, overflowing panels, missing icons, missing disabled reasons, overlapping HUD regions and palette contrast. Palette tests cover 13 foreground/background pairs. They do not certify contrast at every pixel of the artwork.

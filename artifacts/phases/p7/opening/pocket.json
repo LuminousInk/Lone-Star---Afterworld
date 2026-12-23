@@ -1,0 +1,491 @@
+{
+  "game": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
+  "width": 390,
+  "height": 844,
+  "scale": 2,
+  "hold": 2,
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "stops": [
+    {
+      "n": 1,
+      "id": "tex_bos",
+      "name": "Texan Brotherhood",
+      "controls": 13,
+      "cues": [
+        6491
+      ],
+      "jpg": "ad86703c06beec9c623a52447abffd6c50bf8df2e3038dc911c394947da74395",
+      "error": 4.508,
+      "other": 19.637
+    },
+    {
+      "n": 2,
+      "id": "lon_star",
+      "name": "Lone Star",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "f6200b61b929ea06a9e1b50d577586709742f56e34f3327f647ed1bac03c4a85",
+      "error": 4.5,
+      "other": 15.134
+    },
+    {
+      "n": 3,
+      "id": "alamo",
+      "name": "Alamo Chapter",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "985b5bd11cac54372785e70dd26ada6fc744b2446f483fa7dd23b6ae4c046d4d",
+      "error": 4.503,
+      "other": 17.974
+    },
+    {
+      "n": 4,
+      "id": "austin",
+      "name": "Unity of Austin",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "5c8587ebbb2e93dce18c0bc7a1dffefe7c6e15c2322ad13287a2fc066722610d",
+      "error": 4.508,
+      "other": 17.835
+    },
+    {
+      "n": 5,
+      "id": "shale",
+      "name": "Shale's Army",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "258466126345bdd4c09c4e8ba3a9b753f15f1a3dff333bdffe90a2b31e35c55f",
+      "error": 4.506,
+      "other": 17.273
+    },
+    {
+      "n": 6,
+      "id": "eden",
+      "name": "Eden",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "219ab046f3e8f76995eb8a8c061566732e8ba3e899c617fb0bade9513a56a9ba",
+      "error": 4.485,
+      "other": 16.566
+    },
+    {
+      "n": 7,
+      "id": "houston",
+      "name": "Houston Rockets",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "4015548d0ad12694326c2e2440578e4f704025e4d157c9e308a9148ef0af5d65",
+      "error": 4.517,
+      "other": 18.118
+    },
+    {
+      "n": 8,
+      "id": "ironmongers",
+      "name": "Ironmongers",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "9784c03d1892e93fa6473a41039968ebd9b154f0ef0e68137c16f085cd01fda2",
+      "error": 4.512,
+      "other": 17.679
+    },
+    {
+      "n": 9,
+      "id": "taa",
+      "name": "Texan Arms Association",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "79d9e53472fa816d06f9e1512db1f6cff8dfb40456fea5aa03446af27eacd6e3",
+      "error": 4.501,
+      "other": 17.484
+    },
+    {
+      "n": 10,
+      "id": "assassin",
+      "name": "Assassin City",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "9efef5caa009ecdb26cfb37bcd42876978789a6331f1a5a7071a8a9a535b78a8",
+      "error": 4.503,
+      "other": 16.065
+    },
+    {
+      "n": 11,
+      "id": "carbon",
+      "name": "Carbon",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "492f86fb338225e98e63a20b13c23024d7eba7a15675370cbf485c7eb80a1fd1",
+      "error": 4.501,
+      "other": 14.759
+    },
+    {
+      "n": 12,
+      "id": "cypher",
+      "name": "Cypher Warband",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "06012f0b23b88b4702c6852beb067b49bbf4507258a28ea522901f6367992470",
+      "error": 4.509,
+      "other": 17.094
+    },
+    {
+      "n": 13,
+      "id": "los",
+      "name": "Los",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "326f90eb453c94719999bc142b84b7678081f584c8dd9755fc51be76deccc364",
+      "error": 4.485,
+      "other": 18.543
+    },
+    {
+      "n": 14,
+      "id": "lubbock",
+      "name": "Lubbock",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "b1c0f3ca00330aed9663168c32d7e33aec2169873bb5e8740c06c75ba98744a7",
+      "error": 4.518,
+      "other": 15.438
+    },
+    {
+      "n": 15,
+      "id": "pecos",
+      "name": "Pecos Colony",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "e81199bff1ce0d7b0cbe864b7e3ffaaab341a9584caaac80608ee0eb9db26f55",
+      "error": 4.484,
+      "other": 15.673
+    },
+    {
+      "n": 16,
+      "id": "carthage",
+      "name": "The Carthaginians",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "c4400e7040b3312c223a4e77ef5d23866cc8f4aaa8b1806928031e03b47c054c",
+      "error": 4.509,
+      "other": 16.942
+    },
+    {
+      "n": 17,
+      "id": "lodge",
+      "name": "The Last Lodge",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "99bf77db648c3773eab2c7fd961e948ef59bf03bff4fc9f69e87fce2c0d7fff5",
+      "error": 4.523,
+      "other": 16.032
+    },
+    {
+      "n": 18,
+      "id": "pursuant",
+      "name": "The Pursuant",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "c27f257fe175a6541e3535b43894a0ec259d75471c95d5a37ab8d412c24ccbfa",
+      "error": 4.523,
+      "other": 17
+    },
+    {
+      "n": 19,
+      "id": "tubeheads",
+      "name": "Tubeheads",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "3a9587f6e46f0e4caeeab8e51398e6d0bc93333f0a9b6bc93196e5b409195840",
+      "error": 4.518,
+      "other": 17.692
+    },
+    {
+      "n": 20,
+      "id": "choir",
+      "name": "The Chained Choir",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "1feb66a8a7bbe0fc1a6de5e6516a5bb959b79a566db920fdd4372daaa2008b02",
+      "error": 4.522,
+      "other": 16.373
+    },
+    {
+      "n": 21,
+      "id": "coalition",
+      "name": "Chickasaw-Muscogee Coalition",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "d0afa093e6243122a172b6bd04df3f00fb813d0bf75af3e23a579312fd0b60d9",
+      "error": 4.521,
+      "other": 16.979
+    },
+    {
+      "n": 22,
+      "id": "executives",
+      "name": "The Executives",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "c2fccde68c0d6a80e68edb88c45f71576889391f29f0283efa5acb63eef853fe",
+      "error": 4.504,
+      "other": 18.942
+    },
+    {
+      "n": 23,
+      "id": "lastpatrol",
+      "name": "The Last Patrol",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "8b7c7119eb649e364c8d572657c8faaff859c997736bd8aa16fa06fe4b70ede4",
+      "error": 4.513,
+      "other": 19.691
+    },
+    {
+      "n": 24,
+      "id": "patrolmen",
+      "name": "The Patrolmen",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "d45b2f4620dc647aa429fdbbd9d0a86436eba4d08bc35a58144c10f6a3edcab5",
+      "error": 4.512,
+      "other": 17.019
+    },
+    {
+      "n": 25,
+      "id": "maws",
+      "name": "Gator Maws",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "0340eb934808bee73bf99af9ee4dd499bc754aae05f8397bab5d9fc0b24a7989",
+      "error": 4.499,
+      "other": 15.589
+    },
+    {
+      "n": 26,
+      "id": "bayou",
+      "name": "Bayou Motors",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "5b3792ac0ab9a6e79a59263139527630276408a7b52a35338761bffc30ea7307",
+      "error": 4.508,
+      "other": 15.15
+    },
+    {
+      "n": 27,
+      "id": "cherokee",
+      "name": "Cherokee Nation",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "2afe5f1561ce2034eb669233fe468c89c9db277a38aea7b705834f7cebd12ce9",
+      "error": 4.52,
+      "other": 17.822
+    },
+    {
+      "n": 28,
+      "id": "choctaw",
+      "name": "Choctaw Nation",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "e8f65bc45e4068d8521f165319d6e9cd8f1e6dedd812b4795f9514021bc16241",
+      "error": 4.517,
+      "other": 16.904
+    },
+    {
+      "n": 29,
+      "id": "desperados",
+      "name": "Desperados",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "fb6875e4f1c7c84e6f7ad570e3cd4ebbd08c6f6706a32e89963097e850d43b4f",
+      "error": 4.494,
+      "other": 15.248
+    },
+    {
+      "n": 30,
+      "id": "rose",
+      "name": "Blue Rose Society",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "c1ff115dc0010ddca2742fa2904ccfc03a799209f4021ea25f93fa49a3aaf148",
+      "error": 4.531,
+      "other": 18.997
+    },
+    {
+      "n": 31,
+      "id": "lanius",
+      "name": "Lanius's Cohort",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "0b4e998528e362780a706e0c8e234f41699be8faa8e93e57d958c711e7ea3825",
+      "error": 4.507,
+      "other": 18.494
+    },
+    {
+      "n": 32,
+      "id": "baggers",
+      "name": "Baggers",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "ef78bf876d31e9d36234cd67afd0ab5f186938bd9ec211e1e7c44f14c7337062",
+      "error": 4.492,
+      "other": 15.233
+    },
+    {
+      "n": 33,
+      "id": "hand",
+      "name": "Hand Warband",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "662ed3df78b3f224d2e3b0d98777573e80e5a7dd63c45abbc36d8b5f30ed1795",
+      "error": 4.456,
+      "other": 19.723
+    },
+    {
+      "n": 34,
+      "id": "crusher",
+      "name": "Crusher’s Army",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "b81aa8f8c70228d30fc2c93546543ba46bb2d9a6fc53adaec49ed323ad8597ae",
+      "error": 4.494,
+      "other": 17.969
+    },
+    {
+      "n": 35,
+      "id": "painted",
+      "name": "Painted Rock",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "0f0a0cdf7424677c08e8dbc13d830720ffdf6fb42e406abdaca456a4d37b1ecc",
+      "error": 4.476,
+      "other": 18.218
+    },
+    {
+      "n": 36,
+      "id": "soviet",
+      "name": "Shreveport Soviet",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "e049ed83d50c4a363aa4389fe6111008b46efa98e74161ec0bfead81662310f2",
+      "error": 4.524,
+      "other": 17.249
+    },
+    {
+      "n": 37,
+      "id": "territories",
+      "name": "Texan Louisiana Territories",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "49876c47c9f944d7f16652dc9626d8f6e2b2b9e818c3833230594dced1b89beb",
+      "error": 4.536,
+      "other": 17.782
+    },
+    {
+      "n": 38,
+      "id": "enclave",
+      "name": "Texan Enclave",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "c077c7c4d21f58e3368d2cad824635ebdc9cf44b277e5e476f82211c61a7a052",
+      "error": 4.503,
+      "other": 18.527
+    },
+    {
+      "n": 39,
+      "id": "feast",
+      "name": "The Final Feast",
+      "controls": 13,
+      "cues": [
+        2699
+      ],
+      "jpg": "cc79e3f00fc5197bc0121e60e188ac5923df4ff744bf7700b3566f2c25ffa328",
+      "error": 4.513,
+      "other": 22.614
+    }
+  ],
+  "audio": "f24797f0acd5793fe0cfab1fa7c42222996b1f5ca6e1deed886c02ef98fa3903",
+  "movie": {
+    "width": 390,
+    "height": 844,
+    "rate": 12,
+    "seconds": 78,
+    "chapters": 39,
+    "bytes": 3402774,
+    "sha256": "252e8239866bdf66b26601cba92d5e7940233bd051b09d34c9d0bf027bbed751"
+  }
+}
