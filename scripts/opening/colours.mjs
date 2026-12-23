@@ -5,8 +5,10 @@ import {createHash} from 'node:crypto';
 import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {build} from 'esbuild';
 import {openBrowser} from '../browser.mjs';
+import {ORIGINS} from '../../src/sim/canon_texas.mjs';
 import {join} from 'node:path';
-const [out='.work/standards']=process.argv.slice(2);
+const [out='.work/standards',mode='']=process.argv.slice(2);
+assert.ok(mode===''||mode==='--export');
 await mkdir(out,{recursive:true});
 const body=`
 import {standards,drawStandard} from './src/render/standards.mjs';
@@ -43,7 +45,7 @@ const script=(await build({stdin:{contents:body,resolveDir:process.cwd()},write:
 const font=(await readFile('vendor/fonts/barlow-condensed-600.woff2')).toString('base64');
 const file=join(out,'proof.html');
 await writeFile(file,'<!doctype html><meta charset=utf-8><style>@font-face{font-family:Label;src:url(data:font/woff2;base64,'+font+') format("woff2")}</style><body><script>document.fonts.load("20px Label").then(()=>{'+script+'})</script>');
-const {browser,page,errors,requests}=await openBrowser(file);
+const {browser,page,errors,warnings,requests}=await openBrowser(file);
 try{
  await page.waitForFunction(()=>!!window.inspect);
  const {canvas,list,roster}=await page.evaluate(()=>window.inspect());
@@ -56,7 +58,20 @@ try{
  });
  assert.equal(new Set(proof.map(v=>v.field)).size,39);
  assert.equal(new Set(proof.map(v=>v.receiver)).size,39);
- assert.deepEqual([...errors,...requests],[]);
+ assert.deepEqual([...errors,...warnings,...requests],[]);
+ if(mode==='--export'){
+   // Keep the three-letter names used by the optional personal flag press.
+   // Raw canvas PNGs retain the alpha channel along the damaged fly.
+   const tags=list.map(({id})=>ORIGINS[id].tag);
+   assert.equal(new Set(tags).size,list.length);
+   for(const [folder,key] of [['clean','normal'],['worn','distressed']]){
+     const target=join(out,folder);await mkdir(target,{recursive:true});
+     for(const [i,row] of list.entries()){
+       assert.match(tags[i],/^[A-Z0-9]{3}$/);
+       await writeFile(join(target,tags[i]+'.png'),bytes(row[key]));
+     }
+   }
+ }
  await writeFile(join(out,'flags.png'),bytes(canvas));
  await writeFile(join(out,'flags.json'),JSON.stringify(proof,null,2)+'\n');
  console.log(proof.length,'distinct, reproducible campaign flags');

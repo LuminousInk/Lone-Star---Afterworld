@@ -40,7 +40,7 @@ The final command writes an inspection copy under `$D/art`. It checks uniqueness
 
 ```sh
 npm run build
-node scripts/opening/colours.mjs .work/standards
+node scripts/opening/colours.mjs .work/standards --export
 node scripts/opening/fit.mjs .work/layout chromium
 node scripts/opening/verify.mjs dist/owb-texas-3d.html .work/dial chromium
 node scripts/opening/companies.mjs dist/owb-texas-3d.html .work/live-pairs
@@ -77,7 +77,7 @@ The build combines the two Blender portraits, original flag and geographic posit
 
 ## Personal flags
 
-The regular game includes the 39 original campaign standards. The [nation register](NATIONS.md) gives each nation's three-letter tag and links to its wiki records. The optional flag press builds a separate playable copy with artwork you supply. It works locally and has no upload service.
+The regular game includes the 39 original campaign standards. The `--export` option above writes clean and worn PNGs by nation tag. Start with the clean image in `.work/standards/clean/` when drawing over a design. The game applies stitching and wear when your image goes on the flag. The [nation register](NATIONS.md) gives each nation's three-letter tag and links to its wiki records. The optional flag press builds a separate playable copy with artwork you supply. It works locally and has no upload service.
 
 1. Open **flag-press.html** and select a nation. **Use a PNG** accepts an image for just that nation. The artwork fills 8 × 5 cloth and transparent areas show the unbleached fabric.
 2. To supply multiple designs at once, name your PNGs with the three-letter tags shown over the preview. Use **Add a set by tag** and choose the files. The press takes the first match for each tag. Each file can be up to 8 MiB and 4096 pixels per side.

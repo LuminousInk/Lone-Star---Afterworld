@@ -789,3 +789,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The website uses the same origin for the campaign and all 40 actions in First patrols. The separate downloadable guide can only point at the web game. Added a starter ZIP and included a local comparison guide in the field pack so the 39 nation links and Eden lesson open the HTML beside the guide.
 - Opened the two local files in a temporary folder with spaces in its name. At 390 × 844, confirmed all 40 relative links, searched for Eden, tapped See on dial, verified the flag, position 06 and the untouched campaign state. Checked the new field guide link at five widths from 320 to 1366. The wiki records remain optional external links.
 - The new field pack check also compares the portable guide with the original after substitution of the target paths. Checked both local links in the terminal handbook and the personal flag import record. Testing the actual extracted archives follows the clean campaign run.
+
+## P7 · Check every flag texture and both models at each stop
+
+- The WebGL viewer visited all 39 positions on the revised file. Confirmed both silhouettes, gear and joint counts and saved 39 pairs as transparent PNGs. Firefox completed 2,385 opening checks across 15 screen sizes and 27,890 controls with no overflow.
+- Added an optional export from the inspection sheet for all 78 textures, clean and worn. All 78 PNG hashes matched their recorded checksums. Reopened the two flag archives and the band archive and compared every file. The clean flags alone use under a megabyte compressed.
