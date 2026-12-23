@@ -1,3 +1,4 @@
+import {equipment} from './armory.mjs';
 import {advisors,advisorHelp} from './advisors.mjs';
 import {researchFee} from '../sim/legends.mjs';
 import {showdown} from './endgame.mjs';
@@ -20,7 +21,7 @@ import {inspect,model} from './inspector.mjs';
 import {icon,crest} from './icons.mjs';
 import {ORIGINS,REGIONS,REGION_IDS,sites,factionName} from '../sim/canon_texas.mjs';
 import {inventory,STOCK,GEAR,BUILDINGS,GEAR_KEYS,RES,level,fmt,div} from '../sim/constants.mjs';
-import {capital,explored,townAt,bandsOf,assetsAt,routesFrom,unity,leaders} from '../sim/world.mjs';
+import {capital,explored,townAt,bandsOf,routesFrom,unity,leaders} from '../sim/world.mjs';
 import {demand} from '../sim/bands.mjs';
 import {production,forecast,price,marketQuote} from '../sim/economy.mjs';
 import {power,defenses,shortages} from '../sim/combat.mjs';
@@ -42,33 +43,6 @@ function briefing(s,u){
       <p class="first-order"><strong>${esc(bname(b))}</strong> is ready. ${target?'Preview the road to '+esc(sites(target))+', then choose Explore.':'Choose a destination to send them out.'} Use Next day or Play to travel.</p>
       <div class="button-row">${target?btn('scout:'+target,'Find '+esc(sites(target)),'pin','primary'):''}${btn('dismiss','View map','map',target?'':'primary')}${btn('help','Field manual','book-cover','link')}</div>
     </div>`,'story briefing','',true);
-}
-function equipment(s,u){
-  const b=chosen(s,u),stock=assetsAt(s,b.regionId,s.player),t=townAt(s,b.regionId);
-  const lot=u.lot===5?5:1;
-  const swap=(k,amount)=>{
-    const count=Math.abs(amount),name=GEAR[k].name;
-    const help=(amount>0?'Give band ':'Return to stock · ')+count+' '+name;
-    return command(s,{type:'Equip',bandId:b.id,item:k,amount},(amount>0?'+':'−')+count,'','tiny',help,help);
-  };
-  return shell('Equipment',sites(b.regionId),'rifle',`
-  <div class="supply-line">
-    <span>${icon('rifle')} Strength <b>${power(s,b)}</b></span>
-    <small>${t?.owner===s.player?'Settlement stores':'Field cache'}</small>
-    <div class="lot" role="group" aria-label="Transfer amount">
-      <small>Move</small>${[1,5].map(n=>`<button data-do="lot:${n}" aria-label="Transfer ${n} at a time" aria-pressed="${n===lot}">${n}</button>`).join('')}
-    </div>
-  </div>
-  <div class="gear-table">
-   <div class="gear-row head"><span>Equipment</span><span>Stock</span><span>Band</span><span>Transfer</span><span>Use</span></div>
-   ${GEAR_KEYS.map(k=>`<div class="gear-row">
-    <strong>${icon(GEAR[k].icon)}${GEAR[k].name}</strong><b>${stock[k]}</b><b class="${b.gear[k]?'accent':'bad'}">${b.gear[k]}</b>
-    <div>${swap(k,-lot)}${swap(k,lot)}</div><small>${GEAR[k].detail}</small></div>`).join('')}
-  </div>
-  <div class="bottom-row"><div>${sub('Field pack')}${cargoList(b.pack,['rations','water'])}</div>
-    ${command(s,{type:'Supply',bandId:b.id},'Refill pack','wheat','','Draw up to 21 water and 21 rations from local stores.')}
-    ${btn('workshop','Workshop','factory')}${btn('convoy','Trade convoy','truck','primary')}
-  </div>`,'big equipment-panel',focusBand(s,u));
 }
 function workshop(s,u){
   const t=townAt(s,u.town)?.owner===s.player?townAt(s,u.town):capital(s);
@@ -292,6 +266,11 @@ function codePanel(s){
     <textarea id="save-code" aria-label="Base64 campaign code" placeholder="Paste a saved code here" maxlength="3000000" spellcheck="false" autocorrect="off">${s?encodeCampaign(s):''}</textarea>
     <div class="button-row">${btn('copyCode','Copy code','save')}${btn('restoreCode','Load code','load','primary')}</div>`,'small-panel');
 }
+function rocker(id,label,on){
+  return line(label,`<button type="button" class="rocker" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-do="${id}">
+    <span>${on?'On':'Off'}</span><i aria-hidden="true"></i>
+  </button>`);
+}
 function settings(s,u){
   return shell('Settings','','settings',`
     ${!s?`<div class="seed-setting"><label>World seed <input id="seed" aria-label="World seed" inputmode="numeric" maxlength="10" value="${u.seed??2077}" spellcheck="false"></label>
@@ -300,16 +279,16 @@ function settings(s,u){
     ${tabs([['amber','New Vegas Amber'],['green','Pip-Boy Green'],['contrast','High contrast']],u.theme,'theme')}
     ${sub('3D map resolution')}
     ${tabs([['auto','Adaptive'],['full','Full'],['battery','Battery saver']],u.detail||'auto','detail')}
-    <div class="setting">${line('Interface audio',btn('audio',u.muted?'Off':'On',u.muted?'mute':'sound','tiny'))}
-    ${line('CRT scanlines',btn('crt',u.crt?'On':'Off','layers','tiny'))}
-    ${line('Pause on band arrival',btn('pauseOrder',u.pauseOrder?'On':'Off','flag','tiny'))}</div>
+    <div class="setting">${rocker('audio','Interface audio',!u.muted)}
+    ${rocker('crt','CRT scanlines',u.crt)}
+    ${rocker('pauseOrder','Pause on band arrival',u.pauseOrder)}</div>
     <div class="button-row">${btn('help','Field manual','book-cover')}${btn('save','Campaign files','save')}</div>
     ${s?btn('menu','Return to title','home','full') : ''}
     ${btn('archive','Texas field archive','book-cover','full')}
-    <div class="bottom-row"><small>Afterworld × OWB Texas · Advisors</small>${btn('credits','Credits','star','link')}</div>`,'small-panel');
+    <div class="bottom-row"><small>Afterworld × OWB Texas · TX-77</small>${btn('credits','Credits','star','link')}</div>`,'small-panel');
 }
 const manual=[
-  ['Explore','Dispatch a band','Tap the portrait to switch bands. Select a town or a small dot, then choose Explore. Open Orders for local work or a list of destinations. Unknown regions can only be the last leg of a route. Each stop reveals its settlement, supplies and ruins.','Move the camera','Drag or use WASD to pan. Scroll to zoom. Shift-drag to orbit, or use Z/X to rotate and Q/E to tilt. Double-click a town to zoom in. F follows the selected band, Home centers the capital and M shows Texas.','Control time','Play starts time. The speed button cycles between 1×, 2× and 4×. Space pauses or resumes. Enter advances a single day. Use 1, 2 or 4 to set speed. Orders move once daily. Band arrivals and urgent council decisions pause time.'],
+  ['Explore','Dispatch a band','Tap the portrait to switch bands. Select a town or a small dot, then choose Explore. Open Orders for local work or a list of destinations. Unknown regions can only be the last leg of a route. Each stop reveals its settlement, supplies and ruins.','Move the camera','Drag or use WASD to pan. Scroll to zoom. Shift-drag to orbit, or use Z/X to rotate and Q/E to tilt. Double-click a town to zoom in. F follows the selected band, Home centers the capital and M shows Texas.','Control time','Press Play to run the clock. Click or scroll the speed control to set 1×, 2× or 4×. Space pauses or resumes. Enter advances one day. Keys 1, 2 or 4 start time at that speed. Bands move daily. Arrivals and urgent decisions pause the game.'],
   ['Bands','Keep people fed','A band at home draws water and rations from local stores. In the field it forages, draws from the local cache and uses its pack. Refill before a long trip. A drought cuts pump output to a quarter. Build cisterns and brahmin pens early.','Hear a leader','B opens Bands. Inspect a need to see how it affects motivation. R brings leaders to council. Their values and memories shape their proposals. Use L for laws. Coercion raises mutiny risk. Open Manage → Advisors (N) to recruit travelers, agree on terms and fill three posts.','Earn Customs','Working, exploring and guarding earn Pride. At 100, pick one of three weighted Customs. Repeat a specialty up to level III. Research new Ideas with I after encounters and disasters.'],
   ['Supply','Carry or cache','Scavenge ruins for equipment. Away from home the band carries its gear, while excess supplies wait in the field cache. Send a convoy from home to collect them. G opens equipment transfers.','Convoys and migration','C opens logistics. Dispatch caps to trade for gear. A convoy comes back, a migration stays. Settle empty surveyed land for 20 scrap. Mark it as your new capital to move your seat of government.','Fight with supplies','Rifles need ammunition. Armor needs fuel. Battles consume up to four ammo and two fuel, and bikes burn one fuel per leg. Manufacture gear at your workshop. Open J to review dispatches, decisions and battles.'],
   ['Routes','Read the forecast','Open Orders and choose a destination. The forecast shows how long the route takes, including the return for a convoy. Check pack space, bike fuel and the first day without supplies before confirming.','Work a site','Send a band to a rural site and open its field report. Restore equipment for a continuing benefit or strip it for a single haul. A depot can supply travelers. Bring a convoy to drop off goods or collect the cache.','Sign a charter','Open Campaign objectives and pick a market. Survey each unknown leg, then sell surplus or buy supplies to gain reputation. Research Chartered Brahmin Convoys and send a band to sign. Keep enough caps at your capital. Only one society can hold the charter.'],
@@ -320,6 +299,7 @@ function help(s,u){
   const item=manual[Number(u.tab)]||manual[0];
   return shell('Field manual','','book-cover',`
     ${tabs(manual.map((m,i)=>[String(i),m[0]]),String(manual.indexOf(item)))}
+    ${!s&&item===manual[0]?'<div class="manual-section"><h3>Choose a nation</h3><p>Select the green display to browse nations. Swipe across it, scroll or press ↑ and ↓ to cycle through them. The number under the artwork is your world seed. Change it in Settings.</p></div>':''}
     ${[1,3,5].map(i=>'<div class="manual-section"><h3>'+item[i]+'</h3><p>'+item[i+1]+'</p></div>').join('')}
     <div class="bottom-row">${btn('archive','Texas field archive','book-cover','link')}${btn('close','Understood','check','primary')}</div>`,'manual');
 }
@@ -328,7 +308,7 @@ function credits(){
     <p>Original strategy game based on the supplied Texas scenario. The scenario and OWB Wiki supply the faction histories. The paintings depict anonymous field personnel and imagined events.</p>
     ${sub('Technology')}<p>Three.js r170 · Polylabel · tinyqueue · TopoJSON · ZzFX by Frank Force.</p>
     ${sub('Cartography')}<p>US Census via US Atlas · Natural Earth · Mapzen Terrain Tiles, USGS and contributing sources.</p>
-    ${sub('Artwork & typography')}<p>Original illustrations generated with OpenAI. Sixteen playable models based on supplied artwork. The thirteen recruitable advisors are original guests. Heads use CC0 MakeHuman meshes. Terrain uses CC0 Poly Haven scans by Rob Tuytel. Game-icons.net glyphs by Lorc, Delapouite, sbed and Skoll under CC BY 3.0. Anton, Barlow and IBM Plex Mono under the SIL Open Font License.</p>
+    ${sub('Artwork & typography')}<p>Original illustrations generated with OpenAI. Sixteen playable models based on supplied artwork. The thirteen recruitable advisors are original guests. Heads use CC0 MakeHuman meshes. Terrain uses CC0 Poly Haven scans by Rob Tuytel. Game-icons.net glyphs by Lorc, Delapouite, sbed and Skoll under CC BY 3.0. Anton, Barlow, IBM Plex Mono and Tomorrow under the SIL Open Font License.</p>
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');
 }
 export function panel(s,u){

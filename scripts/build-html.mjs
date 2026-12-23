@@ -1,4 +1,5 @@
 import {tabIcon} from './tab-icon.mjs';
+import {terminalSkin} from './terminal/resources.mjs';
 import {inline} from './bundle.mjs';
 import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
@@ -15,6 +16,7 @@ const css=(await Promise.all(['hud','panels','campaign','wardrobe','photography'
 let notices=await readFile('THIRD_PARTY_NOTICES.md','utf8')+'\n'+await readFile('SOURCES.md','utf8');
 for(const file of (await readdir('vendor/licenses')).sort())notices+='\n\n'+file+'\n'+await readFile('vendor/licenses/'+file,'utf8');
 notices+='\n\nGame-icons.net glyphs, credited by artist\n'+(await readdir('vendor/icons')).sort().join('\n');
+const consoleStyle=await terminalSkin(['device','console','armory','terminal-studio']);
 const js=await inline('src/ui/main.mjs');
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -23,7 +25,7 @@ const html=`<!doctype html>
 ${tabIcon}
 <meta name="theme-color" content="#141614">
 <title>Afterworld × OWB Texas</title>
-<style>${fonts}:root{${[...art,wear].join(';')}}${css}</style>
+<style>${fonts}:root{${[...art,wear].join(';')}}${css}${consoleStyle}</style>
 </head><body data-theme="amber">
 <canvas id="tabletop" aria-label="3D Texas command map"></canvas><div id="markers"></div>
 <div class="vignette"></div><main id="main"></main><div id="overlay"></div><div class="raster"></div>

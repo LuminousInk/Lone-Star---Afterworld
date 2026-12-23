@@ -1,3 +1,5 @@
+import {checkTerminal} from './terminal/verify.mjs';
+import {gameImageCount,gameFontCount} from './terminal/resources.mjs';
 // Bind the player-facing controls to the same single-file release as the
 // campaign replay. No browser, test dependencies or network required.
 import assert from 'node:assert/strict';
@@ -19,9 +21,9 @@ export function checkFirstMove(plans,engine,sha256){
   assert.equal(plans.engine,engine);
   assert.equal(plans.transport,'file:');
   assert.equal(plans.network,engine==='webkit'?'reject network requests':'offline');
-  assert.equal(plans.assets.fonts.length,5);
+  assert.equal(plans.assets.fonts.length,gameFontCount);
   assert.ok(plans.assets.fonts.every(f=>f.status==='loaded'));
-  assert.equal(plans.assets.images.length,27);
+  assert.equal(plans.assets.images.length,gameImageCount);
   assert.ok(plans.assets.images.every(i=>i.width&&i.height&&i.colors>1));
   assert.deepEqual(plans.routes.map(r=>[r.player,r.width,r.height,r.touch,r.targetRegionId]),[
     ['tex_bos',1366,768,false,'waco'],['eden',390,844,true,'brady']
@@ -52,6 +54,7 @@ export function checkFirstMove(plans,engine,sha256){
 }
 
 export async function checkInterface(sha256){
+  await checkTerminal(sha256);
   async function evidence(name){
     const r=JSON.parse(await readFile('artifacts/phases/p7/'+name+'.json','utf8'));
     assert.equal(r.sha256,sha256,name);
@@ -137,6 +140,7 @@ export async function checkInterface(sha256){
     assert.deepEqual(p.bad,[]);
   }
   assert.ok(touch.final.webgl2&&touch.final.programsOK&&touch.final.glError===0);
+  assert.equal(small.sameBuild,true);
   assert.ok(small.fixtures>=780);
   for(const dims of ['320x568','390x844','568x320','844x390','768x1024','1024x768']){
     assert.equal(small.viewports[dims].count,small.fixtures);

@@ -1,0 +1,71 @@
+/* Inspection bench. Keep highlights off the miniature and reference art. */
+.wardrobe .ward-shell{background:#141710}
+.wardrobe .ward-head,.wardrobe .ward-controls{
+ background:linear-gradient(148deg,#382a2157,#130e0ac4 86%),var(--enamel);
+ background-size:cover,367px;box-shadow:var(--mould-rim);
+ border-color:#090d07;text-shadow:0 1px 1px #080a07
+}
+.wardrobe .ward-head{
+ background:linear-gradient(168deg,#4a352309,#160f095e 95%),var(--enamel);
+ background-size:cover,332px
+}
+.wardrobe .ward-head .ward-ticker{color:#efe8d1}
+.wardrobe .ward-view{border-radius:clamp(9px,2vw,30px)}
+.wardrobe .ward-view:after{
+ content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+ box-shadow:inset 0 0 0 3px #0d100cf5,inset 0 0 14px 4px #0a0d09d1,inset 0 5px 0 #f0f9d242
+}
+.wardrobe .ward-controls{--light:#dbd2bb}
+.wardrobe .ward-navigator h2{color:var(--paper,#fff1d4);text-shadow:0 2px 1px #090c09,0 0 7px #0c1206a6}
+.wardrobe .ward-option strong{color:#f3e7c8}
+.wardrobe .ward-code{color:var(--monitor);text-shadow:var(--crt-halo)}
+.wardrobe .ward-picker{
+  background:var(--monitor-bg);border-radius:5px;color:var(--monitor);text-shadow:var(--crt-halo);
+  box-shadow:var(--socket),var(--crt-rim);border-color:#060805
+}
+.wardrobe .ward-picker option{background:var(--monitor-bg);color:var(--readout)}
+.wardrobe .ward-shell button{
+ border-color:#070906;border-radius:4px;background-color:var(--switch-dark);
+ background-image:var(--cap-art);background-size:cover,200px;background-blend-mode:normal,soft-light;
+ text-shadow:0 1px 1px #060401;box-shadow:var(--cap-light),0 1px 1px 1px #030705af;
+ transition:filter .1s,translate .08s
+}
+.wardrobe .ward-shell button[aria-pressed=true]{
+  background:radial-gradient(ellipse at center,#86ff960d,transparent 100%),var(--monitor-bg);
+  color:var(--monitor);text-shadow:var(--crt-halo);box-shadow:var(--crt-rim),inset 0 -2px 0 var(--monitor)
+}
+.wardrobe .ward-index button[aria-pressed=true] span{color:var(--monitor)}
+.wardrobe .ward-shell button[data-ward=wear]{
+ background-color:var(--switch-hot);text-shadow:0 1px 0 #fffdc980;color:#201408
+}
+.wardrobe .ward-head button[data-ward=close]{background-color:#8b3a27;color:#fff1d5}
+.wardrobe .ward-shell button:hover{filter:brightness(1.21);border-color:var(--g)}
+.wardrobe .ward-shell button:active{translate:0 1px;box-shadow:var(--cap-down)}
+.wardrobe .ward-controls .ward-index:not(.ward-grid) button:not([aria-pressed=true]){background-color:#21271f}
+.wardrobe .ward-view :is(.ward-framing,.ward-aim,.ward-motion){
+ border-radius:5px;box-shadow:0 0 0 2px #0a0c09,0 4px 7px #0a0b086e;background:#10120d
+}
+.wardrobe .ward-print{border-radius:8px;box-shadow:var(--socket)}
+@media(prefers-reduced-motion:reduce){
+ .wardrobe .ward-shell button{transition:none}
+}
+[data-theme=contrast] .wardrobe :is(.ward-head,.ward-controls){background:#030503}
+[data-theme=contrast] .wardrobe .ward-shell button{border-color:#d5c59b}
+
+.wardrobe .ward-shell{background:var(--mould);background-size:cover,378px}
+.wardrobe .ward-head .ward-logo,.wardrobe .ward-option strong,.wardrobe .ward-navigator h2{
+  color:#f6da90;text-shadow:0 1px 2px #090604
+}
+.wardrobe .ward-head button[data-ward=close]{
+ background:var(--red) center/contain no-repeat;box-shadow:none;border:0
+}
+.wardrobe .ward-head button[data-ward=close]:active{background-image:var(--down);translate:0 1px;box-shadow:none}
+.wardrobe .ward-shell button:not([aria-pressed=true],[data-ward=wear],[data-ward=close]){color:#f0d48c;font-weight:700}
+.wardrobe .ward-spec,.wardrobe .ward-code{color:var(--readout);text-shadow:var(--crt-halo)}
+.wardrobe .ward-controls .ward-grid button:nth-child(3n+1){background-position:center,15% 70%}
+.wardrobe .ward-controls .ward-grid button:nth-child(3n+2){background-position:center,70% 23%}
+@media(min-width:961px) and (min-height:600px){
+ .wardrobe .ward-head .ward-ticker{background:var(--monitor-bg);color:var(--monitor);text-shadow:var(--crt-halo);
+   padding:7px 11px;border-radius:6px;box-shadow:var(--crt-rim),var(--socket)}
+}
+[data-theme=contrast] .wardrobe .ward-shell button:not([aria-pressed=true],[data-ward=wear]){color:white}

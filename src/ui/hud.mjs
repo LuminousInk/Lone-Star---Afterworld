@@ -2,6 +2,7 @@ import {showdown,campaignText} from './endgame.mjs';
 import {LEGACIES,EDEN_STAGES} from '../sim/origins.mjs';
 import {supplyStrip} from './supply-strip.mjs';
 import {commandDock,drawerTitle} from './command-dock.mjs';
+import {counter,grille,illustration} from './mechanism.mjs';
 import {progress} from './council.mjs';
 import {vaultAt} from '../sim/vault.mjs';
 import {fieldDetails} from './field.mjs';
@@ -123,6 +124,7 @@ export function hud(s,u){
   const f=s.factions[s.player],o=ORIGINS[f.id],t=capital(s),b=chosen(s,u);
   if(!t||!b)return '';
   const pace=u.pace||u.speed||1,next=pace===4?1:pace*2;
+  const weapon=b.gear.laserRifles?'laserRifles':b.gear.scrapRifles?'scrapRifles':b.gear.powerArmor?'powerArmor':'ammo';
   const playing=u.speed>0,ready=playing||bandsOf(s).some(b=>!free(b));
   const ideas=f.ideas.filter(i=>i.unlocked&&!i.researched).length,customs=bandsOf(s).filter(x=>x.offers.length).length;
   const leads=legendIds.filter(id=>!s.advisors?.roster[id]&&contactReady(s,id)).length;
@@ -168,10 +170,14 @@ export function hud(s,u){
     <nav id="campaign-menu" aria-label="Campaign" class="flyout ${u.tray==='nav'?'menu-open':''}">${actions.map(([id,name,glyph,n,key])=>`<button data-do="${id}" aria-label="${name}" ${hint(name+(key?' · '+key:'')+(id==='advisors'&&leads?' · '+leads+' available to recruit':''))}>${icon(glyph)}${name}${key?'<kbd>'+key+'</kbd>':''}${n?'<i>'+n+'</i>':''}</button>`).join('')}
       ${s.day>1&&s.log[0]?`<button class="latest-note" data-do="log">${icon('radio-tower')}<span>${esc(campaignText(s,s.log[0].text))}</span></button>`:''}
     </nav>
+    ${grille()}
+    <button class="holster" data-do="armory" aria-label="Open equipment" aria-keyshortcuts="G" ${hint('Equipment · G\n'+bname(b))}>
+      ${illustration(weapon)}<span class="weapon-count">×${b.gear[weapon]}</span>
+    </button>
     <div class="time-row">
-      <div class="today"><b>Day ${s.day}</b><small>${u.speed?'Running':'Paused'}</small></div>
-      <button class="transport${ready?' active':''}" aria-label="${playing?'Pause':'Play'}" aria-keyshortcuts="Space" data-speed="${u.speed?0:pace}" ${hint((u.speed?'Pause':'Play')+' · Space')}>${icon(playing?'pause':'play')}<span>${playing?'Pause':'Play'}</span></button>
-      <button class="pace" data-do="pace" aria-label="Change speed to ${next}×" ${hint('Time speed · '+pace+'×\nChange to '+next+'× · Keys 1, 2, 4')}>${pace}×</button>
+      <div class="today${playing?' running':''}"><b>Day ${counter(s.day,3)}</b><small>${u.speed?'Running':'Paused'}</small></div>
+      <button class="transport${ready?' active':''}" aria-label="${playing?'Pause':'Play'}" aria-keyshortcuts="Space" data-speed="${u.speed?0:pace}" ${hint((u.speed?'Pause':'Play')+' · Space')}><i class="plunger" aria-hidden="true"></i>${icon(playing?'pause':'play')}<span>${playing?'Pause':'Play'}</span></button>
+      <button class="pace" data-do="pace" aria-label="Change speed to ${next}×" ${hint('Clock · '+pace+'×\nClick for '+next+'× · Scroll or press 1, 2, 4')}><span>${pace}×</span></button>
       ${btn('day','Next day','skip','advance','Advance one day · Enter')}
     </div>
   </footer>`;

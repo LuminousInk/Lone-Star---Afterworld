@@ -1,0 +1,229 @@
+/* Left tray = local stock. The center wells always show the chosen band's
+   own loadout. The same seven transparent renders are used on the map. */
+.kit-picture{
+  flex-shrink:0;display:block;background:var(--object) center/contain no-repeat;
+  pointer-events:none;width:100%;height:100%;filter:drop-shadow(0 2px 2px #030303a8)
+}
+#overlay .panel.equipment-panel{
+  --lip:clamp(17px,2.83vh,29px);width:min(1070px,96vw);
+  background:var(--mould);background-size:cover,480px;
+  box-shadow:var(--mould-rim),0 0 0 2px #1e1511,0 0 0 4px #382f28,0 0 0 6px #1c1714,0 24px 60px #000d
+}
+.equipment-panel .panel-head{background:var(--face);background-position:center,65% 49%;background-size:cover,447px}
+.panel.big.equipment-panel .panel-body{
+  padding:var(--lip) calc(var(--lip) + 3px);display:grid;position:relative;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,.76fr) minmax(0,1fr);
+  grid-template-areas:"locker kit reader" "keys kit done";
+  gap:var(--lip) calc(var(--lip) + 3px);grid-template-rows:1fr auto
+}
+.equipment-panel .locker{grid-area:locker;min-width:0;display:flex;flex-direction:column;gap:12px}
+.equipment-panel .supply-line,.lot,.bench-keys,.exchange,.done-key,.return-plate{display:flex;align-items:center}
+.equipment-panel .supply-line{justify-content:space-between;gap:7px;min-height:38px}
+.equipment-panel :is(.supply-line h3,.lot small,.well-name){
+ font:700 clamp(17px,2.7vh,24px)/1.05 var(--heading);letter-spacing:.035em;color:var(--gold);
+ text-shadow:0 -1px 1px #140d09,0 1px 1px #1b120e9c;text-transform:uppercase
+}
+.equipment-panel .lot{gap:8px}
+.equipment-panel .lot small{font-size:16px;margin-right:4px}
+.equipment-panel .lot button{
+  display:grid;place-items:center;width:42px;min-height:34px;height:34px;background:var(--face);
+  background-size:cover,221px;border-radius:3px;box-shadow:var(--cap-raised)
+}
+.equipment-panel .lot button[aria-pressed=true]{
+ box-shadow:var(--cap-down);translate:0 1px;background-color:#19140c;background-blend-mode:multiply,normal
+}
+.equipment-panel .lot .counter{padding:1px;font-size:20px}
+.equipment-panel .lot .counter i{width:1.18em}
+.equipment-panel .lot [aria-pressed=true] i{color:var(--monitor);text-shadow:var(--crt-halo)}
+.rack-caption{display:none}
+.gear-table{padding:7px clamp(10px,1.22vw,16px) 12px;flex:1;display:grid;grid-template-rows:26px repeat(7,1fr)}
+.gear-table,.loadout .figure-stage,.equipment-panel .read-glass{
+  background:var(--ink-glaze);box-shadow:var(--deep-rim),0 0 0 6px #322922,0 2px 1px 5px #fff2c95e;
+  border-radius:14px;position:relative;isolation:isolate
+}
+.gear-row{
+ display:grid;grid-template-columns:minmax(0,1fr) 13% 13% 90px;gap:4px;align-items:center;
+ border-bottom:1px solid #d4cba11c;text-align:center;min-height:clamp(48px,7.66vh,72px);
+ font:700 17px/1.1 var(--crt-font)
+}
+.gear-row:last-child{border:0}
+.gear-row.head{font:700 14px/1.1 var(--heading);text-transform:uppercase;letter-spacing:.055em;min-height:0;color:var(--gold)}
+.gear-row.head span:first-child{text-align:left;padding-left:5px}
+.rack-item{position:relative;display:flex;align-items:center;gap:5px;height:100%;min-width:0;cursor:pointer}
+.rack-item .kit-picture{width:52%;max-width:121px;position:absolute;inset:4% auto auto 0;height:91%}
+.rack-item strong{
+  width:46%;margin-left:54%;font-size:clamp(14px,1.44vw,17px);letter-spacing:.01em;
+  line-height:1.04;text-align:left;text-wrap:balance
+}
+.panel.equipment-panel .rack-item input{
+  position:absolute;inset:0;width:100%;height:100%;min-height:0;min-width:0;opacity:0;margin:0;z-index:1;cursor:pointer
+}
+.rack-item:has(:focus-visible){outline:2px solid var(--lamp);outline-offset:-2px}
+.gear-row.selected .rack-item strong,.gear-row .held-qty{color:var(--monitor);text-shadow:var(--crt-halo)}
+.gear-row .stock-qty{color:var(--paper)}
+.gear-row.selected .rack-item:after{content:"";position:absolute;left:-8px;top:16%;height:68%;width:3px;background:var(--monitor);box-shadow:0 0 6px #80ff4266}
+.rack-item:hover{background:#fffed20b}
+.rack-item:hover .kit-picture{filter:brightness(1.28) drop-shadow(0 2px 2px #000c)}
+.exchange{gap:7px;justify-content:center}
+.panel.equipment-panel .exchange .btn{
+  font:700 17px/1 var(--heading);padding:0;width:41px;min-height:37px;
+  background:var(--face);background-size:cover,296px;border:0;
+  border-radius:3px;box-shadow:var(--cap-raised);color:var(--paper);text-shadow:0 1px 2px #160907
+}
+.panel.equipment-panel .exchange .btn:last-child{color:var(--gold);background-position:center,60% 88%}
+.panel.equipment-panel .exchange .btn:disabled{opacity:.53;color:#d9cfc0;box-shadow:var(--cap-down)}
+.equipment-panel :is(.exchange .btn,.lot button,.done-key):hover:not(:disabled){filter:brightness(1.23)}
+.panel.equipment-panel .exchange .btn:not(:disabled):active,.done-key:active,.equipment-panel .lot button:active{translate:0 2px;box-shadow:var(--cap-down)}
+.loadout{grid-area:kit;display:grid;grid-template-rows:minmax(0,1fr) auto auto;min-width:0;gap:16px}
+.loadout .figure-stage{
+  width:89%;margin:4px auto 6px;
+  background:radial-gradient(ellipse at 50% 48%,#48413b,#252425 64%,#100e10 95%);
+  min-height:206px
+}
+.loadout .figure-stage:after,.read-glass:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(ellipse 96% 37% at 22% -12%,#f3f0da15 10%,#fffbdc01 83%,transparent 87%);
+  box-shadow:inset 0 0 8px #000b
+}
+.crt .read-glass:after{background:var(--glass-lines);opacity:.17}
+.loadout-well{text-align:center;min-width:0}
+.loadout>.loadout-well{width:74%;margin:0 auto}
+.loadout .well-name{display:block;margin-bottom:6px;font-size:19px}
+.socket{
+  height:clamp(68px,11.6vh,108px);position:relative;padding:5px;isolation:isolate;
+  background:var(--brass);display:grid;place-items:center;
+  box-shadow:0 0 0 1px #130b05,0 -2px 2px 1px #2e1d0d,0 1px 1px 1px #ffdfa577,inset 1px 1px 0 #ffeab858
+}
+.socket:before{
+  content:"";position:absolute;inset:5px;z-index:-1;
+  background:linear-gradient(170deg,#160a06a1,#2f27196e),var(--enamel);background-size:cover,295px;
+  box-shadow:inset 2px 3px 6px 2px #090604d1,inset -1px -1px 1px #e5c27466
+}
+.socket .kit-picture{position:absolute;inset:7%;width:86%;height:86%}
+.socket b{position:absolute;right:8px;bottom:5px;font-size:17px;text-shadow:0 1px 3px #000}
+.socket small{color:#b4a486;font:700 13px/1 var(--heading);text-transform:uppercase;letter-spacing:.08em}
+.sidearms{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.sidearms .socket{height:clamp(55px,9.4vh,94px)}
+.equipment-panel .read-glass{
+  grid-area:reader;padding:clamp(16px,2.6vh,30px) 7.3%;
+  font:700 clamp(15px,2.26vh,19px)/1.19 var(--crt-font);letter-spacing:-.015em;
+  color:var(--monitor);text-shadow:var(--crt-halo);border-radius:7% / 6%;
+  display:flex;flex-direction:column;justify-content:center;min-width:0;
+  box-shadow:var(--deep-rim),0 0 0 7px #3a3028,0 0 0 8px #201913,0 2px 1px 9px #f4d29954
+}
+.read-glass :is(h3,h4){color:var(--monitor);font:inherit;line-height:1.12;letter-spacing:-.02em}
+.read-glass h3{font-size:1.21em;text-wrap:balance}
+.read-glass .stat-set{display:grid;gap:.3em;margin-top:.69em;padding-top:.65em;border-top:2px solid currentColor}
+.stat-set>div{display:flex;justify-content:space-between;align-items:center;gap:3px}
+.stat-set>div span:last-child{font-variant-numeric:tabular-nums}
+.read-glass .stat-set p{font:600 1em/1.13 var(--body);color:var(--readout);margin:0 0 .25em;letter-spacing:0;text-shadow:none}
+.read-glass .stat-set p.bad{margin:.15em 0 0;color:var(--bad)}
+.bench-keys{grid-area:keys;gap:9px;margin:2px 0 3px}
+.equipment-panel .bench-keys .btn{
+ flex:1;padding-inline:4px;min-height:42px;font:700 16px/1 var(--heading);white-space:nowrap;
+ text-transform:uppercase;gap:6px;color:var(--gold);text-shadow:0 1px 1px #1a0e0b;
+ background:var(--face);background-size:cover,250px;border:0;box-shadow:var(--cap-raised)
+}
+.equipment-panel .bench-keys .btn:disabled{opacity:.68;box-shadow:var(--cap-down);color:#f3eddb}
+.equipment-panel .bench-keys .btn:last-child{flex:1.09}
+.return-plate{grid-area:done;gap:12px;justify-content:space-between;padding:0 2px}
+.return-plate .relief{flex:1;min-width:0;height:51px}
+.done-key{
+  font:700 23px/1 var(--heading);letter-spacing:.04em;justify-content:center;
+  padding:5px 13px 5px 20px;gap:12px;--button-size:33px;
+  background:var(--face);background-size:cover,308px;box-shadow:var(--cap-raised);border-radius:3px
+}
+[data-theme=contrast] .equipment-panel :is(.gear-table,.read-glass,.loadout .figure-stage){background:#050505}
+@media(max-height:720px),(max-width:1070px){
+ .equipment-panel .read-glass{font-size:15px}
+ .loadout{gap:11px}
+ .loadout .figure-stage{min-height:180px}
+ .equipment-panel .bench-keys .btn{font-size:15px;gap:3px}
+ .gear-row{font-size:15px}
+ .gear-row.head{font-size:13px}
+ .equipment-panel .supply-line h3{font-size:18px}
+ .equipment-panel .lot small{font-size:14px}
+}
+@media(max-width:1024px){
+ .bench-keys .ico{display:none}
+ .gear-row{grid-template-columns:minmax(0,1fr) 14% 14% 85px}
+ .equipment-panel .lot{gap:6px}
+ .supply-line .lot button{width:35px}
+}
+/* Intermediate cases keep all three live panels on one face. */
+@media(max-width:940px) and (min-width:701px){
+ #overlay .panel.equipment-panel{--lip:14px}
+ .panel.big.equipment-panel .panel-body{
+  grid-template-columns:minmax(0,1.56fr) minmax(0,.75fr) minmax(0,1.1fr)
+ }
+ .gear-table{padding:7px 9px 10px}
+ .gear-row{min-height:55px;font-size:14px;gap:2px}
+ .gear-row.head{font-size:12px}
+ .loadout .figure-stage{width:96%;min-height:184px}
+ .loadout>.loadout-well{width:92%}
+ .loadout .well-name{font-size:16px}
+ .read-glass .stat-set{gap:.26em;margin-top:.53em;padding-top:.5em}
+ .read-glass .stat-set p{font-size:15px}
+ .equipment-panel .read-glass{padding:13px 7%;font-size:clamp(13px,1.69vw,15px)}
+ .read-glass h3{font-size:1.11em}
+ .equipment-panel .supply-line h3{font-size:16px}
+ .equipment-panel .bench-keys .btn{font-size:14px}
+ .socket b{font-size:15px;bottom:5px;right:6px}
+ .bench-keys{gap:6px}
+ .return-plate{gap:5px}
+ .done-key{--button-size:29px;font-size:20px;padding-inline:10px;gap:8px}
+}
+/* On phones the item description sits at the head of the inventory
+   while the shorter monitor keeps the band's values above the tray. */
+@media(max-width:700px){
+ #overlay .panel.equipment-panel{--lip:14px}
+ .panel.big.equipment-panel .panel-body{
+   grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);
+   grid-template-areas:"figure reader" "armor weapons" "locker locker" "keys keys" "done done";
+   grid-template-rows:auto auto auto auto auto;row-gap:10px
+ }
+ .equipment-panel .read-glass{font-size:clamp(13px,3.62vw,17px);padding:12px 7%}
+ .read-glass .stat-set{gap:.15em;margin-top:.41em;padding-top:.4em}
+ .read-glass .rack-stats{display:contents}
+ .read-glass .rack-stats :is(h4,div,p:not(.bad)){display:none}
+ .read-glass .rack-stats p.bad{font-size:14px}
+ .read-glass h3{font-size:1.08em}
+ .loadout{display:contents}
+ .loadout .figure-stage{grid-area:figure;width:100%;height:auto;min-height:151px;margin:0 auto}
+ .loadout .well-name{font-size:14px;margin-bottom:3px}
+ .loadout>.loadout-well{grid-area:armor;width:100%;margin-top:3px}
+ .loadout .sidearms{grid-area:weapons;grid-template-columns:1fr 1fr;gap:2px;margin-top:3px}
+ .loadout .socket{height:45px}
+ .socket b{font-size:13px;bottom:4px;right:6px}
+ .socket small{font-size:11px}
+ .socket:before{inset:3px}
+ .equipment-panel .locker{gap:10px}
+ .gear-table{grid-template-rows:auto 22px repeat(7,1fr);padding:5px 10px 8px}
+ .gear-row{min-height:46px}
+ .gear-row.head{min-height:22px}
+ .gear-row.head span:first-child{text-align:center}
+ .rack-caption{display:block;color:var(--readout);font-size:14px;line-height:1.04;padding:5px;border-bottom:1px solid var(--monitor-dim)}
+ .rack-caption b{color:var(--monitor);margin-right:6px}
+ .gear-row.selected .rack-item:after{left:-6px}
+ .equipment-panel .exchange .btn.tiny{min-height:38px}
+ .rack-item strong{font-size:14px}
+ .return-plate{padding:4px 3px}
+ .return-plate .relief{height:40px}
+ .done-key{--button-size:30px;font-size:19px}
+ .equipment-panel .bench-keys{margin-top:6px}
+ .equipment-panel .bench-keys .btn{min-height:38px}
+}
+@media(max-width:393px),(min-width:701px) and (max-width:799px){
+ .gear-row{font-size:14px;gap:3px}
+ .gear-row.head{font-size:12px;letter-spacing:.01em}
+ .equipment-panel .supply-line h3{font-size:16px}
+ .equipment-panel .bench-keys .btn{font-size:14px}
+ .bench-keys{gap:6px}
+ .read-glass h3{font-size:1em}
+}
+@media(max-width:360px),(min-width:701px) and (max-width:765px){
+ .rack-item{flex-direction:column;justify-content:center;align-items:center;gap:2px}
+ .rack-item .kit-picture{position:static;width:80%;height:28px}
+ .rack-item strong{margin:0;width:auto;text-align:center;font-size:13px}
+ .gear-row:not(.head){min-height:51px}
+}

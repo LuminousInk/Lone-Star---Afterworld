@@ -1,5 +1,6 @@
 // Build a small offline player reference from the verified campaign figures.
 // Run scripts/verify-figures.mjs with a portrait output directory first.
+import {plate,terminalSkin} from '../terminal/resources.mjs';
 import {readFile,readdir,writeFile,mkdir} from 'node:fs/promises';
 import {join,dirname} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -46,7 +47,8 @@ for(const file of (await readdir('vendor/fonts')).sort()){
 const credits=source.split('<script type="text/plain" id="third-party-notices">')[1].split('</script>')[0];
 assert.ok(credits.length>1000);
 const parts={ICON:tabIcon,DATA:JSON.stringify(data).replaceAll('<','\\u003c'),BUILD:build,
-  LICENSE:credits,FONTS:fonts.join('\n'),CSS:await input('layout.css'),JS:await inline('scripts/register/client.mjs')};
+  LICENSE:credits,FONTS:fonts.join('\n'),CSS:await input('layout.css')+
+  await terminalSkin(['terminal-register'],plate),JS:await inline('scripts/register/client.mjs')};
 const page=(await input('template.html')).replace(/@@([A-Z]+)@@/g,(_,key)=>{
   assert.ok(Object.hasOwn(parts,key));return parts[key];
 });

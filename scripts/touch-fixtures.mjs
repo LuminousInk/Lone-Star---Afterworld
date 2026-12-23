@@ -60,6 +60,11 @@ function check(name){
   const report=(e,why,n=0)=>issues.push([describe(e),why,Math.ceil(n),e.textContent.trim().slice(0,45)]);
   if(scroll.scrollWidth>scroll.clientWidth+1)report(scroll,'page-wide',scroll.scrollWidth-scroll.clientWidth);
   if(scroll.scrollHeight>scroll.clientHeight+1&&(!scrollable||!['scroll','auto'].includes(getComputedStyle(scroll).overflowY)))report(scroll,'unreachable',scroll.scrollHeight-scroll.clientHeight);
+  if(title){
+    for(const type of title.querySelectorAll('.nation-switch strong,.title-dossier p')){
+      if(type.clientWidth&&type.scrollWidth>type.clientWidth+1)report(type,'inscription',type.scrollWidth-type.clientWidth);
+    }
+  }
   const box=scroll.getBoundingClientRect();
   if(box.x<-.55||box.right>w+.55||box.y<-.55||box.bottom>h+.55)report(scroll,'viewport');
   for(const el of nodes){

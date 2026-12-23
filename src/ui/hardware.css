@@ -1,0 +1,113 @@
+/* Common cast metal, mechanical key and monitor parts in all three viewers. */
+:root{
+  --lamp:#ffb442;--gold:#e6c673;--crt-font:tomorrow,var(--body);
+  --monitor:#75f552;--readout:#a0ed7b;--monitor-dim:#a6c794;--monitor-bg:#121214;
+  --screen-tint:#b1aeaf17;
+  --face:linear-gradient(172deg,#ffffe714,transparent 43%,#15100859),var(--enamel);
+  --mould:linear-gradient(141deg,#ffffd225 0%,transparent 34%,#12161951 77%,#03060679),var(--enamel);
+  --grime:0 1px 1px #ffffd02b,inset 0 3px 6px #060b07ce;
+  --mould-rim:inset 0 1px 0 #eee8b654,inset 1px 0 0 #f7efbd41,inset -1px -1px 0 #010509ce,inset 0 3px 6px #f5e6be1b,inset 0 -4px 6px #0d080779;
+  --socket:0 0 0 1px #050807,0 2px 0 1px #f7ecc23d,0 -2px 1px #141612;
+  --switch-dark:#4e433a;--switch-ivory:#c2ac82;--switch-hot:#dcad57;--switch-danger:#bb4728;
+  --cap-art:linear-gradient(168deg,#ffffdf26 0%,#f7eec00c 49%,#00000019 94%),var(--resin);
+  --cap-light:inset 0 1px 0 #fdf5ca85,inset 1px 0 1px #fef1bf26,inset -1px -1px 0 #121410b5,inset 0 -4px 6px #0003,inset 0 2px 2px #ffffff10;
+  --cap-raised:var(--cap-light),0 1px 0 #36302b,0 2px 0 #191918,0 3px 1px #070906,0 0 0 2px #080a08,0 2px 0 2px #050706,0 3px 1px 2px #dfd5ab48,0 5px 7px #08070475;
+  --cap-down:inset 0 3px 7px #07070470,0 0 0 2px #060907,0 -2px 0 2px #10100d,0 2px 1px 1px #cdc59634;
+  --glass-lines:repeating-linear-gradient(transparent 0 2px,#060b0960 2px 3px);
+  --crt-rim:inset 0 0 0 1px #020705,inset 0 3px 7px 1px #000b,inset 0 -1px 0 #eef6d140,inset 1px 0 1px #0c160b85;
+  --crt-halo:0 0 1px #69ff3c88,0 0 8px #65ff472f,0 1px #000;
+  --press-rim:0 1px 0 #0d0a09,inset 0 1px 0 #f6ecbf68,inset 1px 0 0 #fff8d220,inset 0 -2px 1px #1b15147a,inset -2px 0 4px #1d17144a;
+  --brass:linear-gradient(135deg,#886132,#e5c383 7%,#825528 24%,#392514 51%,#bd964f 74%,#ffdda2 91%,#60401e 99%);
+  --ink-glaze:linear-gradient(145deg,#fdf6f50e 1%,#ffffff01 33%,#9098b205 34%,#0d0a0b55),radial-gradient(ellipse at 44% 46%,#26232a,#141315 92%);
+  --deep-rim:inset 0 0 0 1px #090707,inset 0 5px 12px 2px #030202ed,inset 0 -2px 0 #ece8bb26,inset 0 0 35px #000a,0 0 0 2px #0a0807,0 -5px 3px 2px #150e0da6,0 3px 1px 2px #fff5c053;
+}
+[data-theme=contrast]{
+  --ink-glaze:#070707;--gold:#ffed7a;--monitor:#fff878;--readout:#fff;--monitor-dim:#efefea;--monitor-bg:#040404;
+  --screen-tint:transparent;--crt-halo:none;--glass-lines:none;
+}
+.casing{background:var(--mould);background-size:100% 100%,365px}
+.fasteners{position:absolute;inset:0;pointer-events:none;z-index:3}
+.fasteners i{
+  background:var(--screw) center/100% no-repeat;position:absolute;
+  width:var(--bolt,17px);aspect-ratio:1;border-radius:50%;
+  box-shadow:0 1px 0 1px #f5e6bf46,0 -1px 1px 1px #151916cf
+}
+.fasteners i:nth-child(1){left:var(--inset,7px);top:var(--inset,7px)}
+.fasteners i:nth-child(2){right:var(--inset,7px);top:var(--inset,7px);rotate:-34deg}
+.fasteners i:nth-child(3){right:var(--inset,7px);bottom:var(--inset,7px);rotate:19deg}
+.fasteners i:nth-child(4){left:var(--inset,7px);bottom:var(--inset,7px);rotate:-16deg}
+
+/* Plate markings stay live text. The line across a digit is the counter's seam. */
+.counter{white-space:nowrap;display:inline-flex;font:700 19px/1.2 var(--heading);vertical-align:middle;
+  padding:2px;background:#080708;box-shadow:inset 0 2px 3px #000e,0 1px 1px #fffbd256,0 -2px 1px #1e1816;border-radius:2px}
+.counter i{
+  display:block;width:.81em;text-align:center;font-style:normal;
+  background:linear-gradient(#11100f,#3b3733 46%,#080708 47%,#080708 52%,#242020 53%,#181614 88%,#080707);
+  color:#f1e8d8;border-inline:1px solid #080708;text-shadow:0 1px 2px #080605
+}
+.relief{display:block;width:112px;height:56px;background:var(--vent) center/contain no-repeat;pointer-events:none}
+.plunger{
+ display:block;flex-shrink:0;width:var(--button-size,38px);aspect-ratio:1;background:var(--red) center/contain no-repeat;
+ filter:drop-shadow(0 1px 1px #fef0bc5e) drop-shadow(0 -1px 1px #150f0e88)
+}
+button:is(:active,[aria-pressed=true]) .plunger,.engaged .start .plunger,[aria-label=Pause] .plunger{background-image:var(--down)}
+.stencil{
+ position:relative;display:block;text-transform:uppercase;color:var(--gold);font-weight:inherit;
+ font-family:inherit;line-height:inherit;text-shadow:0 -1px 1px #15100ada,0 1px 0 #ffe9a22a
+}
+.stencil:after{
+ content:attr(data-legend);position:absolute;inset:0;display:block;pointer-events:none;
+ background:var(--wear,none);background-size:109px;background-clip:text;-webkit-text-fill-color:transparent;
+ text-shadow:none;opacity:.42
+}
+[data-theme=contrast] .stencil:after{display:none}
+
+/* These mechanical controls only occupy the original hit boxes. A raised
+   key sinks into its socket without pushing any neighbouring controls. */
+.title-screen .utility button,
+.hud-top :is(.view-options,.top-tools>.square,.map-tools>.square),
+.hud-bottom :is(.nav-toggle,.time-row button),
+.panel-head .panel-tools button.square{
+  background-color:var(--switch-dark);background-image:var(--cap-art);background-blend-mode:normal,soft-light;
+  background-size:100% 100%,175px;border:0;border-radius:5px;box-shadow:var(--cap-raised);color:#f3e8c8;
+  text-shadow:0 1px 1px #000c;transition:translate .08s,box-shadow .08s,filter .13s;
+  -webkit-tap-highlight-color:transparent
+}
+.title-screen .utility button:hover,
+.hud-top :is(.view-options,.top-tools>.square,.map-tools>.square):hover,
+.hud-bottom :is(.nav-toggle,.time-row button):hover,
+.panel-head .panel-tools button.square:hover{
+  color:#fff1ca;filter:brightness(1.18)
+}
+.title-screen .utility button:active,
+.hud-top :is(.view-options,.top-tools>.square,.map-tools>.square):is(:active,[aria-expanded=true]),
+.hud-bottom :is(.nav-toggle,.time-row button):is(:active,[aria-expanded=true]),
+.panel-head .panel-tools button.square:active{
+ translate:0 2px;transform:none;box-shadow:var(--cap-down);filter:brightness(.92)
+}
+.hud-bottom .time-row .btn, .hud-bottom .time-row .transport.active{
+  background-color:var(--switch-ivory);color:#141713;text-shadow:0 1px 0 #fffa
+}
+.hud-bottom .time-row .advance{
+  background-color:var(--switch-hot);text-shadow:0 1px 0 #fff5
+}
+.hud-bottom .time-row :is(.btn,.transport.active):hover{
+  color:#161710;filter:brightness(1.08)
+}
+/* Pressed and hovered keycaps retain their material even where the old
+   generic .btn rules use a background shorthand. */
+.hud-bottom .time-row button.btn:hover:not(:disabled),
+.hud-bottom .time-row .transport.active:hover:not([aria-label=Pause]){
+  background-color:var(--switch-ivory);background-image:var(--cap-art);
+  background-size:100% 100%,175px;box-shadow:var(--cap-raised);color:#15160d
+}
+.hud-bottom .time-row button.btn.advance:hover:not(:disabled){
+  background-color:var(--switch-hot)
+}
+.hud-bottom .time-row button:is(.transport,.btn):hover:active:not(:disabled){
+  box-shadow:var(--cap-down)
+}
+.title-screen button:focus-visible,
+:is(.hud-top,.hud-bottom,.panel-head) button:focus-visible{
+  outline:2px solid #fff3c9;outline-offset:4px
+}

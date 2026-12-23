@@ -26,7 +26,9 @@ White-on-transparent adaptations from [Game-icons.net](https://game-icons.net/),
 
 ## Typography and illustration
 
-Anton, Barlow Condensed, Barlow Semi Condensed and IBM Plex Mono are distributed under SIL Open Font License 1.1. The latin WOFF2 subsets come from Fontsource with license texts included. Anonymous survivor, sunset and dispatch artwork is original generated art from OpenAI, encoded as WebP. Campaign banners are original SVG constructions. The alternate harvest campaign uses an original procedural bird sculpture and a portrait rendered from it in Three.js.
+Anton, Barlow Condensed, Barlow Semi Condensed, IBM Plex Mono and Tomorrow are distributed under SIL Open Font License 1.1. The latin WOFF2 subsets come from Fontsource with license texts included. Anonymous survivor, sunset and dispatch artwork is original generated art from OpenAI, encoded as WebP. Campaign banners are original SVG constructions. The alternate harvest campaign uses an original procedural bird sculpture and a portrait rendered from it in Three.js.
+
+The steel terminal uses original rendered controls and seven equipment illustrations. The power armor icon uses the head assembly from the T-51 model based on the supplied reference. Blender Cycles rendered the parts. The metal tiles are generated from procedural noise. The heavier green readouts use Tomorrow Bold from [Fontsource](https://fontsource.org/fonts/tomorrow). The Tomorrow license ships under `vendor/licenses/tomorrow.txt` and inside the offline game.
 
 ## Texas background
 

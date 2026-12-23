@@ -1,6 +1,7 @@
 // Standalone, offline model viewer. No game data or remote dependencies.
 import {validLook} from '../../src/sim/appearances.mjs';
 import {tabIcon} from '../tab-icon.mjs';
+import {plate,terminalSkin} from '../terminal/resources.mjs';
 import {inline} from '../bundle.mjs';
 import {mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
 import {dirname} from 'node:path';
@@ -12,7 +13,8 @@ for(const name of (await readdir('vendor/fonts')).sort()){
   faces+='@font-face{font-family:'+face+';font-weight:'+weight+';font-display:swap;src:url(data:font/woff2;base64,'+(await readFile('vendor/fonts/'+name)).toString('base64')+')}';
 }
 const body=await inline('scripts/crew/portable.mjs');
-const css=await readFile('src/ui/wardrobe.css','utf8');
+const css=await readFile('src/ui/wardrobe.css','utf8')+
+  await terminalSkin(['terminal-studio'],plate);
 let licenses=await readFile('THIRD_PARTY_NOTICES.md','utf8');
 for(const name of ['three','makehuman-cc0','anton','barlow-condensed','barlow-semi-condensed','ibm-plex-mono']){
   licenses+='\n'+(await readFile('vendor/licenses/'+name+'.txt','utf8'));

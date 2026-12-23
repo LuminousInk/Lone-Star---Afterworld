@@ -1,3 +1,4 @@
+import {gameImageCount,gameFontCount} from './terminal/resources.mjs';
 import {chromium,firefox,webkit} from 'playwright-core';
 import {pathToFileURL} from 'node:url';
 import {existsSync} from 'node:fs';
@@ -64,9 +65,9 @@ export async function checkArtLoad(page){
     }));
     return {images,fonts};
   });
-  assert.equal(result.images.length,27);
+  assert.equal(result.images.length,gameImageCount);
   assert.ok(result.images.every(i=>i.width>0&&i.height>0&&i.colors>1));
-  assert.equal(result.fonts.length,5);
+  assert.equal(result.fonts.length,gameFontCount);
   assert.ok(result.fonts.every(f=>f.status==='loaded'));
   console.log('Decoded all',result.images.length,'images and loaded',result.fonts.length,'fonts.');
   return result;

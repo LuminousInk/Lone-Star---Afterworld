@@ -1,0 +1,193 @@
+/* Rail controls use a real band item as a shortcut into the equipment screen. */
+.hud-bottom>.relief,.hud-bottom .holster,.hud-bottom .plunger{display:none}
+.hud-bottom .today .counter{font-size:16px;vertical-align:baseline;padding:0}
+.hud-bottom .today b{white-space:nowrap;font:700 16px/1.12 var(--heading);color:var(--gold);text-transform:uppercase;text-shadow:0 1px 2px #000}
+.hud-bottom .today{padding:0 6px;min-width:86px}
+.hud-bottom .today small{margin-top:3px}
+@media(min-width:1100px) and (min-height:511px){
+  .hud-bottom>.relief{display:block;flex:1;max-width:148px;min-width:0;margin:auto;height:46px}
+  .hud-bottom .holster{
+    display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate;padding:3px 6px;
+    gap:3px;flex:none;font:700 17px/1 var(--heading);width:clamp(120px,10.7vw,171px);height:47px;
+    background:var(--brass);box-shadow:0 0 0 1px #070504,0 2px 1px #ffedb261,0 -2px 3px #170b03;cursor:pointer
+  }
+  .hud-bottom .holster:before{
+    content:"";position:absolute;inset:3px;z-index:-1;
+    background:linear-gradient(167deg,#180d09a6,#3226198f),var(--enamel);background-size:cover,210px;
+    box-shadow:inset 1px 2px 6px 1px #040201cf
+  }
+  .hud-bottom .holster .kit-picture{width:68%}
+  .weapon-count{color:#ffeabe;text-shadow:1px 1px 2px #000}
+  .hud-bottom .holster:hover{filter:brightness(1.18)}
+  .hud-bottom .time-row{margin-left:0}
+}
+@media(min-width:951px) and (min-height:511px){
+ .hud-bottom .time-row .transport{--button-size:29px;padding:0 9px;gap:6px}
+ .hud-bottom .transport .ico{display:none}
+ .hud-bottom .transport .plunger{display:block}
+ .hud-bottom .time-row .transport:is(.active,[aria-label],[aria-label=Pause]):not(:disabled){
+    color:var(--gold);background:var(--face);background-size:cover,324px;text-shadow:0 1px 2px #120906;
+    font-weight:700;text-transform:uppercase;letter-spacing:.025em
+ }
+ .hud-bottom .time-row .transport[aria-label=Pause]:not(:disabled){color:var(--monitor);text-shadow:var(--crt-halo)}
+ .hud-bottom .time-row .transport:not(:disabled):hover{filter:brightness(1.16)}
+ .hud-bottom .time-row .transport.active[aria-label=Play]{color:#ffe59c}
+ .hud-bottom .time-row .transport.active[aria-label=Play] .plunger{filter:brightness(1.2) drop-shadow(0 0 4px #fc380c66)}
+ .hud-top .resource b:not(.accent){font:700 14px/1 var(--crt-font);letter-spacing:-.025em}
+ .command-dock button small{color:var(--monitor-dim)}
+ .command-dock button strong{color:var(--monitor);text-shadow:var(--crt-halo)}
+}
+@media(max-width:950px),(max-height:510px){
+ .hud-bottom .today .counter{font-size:14px}
+ .hud-bottom .today b{font-size:14px}
+}
+@media(max-width:390px),(max-height:510px) and (max-width:700px){
+ .hud-bottom .today .counter{font-size:12px;letter-spacing:-.03em}
+ .hud-bottom .today b{font-size:12px}
+ .hud-bottom .time-row .today{min-width:53px}
+}
+
+/* The menu is a bank of metal keys with inset keyboard legends. */
+.hud-bottom nav.menu-open#campaign-menu{
+  background:linear-gradient(129deg,#16110d91,#130f0ba3),var(--enamel);
+  background-size:cover,400px;padding:10px;gap:5px;
+  border-radius:5px;box-shadow:var(--press-rim),0 0 0 2px #050403,0 5px 3px #070402aa,0 17px 24px #0c0604a3
+}
+#campaign-menu button:not(.latest-note){
+  color:#efcf84;text-transform:uppercase;letter-spacing:.026em;line-height:1;
+  font-weight:700;background:var(--face);background-size:cover,388px;border-radius:2px;
+  text-shadow:0 1px 2px #160f0a;box-shadow:var(--press-rim),0 1px 1px 1px #0b0704
+}
+#campaign-menu button:nth-child(even){background-position:center,100% 79%}
+#campaign-menu button:nth-child(3n){background-position:center,53% 52%}
+#campaign-menu button:nth-child(4n){background-position:center,12% 92%}
+#campaign-menu button:nth-child(5n){background-position:center,62% 20%}
+#campaign-menu button .ico{color:#e6c373;filter:drop-shadow(0 1px 1px #100900)}
+#campaign-menu button kbd{
+  color:#f6ecd4;background:#1d1610;box-shadow:var(--grime);min-width:22px;padding:3px;
+  font:600 14px/1 var(--heading);text-shadow:0 1px 1px #0d0a08;border:0
+}
+#campaign-menu button i{color:var(--monitor);text-shadow:var(--crt-halo);background:#171210;box-shadow:var(--grime)}
+#campaign-menu button.latest-note{
+ background:var(--ink-glaze);color:var(--monitor);box-shadow:var(--crt-rim);border-radius:7px;
+ border:0
+}
+#campaign-menu button.latest-note .ico{color:inherit}
+#campaign-menu button:hover{filter:brightness(1.22)}
+#campaign-menu button:active{translate:0 1px;box-shadow:var(--cap-down)}
+@media(max-width:390px){
+ #campaign-menu button:not(.latest-note){padding-inline:8px;gap:5px;letter-spacing:0;font-size:16px}
+ #campaign-menu button:not(.latest-note) .ico{width:16px}
+}
+@media(max-height:510px){.hud-bottom nav.menu-open#campaign-menu{padding:6px;gap:4px}}
+
+/* A rounded red plunger keeps its close/back icon and full hit area.
+   The mechanical shape changes under a mouse or finger. */
+#overlay .panel .panel-tools button.square[data-do=close],
+#main .drawer-head button.square[data-do=fold],.playing .first-week header button{
+ border:0;box-shadow:none;background:var(--red) center/contain no-repeat;
+ color:#fff0c6;text-shadow:none;filter:drop-shadow(0 1px 1px #e0bc8a55)
+}
+#overlay .panel .panel-tools button.square[data-do=close] .ico,
+#main .drawer-head button.square[data-do=fold] .ico,.playing .first-week header button .ico{
+ width:45%;height:auto;aspect-ratio:1;filter:drop-shadow(0 1px 1px #210704a8)
+}
+#overlay .panel .panel-tools button.square[data-do=close]:hover,
+#main .drawer-head button.square[data-do=fold]:hover,.playing .first-week header button:hover{filter:brightness(1.24)}
+#overlay .panel .panel-tools button.square[data-do=close]:active,
+#main .drawer-head button.square[data-do=fold]:active,.playing .first-week header button:active{
+ background-image:var(--down);translate:0 1px;box-shadow:none
+}
+#overlay .panel .panel-head,.playing .first-week header,.drawer-head{
+ background:linear-gradient(174deg,#3a30292b,#20181181),var(--enamel);background-size:cover,394px
+}
+#overlay .panel .panel-head h2,.playing .first-week header b{
+ color:var(--gold);text-shadow:0 1px 2px #120c08;letter-spacing:.015em
+}
+#overlay .panel .panel-head>.ico{color:var(--gold)}
+#overlay .panel .panel-tools select{background-color:#191819;color:var(--monitor)}
+#overlay .panel:not(.equipment-panel,.inspect-panel){
+ --crt-face:linear-gradient(125deg,#e7ddc904,transparent 51%),radial-gradient(ellipse at 58% 2%,#f6d7bc0b,transparent 89%),var(--base)
+}
+#overlay .panel:not(.equipment-panel,.inspect-panel) .panel-body{
+ box-shadow:inset 0 3px 6px 1px #0007,inset 0 -1px 0 #f9e7aa19
+}
+#overlay .panel .setting .info-line{color:var(--readout)}
+#overlay .panel .setting .info-line .rocker{color:var(--gold)}
+#overlay .panel.small-panel .tabs button:not([aria-pressed=true]){
+ background-color:#55483e;color:#f4db9b
+}
+#overlay .panel.small-panel .button-row .btn:not(.link,.primary,.danger,:disabled),
+#overlay .panel.small-panel .panel-body>.btn.full:not(.link,.primary,.danger,:disabled){
+  background:var(--face);background-size:cover,321px;
+  color:#f1d38a;box-shadow:var(--press-rim),0 1px 1px 1px #060404;border:0;text-transform:uppercase;
+  font-weight:700;letter-spacing:.016em
+}
+#overlay .panel.small-panel .button-row .btn:active,
+#overlay .panel.small-panel .panel-body>.btn.full:active{translate:0 1px;box-shadow:var(--cap-down)}
+
+/* A survivor has a portrait tube, a status tube and a set of clickable
+   need meters. Link colors stay gold so actions are clear at a glance. */
+#overlay .panel.inspect-panel{
+ background:var(--mould);background-size:cover,483px;
+ box-shadow:var(--mould-rim),0 0 0 2px #171310,0 0 0 4px #332e29,0 23px 58px #000d
+}
+.inspect-panel .inspector{padding-top:2px}
+.inspect-panel .inspector :is(.band-profile,.needs,.figure-card),
+.inspect-panel .custom-wrap{
+  position:relative;min-width:0;border-radius:14px;background:var(--ink-glaze);box-shadow:var(--deep-rim);
+  border:none
+}
+.inspect-panel .inspector :is(.band-profile,.needs){padding:15px 16px}
+.inspect-panel .inspector .figure-card{
+  padding-bottom:6px;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 48%,#48413b,#252425 64%,#100e10 95%)
+}
+.inspect-panel .figure-actions{padding-inline:6px}
+.inspect-panel .figure-actions .btn{
+ background:var(--face);background-size:cover,379px;box-shadow:var(--press-rim);border:none;
+ color:var(--gold);text-shadow:0 1px 2px #080504;font-weight:700;text-transform:uppercase
+}
+.inspect-panel .figure-actions .btn:active{translate:0 1px;box-shadow:var(--cap-down)}
+.inspect-panel .inspector :is(.identity-row h3,.band-section h4,.profile-note b,.need b){
+ color:var(--monitor);font:700 17px/1.13 var(--crt-font);letter-spacing:-.016em;text-shadow:var(--crt-halo)
+}
+.inspect-panel .inspector .identity-row h3{font-size:21px}
+.inspect-panel .inspector .identity-row{
+ border-bottom:1px solid var(--monitor);padding-bottom:10px;box-shadow:0 3px 3px -3px #61ff344f
+}
+.inspect-panel .inspector :is(.identity-row p,.identity-row .mini,.need>span:first-child,.profile-note,.mood-label,.number-bar){
+ color:var(--readout)
+}
+.inspect-panel .inspector .mini .ico{color:var(--monitor)}
+.inspect-panel .inspector .need b{font-size:14px}
+.inspect-panel .inspector .need{gap:8px;height:37px;cursor:pointer}
+.inspect-panel .inspector .need:hover{background:#90ff620b}
+.inspect-panel .inspector .need>span:first-child{width:67px}
+.inspect-panel .inspector .green i{background:var(--monitor);opacity:.95}
+.inspect-panel .inspector .meter i{box-shadow:0 0 7px #94ed431c}
+.inspect-panel .inspector .profile-note b{font-size:15px}
+.inspect-panel .inspector .key-meters{margin-block:12px}
+.inspect-panel .custom-wrap{
+  margin-top:22px;padding:14px 16px;text-shadow:0 1px 1px #0006;color:var(--readout)
+}
+.inspect-panel .custom-wrap .band-section h4{color:var(--gold);text-transform:uppercase}
+@media(max-width:1100px){
+ .inspect-panel .inspector :is(.band-profile,.needs){padding:12px}
+ .inspect-panel .inspector .need{gap:6px}
+}
+@media(max-width:590px){
+ .inspect-panel .inspector :is(.band-profile,.needs){padding:12px 10px}
+ .inspect-panel .inspector .identity-row h3{font-size:17px;overflow-wrap:anywhere}
+ .inspect-panel .inspector .number-bar{font-size:15px}
+ .inspect-panel .inspector .key-meters{gap:8px;grid-template-columns:1fr}
+ .inspect-panel .figure-actions{gap:5px}
+ .inspect-panel .inspector{gap:14px}
+ .inspect-panel .custom-wrap{padding:12px;margin-top:15px}
+ .inspect-panel .band-links{column-gap:14px}
+}
+[data-theme=contrast] #campaign-menu button:not(.latest-note),
+[data-theme=contrast] .inspect-panel .inspector :is(.band-profile,.needs,.figure-card),[data-theme=contrast] .inspect-panel .custom-wrap,
+[data-theme=contrast] #overlay .panel .panel-head,[data-theme=contrast] .playing .first-week header,[data-theme=contrast] .drawer-head{
+ background:#060606;color:#fff;text-shadow:none
+}
