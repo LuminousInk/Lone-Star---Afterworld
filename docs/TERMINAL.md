@@ -28,14 +28,21 @@ With seed 2077 in Dallas, Iron Spur starts with ten scrap rifles and twelve in s
 
 The case is HTML and CSS. The model is the live, poseable Three.js figure. Controls use standard buttons, labels, radio inputs and selects. The day and seed counters are text. Interface sounds use the bundled ZzFX module and never consume a simulation random number. Reduced motion, high contrast, an audio switch and a scanline switch are available.
 
-The HTML builder embeds 13 WebP images for the material tiles, hardware and seven equipment types. The studio and model register share the six common parts. All renders ship with the source, so rebuilding the game does not require Blender. To bake replacement art into a scratch directory with Blender 5.3 and ImageMagick 7, use the T-51 source from the model kit.
+The game embeds 15 WebPs for the case, switches and stock tray. Eight are also used by the model viewers. The 2048×2048 case texture and 1024×1024 key tile are independent of the wear around fasteners. A transparent border follows the edges of each plate at any window size. The stamped title uses a 768×768 ink mask. Each equipment image is a 784×384 transparent Cycles render. The live figure, inventory counts and transfers come from the current game.
+
+The build works offline with these assets already in the repository. For an optional new bake, the following commands use Node, ImageMagick 7, Blender 5.3 and the T-51 source in the model kit. The first command downloads only missing CC0 source maps from Poly Haven and checks their SHA-256 values. Omit `--fetch` to verify a local source folder without network access.
 
 ```sh
-mkdir -p .work/steel-art
-node scripts/terminal/surfaces.mjs .work/steel-art
-blender -b -P scripts/terminal/bench.py -- .work/steel-art 48
-blender -b -P scripts/terminal/helmet.py -- /path/to/t51.blend .work/steel-art 36
+node scripts/scan-sources.mjs .work/hd/source --fetch
+node scripts/prepare-scans.mjs .work/hd/source .work/terrain
+node scripts/terminal/surfaces.mjs .work/steel-art .work/hd/source
+blender -b -P scripts/terminal/bench.py -- .work/steel-art 32
+blender -b -P scripts/terminal/helmet.py -- /path/to/t51.blend .work/steel-art 32
 ```
+
+The terrain maps belong in `vendor/terrain`, the new hardware WebPs in `src/ui/art/terminal` and the wear mask in `src/ui/art`. Keep the original paths and names. Check the alpha around each part before replacing the shipped versions.
+
+The characters and moving objects share a procedural 1024×1024 data texture with mipmaps. The channels hold clustered dirt, paint grain, pores and signed scratch depth. A broad bevel, chipped lacquer, linen and glass respond differently to light. The surface coordinates travel with the model as it walks or turns. The campaign's four random streams never participate in material generation. The downloadable GLB and Blender assets use their own materials. The WebGL shader runs in the game, studio and register.
 
 The browser checks copy the game into a new temporary directory. They operate the real controls, compare pictured quantities and combat values against the simulation, turn the model and check that a saved game and a fresh replay agree. Examples below assume the browser prerequisites from the main README.
 

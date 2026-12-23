@@ -17,7 +17,7 @@ body:has(.hud-top) .vignette:after{
   box-shadow:inset 0 2px 1px #e8e8bd1a,inset 2px 0 0 #fff7dd1a,inset -1px -1px 1px #ffffed21
 }
 .hud-top,.hud-bottom{
-  background:var(--face);background-size:cover,406px;
+  background:var(--face);background-size:cover,914px;
   box-shadow:var(--mould-rim),0 0 0 2px #141712,0 0 9px 5px #050603ac
 }
 .hud-bottom{background-position:center,center bottom}
@@ -171,7 +171,7 @@ body:has(.hud-top) .vignette:after{
 }
 .panel .panel-head,.playing .first-week header,.drawer-head{
  background:linear-gradient(to bottom,#20231ace,#10160dc4),var(--enamel);
- background-size:cover,360px;box-shadow:var(--mould-rim),inset 0 -3px 0 #0c0f08,0 4px 9px #0608043b;
+ background-size:cover,810px;box-shadow:var(--mould-rim),inset 0 -3px 0 #0c0f08,0 4px 9px #0608043b;
  border-radius:9px 9px 2px 2px;border-color:#050804;color:#f7ead0;text-shadow:0 1px 2px #030402
 }
 .panel .panel-head .kicker,.playing .first-week header span{color:#ddd5b8}
@@ -179,7 +179,7 @@ body:has(.hud-top) .vignette:after{
 .panel .panel-tools .square[data-do=close],
 .playing .first-week header button,.drawer-head button.square{
  border:0;background-color:#8d3f2b;color:#fff1d5;text-shadow:0 1px #180a06;
- border-radius:5px;background-image:var(--cap-art);background-size:cover,188px;
+ border-radius:5px;background-image:var(--cap-art);background-size:cover,415px;
  background-blend-mode:normal,soft-light;
  box-shadow:var(--cap-raised)
 }
@@ -205,7 +205,7 @@ body:has(.hud-top) .vignette:after{
 }
 .panel .tabs button{
   border-color:transparent;border-radius:4px;
-  background-color:#30332c;background-image:var(--cap-art);background-size:cover,180px;
+  background-color:#30332c;background-image:var(--cap-art);background-size:cover,398px;
   background-blend-mode:normal,soft-light;box-shadow:var(--cap-light);
   text-shadow:0 1px 1px #0009;color:var(--paper)
 }
@@ -219,12 +219,12 @@ body:has(.hud-top) .vignette:after{
   border-radius:5px
 }
 :is(.panel,.drawn,.first-week,.stock-sheet,.review-bar) .btn:not(.tiny,.link,.primary,.danger,[aria-pressed],:disabled){
-  background-color:#32352d;background-image:var(--cap-art);background-size:cover,190px;
+  background-color:#32352d;background-image:var(--cap-art);background-size:cover,420px;
   background-blend-mode:normal,soft-light;box-shadow:var(--cap-light),0 1px 0 1px #030704;
   border-color:#050a06;color:var(--paper);text-shadow:0 1px 1px #0008
 }
 :is(.panel,.drawn,.first-week,.stock-sheet,.review-bar) .btn.primary:not(:disabled){
-  background-color:var(--accent);background-image:var(--cap-art);background-size:cover,177px;
+  background-color:var(--accent);background-image:var(--cap-art);background-size:cover,391px;
   background-blend-mode:normal,soft-light;box-shadow:var(--cap-light),0 1px 0 1px #020504;
   border-color:#080b06;color:var(--ink);text-shadow:0 1px 0 #ffffea58
 }

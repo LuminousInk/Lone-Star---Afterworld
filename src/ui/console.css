@@ -13,7 +13,7 @@
   }
   .hud-bottom .holster:before{
     content:"";position:absolute;inset:3px;z-index:-1;
-    background:linear-gradient(167deg,#180d09a6,#3226198f),var(--enamel);background-size:cover,210px;
+    background:linear-gradient(167deg,#180d09a6,#3226198f),var(--enamel);background-size:cover,512px;
     box-shadow:inset 1px 2px 6px 1px #040201cf
   }
   .hud-bottom .holster .kit-picture{width:68%}
@@ -26,7 +26,7 @@
  .hud-bottom .transport .ico{display:none}
  .hud-bottom .transport .plunger{display:block}
  .hud-bottom .time-row .transport:is(.active,[aria-label],[aria-label=Pause]):not(:disabled){
-    color:var(--gold);background:var(--face);background-size:cover,324px;text-shadow:0 1px 2px #120906;
+    color:var(--gold);background:var(--face);background-size:cover,729px;text-shadow:0 1px 2px #120906;
     font-weight:700;text-transform:uppercase;letter-spacing:.025em
  }
  .hud-bottom .time-row .transport[aria-label=Pause]:not(:disabled){color:var(--monitor);text-shadow:var(--crt-halo)}
@@ -50,12 +50,12 @@
 /* The menu is a bank of metal keys with inset keyboard legends. */
 .hud-bottom nav.menu-open#campaign-menu{
   background:linear-gradient(129deg,#16110d91,#130f0ba3),var(--enamel);
-  background-size:cover,400px;padding:10px;gap:5px;
+  background-size:cover,900px;padding:10px;gap:5px;
   border-radius:5px;box-shadow:var(--press-rim),0 0 0 2px #050403,0 5px 3px #070402aa,0 17px 24px #0c0604a3
 }
 #campaign-menu button:not(.latest-note){
   color:#efcf84;text-transform:uppercase;letter-spacing:.026em;line-height:1;
-  font-weight:700;background:var(--face);background-size:cover,388px;border-radius:2px;
+  font-weight:700;background:var(--face);background-size:cover,873px;border-radius:2px;
   text-shadow:0 1px 2px #160f0a;box-shadow:var(--press-rim),0 1px 1px 1px #0b0704
 }
 #campaign-menu button:nth-child(even){background-position:center,100% 79%}
@@ -99,7 +99,7 @@
  background-image:var(--down);translate:0 1px;box-shadow:none
 }
 #overlay .panel .panel-head,.playing .first-week header,.drawer-head{
- background:linear-gradient(174deg,#3a30292b,#20181181),var(--enamel);background-size:cover,394px
+ background:linear-gradient(174deg,#3a30292b,#20181181),var(--enamel);background-size:cover,887px
 }
 #overlay .panel .panel-head h2,.playing .first-week header b{
  color:var(--gold);text-shadow:0 1px 2px #120c08;letter-spacing:.015em
@@ -119,7 +119,7 @@
 }
 #overlay .panel.small-panel .button-row .btn:not(.link,.primary,.danger,:disabled),
 #overlay .panel.small-panel .panel-body>.btn.full:not(.link,.primary,.danger,:disabled){
-  background:var(--face);background-size:cover,321px;
+  background:var(--face);background-size:cover,722px;
   color:#f1d38a;box-shadow:var(--press-rim),0 1px 1px 1px #060404;border:0;text-transform:uppercase;
   font-weight:700;letter-spacing:.016em
 }
@@ -129,7 +129,7 @@
 /* A survivor has a portrait tube, a status tube and a set of clickable
    need meters. Link colors stay gold so actions are clear at a glance. */
 #overlay .panel.inspect-panel{
- background:var(--mould);background-size:cover,483px;
+ background:var(--mould);background-size:cover,1087px;
  box-shadow:var(--mould-rim),0 0 0 2px #171310,0 0 0 4px #332e29,0 23px 58px #000d
 }
 .inspect-panel .inspector{padding-top:2px}
@@ -145,7 +145,7 @@
 }
 .inspect-panel .figure-actions{padding-inline:6px}
 .inspect-panel .figure-actions .btn{
- background:var(--face);background-size:cover,379px;box-shadow:var(--press-rim);border:none;
+ background:var(--face);background-size:cover,853px;box-shadow:var(--press-rim);border:none;
  color:var(--gold);text-shadow:0 1px 2px #080504;font-weight:700;text-transform:uppercase
 }
 .inspect-panel .figure-actions .btn:active{translate:0 1px;box-shadow:var(--cap-down)}

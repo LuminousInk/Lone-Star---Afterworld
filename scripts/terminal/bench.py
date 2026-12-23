@@ -25,7 +25,7 @@ scene.render.threads_mode, scene.render.threads = 'FIXED', 3
 scene.render.image_settings.file_format = 'WEBP'
 scene.render.image_settings.quality = 94
 scene.render.image_settings.color_mode = 'RGBA'
-scene.render.resolution_percentage = 100
+scene.render.resolution_percentage = 200
 scene.world = b.data.worlds.new("Workshop")
 with warnings.catch_warnings():
     warnings.simplefilter('ignore', DeprecationWarning)
@@ -85,11 +85,56 @@ def paint(name, rgb, metal=0, rough=.4, age=.3, bump=.1):
         element.position=val
         element.color=[v*factor for v in color[:3]]+[1]
     connect(n.outputs['Fac'],ramp.inputs['Fac'])
-    connect(ramp.outputs['Color'],p.inputs['Base Color'])
+    # Chipped finish. Noise is in workshop units so a gouge runs across a
+    # built-up part without changing scale on each screw or gun barrel.
+    ground=ramp.outputs['Color']
+    scar=None
+    if name not in ('Glass','Red stims','Polished edge','Copper','Cut slot') and (metal>.35 or name in ('Cherry red','Edge of button','Enamel')):
+        coat=name in ('Cherry red','Edge of button','Enamel','Painted olive','Warning paint','Faded service green')
+        def math(op,a,b):
+            fn=nodes.new('ShaderNodeMath')
+            fn.operation=op
+            connect(a,fn.inputs[0])
+            if isinstance(b,(int,float)):fn.inputs[1].default_value=b
+            else:connect(b,fn.inputs[1])
+            return fn.outputs[0]
+        def flake(a,b):
+            return math('ADD',math('MULTIPLY',a,.39),math('MULTIPLY',b,.61))
+        gouges=noise(10)
+        brushed=nodes.new('ShaderNodeVectorMath')
+        brushed.operation='MULTIPLY'
+        brushed.inputs[1].default_value=(.34,9.,2.6)
+        connect(uv.outputs['Object'],brushed.inputs[0])
+        connect(brushed.outputs[0],gouges.inputs['Vector'])
+        trench=flake(n.outputs['Fac'],noise(14).outputs['Fac'])
+        wall=math('MAXIMUM',trench,math('SUBTRACT',gouges.outputs['Fac'],.035))
+        # Loss of the lacquer exposes a very narrow brighter ridge, with
+        # darker corrosion in the well of each cut on mild steel.
+        scar=nodes.new('ShaderNodeValToRGB')
+        lo=.622 if name=='Cherry red' else (.585 if name in ('Worn steel','Scale') else .602)
+        scar.color_ramp.elements[0].position=lo
+        scar.color_ramp.elements[1].position=lo+.022
+        connect(wall,scar.inputs['Fac'])
+        nick=nodes.new('ShaderNodeValToRGB')
+        nick.color_ramp.elements[0].position=lo+.017
+        nick.color_ramp.elements[0].color=srgb('c2b59a' if coat else '958570')
+        nick.color_ramp.elements[1].position=lo+.053
+        nick.color_ramp.elements[1].color=srgb('4a4139' if coat or name=='Bronze' else '60331e')
+        connect(wall,nick.inputs['Fac'])
+        distress=nodes.new('ShaderNodeMixRGB')
+        connect(scar.outputs['Color'],distress.inputs[0])
+        connect(ground,distress.inputs[1])
+        connect(nick.outputs['Color'],distress.inputs[2])
+        ground=distress.outputs[0]
+        roughness=math('ADD',math('MULTIPLY',noise(7).outputs['Fac'],.33),rough-.16)
+        connect(math('ADD',roughness,math('MULTIPLY',scar.outputs['Color'],.14)),p.inputs['Roughness'])
+    connect(ground,p.inputs['Base Color'])
     bevel=nodes.new("ShaderNodeBump")
     bevel.inputs["Strength"].default_value=bump
     bevel.inputs["Distance"].default_value=.028
-    connect(noise(48).outputs["Fac"],bevel.inputs["Height"])
+    height=noise(57).outputs["Fac"]
+    if scar:height=math("SUBTRACT",height,math("MULTIPLY",scar.outputs['Color'],.69))
+    connect(height,bevel.inputs["Height"])
     connect(bevel.outputs["Normal"],p.inputs["Normal"])
     return mat
 

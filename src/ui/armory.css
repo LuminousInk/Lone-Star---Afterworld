@@ -6,10 +6,10 @@
 }
 #overlay .panel.equipment-panel{
   --lip:clamp(17px,2.83vh,29px);width:min(1070px,96vw);
-  background:var(--mould);background-size:cover,480px;
+  background:var(--mould);background-size:cover,1080px;
   box-shadow:var(--mould-rim),0 0 0 2px #1e1511,0 0 0 4px #382f28,0 0 0 6px #1c1714,0 24px 60px #000d
 }
-.equipment-panel .panel-head{background:var(--face);background-position:center,65% 49%;background-size:cover,447px}
+.equipment-panel .panel-head{background:var(--face);background-position:center,65% 49%;background-size:cover,1006px}
 .panel.big.equipment-panel .panel-body{
   padding:var(--lip) calc(var(--lip) + 3px);display:grid;position:relative;
   grid-template-columns:minmax(0,1.35fr) minmax(0,.76fr) minmax(0,1fr);
@@ -27,7 +27,7 @@
 .equipment-panel .lot small{font-size:16px;margin-right:4px}
 .equipment-panel .lot button{
   display:grid;place-items:center;width:42px;min-height:34px;height:34px;background:var(--face);
-  background-size:cover,221px;border-radius:3px;box-shadow:var(--cap-raised)
+  background-size:cover,539px;border-radius:3px;box-shadow:var(--cap-raised)
 }
 .equipment-panel .lot button[aria-pressed=true]{
  box-shadow:var(--cap-down);translate:0 1px;background-color:#19140c;background-blend-mode:multiply,normal
@@ -67,7 +67,7 @@
 .exchange{gap:7px;justify-content:center}
 .panel.equipment-panel .exchange .btn{
   font:700 17px/1 var(--heading);padding:0;width:41px;min-height:37px;
-  background:var(--face);background-size:cover,296px;border:0;
+  background:var(--face);background-size:cover,666px;border:0;
   border-radius:3px;box-shadow:var(--cap-raised);color:var(--paper);text-shadow:0 1px 2px #160907
 }
 .panel.equipment-panel .exchange .btn:last-child{color:var(--gold);background-position:center,60% 88%}
@@ -96,7 +96,7 @@
 }
 .socket:before{
   content:"";position:absolute;inset:5px;z-index:-1;
-  background:linear-gradient(170deg,#160a06a1,#2f27196e),var(--enamel);background-size:cover,295px;
+  background:linear-gradient(170deg,#160a06a1,#2f27196e),var(--enamel);background-size:cover,664px;
   box-shadow:inset 2px 3px 6px 2px #090604d1,inset -1px -1px 1px #e5c27466
 }
 .socket .kit-picture{position:absolute;inset:7%;width:86%;height:86%}
@@ -122,7 +122,7 @@
 .equipment-panel .bench-keys .btn{
  flex:1;padding-inline:4px;min-height:42px;font:700 16px/1 var(--heading);white-space:nowrap;
  text-transform:uppercase;gap:6px;color:var(--gold);text-shadow:0 1px 1px #1a0e0b;
- background:var(--face);background-size:cover,250px;border:0;box-shadow:var(--cap-raised)
+ background:var(--face);background-size:cover,610px;border:0;box-shadow:var(--cap-raised)
 }
 .equipment-panel .bench-keys .btn:disabled{opacity:.68;box-shadow:var(--cap-down);color:#f3eddb}
 .equipment-panel .bench-keys .btn:last-child{flex:1.09}
@@ -131,7 +131,7 @@
 .done-key{
   font:700 23px/1 var(--heading);letter-spacing:.04em;justify-content:center;
   padding:5px 13px 5px 20px;gap:12px;--button-size:33px;
-  background:var(--face);background-size:cover,308px;box-shadow:var(--cap-raised);border-radius:3px
+  background:var(--face);background-size:cover,693px;box-shadow:var(--cap-raised);border-radius:3px
 }
 [data-theme=contrast] .equipment-panel :is(.gear-table,.read-glass,.loadout .figure-stage){background:#050505}
 @media(max-height:720px),(max-width:1070px){

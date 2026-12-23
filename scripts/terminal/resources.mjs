@@ -3,7 +3,7 @@
 import {readFile} from 'node:fs/promises';
 
 import {GEAR_KEYS} from '../../src/sim/constants.mjs';
-export const plate=['enamel','resin','screw','red','down','vent'];
+export const plate=['enamel','resin','screw','red','down','vent','abrasion','bloom'];
 export const parts=[...plate,...GEAR_KEYS];
 export const gameFontCount=6;
 export const gameImageCount=27+parts.length;

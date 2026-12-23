@@ -2,7 +2,7 @@
    and orbit guides keep their exact area inside the glass. */
 .top,#bars,.switcher,.find{
  background:linear-gradient(158deg,#5b443221,#140e0a6b 85%),var(--enamel);
- background-size:cover,352px;border-color:#040803;box-shadow:var(--mould-rim);text-shadow:0 1px 1px #030503
+ background-size:cover,792px;border-color:#040803;box-shadow:var(--mould-rim);text-shadow:0 1px 1px #030503
 }
 .top .brand svg{filter:drop-shadow(0 1px 1px #0009)}
 #sections button{color:#eee3c7;text-shadow:0 1px 1px #090903}
@@ -10,7 +10,7 @@
 #sections button:hover{color:var(--gold)}
 #sections button:active{translate:0 1px}
 #help,.switcher button,.actions button,dialog form button{
- background-color:var(--switch-dark);background-image:var(--cap-art);background-size:cover,190px;
+ background-color:var(--switch-dark);background-image:var(--cap-art);background-size:cover,420px;
  background-blend-mode:normal,soft-light;border-color:#080a05;border-radius:5px;
  box-shadow:var(--cap-raised);text-shadow:0 1px 1px #040604;color:var(--text);
  transition:translate .08s,filter .12s
@@ -82,7 +82,7 @@ dialog form button{background-color:#8d3f2b}
     height:63%;min-width:90px;padding:0 clamp(10px,1.2vw,26px);
     font-weight:700;font-size:19px;letter-spacing:.025em;text-transform:uppercase;
     color:var(--gold);border:0;border-radius:3px;
-    background:var(--face);background-size:cover,410px;box-shadow:var(--cap-raised)
+    background:var(--face);background-size:cover,923px;box-shadow:var(--cap-raised)
   }
   #sections button:nth-child(2){background-position:center,33% 65%}
   #sections button:nth-child(3){background-position:center,62% 38%}

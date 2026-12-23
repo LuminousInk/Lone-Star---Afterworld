@@ -11,14 +11,14 @@ import scree from '../../vendor/terrain/ironstone.webp';
 import texas from '../../vendor/terrain/texas.webp';
 import relief from '../../vendor/terrain/landforms.webp';
 import playa from '../../vendor/terrain/playa.webp';
-import roadbed from '../../vendor/terrain/roadbed.webp';
+import {pavement} from './pavement.mjs';
 
 import swell from '../../vendor/terrain/swell.webp';
 import silt from '../../vendor/terrain/silt.webp';
 import sandstorm from '../../vendor/terrain/dust.webp';
 
 export function strata(){
-  const maps={basin,grass,gravel,gravelN,scree,texas,relief,playa,roadbed,swell,sandstorm,silt},out={};
+  const maps={basin,grass,gravel,gravelN,scree,texas,relief,playa,swell,sandstorm,silt},out={roadbed:pavement()};
   for(const key in maps){
     const t=images.load(maps[key]);
     t.wrapS=t.wrapT=key==='texas'||key==='relief'?T.ClampToEdgeWrapping:T.RepeatWrapping;

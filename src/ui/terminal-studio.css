@@ -2,12 +2,12 @@
 .wardrobe .ward-shell{background:#141710}
 .wardrobe .ward-head,.wardrobe .ward-controls{
  background:linear-gradient(148deg,#382a2157,#130e0ac4 86%),var(--enamel);
- background-size:cover,367px;box-shadow:var(--mould-rim);
+ background-size:cover,826px;box-shadow:var(--mould-rim);
  border-color:#090d07;text-shadow:0 1px 1px #080a07
 }
 .wardrobe .ward-head{
  background:linear-gradient(168deg,#4a352309,#160f095e 95%),var(--enamel);
- background-size:cover,332px
+ background-size:cover,747px
 }
 .wardrobe .ward-head .ward-ticker{color:#efe8d1}
 .wardrobe .ward-view{border-radius:clamp(9px,2vw,30px)}
@@ -26,7 +26,7 @@
 .wardrobe .ward-picker option{background:var(--monitor-bg);color:var(--readout)}
 .wardrobe .ward-shell button{
  border-color:#070906;border-radius:4px;background-color:var(--switch-dark);
- background-image:var(--cap-art);background-size:cover,200px;background-blend-mode:normal,soft-light;
+ background-image:var(--cap-art);background-size:cover,442px;background-blend-mode:normal,soft-light;
  text-shadow:0 1px 1px #060401;box-shadow:var(--cap-light),0 1px 1px 1px #030705af;
  transition:filter .1s,translate .08s
 }
@@ -52,7 +52,7 @@
 [data-theme=contrast] .wardrobe :is(.ward-head,.ward-controls){background:#030503}
 [data-theme=contrast] .wardrobe .ward-shell button{border-color:#d5c59b}
 
-.wardrobe .ward-shell{background:var(--mould);background-size:cover,378px}
+.wardrobe .ward-shell{background:var(--mould);background-size:cover,851px}
 .wardrobe .ward-head .ward-logo,.wardrobe .ward-option strong,.wardrobe .ward-navigator h2{
   color:#f6da90;text-shadow:0 1px 2px #090604
 }

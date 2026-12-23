@@ -25,7 +25,7 @@
   --ink-glaze:#070707;--gold:#ffed7a;--monitor:#fff878;--readout:#fff;--monitor-dim:#efefea;--monitor-bg:#040404;
   --screen-tint:transparent;--crt-halo:none;--glass-lines:none;
 }
-.casing{background:var(--mould);background-size:100% 100%,365px}
+.casing{background:var(--mould);background-size:100% 100%,clamp(778px,75vw,1118px)}
 .fasteners{position:absolute;inset:0;pointer-events:none;z-index:3}
 .fasteners i{
   background:var(--screw) center/100% no-repeat;position:absolute;
@@ -57,8 +57,8 @@ button:is(:active,[aria-pressed=true]) .plunger,.engaged .start .plunger,[aria-l
 }
 .stencil:after{
  content:attr(data-legend);position:absolute;inset:0;display:block;pointer-events:none;
- background:var(--wear,none);background-size:109px;background-clip:text;-webkit-text-fill-color:transparent;
- text-shadow:none;opacity:.42
+ background:var(--wear,none);background-size:252px;background-clip:text;-webkit-text-fill-color:transparent;
+ text-shadow:none;opacity:.46
 }
 [data-theme=contrast] .stencil:after{display:none}
 
@@ -69,7 +69,7 @@ button:is(:active,[aria-pressed=true]) .plunger,.engaged .start .plunger,[aria-l
 .hud-bottom :is(.nav-toggle,.time-row button),
 .panel-head .panel-tools button.square{
   background-color:var(--switch-dark);background-image:var(--cap-art);background-blend-mode:normal,soft-light;
-  background-size:100% 100%,175px;border:0;border-radius:5px;box-shadow:var(--cap-raised);color:#f3e8c8;
+  background-size:100% 100%,387px;border:0;border-radius:5px;box-shadow:var(--cap-raised);color:#f3e8c8;
   text-shadow:0 1px 1px #000c;transition:translate .08s,box-shadow .08s,filter .13s;
   -webkit-tap-highlight-color:transparent
 }
@@ -99,7 +99,7 @@ button:is(:active,[aria-pressed=true]) .plunger,.engaged .start .plunger,[aria-l
 .hud-bottom .time-row button.btn:hover:not(:disabled),
 .hud-bottom .time-row .transport.active:hover:not([aria-label=Pause]){
   background-color:var(--switch-ivory);background-image:var(--cap-art);
-  background-size:100% 100%,175px;box-shadow:var(--cap-raised);color:#15160d
+  background-size:100% 100%,387px;box-shadow:var(--cap-raised);color:#15160d
 }
 .hud-bottom .time-row button.btn.advance:hover:not(:disabled){
   background-color:var(--switch-hot)
@@ -111,3 +111,35 @@ button:is(:active,[aria-pressed=true]) .plunger,.engaged .start .plunger,[aria-l
 :is(.hud-top,.hud-bottom,.panel-head) button:focus-visible{
   outline:2px solid #fff3c9;outline-offset:4px
 }
+
+/* Glazed chips follow the actual perimeter. Only the straight runs repeat.
+   Keep the center transparent so the CRT and keyboard labels stay clean. */
+.casing:after,.plate-key:before,.socket:after,.hud-top:after,.hud-bottom:after,
+#overlay .panel:is(.equipment-panel,.inspect-panel):after,
+#overlay .panel-head:after,.wardrobe .ward-head:after,.wardrobe .ward-controls:after{
+  content:"";position:absolute;pointer-events:none;inset:0;
+  border:1px solid transparent;border-image:var(--abrasion) 80 / var(--edge-size,31px) / 0 round;
+  border-radius:inherit;z-index:1;opacity:.84
+}
+.casing:after{--edge-size:clamp(26px,5.4vmin,58px);z-index:-1}
+.plate-key:before{z-index:-1;--edge-size:clamp(17px,3.65vh,35px);opacity:.73}
+.plate-key:nth-child(2n):before{transform:scaleX(-1);--edge-size:clamp(15px,3.3vh,31px);opacity:.67}
+.plate-key:nth-child(3n):before{transform:scaleY(-1);opacity:.57}
+.socket:after{--edge-size:19px;opacity:.69}
+.hud-bottom:after,.hud-top:after,#overlay .panel-head:after,
+.wardrobe .ward-head:after,.wardrobe .ward-controls:after{
+ --edge-size:clamp(14px,2.7vh,31px);opacity:.64
+}
+.hud-bottom:after{transform:scaleX(-1)}
+.wardrobe .ward-head,.wardrobe .ward-controls,#overlay .panel-head{position:relative}
+.fasteners{isolation:isolate;overflow:hidden}
+.fasteners i:before{
+  content:"";position:absolute;left:-113%;top:-113%;width:326%;height:407%;
+  z-index:-1;pointer-events:none;background:var(--bloom) center/cover no-repeat;
+  mask:radial-gradient(circle at 50% 40%,transparent 0 15%,#000 18%);
+  transform-origin:50% 40%
+}
+.fasteners i:nth-child(2):before{transform:rotate(40deg) scaleX(-1)}
+.fasteners i:nth-child(3):before{transform:rotate(-20deg);opacity:.81}
+.fasteners i:nth-child(4):before{transform:rotate(12deg);opacity:.68}
+[data-theme=contrast] :is(.hud-top,.hud-bottom,.panel-head):after{opacity:.14}

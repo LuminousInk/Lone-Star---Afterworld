@@ -1,6 +1,8 @@
 // Display the game meshes above the small piece of terrain that supports them.
 // One renderer is reused for every district, work site and truck.
 import * as T from '../../vendor/three.module.min.js';
+import {imagesReady} from '../../src/render/images.mjs';
+import {primeSurfaces} from '../../src/render/oxide.mjs';
 import {place} from '../../src/render/places.mjs';
 import {squad,surface,lit} from '../../src/render/miniatures.mjs';
 import {townScale,centers,ground} from '../../src/render/geo.mjs';
@@ -8,20 +10,92 @@ import {suspend} from '../../src/render/suspension.mjs';
 import {graphicsDevice} from '../../src/render/resolution.mjs';
 
 const clamp=T.MathUtils.clamp;
-function platform(id,radius){
+// Cutaway terrain above a knurled steel base. Uses the same pavement,
+// corrosion and abrasion maps as the vehicles, without extra image loads.
+function footing(axles){
+  const material=new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true});
+  material.onBeforeCompile=s=>{
+    Object.assign(s.uniforms,primeSurfaces());
+    s.uniforms.tires={value:new T.Vector3(...(axles?.map(q=>q.position.z)||[5,5,5]))};
+    s.uniforms.hasRig={value:axles?1:0};
+    const header='varying vec3 quarry;varying float band;\n';
+    s.vertexShader=header+'attribute float tier;\n'+s.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nquarry=position;band=tier;');
+    s.fragmentShader=header+'uniform sampler2D oxide,cement,tooling;uniform vec3 tires;uniform float hasRig;\n'+s.fragmentShader
+      .replace('#include <color_fragment>',`#include <color_fragment>
+        float sideWall=smoothstep(.21,1.,band);
+        float circum=atan(quarry.z,quarry.x+1e-9)*.15915494;
+        vec2 topUV=quarry.xz;
+        vec2 sideUV=vec2(circum*6.,quarry.y*5.);
+        vec2 plateUV=mix(topUV*4.9,sideUV,sideWall);
+        vec3 steel=texture2D(oxide,plateUV).rgb;
+        vec4 grit=texture2D(tooling,plateUV*.73);
+        float grain=texture2D(cement,topUV*vec2(9.74,-9.74)).g;
+        float stone=texture2D(cement,mat2(.93,-.37,-.37,-.93)*topUV*2.71+vec2(.1,-.42)).g;
+        float split=1.-smoothstep(.128,.294,stone);
+        float relief=(grain-.36)*.86+(stone-.34)*1.17+.64*(grit.g-.49);
+        vec3 road=diffuseColor.rgb*clamp(1.+relief-.6*split,.19,1.86);
+        road+=vec3(.076,.057,.039)*smoothstep(.618,.752,grit.g+.14*stone);
+        // The axles turn in place on the bench. Use their actual track and
+        // longitudinal centers to close the contact gap below all six tires.
+        vec2 bed=vec2(abs(quarry.x)-.045,abs(quarry.z)-.083);
+        float sheltered=length(max(bed,vec2(0.)));
+        vec3 z=abs(quarry.z-tires);
+        float nearest=min(z.x,min(z.y,z.z));
+        vec2 gap=vec2(max(0.,abs(bed.x)-.008),nearest*.77);
+        float wheel=1.-smoothstep(.0008,.014,length(gap));
+        float under=1.-smoothstep(-.013,.029,sheltered);
+        road*=1.-hasRig*(.62*under+.34*wheel);
+        road*=1.-(1.-hasRig)*.29*(1.-smoothstep(.042,.166,length(quarry.xz)));
+        float pit=1.-smoothstep(.151,.36,steel.g);
+        vec3 rim=mix(diffuseColor.rgb*(.52+1.24*steel.g),vec3(.11,.039,.017),pit*.42);
+        float scar=grit.a*2.-1.;
+        rim+=vec3(.24,.22,.19)*max(0.,-scar);
+        rim*=1.-.71*max(0.,scar);
+        // The large engraved ticks mark sixteenths. Minor graduations
+        // disappear when there are too few pixels to distinguish them.
+        float small=abs(fract(circum*128.+.5)-.5);
+        float major=abs(fract(circum*16.+.5)-.5);
+        float stroke=1.-smoothstep(.044,.086,small);
+        float marked=1.-smoothstep(.009,.021,major);
+        float ticks=max(stroke*(1.-smoothstep(3.58,3.7,band)),marked*(1.-smoothstep(3.82,3.96,band)));
+        float precisionFade=1.-smoothstep(.002,.007,fwidth(circum));
+        ticks*=smoothstep(3.22,3.34,band)*precisionFade;
+        rim=mix(rim,vec3(.495,.284,.117)*(.41+grit.r),ticks*(.83-.59*pit));
+        diffuseColor.rgb=mix(road,rim,sideWall);
+      `)
+      .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(.88,.44+.31*pit,sideWall);`)
+      .replace('#include <metalnessmap_fragment>',`float metalnessFactor=sideWall*(.71-.47*pit);`)
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+        vec3 dx=-dFdx(vViewPosition),dy=-dFdy(vViewPosition);
+        vec3 U=cross(dy,normal),V=cross(normal,dx);
+        float dents=mix((relief-.6*split)*.00034,(steel.g-scar*.26-ticks*.48)*.000099,sideWall);
+        vec3 grad=(dFdx(dents)*U+dFdy(dents)*V)/max(abs(dot(dx,U)),1e-12);
+        normal=normalize(normal-grad*min(1.,.28/max(length(grad),1e-6)));
+      `);
+  };
+  material.customProgramCacheKey=()=> 'TexasWorkbench';
+  return material;
+}
+
+function platform(id,radius,axles){
   const [x,z]=id?centers[id]:[0,0],dy=id?ground(x,z):0,u=id?townScale[id]:1;
   const seat=(a,b)=>id?(ground(x+a*u,z+b*u)-dy)/u:0;
   const soil=new T.Color(0x766149),earth=new T.Color(0x382c21),brass=new T.Color(0xaf7c35);
-  const rim=new T.Color(0x282924),edge=new T.Color(0x4c3920),p=[],c=[],ix=[];
+  const rim=new T.Color(0x282924),edge=new T.Color(0x4c3920),p=[],c=[],ix=[],tier=[];
+  const lip=[0,0,-.0009,-.0011,0,-.0007,.0004,.0012,.0058];
+  const finish=[soil,edge,brass,edge,rim,brass,brass,edge,rim];
   const seg=160,rings=40;
-  for(let ring=0;ring<=rings+4;ring++)for(let j=0;j<seg;j++){
+  for(let ring=0;ring<=rings+8;ring++)for(let j=0;j<seg;j++){
     const band=ring-rings,t=j/seg*Math.PI*2;
-    const r=band<=0?radius*ring/rings:radius-[0,0,.0007,.0007,.006][band];
+    const r=band<=0?radius*ring/rings:radius-lip[band];
     const a=r*Math.cos(t),b=r*Math.sin(t);
-    const h=band<=0?seat(a,b)-.00075:-[0,.021,.022,.024,.036][band];
-    const grain=.52+.22*Math.sin(a*2971+b*217)+.12*Math.cos(b*679-a*115);
-    const color=band>0?(band===3||band===1&&j%10===0?brass:band===2?edge:rim):
-      (ring===rings&&j%4===0?brass:soil.clone().lerp(earth,grain));
+    const top=seat(a,b)-.00075;
+    const h=band<=0?top:band===1?top-.00023:band===2?top-.0015:
+      Math.min(top-.0015,-.0032)-[0,0,0,.0013,.0169,.0178,.0204,.0214,.0328][band];
+    const grain=.44+.25*Math.sin(a*24+b*43)+.14*Math.cos(b*53-a*37);
+    const color=band>0?finish[band]:soil.clone().lerp(earth,grain);
+    tier.push(Math.max(0,band));
     const n=p.length/3;
     p.push(a,h,b);c.push(color.r,color.g,color.b);
     if(ring>0){
@@ -32,8 +106,9 @@ function platform(id,radius){
   const geo=new T.BufferGeometry();
   geo.setAttribute('position',new T.Float32BufferAttribute(p,3));
   geo.setAttribute('color',new T.Float32BufferAttribute(c,3));
+  geo.setAttribute('tier',new T.Float32BufferAttribute(tier,1));
   geo.setIndex(ix);geo.computeVertexNormals();
-  const base=new T.Mesh(geo,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.93}));
+  const base=new T.Mesh(geo,footing(axles));
   base.receiveShadow=true;base.userData.owned=true;
   return base;
 }
@@ -94,6 +169,7 @@ function discard(object){
   });
 }
 export function dioramas(canvas,notify){
+  primeSurfaces();
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -116,6 +192,9 @@ export function dioramas(canvas,notify){
   function draw(now){
     raf=0;
     if(!visible||!canvas.isConnected||document.hidden||!model)return;
+    // Software renderers only draw on a change. Do not freeze the
+    // first selected diorama before the embedded maps have decoded.
+    if(!imagesReady()){refresh();return}
     const w=canvas.clientWidth,h=canvas.clientHeight,ratio=renderer.getPixelRatio();
     if(!w||!h)return;
     if(dirty||now-last>(software?165:32)){
@@ -149,7 +228,7 @@ export function dioramas(canvas,notify){
     else model.userData.updatePlace(0,at,.5);
     const radius=truck?.152:seat?.266:.181;
     bounds=envelope(model,radius);
-    base=platform(truck?null:id,radius);scene.add(base,model);
+    base=platform(truck?null:id,radius,model.userData.axles);scene.add(base,model);
     lantern.visible=!!model.userData.lantern;
     if(lantern.visible)lantern.position.copy(model.userData.lantern).divideScalar(townScale[id]);
     if(state.id!==id||state.mode!==mode)reset();
