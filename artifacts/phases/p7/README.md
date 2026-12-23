@@ -6,6 +6,12 @@ The [clean-directory report](../../gate3/report.json) identifies the exact HTML 
 
 The game passed 230 tests. The isolated browser run checked 1,133 controls and 67 screens, saved 26 PNGs, and matched 50 Dallas checkpoint hashes. No layout overflow, console warnings, script errors, WebGL errors or requests for external assets were recorded.
 
+## Check a download
+
+The [five HTML files at 7bb3d251](https://github.com/LuminousInk/Lone-Star---Afterworld/tree/7bb3d251dc3d0228174c655cfdbad91e52e511f8/dist) reached GitHub at 14:12 UTC on 23 December. Each GitHub file ID matched the exported file. The [three-browser game check](../../../scripts/check-game.mjs) replayed the campaign and checked the dial reports from the clean public export. The optional offline flag editor has its [own checksum](opening/flag-press-chromium.json).
+
+To check the game from a checkout with Node, run `node scripts/check-game.mjs`. You can add a path to another download. Both a truncated copy and a same-length copy with one changed byte were rejected. The complete file is 24,811,118 bytes.
+
 ## Both figures on the dial
 
 [Chromium](opening/receiver-chromium.json), [WebKit](opening/receiver-webkit.json) and [Firefox](opening/receiver-firefox.json) recorded 109 interactive views. The [39 pairs](opening/pairs.json) check counts both silhouettes from the rendered WebGL canvas, without the sky or terrain behind them. Each engine also exercised 159 combinations at 15 viewport sizes, totaling 7,155 layout checks across the three engines.

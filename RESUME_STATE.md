@@ -880,3 +880,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Replayed the rural supply sequence through 90009a8445fef855. The market test initially checked the contents of the briefing before the title had finished its two display frames. The recording showed the correct briefing, so the test now waits for it to open before counting the buttons.
 - Retained all original trade requirements. Surveyed Waco and Austin, traded 25 water, researched convoys, selected the delegation and signed on day 17. The final game and saved state matched at a3d9b940f44d1f4d.
+
+## P7 · Deliver the dial on the public GitHub branch
+
+- The requested feature branch advanced from 77c0ea83 to 7bb3d251 at 14:12 UTC on 23 December. The independent game check passed in the public export, including replays of the 50 simulation years and all first patrols. The repository kept its existing default branch.
+- Retrieved the public deployment receipt from GitHub, then compared the remote Git object ID for each HTML file with the tested export. All five matched. The four public routes still use version 9. The offline flag press is a separate download.
