@@ -723,3 +723,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Give every nation a pair of campaign portraits and an original, weathered standard. Render each portrait separately from the campaign rig. The two actual 3D figures can be inspected together, turned, paused, marched or examined one at a time. Redraw the search list only when Browse opens.
 - The 39-position control accepts the angled throw of the rim, a drag at its center, a swipe on the art, arrow keys or a wheel. The title now selects the same pair. Link directly with #nations or #nations-eden. Preserve the selected model and keep previews separate from saves and the simulation.
 - Chromium exercised all 39 illustrated positions, 59 checks and 14 live figure checks in the design pass. On the narrowest phones, the live viewer previously allowed an internal scroll. The revised compact layouts put the dial in reach without scrolling. Full offline verification of the packed release follows separately.
+
+## Repeat the fifty-seed benchmark and refresh every field portrait
+
+- Recorded three new isolated measurements of the same 50 seeds and 365 days, including ordinary replay, terminal save checks and early-end observation. The non-timing output is identical across all three. Runs 11 and 13 meet the 300 ms budget for every seed. Run 12 took 331.695 ms on seed 2081. The timing ledger retains that miss.
+- All 18,250 observed days per sweep ran. The five winners are Lone Star 18, Unity of Austin 11, Alamo 8, Shale 7 and the Texan Brotherhood 6. Each seed saw at least 16 customs, seven discoveries and four crises.
+- Rendered all 78 founding uniforms and the two Dallas veteran portraits again with the current viewer. The source fixture digest changed. All individual images and all four contact sheets exactly matched the previous cut, with no browser, network or shader errors.
