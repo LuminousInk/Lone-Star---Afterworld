@@ -925,3 +925,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Added the 74,718-byte ZIP for players who already have the game. It contains only the eight generated positions, the player guide and checksums. Reopened it, compared every entry with the original packaging pass and regenerated all eight positions from the game's scenarios.
 - The release verifier matches all eight serialized files with their recorded imports and the shipped archive. Replaced the older moment selector picture with a capture from this build.
+
+## P6 · Match the printed table to the recorded trials
+
+- The public branch advanced to 6bee5bc4 at 15:16 UTC. Checked all five file IDs and the version 9 receipt against the independent export, including the eight-save archive. The release HTML has not changed.
+- The comparison table still showed the timings from an earlier build. Recomputed the seed limits, observed days, means, maxima and highest winner shares from all five JSON reports. Both named 50-seed runs passed. The table links to the complete log, including 37 over-budget years in 1,000 measurements. Verified the seed and duration of the one miss in the latest 150 observations.
+- The guide now shows how to run local comparisons without overwriting the recorded results. Checked all 320 relative documentation references.

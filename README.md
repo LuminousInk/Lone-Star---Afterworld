@@ -189,7 +189,7 @@ To rebuild the game from source, run `npm ci`, then `npm run build`. The build e
 - `node scripts/verify-figures.mjs` renders both founding bands of every nation and two late-game uniforms, then checks all four roster sheets.
 - `node scripts/verify-origins.mjs` plays through all 39 opening decisions in Chromium and compares them with Node.
 - `node scripts/verify-eden.mjs` earns all five restoration stages with regular game controls.
-- `npm run sweep` runs 50 seeded campaigns for a 365-day horizon.
+- `npm run sweep` runs 50 seeded campaigns for a 365-day horizon and replaces the timing report. The [balance results](artifacts/phases/p6/README.md) include commands for comparing your own timings without changing the recorded measurements.
 - `npm run verify` tests a standalone copy of the finished HTML, saving reports and screenshots.
 - `node scripts/verify-portability.mjs` compares a continuous campaign with one exported and restored daily for each of the 39 starts.
 - `node scripts/verify-examples.mjs` tests the eight generated positions through the file picker and compares both responses to each of the five open councils.
