@@ -1,16 +1,16 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
   "errors": [],
   "warnings": [],
   "requests": [],
-  "cover": 6,
+  "cover": 7,
   "screens": [
     {
       "name": "cover",
       "modal": "",
       "theme": "amber",
-      "controls": 6,
+      "controls": 7,
       "document": [
         1366,
         768
@@ -32,7 +32,7 @@
       "name": "Manage with keyboard",
       "modal": "",
       "theme": "amber",
-      "controls": 20,
+      "controls": 22,
       "document": [
         1366,
         768
@@ -99,26 +99,26 @@
     "cover": {
       "width": 1366,
       "height": 768,
-      "colors": 35148,
-      "sha256": "126e6000e32d308006a11727facd5d177f985921b1a042b84810b826d0ac6606"
+      "colors": 35151,
+      "sha256": "8eecef7991c28046816b1341e2286627c0d97b22b844ef7c1f48f6674b6d22e3"
     },
     "map": {
       "width": 1366,
       "height": 768,
-      "colors": 9212,
-      "sha256": "d39f4f1d143939ef50dd30b77a9861e1711473d3db471fc1b6ea2ff5ac7e3901"
+      "colors": 9250,
+      "sha256": "025665c4eb4b956da8b7f6f39464926c5c8b68bcb02ff6e4e89d5a1ecd6d0dc9"
     },
     "stores": {
       "width": 1366,
       "height": 768,
-      "colors": 7323,
-      "sha256": "d265868e5349d7924a2bfa60ae34817486befa8bbfafb851195870d8ebe317b3"
+      "colors": 7326,
+      "sha256": "833a3ff751227f703c3ecb21c1f1f89fe5cdbb312fab6ad08b6e196982a04e33"
     },
     "all-labels": {
       "width": 1366,
       "height": 768,
-      "colors": 9471,
-      "sha256": "5b6bdcea4453d39234799d28d5688d5a6484a58db6bf5afeec08be4c8355d82f"
+      "colors": 9485,
+      "sha256": "1cb38a476de9c587bdfac4f4511c1bc9110a9f5ba2209bf8da063f44be45d933"
     }
   },
   "map": {

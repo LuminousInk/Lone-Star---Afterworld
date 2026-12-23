@@ -1,11 +1,11 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
   "errors": [],
   "warnings": [],
   "requests": [],
   "fixtures": 1113,
-  "controls": 42022,
+  "controls": 42298,
   "checked": 6678,
   "viewports": {
     "320x568": {

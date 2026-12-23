@@ -2,7 +2,7 @@
   "engine": "chromium",
   "transport": "file:",
   "network": "offline",
-  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
   "routes": [
     {
       "player": "tex_bos",
@@ -17,41 +17,41 @@
       "shots": [
         {
           "name": "plan",
-          "frame": 14,
+          "frame": 12,
           "width": 1366,
           "height": 768,
-          "colors": 8837,
-          "sha256": "51ef37cdb1020a1aa80be9022c4da7b10864284c91e58c0fdb7dc3c0ba7251aa",
+          "colors": 8866,
+          "sha256": "c63adee339a11390f72b8c70ba57f807bab2badc93316a7f624ac49bae121b96",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "arrival",
-          "frame": 27,
+          "frame": 24,
           "width": 1366,
           "height": 768,
-          "colors": 8484,
-          "sha256": "b619001b05925a86ccbaf68c8e335293d8ca83b28c3af9310736da60e0d9efc6",
+          "colors": 8487,
+          "sha256": "edb27d8b7d5152ba5e6df4431d3d940d2bc7cf63ca33c080e83f991022de19a9",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "transition",
-          "frame": 34,
+          "frame": 31,
           "width": 1366,
           "height": 768,
-          "colors": 8911,
-          "sha256": "c68b4a59e7de805b5b290ce3caa409b3033525806171467e5f666e88cf393253",
+          "colors": 8916,
+          "sha256": "5d0bbe4e2af0d4711c48141543793fe37cb1e7498d30db2e3e780bdb03389901",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "settled",
-          "frame": 41,
+          "frame": 38,
           "width": 1366,
           "height": 768,
-          "colors": 8884,
-          "sha256": "366d9b4c26f8009f5918431faed7f84617c87ea3ba7b4864cc275e525159e0c6",
+          "colors": 8879,
+          "sha256": "44a78bb2ea5269fb31e99262fe449618df263c28d7999324a800784345cc594e",
           "populated": 32,
           "tiles": 32
         }
@@ -94,31 +94,31 @@
       "shots": [
         {
           "name": "plan",
-          "frame": 11,
+          "frame": 12,
           "width": 390,
           "height": 844,
-          "colors": 7357,
-          "sha256": "596562e6ab520cb9507a4b2f9e694f88201aaee8ee4b465ee5040f7beabee3af",
+          "colors": 7350,
+          "sha256": "e4ddc142f0258f2af7907073e5f0c1030a4b4780dce838ed980b05b80053de47",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "arrival",
-          "frame": 32,
+          "frame": 34,
           "width": 390,
           "height": 844,
-          "colors": 7750,
-          "sha256": "0b51096ef1c4656a400161cccb470f937fd99030b8e3d2c76bb10aacab91b53c",
+          "colors": 7748,
+          "sha256": "93d0d320cd94c7c3a3ba10dddc1719edba1453239268ac9084bb1813a6139e21",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "transition",
-          "frame": 40,
+          "frame": 41,
           "width": 390,
           "height": 844,
-          "colors": 7926,
-          "sha256": "00910b594e4ae888ebe293b0f58d4bfe7781b8af1a03c803cd229f0c40b0d6e8",
+          "colors": 7904,
+          "sha256": "f455f029b79167634f56d4313ab564f48cb826682735dc4d90b166f297413f74",
           "populated": 32,
           "tiles": 32
         },
@@ -127,8 +127,8 @@
           "frame": 47,
           "width": 390,
           "height": 844,
-          "colors": 7897,
-          "sha256": "90617f3b8164e8904b59fde7bf78dc79f196856f9407748c64692315a9349b7c",
+          "colors": 7916,
+          "sha256": "9300f5fe8b345bce95aad68b5b30c6988bf00add25fb9ef890dd98939b36d700",
           "populated": 32,
           "tiles": 32
         }
@@ -188,10 +188,10 @@
         "colors": 1265
       },
       {
-        "width": 1020,
+        "width": 3264,
         "height": 204,
-        "characters": 98407,
-        "colors": 1962
+        "characters": 263627,
+        "colors": 1599
       },
       {
         "width": 180,

@@ -2,7 +2,7 @@
   "engine": "webkit",
   "transport": "file:",
   "network": "reject network requests",
-  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
   "routes": [
     {
       "player": "tex_bos",
@@ -20,8 +20,8 @@
           "frame": 7,
           "width": 1366,
           "height": 768,
-          "colors": 8851,
-          "sha256": "b3f82960555de64d95da50ca18e58310b53abb2813f776b4a88f48030ae9f283",
+          "colors": 8853,
+          "sha256": "8fad5f0535f0a0bb9d6ddd1e63342dc0ee78f87d14a144a0d2634403e809d045",
           "populated": 32,
           "tiles": 32
         },
@@ -30,8 +30,8 @@
           "frame": 22,
           "width": 1366,
           "height": 768,
-          "colors": 8242,
-          "sha256": "0a78862cf76404ff27d334273a9956b47584f5ad83685ad275ec0d9e5e95a455",
+          "colors": 8248,
+          "sha256": "54316fa55a238f2959880d15359290faf6c5e4bc7983721a9a59cce9b1af5276",
           "populated": 32,
           "tiles": 32
         },
@@ -41,7 +41,7 @@
           "width": 1366,
           "height": 768,
           "colors": 8811,
-          "sha256": "f25b7916ac05353199103fa5bb5212947689b4ba41c32a2fcdfec121d2f6917c",
+          "sha256": "7afc37303bc96e4952903a6eb1a89ada645f4c26cb0ae0d3fbf391777d9ff58c",
           "populated": 32,
           "tiles": 32
         },
@@ -94,41 +94,41 @@
       "shots": [
         {
           "name": "plan",
-          "frame": 10,
+          "frame": 9,
           "width": 390,
           "height": 844,
-          "colors": 7288,
-          "sha256": "0de88e4aceed24261c104d751ee4966a12cff3b16fb1383d7025a728f8632439",
+          "colors": 7299,
+          "sha256": "f9255b81521e37a80e8b6c1ef02b0b7869c2a24538b36aed3cdeb9ac6d18639a",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "arrival",
-          "frame": 40,
+          "frame": 37,
           "width": 390,
           "height": 844,
-          "colors": 7556,
-          "sha256": "4ae1ce143113361a8e0b0ed2770cb7734170a6ed33324c5a53ec1c00cb2596f9",
+          "colors": 7577,
+          "sha256": "dd35801d7d9c50a919213aebe7e16222e6a012e263c9eeeb46989dcedaca85bb",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "transition",
-          "frame": 43,
+          "frame": 41,
           "width": 390,
           "height": 844,
-          "colors": 7818,
-          "sha256": "f0bbe49ee4563b8d049f6c20ce4e59a8cf79ec19f8544237fd526f101fe62e29",
+          "colors": 7836,
+          "sha256": "790ca406669d1fa3df817cbd895480ae4a692b50cc285ced8589b297d63442dc",
           "populated": 32,
           "tiles": 32
         },
         {
           "name": "settled",
-          "frame": 46,
+          "frame": 45,
           "width": 390,
           "height": 844,
-          "colors": 7809,
-          "sha256": "8db503a3610185387cc38d16003161b63b9c3a8028ec33821dfbf76eff030c48",
+          "colors": 7805,
+          "sha256": "78df29503e2476943b9b234146d29877d39f85014529eb01b49ebd13f2ed4b71",
           "populated": 32,
           "tiles": 32
         }
@@ -188,10 +188,10 @@
         "colors": 1193
       },
       {
-        "width": 1020,
+        "width": 3264,
         "height": 204,
-        "characters": 98407,
-        "colors": 1869
+        "characters": 263627,
+        "colors": 1550
       },
       {
         "width": 180,

@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "011f71d5d29db82c38a49f146becd4bf942ce52dcec1ec5eeccb7265bf4e8c91",
+  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
   "poses": {
     "watch": {
       "frames": 6,
@@ -129,20 +129,20 @@
     "watch": {
       "width": 1366,
       "height": 768,
-      "colors": 4070,
-      "sha256": "520be2ab7f2330cc4dcd4dd65004500ad768cf4eed70e53bc58a0ad2942d39bf"
+      "colors": 4071,
+      "sha256": "16ccfabbd9bd772f9202d7c4038371e29454fb9a141494fc4e1b3a73b0baa76c"
     },
     "march": {
       "width": 1366,
       "height": 768,
-      "colors": 4093,
-      "sha256": "d5ac36ec3c228d1588ff7770e08309bf6cf803a3a3fd1cb39f94feefcd19acdb"
+      "colors": 4096,
+      "sha256": "83e3cf86951e9ed2bce7711429432a8775e662aa55367f5ac2e2784809f38e14"
     },
     "grip": {
       "width": 1366,
       "height": 768,
       "colors": 5974,
-      "sha256": "66bbb2d5eaf3d64860d2d5ceff2486ad769be85b6c44b4963a1694861c2f6074"
+      "sha256": "f6fc85858cf17a7e583055e3a5ff37d8466dd7db1516a655d12cfa4e34f7cb41"
     }
   },
   "end": "98981acb5588d1e8"

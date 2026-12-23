@@ -591,3 +591,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Compared 95 GLBs with the recorded file hashes and checked animation channels in both Watch and March. The total counts the Ink and Metal exports of Rose separately. Matched 78 captures of the sixteen studio appearances in Chromium, Firefox and WebKit.
 - Changed the same Dallas band through every appearance, compared the persisted campaign with an independent simulation after each change, reloaded each of the four suits plus Ash Warden, then restored standard kit and the original state hash. Chromium reported no failed shader programs, warnings or external requests.
+
+## P7 supplement • First patrols, menus and small screens
+
+- The Dallas keyboard route and Eden touch route reached day three with hashes 4a786b4bd0b8631a and f916b1605d79fe02 in Chromium, Firefox and WebKit. Both arrived without canvas resizes. All three engines decoded the 27 images and loaded the five embedded fonts from the offline HTML.
+- The 1366 × 768 run tested 790 layouts. Another 1,113 fixtures ran at each of six emulated sizes. The seven title controls, supply forecast, keyboard focus, vote and rifle transfer, band choices and pose controls all passed. Refreshed eight screenshots from these captures.
