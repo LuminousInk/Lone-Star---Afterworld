@@ -546,3 +546,9 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - Built the catalog from 39 fresh games and a separate Dallas day 143 save. The data check replays each first trip, compares the game records with all 80 uniform photographs and checks the 16 studio portraits. The first Chromium tour covered 23 rendered views and 24 layouts.
 - Added the public shortcut from the studio or campaign setup to the selected character in the collection. Exiting the linked Eden lesson clears the tutorial route. Each web entry has an embedded star, avoiding an implicit icon request under the offline content policy.
 - Created a 1440 × 2412 cast sheet with all 16 Blender photographs, advisor posts, abilities and retainers. Added the catalog builder, the browser inventory trial, the local website handoff test and a read-only verifier. The final cross-browser pass is a separate release step.
+
+## Advisor campaign • player instructions and practice
+
+- Added a first-game walkthrough to GAMEPLAY.md and the field pack. It distinguishes the announced Afterworld design and the original Texas campaign. The optional practice slot keeps a first week in Eden separate from the other three slots.
+- ADVISORS.md covers all 13 guests, their introductions, fees, duties, promises, training and service. It distinguishes appointments from the three additional armor appearances. START-HERE.txt describes the first road, first hire and save to use.
+- Release files will be packaged after the clean-directory playthrough. The public version remains available throughout the checks.

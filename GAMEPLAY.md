@@ -1,5 +1,31 @@
 # What changes when you make a decision?
 
+## What does playing Afterworld feel like?
+
+Imagine a water pump breaks and the nearest river is two days away. If you send the scouts, they sleep outside and use fuel. If you stay, your water may run out. The interesting question comes after they return. Should you establish a supply line, move the settlement or give someone the power to ration what’s left?
+
+[Paradox describes Afterworld](https://store.steampowered.com/app/4920230/Afterworld/) as a journey from keeping a few survivors alive to governing a much larger society. The two game comparisons describe different parts of that journey.
+
+- **Crusader Kings** helps explain why it matters *who* you send. In [the developers’ account of bands](https://store.steampowered.com/news/app/4920230/view/702156393762783580), experience and shared values influence which new customs a group can adopt. Two groups can live in the same town and want different futures.
+- **Frostpunk** is a useful analogy for shortages. Rationing can buy time. Who bears the cost can affect whether people still trust your leadership. [The designers distinguish physical health from motivation](https://store.steampowered.com/news/app/4920230/view/686397604216438834). A healthy band may still be furious with you.
+- **Exploration** changes your plans. Finding a river can suggest irrigation. One short journey now has a lasting consequence for your food supply.
+
+Those are examples from the announced design. The Texas campaign below has a fixed road map, its own rules and original guest advisors. You can learn every control you need in Eden.
+
+## If this is your first strategy game
+
+You can pause at any time. The map is there to answer two questions. Who can go out today? What do they need to get home safely?
+
+Start **Learn to play** from the title. You lead Eden, a settlement in Junction. Your Vault Watch can scout while the Field Medics keep working at home. A band is a group of people with a leader, priorities and gear. Sending the Watch to Brady costs a unit of fuel. Two clicks on **Next day** bring them there.
+
+Look at what happened to shelter. When people are sleeping outside, decent supplies alone may not keep them happy. Surveying also earns Pride, and at 100 Pride the band gets three possible Customs. The choice can change how useful the group is on a future trip.
+
+You now have a call from Mara Quill. Pay ten caps or promise to keep scouting. Appoint her to Field. She can help every newly discovered location earn more Pride. The next road crosses a river, which gives your society a new research option. When the council meets, decide if food today matters more than faster research later.
+
+A full campaign has no fixed order of tasks. Leave time to resupply, hear your bands and decide which problems can wait. Under **Manage → Goals**, choose a route toward the trade nodes. Under **Manage → Advisors**, [choose the people you want to rely on](ADVISORS.md).
+
+## Try a decision
+
 Choose **Try a moment** on the title screen, pick a scene and select **Take command**. To compare both answers, return to the title and start the same moment again. Each start repeats the same seed and orders. The game saves your most recent moment separately from your main campaign. A manual quick save still uses the shared manual slot.
 
 **Try Crusher’s ultimatum first.** Check the two bands’ Trust after the vote, then open the field log. With the same opening and the same survivors, you can end up at war with Shale or keep the peace and lose the confidence of Austin’s civic band.

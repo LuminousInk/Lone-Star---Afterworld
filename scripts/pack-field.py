@@ -133,7 +133,14 @@ def main(out):
         require(len({r["after"] for r in runs}) == (2 if example["council"] else 1), "Branch " + file)
         saves[key] = checked(EXAMPLES / key, example["sha256"])
     guide = (ROOT / "GAMEPLAY.md").read_text(encoding="utf-8").split("## Reproduce the checks")[0]
+    advisors = (ROOT / "ADVISORS.md").read_text(encoding="utf-8").split("## Scope and evidence")[0]
+    advisors = re.sub(r"https://[^/)]+/(?:studio\.html#|models\.html#legends/|#)", "play/" + GAME + "#", advisors)
+    require("artifacts/" not in advisors and "https://" not in advisors and advisors.count("play/" + GAME + "#") == 15,
+            "Use offline links in the advisor handbook")
     game = {**saves, "play/" + GAME: payload, "GAMEPLAY.md": guide.encode(),
+            "ADVISORS.md": advisors.encode(),
+            "Roster.jpg": checked(ROOT / "artifacts/frontier/crew-register.jpg",
+                                  read(PHASE / "register/roster.json")["sha256"]),
             "SOURCES.md": (ROOT / "SOURCES.md").read_bytes(),
             "FIELD-GUIDE.html": field_guide(expected)}
     require("## Reproduce the checks" not in guide and "artifacts/" not in guide,

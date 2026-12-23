@@ -1,14 +1,32 @@
 AFTERWORLD × OWB TEXAS
-Ten playable moments and eight optional saves
+Your first week, ten playable moments and eight optional saves
 
 In the field pack, extract the entire folder. Open FIELD-GUIDE.html
 for a first patrol and ten Play links. The story outcomes stay hidden
 until you choose Show consequences. If you downloaded only the saves,
 use the game you already have and skip to the import steps below.
 
-Open play/owb-texas-3d.html in a WebGL2 browser. Choose Try a moment
-and Take command. These ten positions are inside the game, so they work
-offline. They use their own autosave. Choose Resume moment to pick up
+Open play/owb-texas-3d.html in a browser with WebGL2 enabled.
+
+FIRST CAMPAIGN
+
+Choose Learn to play, or Tutorial if you already have a campaign.
+Your two groups start in Junction. Send the Watch to Brady, advance
+two days, and look at which need fell the most. The medics stay home.
+When Mara calls, a promise to scout lets you save your caps.
+
+Use Keep playing for a separate save. You can find it under Load,
+then Practice. Continue always returns to your main campaign.
+
+In any full campaign, open Manage, then Advisors. Pick one person for
+each of the Field, People and Works posts. They earn experience in
+office. Inspecting a figure or changing an outfit never hires anyone.
+The field pack includes Roster.jpg and ADVISORS.md with every contact.
+
+QUICK SCENARIOS
+
+Choose Try a moment and Take command. The ten positions are inside
+the game, so they work offline. Choose Resume moment to pick up
 the latest one. Continue returns to your main campaign.
 
 For a new campaign, select 39 nations or begin with Dallas. Settings lets
@@ -22,6 +40,8 @@ Tap the supply totals for production, demand and weather. Open Manage
 for equipment, ideas, laws, convoys, goals and the log. On a phone, tap
 a disabled order to see what is missing. Open Map > Photo mode and tap
 the band name to follow the crew.
+
+PORTABLE SAVES
 
 The first eight moments also come as portable files in saves/.
 

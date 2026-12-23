@@ -24,6 +24,7 @@ try {
   assert.ok((await page.locator('footer').innerText()).includes(digest.slice(0,12)));
   const urls=await page.locator('.entry a').evaluateAll(items=>items.map(e=>e.href));
   assert.equal(await page.locator('.launch').evaluate(e=>e.href),href);
+  assert.equal(await page.locator('.tutorial').evaluate(e=>e.href),href+'#learn');
   assert.deepEqual(urls,MOMENTS.map(({id})=>href+'#play-'+id));
   for(const [width,height] of [[1366,768],[768,1024],[390,844],[320,568],[844,390]]){
     await page.setViewportSize({width,height});
@@ -65,9 +66,14 @@ try {
       await page.locator('.entry a').first().waitFor({state:'visible'});
     }
     assert.deepEqual(requests.map(url=>url.split('#')[0]),Array(10).fill(href));
+    await page.locator('.tutorial').click({timeout:125000});
+    await page.locator('.first-week[data-step="junction"]').waitFor({state:'visible',timeout:125000});
+    assert.equal(await page.evaluate(()=>__OWB_3D__.state().player),'eden');
+    report.lesson=await page.evaluate(()=>__OWB_3D__.hash());
+    assert.deepEqual(requests.map(url=>url.split('#')[0]),Array(11).fill(href));
     assert.deepEqual([...errors,...warnings],[]);
   }
-  report.pass=report.links.length===MOMENTS.length;
+  report.pass=report.links.length===MOMENTS.length&&!!report.lesson;
   report.requests=requests.filter(url=>url.split('#')[0]!==href);
   console.log('Pass',report.links.length,'links followed,',report.layouts.length,'layouts. SHA-256',report.guide);
   await writeFile(join(out,'guide.json'),JSON.stringify(report,null,2)+'\n');
