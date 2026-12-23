@@ -1,4 +1,4 @@
-// Create real saves with the previous public release. Replace the HTML
+// Create real saves with public version 5. Replace the HTML
 // in place, keep the browser profile and continue with the new release.
 import assert from 'node:assert/strict';
 import {copyFile,readFile,writeFile,mkdir,mkdtemp,rm} from 'node:fs/promises';

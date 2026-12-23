@@ -840,3 +840,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Equipped all 16 looks in the game. Reloaded each of the four armor choices and the Ash warden, then switched back to the as-issued Dallas uniform and recovered 98981acb5588d1e8.
 - Captured three 1600 × 900 views of the moving patrol with the game's own camera. The independent Eden run reached Paradise at 65b7fd9bb89318e6. Verified its five milestone hashes and 17 commands against the previous release. The report writer originally assumed that an output folder ended in a separator. Verified and collected the four files from the adjacent paths and normalized the output folder for the repeat run.
+
+## P7 · Capture the full phone lesson and recheck each advisor contract
+
+- The 65.05-second portrait recording followed 20 actual touch inputs and 18 checkpoints, from sending the Vault Watch to Brady through Mara’s March cycle. The practice slot stopped at 8fd16cb2c23c782d. Verified every tap and the movie digest.
+- Rechecked the handbook, the version 5 browser save upgrade, all three current browser profiles and 50 pairs of campaign years. Labeled the historical browser fixture as version 5 to distinguish it from the source-level version 8 comparison.

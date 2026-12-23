@@ -81,7 +81,7 @@ export async function checkUpgrade(sha256){
   for(const field of ['exported','afterTravel','imported'])assert.equal(r[field],auto);
   apply(s,order('hire',{terms:'oath'}));apply(s,order('appoint'));
   assert.equal(r.appointment,stateHash(s));
-  console.log('Matched three slots and a portable save made by the previous public game, including a journey in progress.');
+  console.log('Matched three slots and a portable save made by public version 5, including a journey in progress.');
 }
 export function checkLessonFilm(r,sha256){
   assert.equal(r.sha256,sha256);

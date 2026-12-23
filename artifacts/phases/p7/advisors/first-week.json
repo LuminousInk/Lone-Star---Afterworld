@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
+  "sha256": "1ac99f1922802b20f0d63ab75a3bf8dd6e3154ede9784ecab94dc9a84813f6f0",
   "width": 390,
   "height": 844,
   "rate": 20,
@@ -8,8 +8,8 @@
   "taps": [
     {
       "id": "learn",
-      "x": 68,
-      "y": 780,
+      "x": 195,
+      "y": 737,
       "frame": 20
     },
     {
@@ -33,7 +33,7 @@
     {
       "id": "learn:shelter",
       "x": 195,
-      "y": 751,
+      "y": 732,
       "frame": 287
     },
     {
@@ -104,14 +104,14 @@
     },
     {
       "id": "tray:nav",
-      "x": 45,
+      "x": 40,
       "y": 818,
       "frame": 1086
     },
     {
       "id": "advisors",
-      "x": 103,
-      "y": 600,
+      "x": 104,
+      "y": 592,
       "frame": 1121
     },
     {
@@ -233,7 +233,7 @@
       "programs": true,
       "gl": 0,
       "selected": "eden-1",
-      "region": "brady",
+      "region": "ballinger",
       "view": {
         "distance": 4.250000000000001,
         "pitch": 53.99999999999999,
@@ -422,7 +422,7 @@
   "requests": [],
   "saved": "8fd16cb2c23c782d",
   "walkFrames": 24,
-  "movie": "15b4c99be9119c61a82c3faae878139f6e89391701275e108f2bd9893152967c",
-  "bytes": 2540118,
+  "movie": "0e728632393136937d9e91a81d58a62f74cdd2f586570228add915c245b0b527",
+  "bytes": 2681024,
   "seconds": 65.05
 }
