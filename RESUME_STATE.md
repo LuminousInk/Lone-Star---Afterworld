@@ -634,3 +634,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - Checked 16 models in 78 offline captures and 95 model exports with their animation channels. Each engine also checked 23 scenes and 24 register layouts. Deployed the three static HTML files after comparing the archive bytes and trial records.
 - ChatGPT Sites confirmed that version 8 succeeded with public access at https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/. The public project retained its URL and save origin. The game, model register and studio digests match the release. Browser journeys ran on those bytes in isolated files and a local replica of the three paths.
+
+## P7 · Startup, collection and control checks on the published files
+
+- Repeated all 587 model choices on the exact register deployed in version 8. Each item matched the expected character, location state, band or convoy cargo. Replayed every assignment and the return to standard kit in a clean campaign.
+- Checked the opening trip by keyboard and touch, map gestures, supplies, model playback, equipment transfers and votes. The phone panel test covered 42,298 control positions. Replaced the field guide images with captures from the final game.

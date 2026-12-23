@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "day": 9,
   "initial": "4d689a0054af28e1",
   "effects": [
@@ -41,9 +41,9 @@
       "available": 240,
       "overflow": 0,
       "choices": [
-        167.15625,
-        228.25,
-        289.34375
+        171.15625,
+        232.25,
+        293.34375
       ]
     },
     {

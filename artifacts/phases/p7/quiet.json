@@ -1,6 +1,6 @@
 {
   "browser": "141.0.7390.54",
-  "sha256": "796b960c5a495bbd29701e8595fb62fabba411eae320abd3ae1d4b1b790598df",
+  "sha256": "1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da",
   "errors": [],
   "warnings": [],
   "requests": [],
@@ -105,20 +105,20 @@
     "map": {
       "width": 1366,
       "height": 768,
-      "colors": 9250,
-      "sha256": "025665c4eb4b956da8b7f6f39464926c5c8b68bcb02ff6e4e89d5a1ecd6d0dc9"
+      "colors": 9235,
+      "sha256": "d8f14dcfc5b3d29e681da767763468e5173d66cd10a96af395b4a22e5841c842"
     },
     "stores": {
       "width": 1366,
       "height": 768,
-      "colors": 7326,
-      "sha256": "833a3ff751227f703c3ecb21c1f1f89fe5cdbb312fab6ad08b6e196982a04e33"
+      "colors": 7318,
+      "sha256": "f6e6655a8da95d4e2c59a61955a768b3a7f34e2e228d43f56a1305a9e86e36d3"
     },
     "all-labels": {
       "width": 1366,
       "height": 768,
-      "colors": 9485,
-      "sha256": "1cb38a476de9c587bdfac4f4511c1bc9110a9f5ba2209bf8da063f44be45d933"
+      "colors": 9498,
+      "sha256": "3e1615c1e8eb43adf56e4c9f6c228f8cb77666a7a6b63298e247cadb8e9a01e2"
     }
   },
   "map": {
@@ -138,7 +138,7 @@
   "initial": "98981acb5588d1e8",
   "final": "98981acb5588d1e8",
   "renderer": {
-    "frames": 23,
+    "frames": 19,
     "detail": "auto",
     "samples": 0,
     "pixelRatio": 1,
