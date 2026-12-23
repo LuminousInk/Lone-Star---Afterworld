@@ -885,3 +885,8 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 
 - The requested feature branch advanced from 77c0ea83 to 7bb3d251 at 14:12 UTC on 23 December. The independent game check passed in the public export, including replays of the 50 simulation years and all first patrols. The repository kept its existing default branch.
 - Retrieved the public deployment receipt from GitHub, then compared the remote Git object ID for each HTML file with the tested export. All five matched. The four public routes still use version 9. The offline flag press is a separate download.
+
+## P7 · Rebuild the five files from a clean source archive
+
+- Extracted the build sources, licenses, media and verified portrait inputs. The temporary folder started with no installed packages, prebuilt files or working directory. Installed pinned packages from the local npm cache, then ran the build with a fresh Chrome for Testing profile.
+- All five outputs matched the public export and the working checkout. Saved the SHA-256 manifest and verified the matching standalone downloads again.

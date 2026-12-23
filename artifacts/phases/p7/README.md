@@ -12,6 +12,8 @@ The [five HTML files at 7bb3d251](https://github.com/LuminousInk/Lone-Star---Aft
 
 To check the game from a checkout with Node, run `node scripts/check-game.mjs`. You can add a path to another download. Both a truncated copy and a same-length copy with one changed byte were rejected. The complete file is 24,811,118 bytes.
 
+A separate build started without a `dist` or `.work` directory. It installed the pinned packages from the local npm cache, ran `npm run build:all` and reproduced all five [SHA-256 digests](rebuilt.sha256). Run `sha256sum --check artifacts/phases/p7/rebuilt.sha256` at the repository root to compare the downloads without launching them. Use `npm run check:build` to compare a fresh build in a temporary directory.
+
 ## Both figures on the dial
 
 [Chromium](opening/receiver-chromium.json), [WebKit](opening/receiver-webkit.json) and [Firefox](opening/receiver-firefox.json) recorded 109 interactive views. The [39 pairs](opening/pairs.json) check counts both silhouettes from the rendered WebGL canvas, without the sky or terrain behind them. Each engine also exercised 159 combinations at 15 viewport sizes, totaling 7,155 layout checks across the three engines.
