@@ -4,7 +4,9 @@ import {PI,sin,cos,abs,scaleColor,skin,metal,copper,leather,hair,cloth,rubber,pa
 import {iron,coal,brass,boot,wax,oxide,ivory,steel,edge,amber} from './kit.mjs';
 import {hat,goggles,respirator,combatHelmet} from './helmets.mjs';
 
+import {scarred,distantScars} from './scarred.mjs';
 import {instrument} from './instruments.mjs';
+import {cowl} from './fieldcraft.mjs';
 import {openCover} from './headgear.mjs';
 
 let heads;
@@ -25,27 +27,28 @@ export function baseHead(index){
 }
 const exp=Math.exp;
 function face(k,s){
-  const model=s.mutant?2:s.female?0:1,head=baseHead(model);
-  const lips=new T.Color(s.mutant?0x6c5134:s.female?0x963e2d:0x8b422c);
+  if(s.mutant){
+    if(k.fine)scarred(k,s);else distantScars(k,s);
+    return;
+  }
+  const model=s.female?0:1,head=baseHead(model);
+  const lips=new T.Color(s.female?0x963e2d:0x8b422c);
   const skinTone=new T.Color(s.skinTone);
-  const blush=new T.Color(s.mutant?0x715328:0xbb593b),shadow=new T.Color(0x271a15);
+  const blush=new T.Color(0xbb593b),shadow=new T.Color(0x271a15);
   const hairColor=s.id===3?0x988067:0x251915;
-  const e=s.mutant?3.69:3.3;
+  const e=3.3;
   function paintFace(base,p,n){
     const {y,z}=p,x=abs(p.x),c=skinTone.clone();
     const lit=.75+.25*Math.min(1,Math.max(0,(z+3)/10));
     if(z>5){
-      const lipY=model===0?-6.51:model===1?-7.11:-7.16;
+      const lipY=model===0?-6.51:-7.11;
       const mouth=exp(-((y-lipY)**2)/.94-((x/2.62)**4))*.91;
       const cheek=exp(-((y+2.87)**2)/5-((x-4.74)**2)/4)*.28;
       const eye=exp(-((y-.18)**2)/1.66-((x-e)**2)/3.36)*.57;
-      const stubble=s.female||s.mutant?0:.35*Math.max(0,Math.min(1,(-y-5.25+.184*x)*.57));
+      const stubble=s.female?0:.35*Math.max(0,Math.min(1,(-y-5.25+.184*x)*.57));
       c.lerp(blush,cheek).lerp(shadow,eye+stubble).lerp(lips,mouth);
       if(n.y<-.21)c.multiplyScalar(1+.31*n.y);
-      if(s.mutant){
-        const scar=exp(-Math.pow((p.x+.24*y+4.29)/.17,2)-Math.pow((y+1.56)/4.1,2));
-        c.lerp(new T.Color(0x9f6140),scar);
-      }
+
       if(s.id===3){
         const lines=exp(-((y+.63+.18*(x-5))**2)/.022-((x-5.6)**2)/2.26);
         c.lerp(shadow,.31*lines);
@@ -55,26 +58,23 @@ function face(k,s){
   }
   k.put(head,s.skinTone,skin,undefined,undefined,undefined,paintFace);
   if(!k.fine)return;
-  const z=s.mutant?8.16:7.32;
+  const z=7.32;
   for(const j of [-1,1]){
     k.at([j*e,0,z],[0,j*.06,0],()=>{
       k.oval(0xc5b399,skin,[0,0,0],[1.52,1.45,1.62]);
       k.oval(0x261a12,glass,[.04,.03,1.591],[.72,.72,.145]);
-      k.oval(s.mutant?0xa58426:0x573d22,glass,[.04,.03,1.65],[.603,.603,.14]);
+      k.oval(0x573d22,glass,[.04,.03,1.65],[.603,.603,.14]);
       k.oval(0x0c100e,glass,[.035,.01,1.784],[.34,.34,.068]);
       k.oval(ivory,lens,[-.18,.27,1.815],[.096,.096,.033]);
     });
     if(!s.night&&s.id!==9){
-      const lid=s.mutant?.61:0;
-      k.curve(s.mutant?0x424021:0x3b1d14,hair,[[j*1.97,-.07,8.97+lid],[j*2.63,.38,9.07+lid],
-        [j*3.6,.51,9.07+lid],[j*4.26,.41,9.03+lid],[j*4.85,.12,8.91+lid]],s.mutant?.128:.086,16,6);
-      const brow=s.mutant?s.skinTone:hairColor;
-      const depth=s.mutant?1.73:s.female?.28:.13;
-      k.patch(brow,hair,14,3,(u,v)=>{
+      k.curve(0x3b1d14,hair,[[j*1.97,-.07,8.97],[j*2.63,.38,9.07],
+        [j*3.6,.51,9.07],[j*4.26,.41,9.03],[j*4.85,.12,8.91]],.086,16,6);
+      const depth=s.female?.28:.13;
+      k.patch(hairColor,hair,14,3,(u,v)=>{
         const arch=sin(PI*u),x=1.23+4.41*u,thin=Math.pow(1-u,.56);
         return [j*x,1.12+arch*.62+.16*u+(v-.5)*(.51*thin+.15),9.98+depth+.27*arch-1.53*u*u];
       });
-      if(s.mutant)k.oval(s.skinTone,skin,[j*3.79,1.69,10.24],[3.02,.95,1.17],[0,j*.165,.12*j]);
     }
     if(s.cowboy&&s.id===2){
       k.oval(hairColor,hair,[j*1.64,-5.9,11.35],[2.14,.91,.92],[.14,j*.37,-j*.41]);
@@ -87,10 +87,7 @@ function face(k,s){
       k.curve(brass,copper,[[j*.51,.38,10.97],[0,.63,11.01],[-j*.51,.38,10.97]],.14);
       k.curve(brass,copper,[[j*6.36,.44,9.78],[j*7.63,.69,5.65],[j*8.53,.71,1.72]],.13);
     }
-    if(s.id===8&&j===1){
-      k.oval(boot,leather,[4.1,-.09,10.52],[3.59,3.02,1.23],[0,.27,0]);
-      k.curve(wax,leather,[[-7.37,4.47,6.89],[-4.71,3.61,10.56],[.02,2.48,11.54],[4.87,.21,10.6],[9,-.69,6.65],[10.31,-.67,.1]],.61);
-    }
+
   }
 }
 function cap(k,s){
@@ -151,22 +148,28 @@ function hood(k,s){
 export function portrait(k,s){
   if(s.id===0||s.id===4){combatHelmet(k,s);return}
   if(s.cover){
-    if(['pressure','welding','broadcast'].includes(s.cover)){instrument(k,s);return}
-    if(k.fine)face(k,{...s,night:false,cowboy:false});
+    if(['pressure','welding','broadcast'].includes(s.cover)){
+      if(s.mutant&&s.cover==='welding')face(k,s);
+      instrument(k,s);
+      return;
+    }
+    if(k.fine||s.mutant)face(k,{...s,night:false,cowboy:false});
     else k.oval(s.skinTone,skin,[0,0,0],[9.8,11.54,10.45]);
     if(!s.mutant)cap(k,{...s,cowboy:true,id:s.id===1?7:s.id});
     if(s.cover==='receiver')instrument(k,s);
+    else if(s.mutant)k.at([0,s.cover==='hardhat'?2.97:3.58,-1.24],[-.08,0,0],
+      ()=>openCover(k,s),[1.126,1,1.102]);
     else openCover(k,s);
     return;
   }
-  if(!k.fine){
+  if(!k.fine&&!s.mutant){
     k.oval(s.skinTone,skin,[0,0,0],[9.8,11.54,10.45]);
     k.box(coal,glass,[0,0,9.2],[13.66,2.82,2.23]);
   }else if(s.id!==9)face(k,s);
   if(s.cowboy||s.id===1)cap(k,s);
   if(s.cowboy)hat(k,s);
-  if(s.hood)hood(k,s);
-  if(s.night||s.id===9||s.id===1)goggles(k,s);
+  if(s.hood){hood(k,s);cowl(k,s)}
+  if((s.night&&!s.mutant)||s.id===9||s.id===1)goggles(k,s);
   if(s.id===9){
     k.oval(coal,rubber,[0,0,0],[9.32,11.44,10.27]);respirator(k);
   }

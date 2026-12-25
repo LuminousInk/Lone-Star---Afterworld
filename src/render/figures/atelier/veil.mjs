@@ -2,7 +2,8 @@
 import {PI,sin,cos,abs,both,pointAt,paint,metal,cloth,chrome,bronze,satin,leather,hide,black,tar,jet,iron,steel,
   oxblood,brass,bronzite,red} from './forge.mjs';
 import {hub,cylinderPack,skull} from './armory.mjs';
-const oxide=0x84361f,rust=0xa5461d,deep=0x542017,seal=0x492f24,hull=0x453536;
+import {signalArray} from './reliquary.mjs';
+const oxide=0x8f1e15,rust=0xa82b18,deep=0x4d1111,seal=0x492f24,hull=0x453536;
 function tank(k,s){
   const x=s*14.91;
   k.at([x,128.61,-20.46],[-.224,-s*.19,-s*.131],()=>{
@@ -91,7 +92,9 @@ function mantle(k,s){
 }
 const clay=0xb55923;
 export function veil(r){
-  r.sculpt('Spine',condenser,'Twin pressure tanks');
+  r.joint('Signal pack','Spine',[0,144.11,-23.4]);
+  r.sculpt('Signal pack',condenser,'Twin pressure tanks');
+  r.sculpt('Signal pack',signalArray,'Relay sphere and antenna');
   for(const s of both){
     r.panel('Veil.'+(s<0?'R':'L'),'Spine',[s*11.64,146.04,-22.4],k=>mantle(k,s),.91);
   }

@@ -1,7 +1,7 @@
 import * as T from '../../vendor/three.module.min.js';
 import {rust,iron,brick,slate,tar,cream,wood,ocher,amber,ivory,glass,patina,steel,drum,mast,salt} from './workyard.mjs';
 import {wreckedFrontage} from './rubble.mjs';
-import {REGIONS} from '../sim/canon_texas.mjs';
+import {gate} from './checkpoint.mjs';
 const {PI}=Math;
 const signCache=new Map(),sheet=new T.PlaneGeometry();
 function enamel(text,color,letters,aspect){
@@ -95,31 +95,6 @@ export function lantern(k,x,z,h=95,c=amber){
   k.bar(iron,[x+12,y+h*1.02,z],[x+38,y+h*1.02,z],3.7);
   k.box(iron,x+32,y+h,z,20,6,8);
   k.box(c,x+32,y+h-4,z,16,4,7,undefined,true);
-}
-export function gate(k,r,walls,owner,dye=rust){
-  const z=r*.87,h=walls?116:81;
-  const title=({stockton:'FT. STOCKTON',junction:'EDEN',san_antonio:'THE ALAMO',abilene:'LONE STAR'})[k.id]||REGIONS[k.id].name.toUpperCase();
-  for(const i of [-1,1]){
-    const x=54*i;
-    k.box(iron,x,h*.46,z,18,h+15,22);
-    k.box(dye,x,h*.52,z+10,14,h*.92,6);
-    for(let j=0;j<4;j++)k.box(tar,x,15+j*16,z+14,13,6,2,[0,0,-.45]);
-    k.box(steel,x,h+4,z,25,6,29);
-    k.lamp(x,h+9,z+2,8,amber);
-    k.bar(iron,[x,h-21,z-9],[x*.55,h-2,z-9],5);
-    k.bar(iron,[x,h*.68,z],[x+.064*i*r,0,z-23],6);
-  }
-  k.box(iron,0,h-1,z,121,8,13);
-  sign(k,title,0,h+5,z+10,117,25,k.id==='stockton'?iron:0x26554b,k.id==='stockton'?0xc8ff5b:ivory,-.019);
-  k.box(tar,0,h-12,z,72,3,7);
-  for(const i of [-1,1])k.box(amber,i*21,h-14,z,23,3,4,undefined,true);
-  k.col(iron,58,h+47,z-2,2.6,103);
-  k.k.flags.push([.058,(h+96)*.001,(z-2)*.001,.073,owner]);
-  if(walls)for(let i=-4;i<=4;i++)k.point(steel,i*11,h+24,z,3,23);
-  k.fire(-72,k.h(-72,z+24)+19,z+24,.72);
-  drum(k,-72,k.h(-72,z+24),z+24,rust,7);
-  const y=k.h(79,z+18);
-  for(const i of [0,1,2])k.box(wood,75+i*7,y+7+i*9,z+21,24,15,17,[0,.41*i,0]);
 }
 export function fortify(k,r,walls,owner,dye){
   const n=24,h=walls?78:43;

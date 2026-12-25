@@ -52,7 +52,7 @@ export function equipmentStyle(b){
   const paintwork=[0xd49231,0x79805e,0x835738,0xa97947,0x928b78,0xc9bea1,0x965c34,0x56463d,0x703923,0x687352][id];
   const linen=[0x60584a,0x676640,0x775137,0x7e664e,0x434743,0xbcb19c,0x736047,0x443b34,0x664835,0x555642][id];
   const scarf=[0xba3823,0x935035,0xb73824,0x3f4648,0x76251a,0x41627b,0x41332a,0x483a32,0x4b3524,0x4e4a37][id];
-  const skinTone=mutant?(night?0x7f8b92:0x878348):[0xb57952,0xc58760,0x925030,0xae6947,0xa86946][(FACTIONS.indexOf(faction)+1)%5];
+  const skinTone=mutant?(night?0x646670:0x706046):[0xb57952,0xc58760,0x925030,0xae6947,0xa86946][(FACTIONS.indexOf(faction)+1)%5];
   const kit={id,name,bird,night,armed,laser,heavy:gear,hood,mutant,cowboy,female,color,paintwork,linen,scarf,skinTone,faction,
     powered:!!g.fuel,loaded:!!g.ammo,medic:id===5||g.medStims>=9,boots:g.scrapBikes>=3,tech:[1,5,9].includes(id)};
   if(faction==='eden'){

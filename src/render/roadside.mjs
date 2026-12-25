@@ -4,7 +4,9 @@ import * as T from '../../vendor/three.module.min.js';
 import {Kit} from './miniatures.mjs';
 import {ground} from './geo.mjs';
 import {openSpace,isRoad} from './wilds.mjs';
-import {centers,highways} from './texas_mesh.mjs';
+import {centers,arterials,station} from './texas_mesh.mjs';
+import {crater} from './scree.mjs';
+import {routeKey} from './fractures.mjs';
 import {scrapLot} from './wrecks.mjs';
 const {sin,cos,PI}=Math;
 const oxide=0x85422c,wood=0x674832,coal=0x221f1d,steel=0x65716b,cement=0x857765;
@@ -71,26 +73,25 @@ function markers(k,x,z,angle){
     k.block(coal,x+.006+side.x,y+.046+side.y,z-.008+side.z,.0163,.004,.0008,q);
   }
 }
-export function oldRoads(scene){
-  const pieces=[],made=new Set(),stats={wrecks:0,poles:0,barriers:0,markers:0};
-  for(const [start,end] of highways){
-    const key=[start.join('/'),end.join('/')].sort().join(':');if(made.has(key))continue;
+export function oldRoads(scene,impacts){
+  const pieces=[],made=new Set(),stats={wrecks:0,poles:0,barriers:0,markers:0,impacts:0};
+  for(const [start,end] of arterials){
+    const key=routeKey(start,end);if(made.has(key))continue;
     made.add(key);
     const dx=end[0]-start[0],dz=end[1]-start[1],len=Math.hypot(dx,dz);
     if(len<.395)continue;
     const k=new Kit(),rnd=sequence(Math.floor(len*2345678)^285737);
-    const ux=dx/len,uz=dz/len,rot=Math.atan2(ux,uz);
-    const point=(t,w)=>[start[0]+ux*t+uz*w,start[1]+uz*t-ux*w];
+    const point=(t,w)=>station(start,end,t,w);
     const spur=start===centers.waco&&end===centers.dallas;
     // Sag the power lines above a service strip well back from the road.
     const bank=spur?1:rnd()<.5?1:-1;
     let prev=null;
     const gap=.218+.073*rnd();
     for(let t=.282;t<len-.2;t+=gap){
-      const [x,z]=point(t,bank*.189);
+      const [x,z,rot]=point(t,bank*.189);
       if(!openSpace(x,z,.016)){prev=null;continue}
       const damage=rnd()<.25;
-      const ends=pole(k,x,z,uz,-ux,rnd,damage);stats.poles++;
+      const ends=pole(k,x,z,cos(rot),-sin(rot),rnd,damage);stats.poles++;
       if(prev)for(let i=0;i<2;i++)span(k,prev[i],ends[i],damage&&rnd()>.21,rnd);
       prev=ends;
     }
@@ -99,7 +100,7 @@ export function oldRoads(scene){
       // Try the neighbouring verge if a dirt road or berth occupies this
       // shoulder. Test the entire body radius, including a door swung open.
       for(const [across,down] of [[0,0],[.035,0],[-.007,-.065],[.042,.068],[.079,-.03],[.069,.099]]){
-        const [x,z]=point(t+down,w+Math.sign(w)*across);
+        const [x,z,rot]=point(t+down,w+Math.sign(w)*across);
         if(!openSpace(x,z,.058)||isRoad(x,z,.055)||parked.some(([a,b])=>Math.hypot(x-a,z-b)<.106))continue;
         parked.push([x,z]);
         scrapLot(k,x,ground(x,z),z,rot+delta,rnd,kind);stats.wrecks++;return;
@@ -121,14 +122,17 @@ export function oldRoads(scene){
         if(rnd()<.283)wreck(t+.113,side*.111,PI*.944,0);
       }
       for(let j=0;j<2;j++){
-        const [x,z]=point(t+.077*j,-side*(.084+rnd()*.009));
+        const [x,z,rot]=point(t+.077*j,-side*(.084+rnd()*.009));
         if(!openSpace(x,z,.023)||isRoad(x,z,.025)||rnd()<.37)continue;
         blocks(k,x,z,rot+rnd()*.282-.14,rnd);stats.barriers++;
       }
       if(rnd()<.76){
-        const [a,b]=point(t+.13,side*.091);
+        const [a,b,rot]=point(t+.13,side*.091);
         if(openSpace(a,b,.027)){markers(k,a,b,rot);stats.markers++}
       }
+    }
+    for(const cut of impacts.get(key)||[]){
+      crater(k,cut,sequence(cut.seed));stats.impacts++;
     }
     if(!k.parts.size)continue;
     const g=k.finish();g.visible=false;scene.add(g);

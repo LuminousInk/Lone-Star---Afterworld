@@ -2,23 +2,10 @@
 // A restored one runs again and gains a lit camp and a visible water tank.
 import {rust,iron,brick,slate,tin,tar,cream,wood,ocher,amber,ivory,glass,mint,
   patina,steel,olive,shack,drum,fence,derrick,mast} from './workyard.mjs';
+import {grain} from './elevator.mjs';
 import {REGIONS} from '../sim/canon_texas.mjs';
 
 const {PI,sin,cos}=Math;
-function grain(k,open,picked){
-  for(let i=0;i<3;i++){
-    const x=-66+i*60,r=28,h=110+(i===1?38:0);
-    k.col(i%2?ocher:tin,x,h/2,0,r,h);
-    for(let j=0;j<6;j++)k.col(j===4?rust:iron,x,5+j*h/6,0,r+1,j===4?7:2);
-    k.point(picked?brick:slate,x,h+10,0,r+3,22);
-    for(const a of [-1,1])k.box(iron,x+a*6,h/2,28,2,h,2);
-    for(let j=0;j<h-6;j+=9)k.box(steel,x,5+j,28,14,2,2);
-    k.box(rust,x,11,29,15,22,5);
-  }
-  k.bar(iron,[-67,129,0],[-8,172,0],7);k.bar(steel,[-7,170,0],[55,130,0],8);
-  k.box(rust,-7,174,0,20,21,20);k.lamp(-7,186,1,6);
-  if(!picked)for(let i=-2;i<3;i++)k.rock(cream,i*15,8,50+3*sin(i),11,9,8);
-}
 function pump(k,open,picked){
   k.box(iron,0,1,0,151,12,55);
   for(const i of [-1,1]){
@@ -164,13 +151,30 @@ function coast(k,open,picked){
 }
 
 export const designs={grain,pump,yard,range,spring,ford,pass,mill,relay,coast};
+function hearth(k,x,z){
+  const y=k.h(x,z);
+  k.col(tar,x,y+.161,z,14.17,.95);
+  for(let j=0;j<13;j++){
+    const angle=j*Math.PI*2/13;
+    k.rock(j%4?slate:iron,x+Math.sin(angle)*13,y+1,z+Math.cos(angle)*13,
+      3.53+j%2,3.38+(j%3)*.42,3.67,[j*.17,angle,.33*j]);
+  }
+  for(let j=0;j<7;j++){
+    const t=j*Math.PI*2/7,c=Math.sin(t),d=Math.cos(t);
+    const a=[x+9*c,y+1.763,z+9*d];
+    k.col(j%2?wood:tar,x+c*5,y+4+j%2,z+d*5,1.71,12.7,[-.77*d,.07,.77*c]);
+    k.bar(j%2?brick:tar,a,[x-3*d,y+5,z+3*c],2.32);
+    k.box(j%2?0xcd441a:amber,x+c*5,y+2.461,z+d*5,2.28,1.691,2.05,[.24,t,.17],true);
+  }
+  k.fire(x,y+3.5,z,.824);
+}
 export function fieldMark(k,state){
   const picked=state==='stripped',open=state==='restored';
   designs[REGIONS[k.id].site](k,open,picked);
   if(open){
     shack(k,92,-63,65,52,38,patina);
     drum(k,91,k.h(91,48),48,patina,15);drum(k,69,k.h(69,63),63,patina,10);
-    k.fire(-75,k.h(-75,64)+4,64,.95);
+    hearth(k,-75,64);
   }else if(picked){
     for(let i=0;i<10;i++){
       const x=160*k.rand()-80,z=68+30*k.rand();

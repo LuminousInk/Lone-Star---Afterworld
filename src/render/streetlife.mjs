@@ -46,7 +46,7 @@ export function life(yard,root,clock,atmosphere){
   return (time,d)=>{
     for(const u of flags)u.value=time;
     for(const o of rotors)o.rotation.z=-time*.87;
-    for(const o of beacons)o.scale.setScalar(.0055+Math.max(0,sin(time*4))*.009);
+    for(const o of beacons)o.scale.setScalar(.0031+Math.max(0,sin(time*4))*.0024);
     if(mist)mist.visible=d<4.86;
     walk?.(time,d);
     for(const fn of yard.moves)fn(time);

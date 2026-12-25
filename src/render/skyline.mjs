@@ -48,18 +48,23 @@ function tower(k,x,z,w,d,h,c,kind,far){
   // edge beams and hanging mullions rather than a black texture behind them.
   const colors=[amber,0xe49849,ivory,0xd89258,0x8e9072];
   const window=c===oldStone?0x483e33:c===teal?0x15383d:0x202e31;
-  const waist=ruined?.68:.56;
+  const waist=ruined?.664:.373+.25*((Math.abs(x*23-z*17))%11)/10;
   let seed=((x*7163+z*13497+h*21)>>>0);
   const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
   for(let j=0;j<levels;j++){
     const level=y+(j+.49)*dh,cap=j===levels-1,q=(j+1)/levels;
     const breakage=Math.max(0,1-Math.abs(q-waist)*4.17);
-    const scar=ruined?Math.max(breakage,q*.957):breakage*.86;
+    const scar=ruined?Math.max(breakage,q*.957):breakage*.84+Math.max(0,q-.832)*.987;
     const cut=scar>.54&&j>0;
     const width=cut?w*(1-.26*scar):w+2;
     const shift=cut?(width-w)*.5:0;
     k.box(cap?steel:cement,x+shift,level+dh*.432,z,width,cap?4.1:2.74,d+2.84);
     if(cut){
+      if(j%2){
+        const rear=[x+w*.241,level+.47*dh,z+d*.477];
+        k.bar(iron,rear,[x+w*.451,level-dh*.491,z+d*.713],1.247);
+        k.span(tar,rear,[x+w*.544,level-.42*dh,z+d*.394],.714,dh*.736);
+      }
       k.box(cement,x+w*.374,level+dh*.312,z-d*.134,w*.237,2.3,d*.686,[-.027,0,-.25*scar]);
       for(let n=0;n<4;n++){
         const x0=x+shift+width*.49,z0=z+d*(.16+.09*n);
@@ -78,14 +83,25 @@ function tower(k,x,z,w,d,h,c,kind,far){
         const torn=scar*(.56+.72*(b+2)/4);
         const holes=rand();
         if(holes>.131+torn*.68){
-          const lit=rand()<.079;
-          k.box(lit?colors[j%5]:rand()<.83?window:c,u,level+.51,vz,w*.176,dh*.672,2.4,undefined,lit);
+          const lit=rand()<.079&&!cut;
+          if(!cut||b<=0||side===-1){
+            k.box(lit?colors[j%5]:rand()<.83?window:c,u,level+.51,vz,w*.176,dh*.672,2.4,undefined,lit);
+            if(lit){
+              k.box(iron,u+w*.027,level,vz+1.68*side,.798,dh*.68,1.74);
+              k.box(iron,u,level+.112*dh,vz+1.96*side,w*.18,1.32,1.36);
+              if(j%2)k.box(cement,u,level+.23*dh,vz+2.01*side,w*.177,dh*.19,1.28,[0,0,j%3?.066:-.194]);
+            }else if((b+2*j+side)%5===0)
+              k.box(frame,u,level-dh*.16,vz+1.81*side,w*.18,1.53,1.436,[.061*side,0,.181*b]);
+          }
         }else if(holes<.137){
           k.box(iron,u,level+dh*.172,vz+2.1*side,w*.15,1.37,2.14,[.26*side,0,.3+rand()*.76]);
         }
         if(rand()>.19+scar*.62){
-          const lit=rand()<.063;
-          k.box(lit?colors[(j+2)%5]:rand()>.23?window:c,vx,level+.42,v,2.35,dh*.691,d*.171,undefined,lit);
+          const lit=rand()<.063&&!cut;
+          if(!cut||side<0||b<0){
+            k.box(lit?colors[(j+2)%5]:rand()>.23?window:c,vx,level+.42,v,2.35,dh*.691,d*.171,undefined,lit);
+            if(lit)for(const s of [-1,1])k.box(iron,vx+side*1.97,level+s*dh*.145,v,1.5,1.63,d*.18);
+          }
         }
         if(!cut||b<0||rand()>.7){
           k.box(frame,u+w*.089,level,vz+side*2,1.62,dh,2.41);
@@ -166,6 +182,6 @@ export function skyline(k,far){
   const plan=plans[k.id];
   if(!plan)return false;
   for(const b of plan)tower(k,...b,far);
-  if((k.id==='dallas'||k.id==='houston')&&k.land(5,-180))flyover(k,far);
+  if(k.id==='houston'&&k.land(5,-180))flyover(k,far);
   return true;
 }

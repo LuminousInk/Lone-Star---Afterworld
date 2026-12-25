@@ -15,7 +15,7 @@ import {castContact} from './contact.mjs';
 import {aftermath} from './aftermath.mjs';
 import {place} from './places.mjs';
 import {supportTeam} from './formation.mjs';
-import {orient,fieldScale,baseHeight,plinth,chest} from './approach.mjs';
+import {orient,fieldScale,chest} from './approach.mjs';
 import {people} from './figures/crowd.mjs';
 import {survivor} from './figures/survivor.mjs';
 import {equipmentStyle} from './figures/kit.mjs';
@@ -26,6 +26,32 @@ const ringGeometry=new T.RingGeometry(.952,1,64).rotateX(-Math.PI/2);
 function ring(color){
   const r=new T.Mesh(ringGeometry,new T.MeshBasicMaterial({color,transparent:true,opacity:.92,side:T.DoubleSide,depthWrite:false}));
   r.renderOrder=6;return r;
+}
+// Four short disconnected arcs hug the ground around the active band.
+// The campaign camera can still pick a moving band by its body alone.
+function reticle(){
+  const vertices=[],index=[];
+  for(let j=0;j<4;j++)for(let i=0;i<=11;i++){
+    const a=(j+.5)*Math.PI/2+(i-5.5)*.073;
+    const n=vertices.length/3;
+    for(let v of [0,1])vertices.push(Math.sin(a),v,Math.cos(a));
+    if(i)index.push(n-2,n,n-1,n-1,n,n+1);
+  }
+  const g=new T.BufferGeometry();
+  const p=new T.Float32BufferAttribute(vertices.slice(),3);p.setUsage(T.DynamicDrawUsage);
+  g.setAttribute('position',p);g.setIndex(index);
+  const m=new T.Mesh(g,new T.MeshBasicMaterial({color:0xffdd87,opacity:.86,transparent:true,side:T.DoubleSide,
+    depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
+  m.renderOrder=7;m.frustumCulled=false;
+  m.userData.aim=({x,z},radius,distance)=>{
+    const thickness=Math.max(.0026,distance*.00202);
+    for(let i=0;i<p.count;i++){
+      const r=radius+thickness*vertices[3*i+1],u=x+vertices[3*i]*r,v=z+vertices[3*i+2]*r;
+      p.setXYZ(i,u,ground(u,v)+Math.min(.011,.002+distance*.00053),v);
+    }
+    p.needsUpdate=true;
+  };
+  return m;
 }
 function remove(g){
   g.removeFromParent();
@@ -67,7 +93,7 @@ export function makeEntities(scene,environment){
   const time=environment.time;
   const objects=new Map(),traces=new T.Group(),alarms=new T.Group();scene.add(traces,alarms);
   const preview=pathMarker(scene);
-  const target=ring(0xffdf85);scene.add(target);
+  const target=reticle();scene.add(target);
   let selected,alarmKey='',arcKey='',photo=false,justLoaded=true;
   function set(key,type,build,load=''){
     let obj=objects.get(key);
@@ -90,7 +116,7 @@ export function makeEntities(scene,environment){
       if(a.raid)alarmlist.push(id);
       if(id==='junction'){
         const stage=s.factions.eden?.eden||0;
-        const canopy=set('red-grove','garden-'+stage,()=>edenCanopy(stage,Kit));
+        const canopy=set('red-grove','garden-'+stage,()=>edenCanopy(stage,time));
         canopy.userData.region=id;canopy.position.copy(worldPoint(id));
       }
       if(t||r.site||r.ruin||a.wreck||r.minor||a.wanderer){
@@ -136,7 +162,9 @@ export function makeEntities(scene,environment){
           const position=apron+(1-2*apron)*(.025+.95*(1-o.daysLeft/o.legDays));
           const [x,z]=roadPoint(b.regionId,o.route[0],position);
           to.set(x,0,z);
-          obj.userData.lane={start,end,from:b.regionId,to:o.route[0]};
+          const prev=obj.userData.lane;
+          const same=prev?.from===b.regionId&&prev?.to===o.route[0];
+          obj.userData.lane={start,end,from:b.regionId,to:o.route[0],position,station:same?prev.station:position};
         }else {
           const [x,z]=roadPoint(b.regionId,o.route[0],progress);
           to.lerp(new T.Vector3(x,0,z),Math.min(1,progress*3));
@@ -146,7 +174,8 @@ export function makeEntities(scene,environment){
           const safe=stopOutside(to,barriers,onLand);
           to.x=safe.x;to.z=safe.z;
         }
-        obj.rotation.y=Math.atan2(end.x-start.x,end.z-start.z);
+        const heading=truck?obj.userData.lane.station:progress;
+        obj.rotation.y=bearing(b.regionId,o.route[0],heading);
         if(ours||o.type==='Attack'&&o.targetRegionId===s.factions[s.player].capital){
           const path=[b.regionId,...o.route];
           for(let j=1;j<path.length;j++){
@@ -155,6 +184,7 @@ export function makeEntities(scene,environment){
           }
         }
       }else{
+        delete obj.userData.lane;
         const resting=i%2?-.53:.31;
         if(obj.userData.moving&&!truck&&!justLoaded)obj.userData.arrival={yaw:obj.rotation.y,resting,elapsed:0};
         if(!obj.userData.arrival)obj.rotation.y=resting;
@@ -163,7 +193,7 @@ export function makeEntities(scene,environment){
       obj.userData.angle=moving?obj.rotation.y+.61:
         Math.atan2(px-start.x,pz-start.z)+(i%2?-.36:.37);
       obj.userData.slot=i;
-      to.y=ground(to.x,to.z)+(truck?0:.004);
+      to.y=ground(to.x,to.z)+(truck?0:.00008);
       obj.userData.region=b.regionId;obj.userData.band=ours?b.id:null;
       const last=obj.userData.dest;
       if(!last||justLoaded||obj.position.distanceTo(to)>2.6){
@@ -186,6 +216,10 @@ export function makeEntities(scene,environment){
   }
   // The camera reads the current world transform. Resolve travel and
   // suspension first, including the last few centimetres of a leg.
+  function bearing(a,b,t){
+    const p=roadPoint(a,b,Math.max(0,t-.004)),q=roadPoint(a,b,Math.min(1,t+.004));
+    return Math.atan2(q[0]-p[0],q[1]-p[1]);
+  }
   function advance(dt,distance){
     for(const g of objects.values()){
       const d=g.userData;
@@ -193,14 +227,20 @@ export function makeEntities(scene,environment){
       const {x:x0,z:z0}=g.position;
       const rate=distance<.44&&!d.axles?3.15:4.2;
       const falloff=Math.exp(-dt*rate);
-      if(d.detour){
+      if(d.axles&&d.lane){
+        const lane=d.lane;
+        lane.station=lane.position+(lane.station-lane.position)*falloff;
+        const [x,z]=roadPoint(lane.from,lane.to,lane.station);
+        g.position.set(x,0,z);
+        g.rotation.y=bearing(lane.from,lane.to,lane.station);
+      }else if(d.detour){
         forward(g.position,d.detour,falloff);
         if(d.detour.left<.0001){g.position.copy(d.dest);d.detour=null}
       }else g.position.lerp(d.dest,1-falloff);
       const {x,z}=g.position;
       if(d.axles)d.clearance=suspend(g,ground,x-x0,z-z0);
       else{
-        g.position.y=ground(x,z)+.00009+.00291*T.MathUtils.smoothstep(distance,.37,1.17);
+        g.position.y=ground(x,z)+.00008;
         d.walk=+d.moving;
         if(d.arrival){
           const a=d.arrival;
@@ -225,19 +265,14 @@ export function makeEntities(scene,environment){
         const d=g.userData,range=g.position.distanceTo(frustum);
         const close=distance<2.84&&range<Math.max(.66,distance*.57);
         const fine=close&&distance<.53&&range<.17;
-        const size=fieldScale(distance),heel=baseHeight(distance),stand=heel/plinth;
-        d.base.visible=stand>.02;
-        if(d.base.visible){
-          d.base.scale.set(size,stand,size);
-          for(const part of d.base.children)if(part.userData.flagTime)part.userData.flagTime.value=now;
-        }
+        const size=fieldScale(distance);
         if(close){
           const style=d.pawn.userData.style;
           if(d.detail?.userData.style.key!==style.key||fine!==d.fine){
             if(d.detail)remove(d.detail);
             d.detail=survivor(member,portraitMaterial,fine,true,style);d.fine=fine;g.add(d.detail);
           }
-          d.detail.scale.setScalar(.00102*size);d.detail.position.y=heel;
+          d.detail.scale.setScalar(.00102*size);
           d.detail.userData.pose(now,d.walk);
           orient(d.detail,distance,d.angle,d.walk);
         }else if(d.detail&&range>3.6){
@@ -257,7 +292,7 @@ export function makeEntities(scene,environment){
         }
         d.pawn.visible=!close;
         if(!close){
-          d.pawn.scale.setScalar(.00102*size);d.pawn.position.y=heel;
+          d.pawn.scale.setScalar(.00102*size);
           d.pawn.rotation.y=-(d.pawn.userData.forwardYaw||0);
           d.pawn.userData.pose(now,d.walk);
         }
@@ -267,18 +302,19 @@ export function makeEntities(scene,environment){
       if(g.userData.team?.visible)g.userData.team.userData.pose(g,distance,now,camera);
       for(const m of g.children)if(m.userData.flagTime)m.userData.flagTime.value=now;else if(m.userData.rotor)m.rotation.z=-now*.87;else if(m.userData.beacon){
         m.material.color.setRGB(2,.19+.65*Math.max(0,Math.sin(now*4)),.025);
-        m.scale.setScalar(.0055+Math.max(0,Math.sin(now*4))*.009);
+        m.scale.setScalar(.0031+Math.max(0,Math.sin(now*4))*.0024);
       }
     }
     const unit=objects.get('band-'+selected);
-    castContact(environment,unit,distance,ground);
+    castContact(environment,unit,distance,ground,objects.values(),frustum);
     target.visible=!!unit&&!photo&&(unit.userData.axles||distance>1.06);
     preview.show(distance>1.15&&!photo);
     traces.visible=distance>.76&&(!photo||distance>1.35);
     alarms.visible=!photo;
-    if(unit){target.position.copy(unit.position);target.position.y+=unit.userData.axles?.009:plinth+.002;
-      if(unit.userData.axles)target.rotation.copy(unit.rotation);else target.rotation.set(0,0,0);
-      target.scale.setScalar(Math.max(unit.userData.axles?.151:.116,distance*.009)*(.99+.034*Math.sin(now*3)))}
+    if(target.visible){
+      const radius=Math.max(unit.userData.axles?.143:.082,distance*.0088);
+      target.userData.aim(unit.position,radius,distance);
+    }
     for(const m of alarms.children){
       const a=now*.7%1;m.scale.setScalar(.2+a*.37);m.material.opacity=1-a;
     }
@@ -306,12 +342,12 @@ export function makeEntities(scene,environment){
   const metrics=()=>({sites:[...objects.values()].filter(g=>g.userData.place).map(g=>g.userData.place),vehicles:[...objects.values()].filter(g=>g.userData.type==='truck').map(g=>({
       load:g.userData.load,clearance:g.userData.clearance,laneOffset:laneOffset(g),axles:g.userData.axles.length,rotation:g.userData.axles[0].rotation.x})),objects:objects.size,preview:preview.read(),arcs:traces.children.length,alarms:alarms.children.length,
     details:[...objects.values()].filter(g=>g.userData.detail?.visible).map(g=>({id:g.userData.band,
-      look:g.userData.detail.userData.style.look||'',ink:!!g.userData.detail.userData.style.ink,fine:g.userData.fine,stand:g.userData.base.visible,
+      look:g.userData.detail.userData.style.look||'',ink:!!g.userData.detail.userData.style.ink,fine:g.userData.fine,stand:!!g.userData.base?.visible,
       escorts:g.userData.team?.visible?g.userData.team.children.filter(a=>a.visible).length:0,
       scale:g.userData.detail.scale.x,offset:g.position.y-ground(g.position.x,g.position.z)})),
     closeups:[...objects.values()].filter(g=>g.userData.detail?.visible).length,
     traffic:[...objects].filter(([,g])=>g.userData.moving).map(([key])=>key.slice(5)).sort(),
     moving:[...objects.values()].filter(g=>g.userData.moving).length,
     trucks:[...objects.values()].filter(g=>g.userData.type==='truck').length});
-  return {refresh,advance,update,pick,objects,track,metrics,dispose:preview.dispose,reset(){justLoaded=true}};
+  return {refresh,advance,update,pick,objects,track,metrics,dispose(){preview.dispose();target.geometry.dispose();target.material.dispose()},reset(){justLoaded=true}};
 }

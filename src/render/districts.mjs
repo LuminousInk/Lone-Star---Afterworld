@@ -1,9 +1,16 @@
 import {landmark,windmill,buildings} from './miniatures.mjs';
 import {REGIONS,ORIGINS} from '../sim/canon_texas.mjs';
 import {localDetails} from './settlements.mjs';
+import {distantGarden,ironGarden} from './garden-lock.mjs';
+import {capitalDome} from './rotunda.mjs';
+import {stockade} from './stockade.mjs';
+import {market} from './exchange.mjs';
+import {lookout} from './reunion.mjs';
+import {chapel} from './mission.mjs';
+import {stadium,houstonAcrossTown} from './arena.mjs';
 import {skyline} from './skyline.mjs';
 import {rust,iron,brick,slate,tin,cream,wood,ocher,amber,glass,patina,steel,olive,shack,drum,fence,derrick,salt} from './workyard.mjs';
-import {utility,sign,fortify,cart,stall,lantern} from './streets.mjs';
+import {utility,fortify,cart,stall,lantern} from './streets.mjs';
 
 function headhouse(k,x,z,w,h,roof=patina,c=brick){
   const y=k.h(x,z);
@@ -81,57 +88,25 @@ function western(k,flavor){
 }
 function capital(k,id){
   if(id==='dallas'){
-    headhouse(k,-75,52,109,86);
-    sign(k,'WORKS',-75,78,90,90,19,0x963a20);
+    lookout(k);headhouse(k,-75,52,109,86);
     shack(k,101,65,77,70,61,rust);
     stall(k,82,132,patina);
     cart(k,-99,121,ocher,false);
   }else if(id==='stockton'){
-    derrickPlant(k,-91,-134);derrick(k,98,-126,-9,213,37);
-    sign(k,'CALIX',0,119,128,98,25,0x232819,0xbcf552);
-    for(const a of [-1,1]){
-      const x=a*137;
-      k.col(iron,x,71,43,10,148);
-      k.col(steel,x-a*19,139,43,10,53,[0,0,Math.PI/2]);
-      k.col(iron,x,71,86,10,97,[Math.PI/2,0,0]);
-      k.exhaust(a*72,269,-14,1.16);
-      k.box(0x96d44b,x,74,129,13,12,17,undefined,true);
-    }
+    stockade(k);
+    derrickPlant(k,-91,-143);derrick(k,98,-137,-9,205,32);
   }else if(id==='austin'){
-    headhouse(k,137,32,63,71,brick,0xb26c4f);
-    shack(k,-125,32,64,71,43,slate);
-    for(const i of [-1,1])stall(k,78*i,111,i>0?patina:ocher);
+    capitalDome(k);
+    for(const i of [-1,1])stall(k,124*i,82,i>0?patina:ocher);
   }else if(id==='san_antonio'){
-    shack(k,-138,32,61,78,84,ocher);
-    headhouse(k,8,-10,117,96,brick,0xbc7e4a);
-    for(const j of [-1,1]){
-      k.col(0xbd9064,j*135,71,92,31,145);
-      k.col(0xa15a31,j*135,142,92,36,9);
-      for(let i=0;i<8;i++){
-        const a=i*Math.PI/4;
-        k.box(cream,j*135+29*Math.sin(a),153,92+29*Math.cos(a),14,17,10,[0,a,0]);
-      }
-    }
+    chapel(k);
   }else if(id==='abilene'){
-    headhouse(k,-102,-41,90,102,rust);
-    still(k,-29,-119);
-    shack(k,-114,59,82,59,53,patina);
-    stall(k,132,71,brick);
-    k.extra.push(windmill());
-    sign(k,'MARKET',-102,94,-4,90,20,0x8c402b);
+    market(k);
   }else if(id==='junction'){
-    for(const a of [-1,1]){
-      shack(k,139*a,-33,51,67,45,patina);
-      farm(k,109*a,118);
-      k.col(olive,154*a,50,59,18,98);
-      k.point(patina,154*a,113,59,22,32);
-    }
-    sign(k,'EDEN',0,229,47,105,24,0x333d31,0xdfeb8f);
-    for(const i of [-1,1])k.bar(iron,[i*29,172,40],[i*29,237,40],5);
+    ironGarden(k);
+    for(const a of [-1,1])farm(k,145*a,98);
   }else if(id==='houston'){
-    headhouse(k,-87,97,92,57,patina,brick);
-    stall(k,70,107,rust);cart(k,137,137,tin);
-    sign(k,'HOUSTON',-87,53,134,81,18);
+    stadium(k);stall(k,-132,77,patina);cart(k,137,68,tin);
   }
 }
 export function district(k,t,far){
@@ -150,14 +125,19 @@ export function district(k,t,far){
   }
   const city=skyline(k,far);
   if(far){
-    for(let j=-1;j<=1;j++)k.box(j?brick:steel,66*j,35,16*j,61,90+28*j,77);
-    k.box(dye,0,86,18,94,16,95);
+    if(id==='junction'){distantGarden(k);return}
+    if(id==='houston'){houstonAcrossTown(k);return}
+    if(major)landmark(k.k,id);
+    else{
+      for(let j=-1;j<=1;j++)k.box(j?brick:steel,66*j,35,16*j,61,90+28*j,77);
+      k.box(dye,0,86,18,94,16,95);
+    }
     if(!city)k.box(wood,-75,84,-63,8,190,8);
     k.box(dye,-46,166,-63,59,39,9);
     return;
   }
   if(major){
-    landmark(k.k,id);localDetails(k.k,id);
+    if(!['junction','san_antonio','austin','stockton','houston','dallas','abilene'].includes(id)){landmark(k.k,id);localDetails(k.k,id)}
     capital(k,id);
   }else if(city){
     shack(k,77,51,82,63,59,rust);headhouse(k,-76,55,84,72,patina);
@@ -176,6 +156,11 @@ export function district(k,t,far){
     if(k.land(x,z+35))fence(k,[x,z+22],[x+j*92,z-20],5);
   }
   const z=r*.87+33;
-  if(k.land(-64,z)&&k.land(61,z))k.traffic.push([-63,z,54,z+3,1],[38,z+9,115,z-8,2]);
-  if(k.land(-100,-50))k.traffic.push([-11,-84,-20,33,3]);
+  if(k.land(-64,z)&&k.land(61,z)){
+    // Leave room for two workers passing with packs. The vault itself
+    // and the raised access platform have no walkable route through them.
+    k.traffic.push([-51,z,58,z+6,1],[36,z+28,117,z+15,2]);
+    if(id==='junction')k.traffic.push([-31,z-17,17,112,3]);
+    else if(k.land(-100,-50))k.traffic.push([-11,-84,-20,33,3]);
+  }
 }

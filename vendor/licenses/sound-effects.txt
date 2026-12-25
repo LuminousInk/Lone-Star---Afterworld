@@ -1,0 +1,39 @@
+Acoustic layers for the Texas desk and the wasteland
+
+CC0 1.0 public domain dedication. All contributors via OpenGameArt.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Cuts, pitch and filter changes, layering and dynamics for this game.
+The source list and file digests are in scripts/audio/foundry.json.
+
+rubberduck
+https://opengameart.org/content/100-cc0-sfx
+switch_01.ogg, switch_02.ogg, tools_01.ogg, tools_03.ogg, door_close_03.ogg, slam_06.ogg, slam_05.ogg, slam_07.ogg, metal_06.ogg, metal_11.ogg, metal_09.ogg, paper_01.ogg, paper_03.ogg
+Additional film effects from the same archive
+explosion.ogg, shot_01.ogg, glass_02.ogg, machine_01.ogg, bell_01.ogg, wooden_02.ogg, slam_01.ogg, metal_08.ogg, gong_01.ogg, tools_04.ogg
+
+artisticdude
+https://opengameart.org/content/rpg-sound-pack
+coin.wav, armor-light.wav, cloth-heavy.wav, chainmail2.wav
+
+GboxMikeFozzy
+https://opengameart.org/content/footsteps-0
+01-footstep_0.ogg
+02-footstep.ogg
+03-footstep.ogg
+
+kurt
+https://opengameart.org/content/gunshots
+Black Powder.wav
+
+looneybits
+https://opengameart.org/content/car-engine-start-01
+generic_car_startengine.wav
+
+domasx2
+https://opengameart.org/content/racing-car-engine-sound-loops
+loop_1_0.wav
+
+IgnasD
+https://opengameart.org/content/wind
+Wind2.ogg

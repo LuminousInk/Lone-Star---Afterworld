@@ -1,5 +1,5 @@
 // Cycle every wearable look on the same band. Capture the stored auto-save
-// after each change and return to the title for a reload of each armor.
+// after each change. Reload Iris, the warden and each armor from the title.
 import {openBrowser,nonblank} from '../browser.mjs';
 import {strict as assert} from 'node:assert';
 import {copyFile,readFile,writeFile,mkdir,mkdtemp,rm} from 'node:fs/promises';
@@ -52,13 +52,13 @@ async function equip(id){
   assert(stats.webgl2&&stats.glError===0&&stats.programsOK&&stats.triangles>10000&&stats.draws>0);
   assert.equal(stats.model.includes('@'),!!id);
   if(id)assert(stats.model.endsWith('@'+id)&&!stats.ink);
-  if(['t51','recon','marshal','warden'].includes(id)){
+  if(['oracle','t51','recon','marshal','warden'].includes(id)){
     const path=join(out,id+'.png');
     await page.mouse.move(1,1);await page.locator('#toasts.show').waitFor({state:'hidden'});
     await page.screenshot({path,animations:'disabled'});report.pictures.push({id,...await nonblank(path)});
   }
   report.changes.push({id,hash:got,model:stats.model,triangles:stats.triangles});
-  if(Object.hasOwn(suits,id)||id==='warden'){
+  if(Object.hasOwn(suits,id)||id==='warden'||id==='oracle'){
     await page.reload();await action('continue');await selectBand();
     assert.equal(await hash(),got);
     assert((await page.evaluate(()=>__OWB_3D__.figure().model)).endsWith('@'+id));

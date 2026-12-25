@@ -1,3 +1,4 @@
+import {checkedRoad} from './roads.mjs';
 // Both the renderer and the AI ask explain() about a command before issuing it.
 // No validation path advances a random stream or mutates state.
 import {NODES,HOSTILES,REGION_IDS,sites,isMutant} from './canon_texas.mjs';
@@ -21,6 +22,7 @@ const TRAVEL=['Move','Attack','Convoy','Migrate'];
 export const productionItem=k=>Object.hasOwn(GEAR,k)?GEAR[k]:Object.hasOwn(BUILDINGS,k)?BUILDINGS[k]:null;
 export function routeFor(s,b,c){
   const f=s.factions[b.factionId],d=s.dominion;
+  if(c.road!==undefined)return checkedRoad(b,f,c);
   // A mobilized hegemon knows the road to the rival capital from the ultimatum.
   const broadcast=d.active&&f.id===d.id&&c.type==='Attack'&&c.targetRegionId===s.factions[s.player].capital;
   return pathTo(b.regionId,c.targetRegionId,broadcast?null:f);

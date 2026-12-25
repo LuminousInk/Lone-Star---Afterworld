@@ -43,7 +43,18 @@ function pressure(k,s){
 }
 function welder(k,s){
   const shell=s.mutant?0x914226:s.paintwork;
-  dome(k,shell);
+  if(!s.mutant){
+    dome(k,shell);shield(k,s,shell);
+    return;
+  }
+  // The forge crew has lifted the hot faceplate. Pivot it around the
+  // brass pins so the heavy jaw, scar and eyes can move underneath.
+  k.at([0,3.64,-1.26],[-.088,0,0],()=>dome(k,shell),[1.107,1,1.094]);
+  k.at([0,4.17,.28],[-1.458,0,0],()=>{
+    k.at([0,-2.75,-.7],[0,0,0],()=>shield(k,s,shell));
+  },[1.064,1.061,1.074]);
+}
+function shield(k,s,shell){
   k.form(iron,metal,[[-14.63,8.63,9.61,4.33],[-12.76,9.82,11.65,3.18],[-4.18,11.81,13.39,1.17],
     [6.67,12.14,13.14,1.02],[9.31,10.76,12.59,.63]],.52);
   k.form(shell,paint,[[-14.06,8.7,10,4.33],[-12.55,10.1,12.11,3.18],[-4.18,12.21,13.79,1.17],

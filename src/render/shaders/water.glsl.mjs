@@ -3,9 +3,20 @@ import {skyProjection} from '../skies.mjs';
 // fades with footprint so it never strobes into dots at command scale.
 export const flow=/* glsl */`
 vec3 stream(vec2 p,float clock,float bank) {
-  vec2 drift=p*vec2(.81,2.09)-clock*vec2(.052,.064);
+  // Fade one advected current out as the next takes over. Opposed
+  // phases sum to one, preventing a visible reset at a bend.
+  vec2 flowUV=p*vec2(.81,2.09);
+  vec2 current=texture2D(rough,p*.257).gb-.5;
+  float phase=fract(clock*(.35+weather*.17)+current.x*.79);
+  vec2 shift=vec2(.117,.169)+current*.31;
+  vec2 drift=flowUV-phase*shift;
   float wave=texture2D(rough,drift).g;
   float curl=texture2D(rough,drift*vec2(2.13,1.67)+vec2(-wave*.11,.038*clock)).b;
+  vec2 other=flowUV-fract(phase+.5)*shift;
+  float weight=abs(phase*2.-1.);
+  float alternate=texture2D(rough,other).g;
+  curl=mix(curl,texture2D(rough,other*vec2(2.13,1.67)+vec2(-alternate*.11,.038*clock)).b,weight);
+  wave=mix(wave,alternate,weight);
   float size=fwidth(p.y);
   float ripple=sin(p.y*633.+wave*9.+p.x*82.-clock*1.7);
   float facets=.57*wave+.43*curl+.091*ripple*(1.-smoothstep(.002,.008,size));
@@ -71,7 +82,12 @@ void main(){
   float grain=texture2D(rough,w.xz*1.8-time*.031).b;
   float farField=smoothstep(3.,16.,range);
   vec3 bed=mix(vec3(.006,.028,.038),vec3(.041,.067,.056),shoal);
-  bed*=1.+.46*a.z+.38*b.z+.196*(grain-.49);
+  // Keep refracted caustics inside the shallow band, with an
+  // undisturbed coastline so a crest never carries light onto land.
+  vec2 bend=slope*.042*shoal*(1.-smoothstep(.39,.82,coast));
+  float caustic=texture2D(swell,flow*3.7+bend+time*vec2(.012,-.021)).z;
+  float refractMask=shoal*nearWater*(1.-smoothstep(.29,.61,coast));
+  bed*=1.+.46*a.z+.38*b.z+.196*(grain-.49)+refractMask*smoothstep(.58,.88,caustic)*.7;
   bed*=mix(vec3(1.),vec3(.064,.136,.199),night);
   vec3 water=mix(bed,sky,min(.87,.094+.76*shine));
   vec3 key=normalize(vec3(sun.x,mix(sun.y,.142,step(.12,evening)),sun.z));

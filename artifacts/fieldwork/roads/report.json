@@ -1,0 +1,137 @@
+{
+  "engine": "141.0.7390.54",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "checks": [
+    {
+      "name": "low",
+      "day": 11,
+      "pack": [
+        13,
+        15,
+        0,
+        3
+      ],
+      "alert": "Food below survival needs on travel day 20.\nAssumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip12d out + 15d back",
+        "Fuel needed5 of 5 · 3 on foot",
+        "Peak risk8% · Fort Stockton",
+        "Trip ambush chance34%"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 7448,
+        "sha256": "595ab78e2da43af98f440b4669f56cb1c0a4525ab92be1bb9f5ecaeab3880b5d"
+      },
+      "problems": []
+    },
+    {
+      "name": "filled",
+      "day": 11,
+      "pack": [
+        21,
+        21,
+        5.8,
+        9
+      ],
+      "alert": "Assumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip12d out + 15d back",
+        "Fuel needed5 of 5 · 3 on foot",
+        "Peak risk8% · Fort Stockton",
+        "Trip ambush chance34%"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 7436,
+        "sha256": "45c6b394cfe58e4308706fa8ebdcf21adfe92389fb45d7cbd6fcf95f2fd48837"
+      },
+      "problems": []
+    },
+    {
+      "name": "detour",
+      "day": 11,
+      "pack": [
+        21,
+        21,
+        0,
+        0
+      ],
+      "alert": "Food below survival needs on travel day 30.\nAssumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip15d out + 20d back",
+        "Fuel needed5 of 5 · 5 on foot",
+        "Peak risk8% · Fort Stockton",
+        "Trip ambush chance40%"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 7512,
+        "sha256": "672dcadb12ef12fa298d0b4c739eb33fa15dc3bba9f6f9de21509f94e52e375e"
+      },
+      "problems": []
+    },
+    {
+      "name": "austin",
+      "day": 11,
+      "pack": [
+        21,
+        21,
+        12.2,
+        13.8
+      ],
+      "alert": "Assumes today’s caches and no ambushes.",
+      "time": [
+        "BandDallas Tech-Scribes",
+        "FromDallas",
+        "Round trip9d out + 10d back",
+        "Fuel needed5 of 5 · 1 on foot",
+        "Peak risk7% · Waco",
+        "Trip ambush chance26%"
+      ],
+      "screen": {
+        "width": 1366,
+        "height": 768,
+        "colors": 7630,
+        "sha256": "a2ee63ef23433e35b96facbbcaa141f380cc0f45d86fd6502cdf7eae7fbd4d2c"
+      },
+      "problems": []
+    }
+  ],
+  "before": "4f455aa74649be45",
+  "dispatch": {
+    "path": [
+      "waco",
+      "hood",
+      "austin"
+    ],
+    "key": "waco/hood/austin",
+    "label": "Via Killeen",
+    "days": 19,
+    "risk": "26%"
+  },
+  "detour": {
+    "path": [
+      "waco",
+      "hood",
+      "austin",
+      "junction",
+      "stockton"
+    ],
+    "key": "waco/hood/austin/junction/stockton",
+    "label": "Via Killeen",
+    "days": 35,
+    "risk": "40%"
+  }
+}

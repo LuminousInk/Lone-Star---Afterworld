@@ -7,7 +7,7 @@ import {openBrowser} from '../browser.mjs';
 import assert from 'node:assert/strict';
 import {FACTIONS} from '../../src/sim/canon_texas.mjs';
 import {direction,lineup} from './lineup.mjs';
-const [folder='.work/frontier/first-light/seals',uniforms='.work/frontier/finish/issued/uniforms']=process.argv.slice(2);
+const [folder='.work/frontier/first-light/seals',uniforms='.work/frontier/finish/issued/uniforms',...subset]=process.argv.slice(2);
 await mkdir(folder,{recursive:true});
 const doc=join(folder,'marks.html');
 await writeFile(doc,'<!doctype html><meta charset=utf-8><script>'+await inline('scripts/opening/emblems.mjs')+'</script>');
@@ -15,7 +15,9 @@ const {browser,page,errors,requests}=await openBrowser(doc);
 try{
   let sum=0,err=0;
   assert.deepEqual(Object.keys(lineup),FACTIONS);
-  for(const id of FACTIONS){
+  const ids=subset.length?[...new Set(subset)]:FACTIONS;
+  for(const id of ids){
+    assert.ok(FACTIONS.includes(id),'Unknown start '+id);
     const seals=await page.evaluate(request=>window.badges(request),{id,time:21/24,direction});
     for(const {id,image,points,joints,gripError} of seals){
       const copy=JSON.parse(await readFile(join(uniforms,id+'.gltf')));
@@ -39,5 +41,5 @@ try{
   }
   console.log('Largest weapon grip error (cm)',err);assert.ok(err<.001);
   assert.deepEqual(errors,[]);assert.deepEqual(requests,[]);
-  console.log(sum,'emblems extracted for',FACTIONS.length,'nations');
+  console.log(sum,'emblems extracted for',ids.length,'nations');
 }finally{await browser.close()}

@@ -8,6 +8,10 @@ A single-player strategy game about keeping two survivor bands alive long enough
 
 **[Gameplay guide](GAMEPLAY.md)** · [Terminal controls](docs/TERMINAL.md) · [All 16 portraits](artifacts/frontier/crew-portraits.jpg) · [Ten campaign moments](#ten-moments-and-eight-portable-examples) · [3D characters](MODELS.md) · [Release checks](artifacts/phases/p7/README.md)
 
+## Fieldwork update
+
+Press **C** at a settlement to compare surveyed routes by travel time and the chance of an ambush on either leg. Press **V** and open the weather control to freeze a scene, try a different sky or save a view for your nation. [Route examples and camera controls](docs/BLUEPRINT-FIELDWORK.md)
+
 ## Start playing
 
 1. Save **[owb-texas-3d.html](dist/owb-texas-3d.html)** anywhere on your computer. On GitHub, choose **Download raw file** in the file viewer. If you downloaded a ZIP, extract the HTML first.
@@ -123,6 +127,7 @@ Select a trade node from **Manage → Goals** for a route from the current front
 | Wheel or plus and minus | Zoom between the state and the settlement. |
 | Shift-drag, Z / X, Q / E | Orbit, rotate or tilt. The compass inside **Map** resets north. |
 | M / Home / V | Texas overview, capital or photo mode. |
+| Page Up / Page Down or Shift + wheel | Raise or lower the close camera. In photo mode tap the double arrow to cycle roof, street and auto framing. |
 | F / H / P in photo mode | Find the band, hide the controls or capture a JPG. |
 | R | Hear a band proposal or check an active pledge. |
 | N | Meet an advisor, assign a post or check a promise. |

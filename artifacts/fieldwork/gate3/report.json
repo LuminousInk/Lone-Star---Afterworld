@@ -1,0 +1,3923 @@
+{
+  "pass": true,
+  "required": [
+    "01-shrouded-texas-3d.png",
+    "02-band-inspector-norms-needs.png",
+    "03-dynamic-ideas-tree.png",
+    "04-owb-crisis-modal.png",
+    "05-3d-convoys-combat-endscreen.png",
+    "06-calix-dominion-demand.png"
+  ],
+  "viewport": [
+    1366,
+    768
+  ],
+  "offline": true,
+  "files": [
+    "owb-texas-3d.html"
+  ],
+  "bytes": 37838578,
+  "sha256": "961426d44afb64ccd0bfb94779d63b0cd0c08575095723d0f271558e27ba42b0",
+  "browser": "141.0.7390.54",
+  "transport": "file:",
+  "errors": [],
+  "warnings": [],
+  "requests": [],
+  "commands": [
+    {
+      "day": 1,
+      "type": "Equip",
+      "bandId": "tex_bos-1",
+      "item": "powerArmor",
+      "amount": 1
+    },
+    {
+      "day": 1,
+      "type": "Build",
+      "regionId": "dallas",
+      "item": "farm"
+    },
+    {
+      "day": 1,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "waco"
+    },
+    {
+      "day": 3,
+      "type": "Research",
+      "idea": "irrigation"
+    },
+    {
+      "day": 3,
+      "type": "Scavenge",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "waco"
+    },
+    {
+      "day": 6,
+      "type": "Convoy",
+      "bandId": "tex_bos-2",
+      "targetRegionId": "waco",
+      "item": "water",
+      "amount": 10,
+      "purchase": null,
+      "leaveCache": true
+    },
+    {
+      "day": 7,
+      "type": "CrisisChoice",
+      "choice": 1
+    },
+    {
+      "day": 7,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "hood"
+    },
+    {
+      "day": 9,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "scout"
+    },
+    {
+      "day": 9,
+      "type": "Scavenge",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "hood"
+    },
+    {
+      "day": 12,
+      "type": "CrisisChoice",
+      "choice": 1
+    },
+    {
+      "day": 12,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 14,
+      "type": "CrisisChoice",
+      "choice": 1
+    },
+    {
+      "day": 14,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "scav"
+    },
+    {
+      "day": 14,
+      "type": "Parley",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 14,
+      "type": "Research",
+      "idea": "convoys"
+    },
+    {
+      "day": 14,
+      "type": "Law",
+      "slot": 1,
+      "choice": 1
+    },
+    {
+      "day": 14,
+      "type": "Convoy",
+      "bandId": "tex_bos-2",
+      "targetRegionId": "austin",
+      "item": "water",
+      "amount": 10,
+      "purchase": null
+    },
+    {
+      "day": 14,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "houston"
+    },
+    {
+      "day": 16,
+      "type": "Attack",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "houston"
+    },
+    {
+      "day": 17,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "drill"
+    },
+    {
+      "day": 17,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 20,
+      "type": "Custom",
+      "bandId": "tex_bos-2",
+      "custom": "guard"
+    },
+    {
+      "day": 21,
+      "type": "CrisisChoice",
+      "choice": 0
+    },
+    {
+      "day": 21,
+      "type": "Charter",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "austin"
+    },
+    {
+      "day": 22,
+      "type": "Move",
+      "bandId": "tex_bos-1",
+      "targetRegionId": "dallas"
+    },
+    {
+      "day": 23,
+      "type": "CrisisChoice",
+      "choice": 0
+    },
+    {
+      "day": 27,
+      "type": "Migrate",
+      "bandId": "tex_bos-2",
+      "targetRegionId": "waco",
+      "makeCapital": false,
+      "abandon": false
+    },
+    {
+      "day": 34,
+      "type": "Custom",
+      "bandId": "tex_bos-2",
+      "custom": "guard"
+    },
+    {
+      "day": 41,
+      "type": "Custom",
+      "bandId": "tex_bos-1",
+      "custom": "drill"
+    }
+  ],
+  "checks": [
+    {
+      "label": "begin",
+      "day": 1,
+      "hash": "98981acb5588d1e8"
+    },
+    {
+      "label": "Equip",
+      "day": 1,
+      "hash": "61c981baca5764a6"
+    },
+    {
+      "label": "Build",
+      "day": 1,
+      "hash": "e8c361dfbb20b267"
+    },
+    {
+      "label": "Move",
+      "day": 1,
+      "hash": "d005adaa729ec1ec"
+    },
+    {
+      "label": "clock",
+      "day": 3,
+      "hash": "21cf7b2ce78616f6"
+    },
+    {
+      "label": "Research",
+      "day": 3,
+      "hash": "d09f6d4e8613c834"
+    },
+    {
+      "label": "Scavenge",
+      "day": 3,
+      "hash": "9faa77bdd24df95c"
+    },
+    {
+      "label": "clock",
+      "day": 6,
+      "hash": "ddee83efd653fafb"
+    },
+    {
+      "label": "Convoy",
+      "day": 6,
+      "hash": "c3fbe77796c24b6c"
+    },
+    {
+      "label": "clock",
+      "day": 7,
+      "hash": "ff66d0d5e00b543e"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 7,
+      "hash": "598f64b1f52b1c3e"
+    },
+    {
+      "label": "Move",
+      "day": 7,
+      "hash": "5a9740242274dc60"
+    },
+    {
+      "label": "clock",
+      "day": 9,
+      "hash": "5955f6c92bca2ec8"
+    },
+    {
+      "label": "restored",
+      "day": 9,
+      "hash": "5955f6c92bca2ec8"
+    },
+    {
+      "label": "Custom",
+      "day": 9,
+      "hash": "0b727684f7b45154"
+    },
+    {
+      "label": "Scavenge",
+      "day": 9,
+      "hash": "7d0f44a2a656daa0"
+    },
+    {
+      "label": "clock",
+      "day": 12,
+      "hash": "591fe32c4b0054f7"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 12,
+      "hash": "e0bacfd99ce8c66a"
+    },
+    {
+      "label": "Move",
+      "day": 12,
+      "hash": "bac7df677eeeefc4"
+    },
+    {
+      "label": "clock",
+      "day": 14,
+      "hash": "42168155c06eef8b"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 14,
+      "hash": "ad39b3e97d28e507"
+    },
+    {
+      "label": "Custom",
+      "day": 14,
+      "hash": "019015fd8cb123b8"
+    },
+    {
+      "label": "Parley",
+      "day": 14,
+      "hash": "1fb280cc4553befe"
+    },
+    {
+      "label": "Research",
+      "day": 14,
+      "hash": "0f6c1b910dab759f"
+    },
+    {
+      "label": "Law",
+      "day": 14,
+      "hash": "9a5aecf801b3276b"
+    },
+    {
+      "label": "Convoy",
+      "day": 14,
+      "hash": "ea7eba7314bae356"
+    },
+    {
+      "label": "Move",
+      "day": 14,
+      "hash": "6138232d0497e096"
+    },
+    {
+      "label": "clock",
+      "day": 16,
+      "hash": "f1fc620d75087a8b"
+    },
+    {
+      "label": "Attack",
+      "day": 16,
+      "hash": "0d7a247e513c07d8"
+    },
+    {
+      "label": "clock",
+      "day": 17,
+      "hash": "9f7f85449c03bdef"
+    },
+    {
+      "label": "Custom",
+      "day": 17,
+      "hash": "27b2e928a3d0e38a"
+    },
+    {
+      "label": "Move",
+      "day": 17,
+      "hash": "19e126ffc6806557"
+    },
+    {
+      "label": "clock",
+      "day": 20,
+      "hash": "8099816fde5033ac"
+    },
+    {
+      "label": "Custom",
+      "day": 20,
+      "hash": "eac90548f3a6b38d"
+    },
+    {
+      "label": "clock",
+      "day": 21,
+      "hash": "f393a94b8af4686d"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 21,
+      "hash": "23ec8d549ad7f96b"
+    },
+    {
+      "label": "Charter",
+      "day": 21,
+      "hash": "ed1a0b9f5909a236"
+    },
+    {
+      "label": "clock",
+      "day": 22,
+      "hash": "69e81133ae680525"
+    },
+    {
+      "label": "Move",
+      "day": 22,
+      "hash": "274a00ea2f91af86"
+    },
+    {
+      "label": "clock",
+      "day": 23,
+      "hash": "8818bdea49777fc0"
+    },
+    {
+      "label": "CrisisChoice",
+      "day": 23,
+      "hash": "fbe1fda998ab53fa"
+    },
+    {
+      "label": "clock",
+      "day": 27,
+      "hash": "a1d7c5aaca54867d"
+    },
+    {
+      "label": "Migrate",
+      "day": 27,
+      "hash": "ab31be604b5564fe"
+    },
+    {
+      "label": "clock",
+      "day": 32,
+      "hash": "aa3db88e93a135eb"
+    },
+    {
+      "label": "clock",
+      "day": 34,
+      "hash": "19b259cc25f75bc8"
+    },
+    {
+      "label": "Custom",
+      "day": 34,
+      "hash": "a77110a52edf4294"
+    },
+    {
+      "label": "clock",
+      "day": 41,
+      "hash": "0b04772531b9248b"
+    },
+    {
+      "label": "Custom",
+      "day": 41,
+      "hash": "6e1287b696ec03d3"
+    },
+    {
+      "label": "clock",
+      "day": 50,
+      "hash": "ed14453e3d95e324"
+    },
+    {
+      "label": "clock",
+      "day": 50,
+      "hash": "102a8e583fd82ed4"
+    }
+  ],
+  "gl": [
+    {
+      "name": "dallas",
+      "frames": 4,
+      "particles": 0,
+      "visualTime": 0.496,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 269,
+      "triangles": 1207856,
+      "geometries": 72,
+      "textures": 40,
+      "camera": {
+        "distance": 4.5975998702001775,
+        "pitch": 46.98809852991824,
+        "yaw": 0,
+        "elevation": 0
+      },
+      "shaders": 34,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 3,
+      "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          }
+        ],
+        "vehicles": [],
+        "objects": 3,
+        "preview": [],
+        "arcs": 0,
+        "alarms": 0,
+        "details": [],
+        "closeups": 0,
+        "traffic": [],
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "overview",
+      "frames": 19,
+      "particles": 0,
+      "visualTime": 2.6791999999999976,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 17,
+      "triangles": 123750,
+      "geometries": 69,
+      "textures": 38,
+      "camera": {
+        "distance": 19.799999999861164,
+        "pitch": 63.999999999844725,
+        "yaw": 0,
+        "elevation": 0
+      },
+      "shaders": 34,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 3,
+      "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          }
+        ],
+        "vehicles": [],
+        "objects": 3,
+        "preview": [],
+        "arcs": 0,
+        "alarms": 0,
+        "details": [],
+        "closeups": 0,
+        "traffic": [],
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "ground",
+      "frames": 33,
+      "particles": 0,
+      "visualTime": 4.765900000000011,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 134,
+      "triangles": 1223873,
+      "geometries": 106,
+      "textures": 44,
+      "camera": {
+        "distance": 0.09600000000070605,
+        "pitch": 4.200000000006704,
+        "yaw": -0.5326990816986409,
+        "elevation": 0
+      },
+      "shaders": 39,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 3,
+      "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          }
+        ],
+        "vehicles": [],
+        "objects": 3,
+        "preview": [],
+        "arcs": 0,
+        "alarms": 0,
+        "details": [
+          {
+            "id": "tex_bos-1",
+            "look": "",
+            "ink": false,
+            "fine": true,
+            "stand": false,
+            "escorts": 2,
+            "scale": 0.00022236,
+            "offset": 0.00007999999999999674
+          },
+          {
+            "id": "tex_bos-2",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00022236,
+            "offset": 0.00007999999999999674
+          }
+        ],
+        "closeups": 2,
+        "traffic": [],
+        "moving": 0,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "convoy",
+      "frames": 49,
+      "particles": 0,
+      "visualTime": 6.979300000000037,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 218,
+      "triangles": 921880,
+      "geometries": 119,
+      "textures": 42,
+      "camera": {
+        "distance": 0.6100026426550165,
+        "pitch": 9.200027441675713,
+        "yaw": 0.629999542722523,
+        "elevation": 0
+      },
+      "shaders": 41,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 5,
+      "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          }
+        ],
+        "vehicles": [
+          {
+            "load": "water",
+            "clearance": 0.0000029261189415652478,
+            "laneOffset": 0,
+            "axles": 3,
+            "rotation": 9.582926004188444
+          }
+        ],
+        "objects": 5,
+        "preview": [],
+        "arcs": 1,
+        "alarms": 0,
+        "details": [
+          {
+            "id": null,
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.0004008411686110323,
+            "offset": 0.00007999999999999674
+          }
+        ],
+        "closeups": 1,
+        "traffic": [
+          "austin-1",
+          "tex_bos-2"
+        ],
+        "moving": 2,
+        "trucks": 1
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "migration",
+      "frames": 23,
+      "particles": 3600,
+      "visualTime": 3.4258999999999658,
+      "sky": "Rad-storm",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 264,
+      "triangles": 1127268,
+      "geometries": 120,
+      "textures": 44,
+      "camera": {
+        "distance": 2.18,
+        "pitch": 35,
+        "yaw": 0,
+        "elevation": 0
+      },
+      "shaders": 39,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 9,
+      "models": {
+        "sites": [
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          },
+          {
+            "id": "hood",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": false
+          },
+          {
+            "id": "austin",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "houston",
+            "aftermath": "scorched",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          }
+        ],
+        "vehicles": [
+          {
+            "load": "belongings",
+            "clearance": 0.000005046220575982696,
+            "laneOffset": 2.220446049250313e-16,
+            "axles": 3,
+            "rotation": -0.9609352449580973
+          },
+          {
+            "load": "supplies",
+            "clearance": 0.000007090623691086151,
+            "laneOffset": 0,
+            "axles": 3,
+            "rotation": 191.65897012484666
+          }
+        ],
+        "objects": 9,
+        "preview": [],
+        "arcs": 1,
+        "alarms": 0,
+        "details": [
+          {
+            "id": "tex_bos-1",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.00007999999999999674
+          }
+        ],
+        "closeups": 1,
+        "traffic": [
+          "austin-1",
+          "tex_bos-2"
+        ],
+        "moving": 2,
+        "trucks": 2
+      },
+      "shroud": 1,
+      "eden": -1
+    },
+    {
+      "name": "fort-stockton-victory",
+      "frames": 42,
+      "particles": 0,
+      "visualTime": 5.567399999999966,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 402,
+      "triangles": 2359301,
+      "geometries": 168,
+      "textures": 57,
+      "camera": {
+        "distance": 2.18,
+        "pitch": 35,
+        "yaw": 0,
+        "elevation": 0
+      },
+      "shaders": 38,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 34,
+      "models": {
+        "sites": [
+          {
+            "id": "waco",
+            "aftermath": "scorched",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "austin",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "abilene",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "stockton",
+            "aftermath": "burning",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement"
+          },
+          {
+            "id": "junction",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "houston",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "worth",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "carthage",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "paris",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "tyler",
+            "aftermath": "",
+            "site": "mill",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "marshall",
+            "aftermath": "",
+            "site": "yard",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "texarkana",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "camp",
+            "close": false
+          },
+          {
+            "id": "mount_pleasant",
+            "aftermath": "",
+            "site": "mill",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "sulphur_springs",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "greenville",
+            "aftermath": "",
+            "site": "relay",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "sherman",
+            "aftermath": "",
+            "site": "relay",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "denton",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "lufkin",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "corsicana",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "mexia",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "bryan",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "brenham",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "hood",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          },
+          {
+            "id": "waxahachie",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "hillsboro",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "stephenville",
+            "aftermath": "",
+            "site": "range",
+            "condition": "intact",
+            "kind": "field",
+            "close": true
+          }
+        ],
+        "vehicles": [],
+        "objects": 34,
+        "preview": [],
+        "arcs": 0,
+        "alarms": 2,
+        "details": [
+          {
+            "id": "tex_bos-2",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.00007999999999999674
+          }
+        ],
+        "closeups": 1,
+        "traffic": [
+          "alamo-1"
+        ],
+        "moving": 1,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 0
+    },
+    {
+      "name": "dallas-falls",
+      "frames": 46,
+      "particles": 0,
+      "visualTime": 5.969999999999944,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 329,
+      "triangles": 971955,
+      "geometries": 160,
+      "textures": 57,
+      "camera": {
+        "distance": 2.18,
+        "pitch": 37,
+        "yaw": 0,
+        "elevation": 0
+      },
+      "shaders": 40,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 47,
+      "models": {
+        "sites": [
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "austin",
+            "aftermath": "burning",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "abilene",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "stockton",
+            "aftermath": "scorched",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "junction",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "houston",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "dallas",
+            "aftermath": "burning",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "worth",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "odessa",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "sweetwater",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "camp",
+            "close": false
+          },
+          {
+            "id": "pecos",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "fort_hancock",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "delrio",
+            "aftermath": "",
+            "site": null,
+            "condition": "emptied",
+            "kind": "vault",
+            "close": false
+          },
+          {
+            "id": "uvalde",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "san_antonio",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "iraan",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "sanderson",
+            "aftermath": "",
+            "site": "pass",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "bigbend",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "camp",
+            "close": true
+          },
+          {
+            "id": "big_lake",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "presidio",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "marfa",
+            "aftermath": "",
+            "site": "relay",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "ozona",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "fort_davis",
+            "aftermath": "",
+            "site": "pass",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "van_horn",
+            "aftermath": "",
+            "site": "yard",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "san_angelo",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "sonora",
+            "aftermath": "",
+            "site": "pass",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "rocksprings",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "kerrville",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "balmorhea",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "fredericksburg",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "monahans",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "andrews",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "lamesa",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "san_marcos",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "levelland",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "laredo",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "dyess",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": false
+          }
+        ],
+        "vehicles": [],
+        "objects": 47,
+        "preview": [],
+        "arcs": 0,
+        "alarms": 2,
+        "details": [
+          {
+            "id": "shale-2",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.0000800000000000245
+          }
+        ],
+        "closeups": 1,
+        "traffic": [
+          "alamo-1",
+          "lon_star-1",
+          "lon_star-new-1"
+        ],
+        "moving": 3,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 0
+    },
+    {
+      "name": "austin-defeat",
+      "frames": 50,
+      "particles": 0,
+      "visualTime": 6.465999999999944,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 236,
+      "triangles": 1369191,
+      "geometries": 154,
+      "textures": 52,
+      "camera": {
+        "distance": 2.18,
+        "pitch": 35,
+        "yaw": 0,
+        "elevation": 0
+      },
+      "shaders": 39,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 26,
+      "models": {
+        "sites": [
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "austin",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "abilene",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "stockton",
+            "aftermath": "scorched",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "junction",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "houston",
+            "aftermath": "burning",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "worth",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "san_antonio",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "eastland",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "sam",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": false
+          },
+          {
+            "id": "cuero",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "la_grange",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "brenham",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "bryan",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "mexia",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "palestine",
+            "aftermath": "",
+            "site": "yard",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "lufkin",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "hood",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": false
+          },
+          {
+            "id": "brownwood",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": false
+          }
+        ],
+        "vehicles": [],
+        "objects": 26,
+        "preview": [],
+        "arcs": 0,
+        "alarms": 2,
+        "details": [
+          {
+            "id": null,
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.00007999999999999674
+          }
+        ],
+        "closeups": 1,
+        "traffic": [
+          "lon_star-1"
+        ],
+        "moving": 1,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 0
+    },
+    {
+      "name": "eden-year-365",
+      "frames": 54,
+      "particles": 0,
+      "visualTime": 6.835299999999991,
+      "sky": "Clear",
+      "detail": "auto",
+      "samples": 0,
+      "pixelRatio": 1,
+      "renderWidth": 1366,
+      "renderHeight": 768,
+      "lighting": "sunset",
+      "webgl2": true,
+      "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "revision": "170",
+      "glError": 0,
+      "calls": 456,
+      "triangles": 3540783,
+      "geometries": 231,
+      "textures": 89,
+      "camera": {
+        "distance": 2.18,
+        "pitch": 35,
+        "yaw": 0,
+        "elevation": 0
+      },
+      "shaders": 41,
+      "programsOK": true,
+      "flora": {
+        "oaks": 713,
+        "pines": 162,
+        "cacti": 562,
+        "outcrops": 1451,
+        "grasses": 12555,
+        "snags": 689
+      },
+      "roads": {
+        "wrecks": 31,
+        "poles": 39,
+        "barriers": 15,
+        "markers": 11,
+        "impacts": 67
+      },
+      "districts": {
+        "blocks": 451,
+        "homes": 50,
+        "tall": 42,
+        "open": 34,
+        "industrial": 50,
+        "burned": 34,
+        "curbs": 474
+      },
+      "pieces": 77,
+      "models": {
+        "sites": [
+          {
+            "id": "waco",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "austin",
+            "aftermath": "burning",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "abilene",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "stockton",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "junction",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "houston",
+            "aftermath": "smoldering",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "worth",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "san_antonio",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "eastland",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "sam",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          },
+          {
+            "id": "cuero",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "la_grange",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "brenham",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "mexia",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "palestine",
+            "aftermath": "",
+            "site": "yard",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "hood",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": true
+          },
+          {
+            "id": "sweetwater",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "camp",
+            "close": false
+          },
+          {
+            "id": "brady",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "fredericksburg",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "sonora",
+            "aftermath": "",
+            "site": "pass",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "rocksprings",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "uvalde",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "kerrville",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "restored",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "eagle_pass",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "delrio",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "laredo",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "bigbend",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "llano",
+            "aftermath": "",
+            "site": "pass",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "lampasas",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "temple",
+            "aftermath": "",
+            "site": "yard",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "odessa",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "bastrop",
+            "aftermath": "",
+            "site": "mill",
+            "condition": "stripped",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "victoria",
+            "aftermath": "",
+            "site": null,
+            "condition": "refuge",
+            "kind": "settlement",
+            "close": true
+          },
+          {
+            "id": "port_lavaca",
+            "aftermath": "",
+            "site": "coast",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "san_marcos",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "lubbock",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "dallas",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "beaumont",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "camp",
+            "close": false
+          },
+          {
+            "id": "carthage",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "space",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": false
+          },
+          {
+            "id": "huntsville",
+            "aftermath": "",
+            "site": "relay",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "livingston",
+            "aftermath": "",
+            "site": "spring",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "bay_city",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "freeport",
+            "aftermath": "",
+            "site": "coast",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "liberty",
+            "aftermath": "",
+            "site": "ford",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "denton",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "corsicana",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "pleasanton",
+            "aftermath": "",
+            "site": "range",
+            "condition": "restored",
+            "kind": "field",
+            "close": true
+          },
+          {
+            "id": "beeville",
+            "aftermath": "",
+            "site": "relay",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "lamesa",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "tyler",
+            "aftermath": "",
+            "site": "mill",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "pecos",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "pearsall",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "amarillo",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "cotulla",
+            "aftermath": "",
+            "site": "yard",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "dyess",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "ruin",
+            "close": false
+          },
+          {
+            "id": "snyder",
+            "aftermath": "",
+            "site": "pump",
+            "condition": "stripped",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "paris",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "hillsboro",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "crockett",
+            "aftermath": "",
+            "site": "mill",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          },
+          {
+            "id": "brownsville",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "wichita",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "settlement",
+            "close": false
+          },
+          {
+            "id": "texarkana",
+            "aftermath": "",
+            "site": null,
+            "condition": "intact",
+            "kind": "camp",
+            "close": false
+          },
+          {
+            "id": "waxahachie",
+            "aftermath": "",
+            "site": "grain",
+            "condition": "restored",
+            "kind": "field",
+            "close": false
+          }
+        ],
+        "vehicles": [],
+        "objects": 77,
+        "preview": [],
+        "arcs": 2,
+        "alarms": 2,
+        "details": [
+          {
+            "id": null,
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.00007999999999999674
+          },
+          {
+            "id": null,
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.00007999999999999674
+          },
+          {
+            "id": null,
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.00007999999999999674
+          },
+          {
+            "id": "eden-1",
+            "look": "",
+            "ink": false,
+            "fine": false,
+            "stand": false,
+            "escorts": 0,
+            "scale": 0.00102,
+            "offset": 0.00007999999999999674
+          }
+        ],
+        "closeups": 4,
+        "traffic": [
+          "eden-new-2",
+          "lon_star-1",
+          "shale-1",
+          "shale-new-0"
+        ],
+        "moving": 4,
+        "trucks": 0
+      },
+      "shroud": 1,
+      "eden": 3
+    }
+  ],
+  "screens": [
+    {
+      "name": "00-campaign-setup",
+      "modal": "",
+      "theme": "amber",
+      "controls": 8,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "green",
+      "modal": "settings",
+      "theme": "green",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 8.96
+    },
+    {
+      "name": "high contrast",
+      "modal": "settings",
+      "theme": "contrast",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 9.71
+    },
+    {
+      "name": "amber",
+      "modal": "settings",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "resolution battery",
+      "modal": "settings",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "resolution full",
+      "modal": "settings",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "resolution auto",
+      "modal": "settings",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "briefing",
+      "modal": "briefing",
+      "theme": "amber",
+      "controls": 17,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Waco preview",
+      "modal": "",
+      "theme": "amber",
+      "controls": 17,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Dallas details",
+      "modal": "",
+      "theme": "amber",
+      "controls": 22,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Capital forecast",
+      "modal": "",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dallas",
+      "modal": "",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Map controls",
+      "modal": "",
+      "theme": "amber",
+      "controls": 22,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "01-shrouded-texas-3d",
+      "modal": "",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "iron-spur-on-location",
+      "modal": "",
+      "theme": "amber",
+      "controls": 1,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "equipment-ledger",
+      "modal": "equipment",
+      "theme": "amber",
+      "controls": 44,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "water convoy to waco",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 26,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "04-owb-crisis-modal",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "orthodoxy",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "convoy-on-the-road",
+      "modal": "",
+      "theme": "amber",
+      "controls": 1,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "portable and quick saves",
+      "modal": "save",
+      "theme": "amber",
+      "controls": 21,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "02-band-inspector-norms-needs",
+      "modal": "band",
+      "theme": "amber",
+      "controls": 41,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "depot",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "crusher",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "03-dynamic-ideas-tree",
+      "modal": "ideas",
+      "theme": "amber",
+      "controls": 22,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "law response",
+      "modal": "vote",
+      "theme": "green",
+      "controls": 17,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 8.96
+    },
+    {
+      "name": "laws-green",
+      "modal": "laws",
+      "theme": "green",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 8.96
+    },
+    {
+      "name": "water convoy to austin",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 26,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "war-council",
+      "modal": "attack",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "battle reports",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 21,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "storm",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "austin-raid",
+      "modal": "condition",
+      "theme": "amber",
+      "controls": 33,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "storm-shelter",
+      "modal": "condition",
+      "theme": "amber",
+      "controls": 33,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "petition",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "evacuation warning",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 24,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "band-migration",
+      "modal": "convoy",
+      "theme": "amber",
+      "controls": 25,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "union-mandate",
+      "modal": "goals",
+      "theme": "amber",
+      "controls": 20,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "05-3d-convoys-combat-endscreen",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 17,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "council-record",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 10,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "older decisions",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 10,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "battle history in review",
+      "modal": "log",
+      "theme": "amber",
+      "controls": 11,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported tex_bos day 143",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "06-calix-dominion-demand",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "tribute payer",
+      "modal": "goals",
+      "theme": "amber",
+      "controls": 21,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dominated-mood",
+      "modal": "band",
+      "theme": "amber",
+      "controls": 32,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "armor-turntable",
+      "modal": "model",
+      "theme": "amber",
+      "controls": 30,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported shale day 96",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "shale-coalition",
+      "modal": "crisis",
+      "theme": "amber",
+      "controls": 16,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "Coalition objective",
+      "modal": "goals",
+      "theme": "amber",
+      "controls": 20,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported tex_bos day 221",
+      "modal": "",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "fort-stockton-victory",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 17,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "fort-stockton-victory review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported shale day 216",
+      "modal": "",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dallas-falls",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 17,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "dallas-falls review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported austin day 181",
+      "modal": "",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "austin-defeat",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 3,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "austin-defeat review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "imported eden day 365",
+      "modal": "",
+      "theme": "amber",
+      "controls": 14,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "eden-year-365",
+      "modal": "ending",
+      "theme": "amber",
+      "controls": 17,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "eden-year-365 review",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    },
+    {
+      "name": "eden-year-overview",
+      "modal": "",
+      "theme": "amber",
+      "controls": 4,
+      "document": [
+        1366,
+        768
+      ],
+      "minContrast": 7.07
+    }
+  ],
+  "pictures": {
+    "00-campaign-setup": {
+      "width": 1366,
+      "height": 768,
+      "colors": 28760,
+      "sha256": "febd1385184ecd54903c8697ecf82ef6ea01f0f4f96b97caec166fc0dfb1279c"
+    },
+    "dallas": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15413,
+      "sha256": "2b9014efb24b7c92084fd3ce9ed83529f6216682a498e32c971331f3f98fe17f"
+    },
+    "01-shrouded-texas-3d": {
+      "width": 1366,
+      "height": 768,
+      "colors": 13723,
+      "sha256": "85a3590ef6cc95211708ef40df7b0b83e9593a524f6f402479cb2e7154ca5592"
+    },
+    "iron-spur-on-location": {
+      "width": 1366,
+      "height": 768,
+      "colors": 34539,
+      "sha256": "56c7bb4d446c0d3b574a7cd204df99f58f682543128214e26f9358f0142f0f25"
+    },
+    "equipment-ledger": {
+      "width": 1366,
+      "height": 768,
+      "colors": 14743,
+      "sha256": "f3f269ca51e0aaff57d4165d744e96f790c9c400af7f4421a718d7cfe4795a0f"
+    },
+    "04-owb-crisis-modal": {
+      "width": 1366,
+      "height": 768,
+      "colors": 12241,
+      "sha256": "f1fd8af6fddf615d124d816896eea2adc6cfdb1086c0221a01c0b163e25dca2e"
+    },
+    "convoy-on-the-road": {
+      "width": 1366,
+      "height": 768,
+      "colors": 27740,
+      "sha256": "7ab972f5ae264ab221711ae7a2d919ac0fa05125f922c8a309a0f2ebf0554279"
+    },
+    "02-band-inspector-norms-needs": {
+      "width": 1366,
+      "height": 768,
+      "colors": 12913,
+      "sha256": "c929fa8b9a9eb9a15c813e0d6cc4060f5099373e1ff1445a135d7550a5382e37"
+    },
+    "03-dynamic-ideas-tree": {
+      "width": 1366,
+      "height": 768,
+      "colors": 7324,
+      "sha256": "1eb9711a5610702233cf43d0e7754779a572bffc3241b958f78ceddd9f865af6"
+    },
+    "laws-green": {
+      "width": 1366,
+      "height": 768,
+      "colors": 6306,
+      "sha256": "714bde20283c2f122f65e55d47a660adb86ecfa7786393d3d453d62b50a94d13"
+    },
+    "war-council": {
+      "width": 1366,
+      "height": 768,
+      "colors": 12738,
+      "sha256": "510a93e2d23c8b69345aa57354c7dc174bdb1bdbc3d63f112c3ff606bb802176"
+    },
+    "austin-raid": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5969,
+      "sha256": "f30f8ba71fad59a9e70ad16a12bba7a07a98d041bf3dc29380c1a3a0716db5cd"
+    },
+    "storm-shelter": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5961,
+      "sha256": "99f11496a20a8d33849262f57394be22351c53a3489065535c6db20b74fa0911"
+    },
+    "band-migration": {
+      "width": 1366,
+      "height": 768,
+      "colors": 8483,
+      "sha256": "701e7b6bef0d71d66a644c4faf61c765a0f5f6eb386fc95a7467f41bbf6631f6"
+    },
+    "union-mandate": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5688,
+      "sha256": "fddbc6fedda927b796fdaf4e49433c46d0b653e3874cd165a7f3189d7b56cdb6"
+    },
+    "05-3d-convoys-combat-endscreen": {
+      "width": 1366,
+      "height": 768,
+      "colors": 14192,
+      "sha256": "cee39e64d3e2c8c8c46bd945b1ea96e7fe8ef49c734c61616d320188a7433b7e"
+    },
+    "council-record": {
+      "width": 1366,
+      "height": 768,
+      "colors": 5111,
+      "sha256": "ae44d667a27871edb6b665f4bf89aee46bf886d5996e3821832ecd3f343d2d79"
+    },
+    "06-calix-dominion-demand": {
+      "width": 1366,
+      "height": 768,
+      "colors": 14634,
+      "sha256": "77ac0d5420689786e6493b3665c59ca93a478cddef2b4051c553f8b44ce877b0"
+    },
+    "dominated-mood": {
+      "width": 1366,
+      "height": 768,
+      "colors": 12663,
+      "sha256": "77f2ba23445a8ac7acc7b54a601fa1e0114a29524e8d4cf30a87b2df1d1887b1"
+    },
+    "armor-turntable": {
+      "width": 1366,
+      "height": 768,
+      "colors": 11566,
+      "sha256": "59dbfcae930030e78c70c8c647e06467d78f5fa712d21e84958177cfeb7d7a08"
+    },
+    "shale-coalition": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15014,
+      "sha256": "7e24ba36a19553c988c186d9dc0a800d335b3b4b8f0345172d1b314ed240b082"
+    },
+    "fort-stockton-victory": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15108,
+      "sha256": "47dbf41a830eb8488457379f48af7083108c0249c4f38829422cb14423a56496"
+    },
+    "dallas-falls": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15388,
+      "sha256": "747df6bb81c6f5dfa0fa0653927ba22cd08801832a8993bd09c9da06b7e7dc03"
+    },
+    "austin-defeat": {
+      "width": 1366,
+      "height": 768,
+      "colors": 13330,
+      "sha256": "90f1fa141aac997693486c0c3c81bb9146ccbace04e65a8e06807d636cba9715"
+    },
+    "eden-year-365": {
+      "width": 1366,
+      "height": 768,
+      "colors": 15114,
+      "sha256": "6ed8284c466b293131ecd804617628f0f67740b7dff5c0f54f2e534eb26dedc2"
+    },
+    "eden-year-overview": {
+      "width": 1366,
+      "height": 768,
+      "colors": 13762,
+      "sha256": "3657bf0674c08c55c434c8010d75ae68baaf801d1eadd74ac2aa5089d8e1cf30"
+    }
+  },
+  "audio": {
+    "initial": 7,
+    "muted": 7,
+    "resumed": 9,
+    "rate": 44100
+  },
+  "opened": [
+    [
+      "tray:orders",
+      "[data-do=\"intel\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"equipment\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"workshop\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"ideas\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-2\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"convoy\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"ideas\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"laws\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-2\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"convoy\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"attack\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"log\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"tex_bos-2\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:orders",
+      "[data-do=\"route\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-band=\"tex_bos-2\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"convoy\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"tex_bos-2\"]"
+    ],
+    [
+      "tray:bands",
+      "[data-inspect=\"tex_bos-1\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"goals\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"goals\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"band\"]"
+    ],
+    [
+      "tray:nav",
+      "[data-do=\"goals\"]"
+    ]
+  ],
+  "reload": {
+    "before": "5955f6c92bca2ec8",
+    "restored": "5955f6c92bca2ec8",
+    "manual": "5955f6c92bca2ec8",
+    "file": "5955f6c92bca2ec8",
+    "local": true,
+    "day": 9,
+    "offers": 3,
+    "convoy": "Convoy"
+  },
+  "figure": {
+    "frames": 2,
+    "visible": true,
+    "rotation": -0.42,
+    "tilt": 0.065,
+    "zoom": 0,
+    "displayed": 1,
+    "motion": {
+      "bones": 17,
+      "skins": 2,
+      "running": false,
+      "walking": false,
+      "elapsed": 0
+    },
+    "model": "tex_bos/0//0/1/1/1/1/1/0/1",
+    "ink": false,
+    "webgl2": true,
+    "triangles": 208982,
+    "draws": 5,
+    "shaders": 11,
+    "programsOK": true,
+    "width": 277,
+    "height": 331,
+    "glError": 0
+  },
+  "engagement": {
+    "day": 16,
+    "regionId": "houston",
+    "won": true,
+    "attack": 389,
+    "defense": 115,
+    "attacker": "tex_bos",
+    "defender": "houston",
+    "ammoUsed": 4,
+    "fuelUsed": 2
+  },
+  "pressure": {
+    "id": "tex_bos-2",
+    "day": 21,
+    "seed": 2077,
+    "site": "austin",
+    "alert": "houston",
+    "weather": "Rad-storm",
+    "weights": {
+      "nutrition": 2,
+      "hydration": 2,
+      "shelter": 5,
+      "trust": 2,
+      "standing": 1,
+      "security": 2,
+      "medicine": 1
+    },
+    "terms": {
+      "total": 15,
+      "mean": 692,
+      "health": 32,
+      "trust": 85,
+      "loyalty": 48,
+      "target": 857,
+      "step": -30
+    },
+    "hash": "23ec8d549ad7f96b"
+  },
+  "dallas": {
+    "winner": "tex_bos",
+    "cause": "republic",
+    "day": 50,
+    "victory": true,
+    "ranking": [
+      {
+        "id": "tex_bos",
+        "score": 588
+      },
+      {
+        "id": "lon_star",
+        "score": 462
+      },
+      {
+        "id": "austin",
+        "score": 374
+      },
+      {
+        "id": "alamo",
+        "score": 356
+      },
+      {
+        "id": "shale",
+        "score": 348
+      }
+    ],
+    "customs": 6,
+    "ideas": 8,
+    "crises": 5,
+    "trades": 1,
+    "victories": 1,
+    "defeats": 0,
+    "scavenges": 2,
+    "migrations": 1,
+    "mutinies": 0,
+    "intercepts": 0,
+    "hash": "102a8e583fd82ed4",
+    "nodes": [
+      "dallas",
+      "austin",
+      "houston"
+    ]
+  },
+  "checkpoints": [
+    {
+      "seed": 2082,
+      "origin": "tex_bos",
+      "day": 143,
+      "hash": "05a021ee1304d11b",
+      "crisis": "dominion",
+      "commands": [
+        {
+          "cmd": {
+            "type": "CrisisChoice",
+            "choice": 1
+          },
+          "hash": "41ebb4d419809461"
+        },
+        {
+          "cmd": {
+            "type": "Resist"
+          },
+          "hash": "9fb35adc396114fb"
+        },
+        {
+          "cmd": {
+            "type": "Coerce",
+            "bandId": "tex_bos-1"
+          },
+          "hash": "bb424b861fff4a38"
+        },
+        {
+          "cmd": {
+            "type": "Coerce",
+            "bandId": "tex_bos-1"
+          },
+          "hash": "fc907981c6ba41d3"
+        }
+      ]
+    },
+    {
+      "seed": 2106,
+      "origin": "shale",
+      "day": 96,
+      "hash": "4468d0d49ac09ed9",
+      "crisis": "coalition",
+      "commands": [
+        {
+          "cmd": {
+            "type": "CrisisChoice",
+            "choice": 0
+          },
+          "hash": "759c245a2ccfc068"
+        }
+      ],
+      "target": "Dallas"
+    },
+    {
+      "seed": 2122,
+      "origin": "tex_bos",
+      "day": 221,
+      "hash": "4d6813e797ddb7ff",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "tex_bos",
+        "cause": "dominion",
+        "day": 221,
+        "victory": true,
+        "ranking": [
+          {
+            "id": "alamo",
+            "score": 1020
+          },
+          {
+            "id": "austin",
+            "score": 851
+          },
+          {
+            "id": "tex_bos",
+            "score": 610
+          },
+          {
+            "id": "shale",
+            "score": 559
+          },
+          {
+            "id": "lon_star",
+            "score": 525
+          }
+        ],
+        "hash": "c3e95b0cf509bb9e"
+      },
+      "caption": "Texan Brotherhood broke the Dominion at Fort Stockton."
+    },
+    {
+      "seed": 2081,
+      "origin": "shale",
+      "day": 216,
+      "hash": "e1018bb8ac4098ef",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "shale",
+        "cause": "dominion",
+        "day": 216,
+        "victory": true,
+        "ranking": [
+          {
+            "id": "shale",
+            "score": 921
+          },
+          {
+            "id": "lon_star",
+            "score": 718
+          },
+          {
+            "id": "alamo",
+            "score": 706
+          },
+          {
+            "id": "austin",
+            "score": 532
+          }
+        ],
+        "hash": "e7bd39df0222cfbf"
+      },
+      "caption": "Shale’s Army took Dallas and scattered Rusk’s coalition."
+    },
+    {
+      "seed": 2078,
+      "origin": "austin",
+      "day": 181,
+      "hash": "87d60b9bc4864e3d",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "shale",
+        "cause": "collapse",
+        "day": 181,
+        "victory": false,
+        "ranking": [
+          {
+            "id": "tex_bos",
+            "score": 742
+          },
+          {
+            "id": "lon_star",
+            "score": 713
+          },
+          {
+            "id": "shale",
+            "score": 680
+          },
+          {
+            "id": "alamo",
+            "score": 499
+          }
+        ],
+        "hash": "3db0793dceeee304"
+      }
+    },
+    {
+      "seed": 6191,
+      "origin": "eden",
+      "day": 365,
+      "hash": "097517f44fe6ab8a",
+      "crisis": null,
+      "commands": [],
+      "outcome": {
+        "winner": "eden",
+        "cause": "year",
+        "day": 365,
+        "victory": true,
+        "ranking": [
+          {
+            "id": "eden",
+            "score": 1507
+          },
+          {
+            "id": "shale",
+            "score": 870
+          },
+          {
+            "id": "lon_star",
+            "score": 678
+          },
+          {
+            "id": "austin",
+            "score": 638
+          },
+          {
+            "id": "alamo",
+            "score": 560
+          },
+          {
+            "id": "tex_bos",
+            "score": 537
+          }
+        ],
+        "hash": "b7be92c1aeb6c483"
+      }
+    }
+  ],
+  "turntable": {
+    "initialAngle": -0.42,
+    "frames": 35,
+    "visible": true,
+    "rotation": 0.4060000000000001,
+    "tilt": 0.017,
+    "zoom": 1,
+    "displayed": 1,
+    "motion": {
+      "bones": 17,
+      "skins": 2,
+      "running": true,
+      "walking": false,
+      "elapsed": 1.1283999999999066
+    },
+    "model": "tex_bos/0//0/1/1/1/1/1/1/1/scav3/scout2/drill3/sentinel3/guard1",
+    "ink": false,
+    "webgl2": true,
+    "triangles": 210396,
+    "draws": 4,
+    "shaders": 11,
+    "programsOK": true,
+    "width": 470,
+    "height": 445,
+    "glError": 0
+  },
+  "storage": {
+    "browser": "141.0.7390.54",
+    "blocked": true,
+    "errors": [],
+    "warnings": [],
+    "requests": [],
+    "screens": [
+      {
+        "name": "storage denied",
+        "modal": "save",
+        "theme": "amber",
+        "controls": 21,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      },
+      {
+        "name": "save code",
+        "modal": "code",
+        "theme": "amber",
+        "controls": 18,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      },
+      {
+        "name": "empty slots on reload",
+        "modal": "load",
+        "theme": "amber",
+        "controls": 14,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      },
+      {
+        "name": "restored from JSON",
+        "modal": "",
+        "theme": "amber",
+        "controls": 14,
+        "document": [
+          1366,
+          768
+        ],
+        "minContrast": 7.07
+      }
+    ],
+    "hashes": {
+      "original": "ae652362f49af2a4",
+      "exported": "ae652362f49af2a4",
+      "memory": "ae652362f49af2a4",
+      "text": "ae652362f49af2a4",
+      "json": "ae652362f49af2a4"
+    },
+    "sessionAutosave": "21535601d5b2730d",
+    "rejectedDamagedSave": true
+  },
+  "summary": {
+    "controls": 1195,
+    "screens": 67,
+    "pictures": 26,
+    "hashChecks": 50,
+    "overflow": 0,
+    "errors": 0,
+    "warnings": 0,
+    "externalRequests": 0,
+    "minimumContrast": 7.07,
+    "glErrors": 0,
+    "engines": [
+      "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    ]
+  }
+}

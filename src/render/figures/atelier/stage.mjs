@@ -8,7 +8,7 @@ import {abrasion} from '../../abrasion.mjs';
 import {equipmentFinish} from '../finish.mjs';
 import {studioLights} from '../studio.mjs';
 
-const origins={scout:-.33,mohawk:.29,rose:0,halo:.13,oracle:-.47,
+const origins={scout:-.33,mohawk:.29,rose:0,halo:.13,oracle:-.438,
   t51:-.494,patrol:-.47,foundry:-.52,recon:-.45,flint:-.27,marshal:-.29,ribbon:.12,witch:-.41,duelist:-.49,ranger:-.39,warden:-.35};
 const clamp=T.MathUtils.clamp;
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -49,7 +49,7 @@ export function stage(canvas,onChange){
   }
   function reset(){
     const art=state.id==='rose';
-    Object.assign(state,{angle:origins[state.id],tilt:art?0:.062,crop:art?3:0,zoom:1,offset:0,spin:false});
+    Object.assign(state,{angle:origins[state.id],tilt:art?0:state.id==='oracle'?.026:.062,crop:art?3:0,zoom:1,offset:0,spin:false});
     if(art)Object.assign(state,{walking:false,paused:true,clock:0});
     box=null;
   }
@@ -86,14 +86,18 @@ export function stage(canvas,onChange){
       box=new T.Box3().setFromObject(figure);turn=angle;
       box.getCenter(body);box.getSize(size);
     }
-    const full=crop===0,close=crop===2;
+    const full=crop===0,close=crop===2,iris=id==='oracle';
     const span=art?Math.max(reference.height,reference.width/aspect):
       full?Math.max(size.y*(walking?1.16:1.093),size.x*1.16/aspect):
+      // Iris's relay sits behind the face. Keep its
+      // lenses in the portrait and the aerial in the waist-up view.
+      iris?(close?Math.max(73,68/aspect):Math.max(151,119/aspect)):
       close?(id==='witch'?Math.max(77,76/aspect):Math.max(56,46/aspect)):
       id==='witch'?Math.max(131,108/aspect):Math.max(104,92/aspect);
     const dist=art?600:.506*span/Math.tan(cam.fov*PI/360)/zoom;
-    const y=art?reference.y:full?body.y:close?(id==='rose'?165:id==='witch'?173:walking?162:166):(id==='rose'?137:id==='witch'?149:143);
-    const f=close?(id==='rose'?4:3):0;
+    const y=art?reference.y:full?body.y:
+      iris?(close?(walking?169:172):155):close?(id==='rose'?165:id==='witch'?173:walking?162:166):(id==='rose'?137:id==='witch'?149:143);
+    const f=close?(iris?-6:id==='rose'?4:3):0;
     const x=art?reference.x:full?body.x:Math.sin(angle)*f,z=close?Math.cos(angle)*f:0;
     const target=clamp(y+offset,7,183);
     const camera=art?prints:cam;

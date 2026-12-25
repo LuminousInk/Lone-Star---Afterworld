@@ -4,6 +4,7 @@
 import * as T from '../../../vendor/three.module.min.js';
 import {Sculpt,metal,cloth,leather,rubber,paint,skin,lens,v,PI,sin,cos} from './sculpt.mjs';
 import {fitArms} from './carry.mjs';
+import {distantScars} from './scarred.mjs';
 import {plant} from './atelier/stride.mjs';
 
 const material=new T.MeshStandardMaterial({vertexColors:true,metalness:.17,roughness:.72});
@@ -72,11 +73,13 @@ function costume(k,kit,bind){
       }
       return;
     }
-    const mask=cover==='welding'||cover==='pressure';
+    const raised=mutant&&cover==='welding';
+    const mask=(cover==='welding'&&!raised)||cover==='pressure';
     const brim=kit.cowboy&&!cover||cover==='derby';
     const cap=cover==='cap'||cover==='beret';
     const hat=cover==='hardhat'?0xc98530:cap||brim?hide:shell;
-    oval(mask?iron:skinTone,skin,[0,166,4],[12,14.5,12]);
+    if(mutant&&!mask)k.at([0,169.271,3.314],[0,0,0],()=>distantScars(k,kit),[1.119,1.074,1.103]);
+    else oval(mask?iron:skinTone,skin,[0,166,4],[12,14.5,12]);
     if(hood||mask||cover==='wrap'){
       oval(hat,cloth,[0,169,-1],[14,16,13]);
       k.tube(scarf,cloth,[0,154.5,5],[0,163,6],11,12);
@@ -84,6 +87,11 @@ function costume(k,kit,bind){
     if(brim||cap||cover==='hardhat'){
       const r=brim?22:14;
       k.tube(hat,leather,[0,172,cap?8:2],[0,174,cap?8:2],r,r,8);
+    }
+    if(raised){
+      k.box(0x914226,paint,[0,189,5],[28,7,28],[-.156,0,0]);
+      k.box(black,metal,[0,193,4],[20,4,9],[-.156,0,0]);
+      k.box(0xe36225,lens,[0,195.41,4],[17,1,3.6],[-.156,0,0]);
     }
     if(mask||(!kit.worker&&!mutant)){
       k.box(black,metal,[0,168,14],[23,7,7]);

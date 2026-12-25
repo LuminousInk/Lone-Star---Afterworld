@@ -50,9 +50,12 @@ let available;
 export function isRoad(x,z,margin=0){
   return pavement(x,z,.049+margin)||trails(x,z,.017+margin);
 }
-export function openSpace(x,z,radius){
+export function unoccupied(x,z){
   available??=landMask();
-  return available(x,z)&&!pavement(x,z,radius+.042)&&!trails(x,z,radius+.012);
+  return available(x,z);
+}
+export function openSpace(x,z,radius){
+  return unoccupied(x,z)&&!pavement(x,z,radius+.042)&&!trails(x,z,radius+.012);
 }
 // The four quadrants contain a surviving mesquite, dry bunch grass,
 // bare twigs and pine needles. Each joins a physical branch or tussock.
@@ -209,7 +212,7 @@ function foliageMaterial(time){
   mat.customProgramCacheKey=()=>'PrairieWind';
   return mat;
 }
-export function scatter(scene,time={value:0},rock){
+export function scatter(scene,time={value:0},rock,building){
   const rand=sequence(43573),tiles=new Map(),small=new Batch();
   const counts={oaks:0,pines:0,cacti:0,outcrops:0,grasses:0,snags:0};
   const surface=new T.MeshStandardMaterial({roughness:.9,metalness:.016,vertexColors:true,flatShading:true});
@@ -237,7 +240,7 @@ export function scatter(scene,time={value:0},rock){
     const cactus=!tree&&wet<.88&&n>.77;
     const conifer=tree&&x>3.37&&rand()<.66;
     const h=tree?(.033+rand()**1.4*.072)*(conifer?1.42:1):cactus?.026+.046*rand():.013+rand()**2*.066;
-    if(!openSpace(x,z,h*.39))continue;
+    if(!openSpace(x,z,h*.39)||building?.(x,z,h*.17))continue;
     const y=ground(x,z),slope=Math.max(Math.abs(ground(x+.026,z)-y),Math.abs(ground(x,z+.026)-y));
     const {solid,leaves:cutouts,small:proxy}=batches(x,z);
     if(tree&&slope<.023){

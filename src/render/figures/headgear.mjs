@@ -49,7 +49,8 @@ function raceStripe(k,rows,dye){
 function derby(k,s){
   const bars=s.cover==='cage',color=bars?0x382735:0xa9325e;
   const rows=dome(k,color);
-  chinStraps(k);hinge(k,10.58,.42,2.64,2.29,brass);
+  if(!s.mutant)chinStraps(k);
+  hinge(k,10.58,.42,2.64,2.29,brass);
   raceStripe(k,rows,bars?s.color:ivory);
   for(const j of [-1,1]){
     for(const [x,y,z] of [[6.02,9.3,9.48],[7.6,11.63,4.82],[9.24,10.69,1.14]]){
@@ -90,7 +91,6 @@ function field(k,s){
     k.hoop(brass,copper,[0,6.78,14.59],2.45,.42);
     k.oval(s.powered?ivory:0x816f4b,s.powered?lamp:glass,[0,6.78,14.78],[2.21,2.21,.71]);
     hinge(k,10.83,5.51,.9,1.26,brass);
-    if(s.mutant)chinStraps(k);
   }else{
     // Canvas patrol cap with a folded, stitched visor and eyelets.
     k.form(color,cloth,[[4.17,10.31,11.43],[5.29,10.41,11.7],[8.14,10.46,11.39],[11.88,10.19,11.01],
@@ -129,7 +129,8 @@ function beret(k,s){
 }
 function guard(k,s){
   dome(k,s.linen);
-  hinge(k,10.92,-.33,.62,2.64,steel);chinStraps(k);
+  hinge(k,10.92,-.33,.62,2.64,steel);
+  if(!s.mutant)chinStraps(k);
   k.form(s.scarf,cloth,[[4.43,11.84,12.58,-.25],[6.54,11.51,12.55,-.21]],.9);
   for(const j of [-1,1]){
     k.at([j*9.4,6.2,7.79],[0,.88*j,-j*.18],()=>{

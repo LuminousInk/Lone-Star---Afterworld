@@ -17,6 +17,7 @@ import {checkAdvisors} from './check-advisors.mjs';
 import {checkRegister} from './register/check.mjs';
 import {checkPromises} from './promises.mjs';
 import {checkGame} from './check-game.mjs';
+import {checkPreviousSaves} from './check-previous-saves.mjs';
 
 const report=await checkGame();
 
@@ -86,5 +87,6 @@ await checkCampaign(report);
 await checkInterface(report.sha256);
 await checkFieldplay(report.sha256);
 await checkAdvisors(report.sha256);
+await checkPreviousSaves(report.sha256);
 await checkRegister(report.sha256);
 await checkPromises(report.sha256);

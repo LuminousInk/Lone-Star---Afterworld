@@ -1,9 +1,9 @@
-// V8 and the paired dial use the same simulation and save modules.
+// Early versions and the current edition share the same simulation and saves.
 // Check the complete old tree for those modules before loading any code.
 // A Map emulates a single profile's key store. This test is separate from
 // verify-upgrade.mjs which opens actual HTML releases in a browser.
 import assert from 'node:assert/strict';
-import {readFile,readdir,mkdir,writeFile} from 'node:fs/promises';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
@@ -14,16 +14,17 @@ import {tick} from '../src/sim/tick.mjs';
 import {newGame,serialize} from '../src/sim/state.mjs';
 import {MOMENTS,playMoment} from '../src/sim/moments.mjs';
 import * as current from '../src/ui/storage.mjs';
+import {builds,saveFiles} from './check-previous-saves.mjs';
 
-const [dir,out='.work/v8-saves']=process.argv.slice(2);
+const [dir,out='.work/v8-saves',version='v8']=process.argv.slice(2);
+assert.ok(Object.hasOwn(builds,version),'Choose v8 or v9 for the source version.');
 assert(dir&&resolve(dir)!==resolve('.'),'Supply the previous release tree.');
 const sha=data=>createHash('sha256').update(data).digest('hex');
 const game='dist/owb-texas-3d.html';
 const previous=sha(await readFile(join(dir,game)));
-assert.equal(previous,'1443762517cdc39ff1e743d406fd212b3620d0c11e1d3df0735fb28f14fc52da');
-const list=async path=>(await readdir(join(path,'src/sim'))).sort().map(f=>'src/sim/'+f).concat('src/ui/storage.mjs');
-const files=await list(dir),digests={};
-assert.deepEqual(files,await list('.'));
+assert.equal(previous,builds[version],'Unexpected HTML in the previous release tree');
+const files=await saveFiles(dir),digests={};
+assert.deepEqual(files,await saveFiles('.'));
 for(const f of files){
   const old=await readFile(join(dir,f));
   assert.deepEqual(old,await readFile(f),f);
@@ -87,7 +88,7 @@ try{
   assert.equal(report.slots,39*4);
   const gameSHA=sha(await readFile(game));assert.equal(gameSHA,report.sha256);
   await mkdir(out,{recursive:true});
-  await writeFile(join(out,'v8-saves.json'),JSON.stringify(report,null,2)+'\n');
+  await writeFile(join(out,version+'-saves.json'),JSON.stringify(report,null,2)+'\n');
   console.log('Matched',files.length,'modules,',report.slots,'slot loads,',report.manualImports,
     'file imports and',report.codes,'text imports. All 39 continuations agreed.');
 }finally{

@@ -61,6 +61,7 @@ export function titleScreen(u,recent){
     <div class="utility">
       <span class="seed-plate"><small>World seed</small>${counter(u.seed,4)}</span>
       ${grille()}
+      <button data-do="radio" type="button" class="btn air-button" aria-label="Texas Radio · T">${icon('receiver')}<span>Radio</span></button>
       ${btn('outfits',label,'three-friends','tiny browse-models'+(u.outfit?' outfitted':''),u.outfit?'First band in a new campaign · Change model':'Browse 3D models')}${iconBtn('settings','settings','Settings')}
     </div>
   </div>

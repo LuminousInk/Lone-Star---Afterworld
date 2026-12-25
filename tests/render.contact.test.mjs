@@ -57,3 +57,23 @@ test('contact shadows leave lifted soles and clear when escorts are hidden',()=>
   castContact(u,g,.61,level);assert.equal(active(u),0);
   castContact(u,g,4.16,level);assert.equal(active(u),0);
 });
+
+test('the closest four standing bands receive ground contact without showing hidden individuals',()=>{
+  const groups=Array.from({length:6},(_,i)=>{
+    const unit=new Group(),d=unit.userData;
+    unit.position.set(.138*(5-i),0,0);
+    d.survivor={};d.pawn=actor();unit.add(d.pawn);
+    return unit;
+  });
+  const u=contactField(),focus=new Group().position;
+  castContact(u,null,1.23,level,groups,focus);
+  assert.equal(active(u),8);
+  assert.ok(u.tread.value[0].x<.01);
+  assert.ok(u.tread.value[7].x<.43);
+  const pair=[groups[0],groups[1]];
+  groups[1].visible=false;
+  castContact(u,null,2.08,level,pair,focus);
+  assert.equal(active(u),2);
+  castContact(u,null,5,level,pair,focus);
+  assert.equal(active(u),0);
+});

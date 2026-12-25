@@ -3,6 +3,7 @@
 // Lighting, haze accumulation and contact occlusion all operate in linear space.
 import * as T from '../../vendor/three.module.min.js';
 
+import {atmosphere} from './shaders/atmosphere.glsl.mjs';
 import {surfaceSamples} from './resolution.mjs';
 import {airborneDust} from './shaders/fog.glsl.mjs';
 import {skyProjection} from './skies.mjs';
@@ -25,6 +26,7 @@ float worldZ(vec2 p){
 float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 ${skyProjection}
 ${airborneDust}
+${atmosphere}
 float stars(vec3 ray){
   // Static celestial sphere. A three-axis lattice has no visible longitude seam.
   vec3 q=ray*158.;
@@ -43,10 +45,17 @@ vec3 sunset(vec3 ray,vec3 gold,float scatter){
   // Atmospheric extinction follows the horizontal distance through the dust.
   float y=max(0.,ray.y);
   float radius=length(ray-glowDir);
-  vec3 sky=dome(ray,glowDir,0.);
-  float field=texture2D(noiseField,.26*ray.xz+vec2(.49,.38)).g;
-  float trail=texture2D(noiseField,ray.xz*.67+vec2(.0006,-.0016)*clock).b;
-  float stratum=exp(-y*13.)*(.19+.41*field+.21*trail);
+  // Sample the light above the distant ridge, never the final panorama
+  // scanline stretched over every ray below the horizon.
+  vec3 clearRay=normalize(vec3(ray.x,max(.014,ray.y+.018),ray.z));
+  vec3 sky=dome(clearRay,glowDir,0.);
+  vec2 horizon=normalize(ray.xz+vec2(.00001));
+  vec2 slope=vec2(-horizon.y,horizon.x)*ray.y;
+  float field=textureLod(noiseField,.26*horizon+vec2(.49,.38),2.12).g;
+  vec2 wind=vec2(.00049,-.00067)*clock;
+  vec2 siltUV=horizon*.637+ray.y*(horizon*1.73+slope)+wind;
+  float trail=textureLod(noiseField,siltUV,1.47).b;
+  float stratum=exp(-y*11.8)*(.26+.31*field+.19*trail);
   vec3 mottle=vec3(.63,.459,.311)+scatter*vec3(.59,.27,.091);
   if(evening<.12)mottle=vec3(.677,.631,.545)+.08*scatter;
   if(night>.01){
@@ -61,17 +70,22 @@ vec3 sunset(vec3 ray,vec3 gold,float scatter){
     sky+=vec3(.94,.49,.17)*exp(-radius*12.)*.54+.096*gold*scatter;
     sky=mix(sky,max(sky,vec3(1.33,1.255,1.18)),disc);
   }
+  sky=cloudDeck(sky,ray,scatter);
   sky=mix(sky,mottle,stratum);
   // Layered foothills and airborne silt bridge the edge of the playable state.
-  float spine=texture2D(noiseField,1.27*ray.xz).b;
-  float grit=texture2D(noiseField,5.92*ray.xz).r;
-  float crest=.006+(field-.42)*.074+(spine-.47)*.029+(grit-.5)*.006;
-  float cut=1.-smoothstep(crest,crest+.004,ray.y);
-  float foot=1.-smoothstep(.55*crest-.008,.55*crest-.004,ray.y);
-  vec3 dust=mottle*(.62+.21*trail);
-  sky=mix(sky,dust,cut*.54);
-  sky=mix(sky,dust*vec3(.59,.63,.71),foot*.68);
-  sky=mix(sky,dust*vec3(.56,.545,.56),1.-smoothstep(-.082,.004,ray.y));
+  float spine=textureLod(noiseField,horizon*.933,2.851).b;
+  float grit=textureLod(noiseField,horizon*2.547,1.873).r;
+  float ledge=textureLod(noiseField,horizon*.411-vec2(.416,.192),1.719).g;
+  float crest=.004+(field-.42)*.076+(spine-.47)*.031+(grit-.5)*.006;
+  float footline=-.018+(ledge-.432)*.074+(spine-.512)*.023;
+  float cut=1.-smoothstep(crest,crest+.0036,ray.y);
+  float foot=1.-smoothstep(footline-.002,footline+.0017,ray.y);
+  vec3 dust=mottle*vec3(.69,.754,.849)*(.846+.203*trail);
+  // Slopes fall into cooler atmospheric layers below the horizon.
+  sky=mix(sky,dust,cut*.683);
+  sky=mix(sky,dust*vec3(.659,.745,.869),foot*.72);
+  float bank=textureLod(noiseField,3.45*siltUV+wind,1.4).g;
+  sky=mix(sky,mottle*vec3(.55,.564,.623)*(.918+.168*bank),1.-smoothstep(-.093,.005,ray.y));
   return mix(sky,vec3(.172,.205,.115)*(1.-night*.84)+.31*sky,storm*.84);
 }
 float occluder(float z,vec2 direction,float reach){
@@ -87,6 +101,9 @@ void main(){
   float optical=clamp(abs((z-focus)/max(z,.001)),0.,1.);
   float street=1.-smoothstep(.18,.54,focus);
   float blur=smoothstep(.18,.76,optical)*close;
+  // A band can be closer than the gate but is still in the player's
+  // depth of field. Save shallow focus for a deliberate portrait.
+  blur*=mix(.18,1.,max(street,step(focus,z)));
   vec3 src=texture2D(picture,tex).rgb;
   // Local contrast antialiasing. On close focus use the same taps to take
   // detail out of distant grass and scenery, keeping the figure crisp.
@@ -97,7 +114,7 @@ void main(){
   vec3 s=texture2D(picture,tex-vec2(0.,r.y)).rgb;
   vec3 av=.25*(n+s+e+w);
   float contrast=abs(luma(av-src));
-  float aa=.08+.3*smoothstep(.013,.27,contrast);
+  float aa=.027+.232*smoothstep(.013,.27,contrast);
   vec3 col=mix(src,av,max(aa,blur*.71));
   if(smoothEdges&&blur<.36&&contrast>.006){
     // The tangent is perpendicular to the brightness gradient. Follow it
@@ -116,7 +133,7 @@ void main(){
       float weight=smoothstep(.07,.36,contrast/spread);
       if(farLight<darkest||farLight>lightest)weight=0.;
       vec3 smoothStep=mix(inner,outer,weight*.41);
-      col=mix(col,mix(smoothStep,av,.18),(.48+.27*weight)*(1.-blur));
+      col=mix(col,mix(smoothStep,av,.18),(.411+.214*weight)*(1.-blur));
     }
   }
   if(street>.001&&blur>.12){
@@ -144,13 +161,25 @@ void main(){
   float gleam=max(0.,dot(ray,glowDir));
   float scatter=pow(gleam,19.);
   vec3 amber=mix(vec3(1.,.74,.39),vec3(1.,.43,.125),evening);
-  vec3 tint=mix(vec3(.412,.338,.26),amber,scatter*.68);
+  vec3 tint=mix(vec3(.347,.324,.29),amber,scatter*.763);
   tint=mix(tint,vec3(.496,.519,.539),1.-smoothstep(.03,.5,evening));
   tint=mix(tint,vec3(.025,.046,.089)+vec3(.036,.044,.062)*scatter,night);
   float path=max(0.,z-focus*1.16);
-  float haze=nearMap*.098*(1.-exp(-path*.57))+close*(1.-exp(-path*.57))*.73;
+  float haze=nearMap*.083*(1.-exp(-path*.51))+close*(1.-exp(-path*.485))*.65;
   haze+=street*.103*(1.-exp(-6.61*path));
   haze+=close*.066*(1.-exp(-2.86*path))*smoothstep(-.19,.05,ray.y);
+  float rayLength=z/max(.01,dot(ray,-basis[2]));
+  vec3 surface=eye+ray*rayLength;
+  if(z<28.&&focus<13.){
+    vec2 shadowPos=surface.xz+glowDir.xz*max(0.,1.62-surface.y)/max(.16,glowDir.y);
+    float shade=cloudMass(shadowPos)*(1.-smoothstep(7.,13.,focus));
+    float preserve=1.-smoothstep(.46,1.,max(max(col.r,col.g),col.b));
+    col*=1.-shade*preserve*vec3(.203,.159,.098)*(1.-.61*night);
+  }
+  float depthHaze=lowAir(min(path,5.),ray.y*min(path,5.));
+  haze+=(1.-haze)*depthHaze*close*.68;
+  tint=mix(tint,vec3(.51,.278,.094)*(1.-.82*night),.57*parched);
+  tint=mix(tint,vec3(.178,.258,.184)*(1.-.81*night),.73*storm);
   col=veil(col,ray,z);
   col=mix(col,tint,haze);
   float horizon=close*smoothstep(1.8+focus*.6,6.8+focus,z)*smoothstep(-.215,-.025,ray.y);
@@ -174,10 +203,18 @@ void main(){
   float lum=luma(display);
   // Retain glowing visors and the amber command markings. Desaturate
   // the strongest pigments as the film rolls through the highlights.
-  float slope=.886+.086*night-.17*smoothstep(.56,1.,lum);
+  float slope=.981+.038*night-.155*smoothstep(.56,1.,lum);
   display=mix(vec3(lum),display,slope);
   display+=(vec3(-.008,.005,.017)*(1.-lum)+vec3(.025,.01,-.007)*lum)*nearMap;
-  display=display*(1.056-.035*lum)-.011;
+  // Roll off desert highlights while preserving black detail and fine
+  // abrasion. Tint only reflected sky in the cool end of the curve.
+  float shoulder=smoothstep(.43,.981,lum);
+  display+=nearMap*vec3(-.005,.004,.012)*(1.-smoothstep(.04,.31,lum));
+  display=display*(1.133-.088*shoulder)-.026;
+  display+=nearMap*.036*(smoothstep(vec3(.035),vec3(.92),display)-display);
+  display+=vec3(.037,.009,-.014)*shoulder*evening*(1.-night);
+  display=mix(display,vec3(.912)+.095*(display-vec3(.912)),
+      smoothstep(.966,1.53,lum));
   display*=1.-.088*dot(ndc,ndc);
   gl_FragColor=vec4(display,1.);
 }`;

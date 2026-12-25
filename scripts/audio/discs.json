@@ -1,0 +1,153 @@
+[
+  {
+    "id": "19747b",
+    "title": "Bad Companions",
+    "artist": "Carl T. Sprague",
+    "date": "1925-08-04",
+    "disc": "Victor 19747-B",
+    "matrix": "BVE-33139/3",
+    "source": "https://archive.org/download/BadCompanions/BadCompanions--carlT.Sprague.flac",
+    "sha256": "2a454583feea5703b45637e9b42ad3eeff1189bfe839d8dac07749557d414660",
+    "credits": [
+      "Carl T. Sprague — vocal and guitar",
+      "Traditional ballad"
+    ],
+    "page": "https://archive.org/details/BadCompanions",
+    "license": "US-PD"
+  },
+  {
+    "id": "lindner",
+    "title": "Spaghetti Western Theme (Orchestral)",
+    "artist": "Markus Lindner",
+    "date": "2019-11-24",
+    "disc": "OpenGameArt",
+    "matrix": "",
+    "source": "https://opengameart.org/sites/default/files/Western_0.mp3",
+    "sha256": "626243d8ed0ce320259453d2903feb0ee972121995a81bfc413b2dcea209d484",
+    "credits": [
+      "Markus Lindner — music"
+    ],
+    "page": "https://opengameart.org/content/spaghetti-western-theme-orchestral",
+    "license": "CC BY 4.0"
+  },
+  {
+    "id": "72312",
+    "title": "New River Train",
+    "artist": "Kelly Harrell",
+    "date": "1925-01-07",
+    "disc": "Victor 19596",
+    "matrix": "B-31584/2",
+    "source": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_19596_01_b31584_02:ucsb_victor_19596_01_b31584_02/full/full/0/full/default.mp3",
+    "sha256": "75932d12224733cdd131ad49387e4ffec73264371e9ed06c3aec6974ea793577",
+    "credits": [
+      "Harrell, Kelly -- Vocalist -- Baritone Vocal"
+    ],
+    "page": "https://www.loc.gov/item/jukebox-72312/",
+    "license": "US-PD"
+  },
+  {
+    "id": "shalpin",
+    "title": "Western",
+    "artist": "shalpin",
+    "date": "2009-11-15",
+    "disc": "OpenGameArt",
+    "matrix": "",
+    "source": "https://opengameart.org/sites/default/files/western.mp3",
+    "sha256": "e77398c389fdba90e8d9249a3d6893ed8dfd6fdef4d36ea614e89ab0abb9f8cd",
+    "credits": [
+      "shalpin — music"
+    ],
+    "page": "https://opengameart.org/content/western",
+    "license": "CC BY 3.0"
+  },
+  {
+    "id": "19747a",
+    "title": "When the Work’s All Done This Fall",
+    "artist": "Carl T. Sprague",
+    "date": "1925-08-05",
+    "disc": "Victor 19747-A",
+    "matrix": "BVE-33125/6",
+    "source": "https://archive.org/download/WhenTheWorksAllDoneThisFall/WhenTheWorksAllDoneThisFall--cartT.Sprague.flac",
+    "sha256": "93ce506d082537d3e45ffb5b62848647c9f36dd73c50f92f556476ed92639b12",
+    "credits": [
+      "Carl T. Sprague — vocal and guitar",
+      "D. J. O’Malley — original text"
+    ],
+    "page": "https://archive.org/details/WhenTheWorksAllDoneThisFall",
+    "license": "US-PD"
+  },
+  {
+    "id": "674204",
+    "title": "Texas Moaner Blues",
+    "artist": "Clara Smith",
+    "date": "1924-08-19",
+    "disc": "Columbia 14034-D",
+    "matrix": "81932/1",
+    "source": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_col_14034d_01_81932_01:ucsb_col_14034d_01_81932_01/full/full/0/full/default.mp3",
+    "sha256": "0e17817dcce257f3106ac8c197b39cf16150019e2e8a58b9392fd3ad14566816",
+    "credits": [
+      "Hawkins, Coleman -- Instrumentalist -- Tenor Saxophone",
+      "Williams, Clarence -- Composer -- Composer",
+      "Smith, Clara -- Vocalist -- Vocalist",
+      "Barnes, Fay [i.e., Maggie Jones] -- Lyricist -- Lyricist",
+      "Jones, Maggie -- Lyricist -- Lyricist",
+      "Henderson, Fletcher -- Instrumentalist -- Piano"
+    ],
+    "page": "https://www.loc.gov/item/jukebox-674204/",
+    "license": "US-PD"
+  },
+  {
+    "id": "67286",
+    "title": "Gulf Coast Blues",
+    "artist": "Tennessee Ten",
+    "date": "1923-06-07",
+    "disc": "Victor 19094",
+    "matrix": "B-28057/1",
+    "source": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_victor_19094_01_b28057_01:ucsb_victor_19094_01_b28057_01/full/full/0/full/default.mp3",
+    "sha256": "412f5e38ff0725d11cd45f0554d119cda25e07154e808510d916d27be66ba252",
+    "credits": [
+      "Williams, Clarence -- Composer -- Composer",
+      "King, Edward T. -- Conductor -- Conductor",
+      "Tennessee Ten -- Musical Group -- Musical Group"
+    ],
+    "page": "https://www.loc.gov/item/jukebox-67286/",
+    "license": "US-PD"
+  },
+  {
+    "id": "671101",
+    "title": "Midnight Blues",
+    "artist": "Bessie Smith",
+    "date": "1923-06-15",
+    "disc": "Columbia A3936",
+    "matrix": "81080/3",
+    "source": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:ucsb_col_a3936_01_81080_03:ucsb_col_a3936_01_81080_03/full/full/0/full/default.mp3",
+    "sha256": "04d4baa462e774a180b134b3cf3106ea9c79f209fb83d5b9685f04e4c40d5e78",
+    "credits": [
+      "Williams, Spencer -- Composer -- Composer",
+      "Henderson, Fletcher -- Instrumentalist -- Piano",
+      "Smith, Bessie -- Vocalist -- Vocalist",
+      "Thompson, Babe -- Lyricist -- Lyricist",
+      "Thompson, Babe -- Composer -- Composer"
+    ],
+    "page": "https://www.loc.gov/item/jukebox-671101/",
+    "license": "US-PD"
+  },
+  {
+    "id": "34022",
+    "title": "Yellow Dog Blues",
+    "artist": "Joseph C. Smith’s Orchestra",
+    "date": "1919-10-01",
+    "disc": "Victor 18618",
+    "matrix": "B-23282/1",
+    "source": "https://tile.loc.gov/streaming-services/iiif/service:mbrsrs:mbrsjukebox:dlc_victor_18618_02_b23282_01:dlc_victor_18618_02_b23282_01/full/full/0/full/default.mp3",
+    "sha256": "8af469983cff67ab76b1f663125bdb0a0807f79a1504a9a5eefc0ad4d6ee056f",
+    "credits": [
+      "Joseph C. Smith's Orchestra -- Musical Group -- Musical Group",
+      "Handy, W. C. -- Composer -- Composer",
+      "Raderman, Harry -- Instrumentalist -- Trombone",
+      "Smith, Joseph C. -- Leader -- Leader"
+    ],
+    "page": "https://www.loc.gov/item/jukebox-34022/",
+    "license": "US-PD"
+  }
+]

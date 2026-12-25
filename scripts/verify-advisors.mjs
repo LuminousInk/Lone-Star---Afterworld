@@ -90,12 +90,20 @@ try{
   await page.keyboard.press('Escape');
   await wait(()=>!document.querySelector('dialog.wardrobe'));
   await sync('inspect without equipping');
-  for(const [id,title] of [['ranger','Vault ranger'],['rose','Rose Assaultron']]){
-    await profile(id);await act('advisorView');
+  for(const [id,title] of [['ranger','Vault ranger'],['rose','Rose Assaultron'],['oracle','Signal mystic']]){
+    await profile(id);
+    if(id==='oracle')await snap('iris-dossier');
+    await act('advisorView');
     await wait(()=>+document.querySelector('.wardrobe canvas')?.dataset.frame>0);
     assert.equal(await el('.wardrobe h2').textContent(),title);
     assert(await page.evaluate(gl=>gl===document.querySelector('.wardrobe canvas').getContext('webgl2')
       &&!gl.isContextLost()&&gl.drawingBufferWidth>100&&gl.getError()===gl.NO_ERROR,context));
+    if(id==='oracle'){
+      assert.match(await el('.ward-notes').textContent(),/red hood.*veil.*backpack/);
+      await el('[data-ward="face"]').click();
+      await wait(()=>document.querySelector('.ward-framing [data-ward="face"]').getAttribute('aria-pressed')==='true');
+      await panelShot('iris-veil');
+    }
     await el('[data-ward="close"]').click();
     await wait(()=>!document.querySelector('dialog.wardrobe'));
     await sync('reopen '+id);

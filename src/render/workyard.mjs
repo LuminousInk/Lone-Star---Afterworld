@@ -64,17 +64,53 @@ export class Yard{
 export function shack(k,x,z,w,d,h,roof=rust,level=null){
   const y=level??k.h(x,z),wall=k.rand()<.5?steel:wood;
   k.box(iron,x,y-6,z,w+6,20,d+5);
-  k.box(wall,x,y+h*.48,z,w,h,d);
-  for(const j of [-1,1]){
-    k.box(roof,x+j*w*.256,y+h+4,z,w*.59,4,d*1.14,[0,0,-j*.33]);
-    for(let i=-2;i<=2;i++)k.box(iron,x+j*w*.256,y+h+6,z+d*i*.23,w*.59,1.3,1.3,[0,0,-j*.33]);
-    k.box(brick,x+j*(w*.5-1.5),y+h*.51,z+d*.503,4,h,4);
+  const eaves=h+3.16-w*.085;
+  k.box(wall,x,y+(eaves-3)*.5,z,w,eaves+4,d);
+  // Real overlap between the rows of weatherboard and the bowed front
+  // door. The edge strips expose the material even in a low, raking light.
+  const lift=w*.169/6;
+  for(let n=0;n<6;n++){
+    const span=w*(1-(n+.46)/6);
+    k.box(n%3===1?wall:wood,x,y+eaves+lift*(n+.46),z,span,lift*1.117,d-.4);
   }
-  k.box(tar,x-w*.18,y+h*.32,z+d*.5,14,h*.67,3);
+  for(let i=-4;i<=4;i++){
+    const offset=i*w*.106;
+    const u=x+offset;
+    const lean=.02*Math.sin(.13*x+i*193.4);
+    k.box(i===-4?brick:wall,u,y+eaves*.49,z+d*.5+.171,w*.104,eaves*.997,1.31,[0,0,lean]);
+    if(i%3===1)k.box(wood,u,y+h*.278,z+d*.513,w*.069,h*.523,1.21,[0,0,-lean]);
+    for(let s of [-1,1]){
+      const color=i===3?brick:i%3===0?iron:wall;
+      k.box(color,x+s*w*.501,y+eaves*.481,z+i*d*.11,1.31,eaves*.974,d*.108,[lean,0,.001]);
+      k.box(iron,x+s*(w*.509+1.11),y+eaves*.609,z+i*d*.11,.741,eaves*.61,.794);
+    }
+  }
+  for(const j of [-1,1]){
+    k.box(iron,x+j*w*.25,y+h+3.6,z,w*.572,1.83,d*1.091,[0,0,-j*.33]);
+    const n=Math.ceil(d/4.2);
+    for(let i=0;i<n;i++){
+      const junk=Math.sin(.417*x+.354*z+i*189.1+j*1.43);
+      const v=z+(i+.5-n*.5)*d*1.112/n;
+      const lean=j*(.33+(junk>.841?.116:0));
+      const w1=w*(junk<-.904?.468:.585);
+      k.box(junk<-.914?steel:roof,x+j*w1*.446,y+h+4.889+junk,v,w1,1.96,d*1.118/n,[-.07,0,-lean]);
+      k.box(iron,x+j*w1*.446,y+h+5.983+junk,v-1.94,w1,.747,.97,[-.07,0,-lean]);
+    }
+    for(let i of [-1,1])k.box(wood,x+w*.246*j,y+h+3,z+i*d*.549,w*.577,4,2.31,[0,0,-j*.33]);
+    for(let i=-2;i<=2;i++)k.box(iron,x+j*w*.256,y+h+6,z+d*i*.23,w*.59,1.3,1.3,[0,0,-j*.33]);
+    k.box(brick,x+j*(w*.5-1.5),y+eaves*.5,z+d*.503,4,eaves,4);
+  }
+  k.col(iron,x,y+h+7+w*.081,z,1.982,d*1.16,[Math.PI/2,0,0]);
+  k.box(tar,x-w*.18,y+h*.32,z+d*.5+1,14,h*.67,3);
+  for(let j of [-1,1])k.box(wood,x-w*.18+j*7.69,y+h*.319,z+d*.5+2,1.84,h*.667,3);
+  k.box(iron,x-w*.181,y+1.46,z+d*.5+7,19.4,4.1,12.27);
+  k.bar(wood,[x-w*.188+6,y+h*.55,z+d*.5+3],[x-w*.188-6,y+h*.151,z+d*.5+3],1.44);
+  k.box(wood,x+w*.219,y+h*.526,z+d*.51+1,17,13,3);
   k.box(iron,x-w*.18,y+h*.66,z+d*.51,21,4,9,[.29,0,0]);
-  k.box(glass,x+w*.22,y+h*.52,z+d*.51,14,11,2);
-  if(k.rand()>.21)k.lamp(x+w*.22,y+h*.52,z+d*.51+1,8,amber);
-  k.box(wood,x+w*.22,y+h*.53,z+d*.51+4,19,2,2,[0,0,.14]);
+  k.box(glass,x+w*.22,y+h*.52,z+d*.51+3,14,11,2);
+  if(k.rand()>.21)k.lamp(x+w*.22,y+h*.52,z+d*.51+4,8,amber);
+  k.box(wood,x+w*.22,y+h*.53,z+d*.51+6,19,2,2,[0,0,.14]);
+  k.box(iron,x+w*.207,y+h*.52,z+d*.51+5,.821,12.5,1.83);
   k.col(iron,x-w*.31,y+h+8,z-d*.32,3,28);
   k.col(tar,x-w*.31,y+h+23,z-d*.32,4,3);
   if(k.rand()>.37)k.exhaust(x-w*.31,y+h+25,z-d*.32,.65);

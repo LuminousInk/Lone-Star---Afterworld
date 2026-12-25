@@ -1,11 +1,11 @@
-// The crown, brass goggles and veil ride the head pivot. The taller
-// cable frame and the staff are mounted independently behind the shoulders.
-import {PI,sin,cos,abs,both,pointAt,hair,iron,steel,brass,bronzite,edge,jet,black,lightGold,chrome,metal,satin,
+// A three-lens relay hangs in a fork carried by the pressure pack.
+// The two cylinders, mast and aerial share a frame in the torso rig.
+import {T,PI,TAU,sin,cos,abs,both,pointAt,iron,steel,brass,bronzite,edge,jet,black,chrome,metal,satin,paint,
   bronze,lens,lamp} from './forge.mjs';
-import {features,lock} from './visage.mjs';
-import {hub} from './armory.mjs';
-const umber=0x472316,cast=0x493226,deep=0x853716;
-export const ochres=[0xb04413,0x913110,0x772912,0xa53412,0xbc541c,0x873613,0x6b200f,0xd7521a];
+import {hub,cylinderPack} from './armory.mjs';
+
+const cast=0x493226,bronzed=0x805135,seal=0x352322;
+const axle=192.34,centre=[0,axle,-26.8],radius=10.68;
 const glow=[.22,.21,.19,1.67];
 function lantern(k,p,r,angle){
   k.at(p,angle,()=>{
@@ -19,47 +19,15 @@ function lantern(k,p,r,angle){
     for(let i=0;i<6;i++)k.stud(black,chrome,[1.09*cos(i*PI/3),1.09*sin(i*PI/3),.26],.089);
   },[r,r,r]);
 }
-function dome(k){
-  k.at([0,11.07,1.66],[.16,-.073,-.12],()=>{
-    k.form(0x71482e,bronze,[[-6.11,8.34,9.81,-.62],[-4.74,9.51,11.87],[-2.27,10.12,12.46],[.74,10.28,12.19],
-      [3.09,9.85,11.46],[5.76,8.71,10.33],[7.65,7.24,8.73],[9.21,4.36,6.11],[10.08,1.72,2.67]],.96,
-      (p,a,i)=>p[1]-=i<3?1.45*cos(a*2.9):0,57,true,(c,p)=>c.clone().multiplyScalar(.93+.082*sin(PI*p.y*.42)));
-    k.belt(cast,metal,-4.53,9.92,12.33,1.59,.44,.2,.07,brass,.965);
-    for(const s of both){
-      k.seam(brass,bronze,[[s*8.13,-5.27,7.06],[s*8.37,-.41,7.17],[s*6.74,5.32,7.09],[s*2.59,9.67,4.31],[s*.61,10.25,.14]],.21,20);
-      k.plate(umber,metal,[s*9.57,-2.86,-.74],2.03,5.67,5.41,.49,[0,.24*s,-.34*s]);
-      hub(k,[s*10.27,-1.23,-.56],2.63,[0,s*PI*.5,0],cast,brass);
-      k.spike([s*9.78,-.11,.37],[s*13.68,-1.67,.61],1.26,steel);
-      for(let j=0;j<5;j++){
-        const a=(j+2)*.307;
-        k.stud(steel,metal,[10.12*s*sin(a),-2.66,12.63*cos(a)],.23,.27,[0,s*a,0]);
-      }
-    }
-    // Three sockets at different depths. The frontmost hangs below the brow.
-    lantern(k,[-4.85,5.05,9.83],2.31,[-.57,-.54,.08]);
-    lantern(k,[5.31,2.31,10.38],2.67,[-.29,.52,.11]);
-    lantern(k,[.04,-3.65,12.36],2.23,[.12,.07,.17]);
-    for(const s of both){
-      const pts=[[s*1.41,-5.81,12.02],[s*3.28,-5.64,11.79],[s*4.62,-3.92,11.28],[s*6.92,-5.54,9.21]];
-      k.sweep(cast,satin,pts,[1.09,.86,1.04,.23],.84,24,11);
-      k.stud(lightGold,bronze,[s*3.47,-4.87,12.48],.32);
-    }
-    for(let i=0;i<9;i++){
-      const a=-1.1+.26*i;
-      k.seam(i%2?cast:bronzite,metal,[[sin(a)*8.81,3.04,cos(a)*11.53],
-        [sin(a+.047)*9.41,2.28,cos(a+.047)*11.96],[sin(a+.09)*9.33,.97,cos(a+.09)*12.5]],.069,6);
-    }
-  });
-}
 function spire(k){
   // Fine wire tracery, with a separate spearhead at the end of every rib.
-  k.at([0,11.01,-5.97],[.042,.024,-.04],()=>{
+  k.at([0,0,-5.32],[0,0,-.027],()=>{
     const at=(i,r,z=0)=>[r*sin(i*.29),r*cos(i*.29),z];
     const span=(start,stop,r)=>Array.from({length:51},(_,i)=>at(start+i*(stop-start)/50,r,.36));
     k.seam(jet,metal,span(-7,7,19.83),.59,56);
     k.seam(cast,satin,span(-6.68,6.68,24.09),.398,64);
     for(let i=-7;i<=7;i++){
-      const length=abs(i)>5?23.8+(7-abs(i))*3.1:i%2?31.78:36.28;
+      const length=abs(i)>5?23.8+(7-abs(i))*3.1:i%2?29.6:33.71;
       const stick=[at(i,8.61,1.19),at(i,14.41,.01),at(i,20.06,.36),at(i,length-3,.13)];
       k.sweep(jet,satin,stick,[.79,.63,.58,.34],1,23,9);
       k.tube(i%2?iron:cast,metal,stick.at(-1),at(i,length+1.62,.47),.584,.03,9);
@@ -79,39 +47,90 @@ function spire(k){
     }
   });
 }
-function fringe(k){
-  // A sloping, layered fringe occludes the eyes without a flat front cap.
-  k.oval(deep,hair,[0,4.11,-1.43],[9.98,9.74,11.48]);
-  for(let i=-9;i<=9;i++){
-    const t=i/9.8,x=8.82*t,f=1-t*t,reach=.77*sin(i*.33)+.53*cos(i*2.3);
-    const z=4.88+f*7.63;
-    const y=-4.5-.68*i/8+.84*sin(3.68*i)+1.84*t*t;
-    const pts=[[x*.94-2.12,7.99-1.72*t,3.09+6.31*f],[x-2.08,4.21,6.07+6.16*f],
-      [x-.74,1.04,z+.63],[x+.34,-1.96,z+.98],[x+1+reach,y,z-.092]];
-    lock(k,pts,ochres[(i+17)%8],1.79+.43*k.rnd(),.53,-.26,0xf8933c);
-    if(i%2===0)k.sweep(0x74200e,hair,pts.map(p=>pointAt(p,-.61,0,.82)),[.044,.08,.074,.02],1,20,5);
+
+function globe(k){
+  // Full sphere, with a shallow seam where each spun copper shell meets
+  // the service band. Place the three lens housings on radial normals.
+  const shell=new T.SphereGeometry(1,k.fine?52:24,k.fine?32:17);
+  k.put(shell,bronzed,bronze,[0,0,0],[0,0,0],[radius,radius,radius],(c,p)=>{
+    const stain=.84+.11*sin(p.y*7+p.x*3)+.049*sin(27*p.x+9*p.z)+.044*cos(p.y*19-p.x*15);
+    return c.clone().multiplyScalar(stain);
+  });
+  for(const z of [-1.17,.64]){
+    const r=Math.sqrt(radius**2-z*z);
+    k.ring(cast,satin,[0,0,z],r,.22,1,[0,0,0],48);
+    k.ring(brass,bronze,[0,0,z-.11],r,.093,1,[0,0,0],48);
   }
-  for(let i=-8;i<=8;i++){
-    const t=i/8,x=t*8.61,z=-12.61+3.97*t*t;
-    const path=[[x,8.14,z+2.62],[x*.98,3.64,z-1.12],[x*1.14,-4.66,z-.26],
-      [x*1.2,-9.72,z-1.21],[x*1.49,-17.17,z-5.68],[x*1.61+2.72*sin(i*2.6),-34-11.84*k.rnd(),z-8.44]];
-    lock(k,path,ochres[(i+21)%8],2.06+.73*k.rnd(),.62,t*.68,0xd16528);
+  for(let i=0;i<24;i++){
+    const a=i*TAU/24;
+    k.stud(brass,bronze,[(radius+.02)*sin(a),(radius+.02)*cos(a),-.21],.28,.17,[a-PI*.5,PI*.5,0]);
   }
+  for(const [x,y,r] of [[-4.8,4.9,2.24],[4.66,1.9,2.62],[-1.92,-4.08,2.14]]){
+    const normal=new T.Vector3(x,y,Math.sqrt(radius*radius-x*x-y*y)).normalize();
+    const turn=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),normal);
+    lantern(k,normal.multiplyScalar(radius+.19).toArray(),r,turn);
+  }
+  // Segmented meridians and rear inspection grille.
   for(const s of both){
-    for(let i=0;i<12;i++){
-      const f=i/11,x=s*(7.11+2.85*sin(f*2.1)),d=9.54-16*f;
-      const a=2.75*sin(i*2.4+s),tip=-20.96-11.37*f+4.2*k.rnd();
-      lock(k,[[x*.78,6.1,d*.95],[x,1.94,d+.56],[x*1.14+a*.59,-5.32,d-1.2],
-        [x*1.68+a*.51,-12.24,d-3.8],[x*1.79+4*s,tip+5.6,d-9.82],[x*1.51+a+6*s,tip,d-12]],
-        ochres[(i+1)%8],2.36+.71*k.rnd(),.64,s*.43,0xc3652c);
+    const arc=Array.from({length:27},(_,i)=>{
+      const a=1.23-i*.092,z=cos(a)*radius;
+      return [s*z*sin(.979),radius*sin(a),z*cos(.979)];
+    });
+    k.seam(cast,satin,arc,.112,34);
+    k.seam(brass,bronze,arc.map(p=>pointAt(p,s*.068,.04,.03)),.064,36);
+    k.tube(iron,satin,[s*9.51,0,0],[s*12.4,0,0],3.88,3.36,26);
+    hub(k,[s*12.18,0,0],3.17,[0,s*PI*.5,0],cast,brass);
+  }
+  k.at([0,0,-9.16],[0,PI,0],()=>{
+    k.tube(iron,metal,[0,0,-2],[0,0,1.65],6.42,5.89,36);
+    k.ring(brass,bronze,[0,0,1.6],5.56,.29,1,[0,0,0],34);
+    k.tube(black,metal,[0,0,1.53],[0,0,1.72],4.64,4.64,32);
+    for(let i=-4;i<=4;i++){
+      const y=i*.976;
+      k.plate(i===-2?brass:cast,satin,[0,y,1.76],2*Math.sqrt(20.26-y*y),.54,.61,.16,[-.29,0,0]);
     }
-    for(let i=0;i<4;i++)lock(k,[[s*(5.86+i),6,8.34-i],[s*(6.61+i),-.68,9.46-i],
-      [s*(8.65+i),-6.4,9.07-i],[s*(8+i),-13.14,10.04-i],[s*(8.31+i),-21.75+i*2.07,12.64-i]],
-      ochres[i],1.68,.47,.16*s,0xe07c2b);
+    for(let i=0;i<8;i++)k.stud(steel,metal,[5.04*sin(i*PI/4),5.04*cos(i*PI/4),1.69],.27);
+  });
+}
+
+function uprights(k){
+  // Each spring tube seats in the tank plate. The cradle runs past the
+  // lower edge of the aerial to the hubs on either side of the sphere.
+  k.plate(iron,metal,[0,148,-24.49],23.57,5.66,5.28,.83);
+  for(const s of both){
+    const foot=[s*7.08,146.71,-24.92],yoke=[s*7.82,axle-14.68,-26.8];
+    cylinderPack(k,foot,yoke,2.04,cast);
+    // Lock the fork to the two piston heads with transverse bearing pins.
+    k.tube(iron,satin,pointAt(yoke,0,0,-2.34),pointAt(yoke,0,0,2.34),2.17,2.17,18);
+    for(const z of both){
+      k.ring(brass,bronze,pointAt(yoke,0,0,2.37*z),1.69,.17);
+      k.tube(bronzite,metal,pointAt(yoke,0,0,2.24*z),pointAt(yoke,0,0,2.94*z),1.32,1.12,6);
+      k.plate(black,metal,pointAt(yoke,0,0,2.97*z),1.51,.23,.17,.032,[0,0,s*.71]);
+    }
+    k.tube(jet,metal,[s*7.51,149.32,-26.47],[s*8.14,axle-16.39,-28.52],.71);
+    const arc=[yoke,[s*10.88,axle-11.16,-26.8],[s*12.21,axle-5.67,-26.8],[s*12.16,axle,-26.8]];
+    k.sweep(cast,satin,arc,[1.66,1.98,1.76,2.08],.69,21,14,0,[0,0,1]);
+    k.seam(brass,bronze,arc.map(p=>pointAt(p,.8*s,0,.94)),.21,18);
+    for(const i of [0,1,2])k.stud(steel,chrome,pointAt(arc[i],0,0,1.29),.44);
+    const left=[s*11.36,149.3,-25.26],right=[s*13.77,axle-5.89,-26.89];
+    k.cable([left,[s*15.41,154.65,-27.72],[s*17.39,165.36,-28.97],
+      [s*16.15,axle-12.56,-27.31],right,[s*12.44,axle-2.09,-26.8]],1.02,black,seal,1.09);
+    k.sweep(0x902116,paint,[[s*15.14,151.41,-24.61],[s*18.19,159,-28.12],
+      [s*19.67,168.04,-26.1],[s*17.1,axle-10.97,-25.43],[s*12.14,axle-.57,-25.81]],.78,1,28,10);
+    k.edge(steel,metal,[s*6.77,151.11,-25.12],[-s*7.64,166.74,-25.71],1.33,1.17,.32);
+    hub(k,[s*7.31,153.19,-27.44],1.38,[0,PI,0],cast,steel);
+    const grip=[s*17.13,146.28,-21.33];
+    k.edge(jet,satin,[s*9.23,147.21,-23.43],grip,3.64,3.57,.71);
+    k.stud(iron,metal,grip,2.41,1.56);
+  }
+  k.plate(iron,satin,[0,170.26,-26.58],17.57,4.36,4.84,.69);
+  k.plate(bronzite,bronze,[0,170.32,-29.04],10.78,2.89,.92,.48);
+  for(const s of both){
+    hub(k,[s*7.31,170.26,-28.97],1.76,[0,PI,0],cast,brass);
+    k.stud(steel,metal,[s*4.32,170.32,-29.51],.49,.28);
   }
 }
-export function oracleHead(k){
-  k.at([0,165.45,2.22],[-.059,-.174,-.111],()=>{
-    features(k,'oracle',0xedc6a1);fringe(k);spire(k);dome(k);
-  },[1.04,1.04,1.04]);
+export function signalArray(k){
+  uprights(k);
+  k.at(centre,[0,0,0],()=>{globe(k);spire(k)});
 }

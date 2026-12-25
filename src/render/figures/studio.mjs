@@ -38,13 +38,12 @@ export function portraitStudio(){
   key.shadow.camera.updateProjectionMatrix();
   key.shadow.mapSize.set(software?1024:2048,software?1024:2048);
   key.shadow.bias=-.0004;key.shadow.normalBias=.23;
-  const mat=equipmentFinish(),stand=new T.Group();
-  scene.add(stand);
-  for(const [y,r,h,c] of [[-2,42,4,0x3c3b34],[-4.55,43,1.1,0xca9245],[-7,44,4.55,0x222523]]){
-    const m=new T.Mesh(new T.CylinderGeometry(r-.8,r,h,72),new T.MeshStandardMaterial({color:c,roughness:.6,metalness:.34}));
-    m.position.y=y;m.receiveShadow=true;stand.add(m);
-  }
-  const spare=stand.clone();spare.visible=false;scene.add(spare);
+  const mat=equipmentFinish();
+  // A single invisible shadow receiver keeps the feet on the same plane.
+  // The backdrop stays visible through the entire unshadowed area.
+  const earth=new T.Mesh(new T.PlaneGeometry(860,550).rotateX(-Math.PI/2),
+    new T.ShadowMaterial({opacity:.54,color:0x100906,depthWrite:false}));
+  earth.position.y=-.42;earth.receiveShadow=true;scene.add(earth);
   let partner=null,side=-1;
   let figure=null,visible=false,drag=null,frames=0,dirty=0,rotation=-.42,tilt=.065,zoom=0,prev=0,frameId=0,stage;
   const minimal=matchMedia('(prefers-reduced-motion: reduce)');
@@ -85,21 +84,21 @@ export function portraitStudio(){
         camera.aspect=w/h;
         const hero=zoom===0,{bird,look}=figure.userData.style;
         const dist=look==='witch'?(hero?Math.max(545,368/camera.aspect):zoom===1?Math.max(312,251/camera.aspect):Math.max(181,163/camera.aspect)):
-          look?(hero?Math.max(look==='oracle'?516:474,(look==='rose'?306:327)/camera.aspect):
+          look==='oracle'?(hero?Math.max(530,327/camera.aspect):zoom===1?Math.max(313,250/camera.aspect):Math.max(154,144/camera.aspect)):
+          look?(hero?Math.max(474,(look==='rose'?306:327)/camera.aspect):
           zoom===1?Math.max(271,201/camera.aspect):Math.max(126,114/camera.aspect)):bird?(hero?Math.max(481,404/camera.aspect):zoom===1?Math.max(252,206/camera.aspect):Math.max(136,112/camera.aspect)):
           hero?Math.max(449,242/camera.aspect):zoom===1?Math.max(226,263/camera.aspect):Math.max(111,101/camera.aspect);
-        const target=look==='witch'?[102,143,174][zoom]:look?(hero?(look==='oracle'?102:91):zoom===1?135:166):bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
-        const forward=bird?[-4,20,34][zoom]:!look&&zoom===1?10:0;
+        const target=look==='witch'?[102,143,174][zoom]:look==='oracle'?[109,155,172][zoom]:look?[91,135,166][zoom]:bird?[85,119,149][zoom]:hero?86:zoom===1?134:162;
+        const forward=look==='oracle'&&zoom===2?-6:bird?[-4,20,34][zoom]:!look&&zoom===1?10:0;
         const x=look==='rose'&&hero?-10:forward*Math.sin(rotation),z=forward*Math.cos(rotation);
         let centre=target,span=dist,tx=x,tz=z;
-        // The dial changes the entire company. The two foreground pads never
-        // exchange places when the player looks at just one uniform.
+        // Retain left and right positions while changing the focus.
         const both=partner&&hero;
         // The selected figure can be yesterday's hidden companion. Restore
         // the active mesh before deciding whether to show its partner.
         figure.visible=true;
         if(partner)partner.visible=!!both;
-        spare.visible=!!both;
+        earth.visible=hero;
         const half=both?T.MathUtils.clamp(camera.aspect*41,64,110):0;
         if(both){
           const styles=[figure,partner].map(o=>o.userData.style);
@@ -108,10 +107,10 @@ export function portraitStudio(){
           centre=tall?101:88;
           span=Math.max(tall?541:broad?504:457,(2*half+(broad?178:139))*2.14/camera.aspect);
           tx=tz=0;
-          partner.position.x=spare.position.x=-side*half;
+          partner.position.x=-side*half;
           partner.rotation.y=rotation+side*.31+.25;
         }
-        figure.position.x=stand.position.x=side*half;
+        figure.position.x=side*half;
         figure.rotation.y=both?rotation-side*.31+.25:rotation;
         camera.position.set(tx,centre+span*Math.sin(tilt),tz+span*Math.cos(tilt));
         camera.lookAt(tx,centre,tz);
@@ -133,7 +132,7 @@ export function portraitStudio(){
   }
   const reset=()=>{
     const look=figure?.userData.style.look;
-    rotation=look==='rose'?0:look==='mohawk'?.26:look==='halo'?.11:-.42;tilt=look==='rose'?0:.065;zoom=0;
+    rotation=look==='rose'?0:look==='mohawk'?.26:look==='halo'?.11:-.42;tilt=look==='rose'?0:look==='oracle'?.026:.065;zoom=0;
   };
   const observer=new ResizeObserver(redraw);
   canvas.addEventListener('pointerdown',e=>{

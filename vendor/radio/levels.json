@@ -1,0 +1,92 @@
+[
+  {
+    "id": "19747b",
+    "kbps": 40,
+    "seconds": 187.152,
+    "integratedLUFS": -17.8,
+    "truePeakDBTP": -3.9,
+    "rangeLU": 4.2,
+    "bytes": 935760,
+    "sha256": "918bef648ab6181b1a7974ae835c6f3a6d549a85d16c3ba69ce6b13e6682251b"
+  },
+  {
+    "id": "lindner",
+    "kbps": 96,
+    "seconds": 172.44,
+    "integratedLUFS": -17.9,
+    "truePeakDBTP": -3.8,
+    "rangeLU": 12.8,
+    "bytes": 2069280,
+    "sha256": "cd4ebde8061cf68ef108394a9b742ede9fc84a928c3c4d5a109f45914948c663"
+  },
+  {
+    "id": "72312",
+    "kbps": 40,
+    "seconds": 199.08,
+    "integratedLUFS": -17.8,
+    "truePeakDBTP": -2.7,
+    "rangeLU": 9.3,
+    "bytes": 995400,
+    "sha256": "f6c82fc739ea26cc2cf7b74fdca62ed06383c21d951b4fd762357a39b745f0a3"
+  },
+  {
+    "id": "shalpin",
+    "kbps": 96,
+    "seconds": 37.728,
+    "integratedLUFS": -17.9,
+    "truePeakDBTP": -4.4,
+    "rangeLU": 4.6,
+    "bytes": 452736,
+    "sha256": "4b2e510070783e01af5603561ae2b047f9b7aaffc9d9ff5e0a801ee8c8555a15"
+  },
+  {
+    "id": "19747a",
+    "kbps": 40,
+    "seconds": 171.36,
+    "integratedLUFS": -17.6,
+    "truePeakDBTP": -3.8,
+    "rangeLU": 4.6,
+    "bytes": 856800,
+    "sha256": "8a62d5cb38bd6a853cce66f24a717b0d1799b0e1ce66add0db7de08201e807b7"
+  },
+  {
+    "id": "674204",
+    "kbps": 40,
+    "seconds": 204.12,
+    "integratedLUFS": -17.6,
+    "truePeakDBTP": -3.5,
+    "rangeLU": 7.7,
+    "bytes": 1020600,
+    "sha256": "c8eb6d69767231a05e61558e0aab1d88ca50d74979e1888e0948d430059344ec"
+  },
+  {
+    "id": "67286",
+    "kbps": 40,
+    "seconds": 203.544,
+    "integratedLUFS": -17.5,
+    "truePeakDBTP": -3.3,
+    "rangeLU": 7.6,
+    "bytes": 1017720,
+    "sha256": "6d697f059c00a16d94a359f14c5126ef8134532730513bc4afb4d72c439e7262"
+  },
+  {
+    "id": "671101",
+    "kbps": 40,
+    "seconds": 196.896,
+    "integratedLUFS": -17.6,
+    "truePeakDBTP": -3.6,
+    "rangeLU": 8.3,
+    "bytes": 984480,
+    "sha256": "21ad2973421cca1d295850fd5f167ff964b18a1a03719cd4eb3d8f0b272fa127"
+  },
+  {
+    "id": "34022",
+    "kbps": 40,
+    "seconds": 197.976,
+    "integratedLUFS": -17.7,
+    "truePeakDBTP": -3.4,
+    "rangeLU": 4.7,
+    "bytes": 989880,
+    "sha256": "8be95f45ca428767cc4c016cc024c22c4abaed759ed56715c9074eb0800722dc"
+  }
+]

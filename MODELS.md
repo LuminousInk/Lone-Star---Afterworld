@@ -6,6 +6,10 @@ The sixteen optional appearances use the same 3D meshes in the catalogue and the
 
 **Feather scout**, **Ridge gunner**, **Halo commander** and **Signal mystic** have individual clothing, tools and moving parts. They represent band members. Equipping a model never gives its weapon or armor to the band.
 
+[**Iris Venn · Signal mystic**](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#oracle) wears a red hood over a pleated eye veil. Choose **Head** for the rolled edge and the two bronze fasteners. In **Kit**, drag the figure sideways to see how the backpack supports the three-lens orb. The tank frame, power cables and antenna share the **Signal pack** joint on the spine. Step through **Watch** to see her turn her head independently. [Compare four views of the hood and pack](artifacts/frontier/iris-venn.jpg) or [open Iris in the game](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#oracle).
+
+**Use at start** changes your first band’s outfit. To hire Iris, unlock two Ideas or reach day 20. Open **Manage → Advisors** and choose her profile. Pay 14 caps or promise to complete a research project within 14 days. Appoint her to Works to save two caps on each new project at her starting rank. [See the advisor guide](ADVISORS.md).
+
 **T-51 pilot**, **Patrol armor**, **Foundry armor** and **Recon armor** share a powered frame with independent knee, wrist and hydraulic assemblies. The mint T-51 is based on the supplied reference. The other finishes are interpretations. Each inspection rig has 29 joints and each field rig has 17.
 
 **Red lens**, **Brass marshal**, **Red scarf**, **Geiger witch**, **Filter duelist**, **Vault ranger** and **Ash warden** join the first five designs and the T-51 pilot as [recruitable advisors](ADVISORS.md). The legendary travelers are guests in this campaign. They leave the 39 starting governments and their leaders intact.
@@ -115,7 +119,9 @@ node scripts/crew/proof.mjs
 node scripts/crew/portrait.mjs
 ```
 
-Open [studio.html](dist/studio.html) or the rebuilt `.work/crew/texas-models.html` in a WebGL2 browser. The viewer accepts all sixteen IDs, including `#rose`, `#t51`, `#marshal`, `#ranger` and `#warden`. It contains no saves. The pose test checks both detail levels, finite attributes, joint names, planted feet and loop continuity. The browser test checks rendering, resizing, rotation and control bounds in a clean temporary directory. See the [pose data](artifacts/frontier/crew-poses.json) and [browser run](artifacts/frontier/crew-browser.json).
+Open [studio.html](dist/studio.html) or the rebuilt `.work/crew/texas-models.html` in a WebGL2 browser. The viewer accepts all sixteen IDs, including `#oracle` for Iris, `#rose`, `#t51`, `#marshal`, `#ranger` and `#warden`. It contains no saves. The pose test checks both detail levels, finite attributes, joint names, planted feet and loop continuity. The browser test checks rendering, resizing, rotation and control bounds in a clean temporary directory. See the [pose data](artifacts/frontier/crew-poses.json) and [browser run](artifacts/frontier/advisor-figures-chromium.json).
+
+To make an offline copy that opens straight to Iris, run `node scripts/crew/viewer.mjs .work/iris-venn.html oracle`. Open `iris-venn.html` in a WebGL2 browser. This edition keeps the camera, material and animation controls and hides the character picker.
 
 ### Test another browser engine
 
@@ -160,7 +166,9 @@ The optional inspection below uses Blender 4.3, Blender 5.3 and the Khronos vali
 ```sh
 for file in .work/crew/glb/*.glb; do
   "$BLENDER43" -b --factory-startup --python-exit-code 1 -P scripts/crew/gallery.py -- "$file" .work/crew/gallery check
-  "$BLENDER53" -b --factory-startup --python-exit-code 1 -P scripts/crew/gallery.py -- "$file" .work/crew/studio 100 0.0 24 save
+  angle=0.0
+  if [ "${file##*/}" = oracle.glb ]; then angle=.46; fi
+  "$BLENDER53" -b --factory-startup --python-exit-code 1 -P scripts/crew/gallery.py -- "$file" .work/crew/studio 100 "$angle" 24 save
 done
 npm install --prefix .work/crew/tools --ignore-scripts gltf-validator@2.0.0-dev.3.10
 node scripts/crew/report.mjs .work/crew .work/crew/exports.json .work/crew/tools

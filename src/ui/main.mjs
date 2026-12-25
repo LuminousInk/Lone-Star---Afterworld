@@ -29,6 +29,9 @@ import {panel,destinations} from './panels.mjs';
 import {sprite} from './icons.mjs';
 import {btn,chosen,currentTown,bname} from './common.mjs';
 import {sound,switchSound} from './sfx.mjs';
+import {receiver} from './receiver.mjs';
+import {landscape} from '../audio/landscape.mjs';
+import {deskStatus,surroundings} from '../audio/desk.mjs';
 import {connectSelector,connectDial} from './selector.mjs';
 const DAY_MS=1200;
 import {read,store,decodeCampaign,saveLocal,loadLocal,exportCampaign,importCampaign} from './storage.mjs';
@@ -55,6 +58,12 @@ function applyPrefs(){
   document.body.classList.toggle('crt',u.crt);
   store('settings',JSON.stringify(Object.fromEntries(preferences.map(k=>[k,u[k]]))));
 }
+const radio=receiver({
+  muted:()=>u.muted,
+  toggleMute:off=>{u.muted=off;applyPrefs()},
+  activated(){hideTip()},
+  dismissed(){lastTick=performance.now();if(u.modal==='settings')render()}
+});
 function audio(id='click'){if(!u.muted)sound(id)}
 function toast(text,duration=3200){
   const t=$('toasts');clearTimeout(toastTimer);t.textContent=text;t.classList.add('show');
@@ -95,7 +104,7 @@ function open(name,remember=false,tab=''){
     tuneTo(u,u.origin);u.muster=false;u.recruit=0;
   }
   if(name==='route'||name==='convoy'){
-    u.abandon=false;u.leaveCache=true;
+    u.road='';u.abandon=false;u.leaveCache=true;
     const options=destinations(s,u,name==='route');
     u.dest=options.find(o=>o.id===u.region)?.id||options[0]?.id||'';
   }
@@ -103,6 +112,8 @@ function open(name,remember=false,tab=''){
 }
 function render(){
   const previous=focusPath.snapshot();
+  const known=s&&explored(s.factions[s.player],u.region)?REGIONS[u.region]:null;
+  surroundings(s?landscape(known,s.weather.type,u.modal?.47:1):null);
   hideTip();
   main.inert=!!u.modal;markers.inert=!!u.modal||!!u.lesson&&!teaching(u.lesson);
   document.body.classList.toggle('playing',!!s);
@@ -194,7 +205,7 @@ function start(state,brief=true,inMoment=false,training=null){
   if(brief&&u.outfit)issue(state,{type:'SetLook',bandId:u.band,...u.outfit});
   u.outfit=null;
   s=state;scene.active(true);
-  const opening=innerWidth>=1060&&innerHeight>=645?4.16:5.35;
+  const opening=Math.max(innerHeight<540?3.02:2.18,Math.min(4.6,1.84*innerHeight/innerWidth));
   scene.cam.center(u.region,opening,true);
   render();autosave();
 }
@@ -242,7 +253,9 @@ function oneDay(){
   if(!s||s.crisis||s.result)return false;
   const units=bandsOf(s).map(b=>[b.id,b.order.type,b.offers.length,b.regionId,b.pledge?.key]);
   const battleCount=s.battles[0]?.day;
+  const weather=s.weather.type;
   if(!tick(s))return false;
+  if(weather!==s.weather.type&&s.weather.type==='Rad-storm'&&!s.crisis)audio('static');
   const walking=u.guide?.page==='travel';
   u.guide=guideTick(s,u.guide);
   let stop=walking&&u.guide?.page!=='travel';
@@ -256,6 +269,7 @@ function oneDay(){
     if(!offers&&band.offers.length){audio('chime');toast(bname(band)+' earned a Custom. Open Bands to choose.');stop=true}
     if(order!=='Idle'&&free(band)){
       if(u.pauseOrder)stop=true;
+      if(!s.crisis&&!s.result&&u.band===id)audio('arrival');
       if(u.band===id){
         if(order==='Move'&&!band.offers.length&&!s.crisis&&!s.result)
           toast(bname(band)+' reached '+sites(band.regionId)+'.',2500);
@@ -269,7 +283,7 @@ function oneDay(){
   const fight=s.battles[0];
   if(fight&&fight.day!==battleCount&&!s.crisis&&!s.result)
     toast((fight.won?'Victory at ':'Defeat at ')+sites(fight.regionId)+' · J to review the battle',4800);
-  if(s.crisis||s.result||fight?.day!==battleCount){audio(s.result?.victory?'chime':'alarm');stop=true}
+  if(s.crisis||s.result||fight?.day!==battleCount){audio(s.result?s.result.victory?'victory':'loss':s.crisis?'alarm':'battle');stop=true}
   if(stop)setSpeed(0);
   if(s.day%7===0||stop||!u.speed)autosave();
   render();return true;
@@ -280,7 +294,8 @@ function execute(cmd){
   guideOrder(s,u.guide,cmd);
   if(workOrder(cmd)||['Move','Attack','Scavenge','Convoy','Migrate'].includes(cmd.type)){
     const b=bandById(s,cmd.bandId);
-    u.modal='';u.tray='';modalHistory=[];audio('march');
+    u.modal='';u.tray='';modalHistory=[];
+    audio(['Convoy','Migrate'].includes(cmd.type)?'engine':cmd.type==='Scavenge'?'scanner':workOrder(cmd)?'hammer':'march');
     if(b){
       u.region=b.order.targetRegionId;
       const action=cmd.type==='Move'?bname(b)+' to '+sites(u.region):bname(b)+' · '+cmd.type;
@@ -289,20 +304,21 @@ function execute(cmd){
     }
   }else if(cmd.type==='CrisisChoice'){
     u.modal='';modalHistory=[];audio('select');toast(s.history.at(-1).label);
-  }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('chime')}
+  }else if(cmd.type==='Research'){u.idea=cmd.idea;audio('scanner')}
   else if(cmd.type==='Custom'){audio('chime');toast(s.log[0]?.text||'Custom adopted.')}
   else if(cmd.type==='Pledge'||cmd.type==='Advisor'){audio('chime');toast(s.log[0]?.text,4000)}
   else if(cmd.type==='Parley'){audio('chime');toast('The council accepted your water. Reputation +15.')}
   else if(cmd.type==='Law'){
     if(u.modal==='vote'){Object.assign(u,modalHistory.pop()||{modal:'laws'});u.tab=String(cmd.slot)}
-    audio('select');toast(s.log[0]?.text||'Law enacted.');
+    audio('stamp');toast(s.log[0]?.text||'Law enacted.');
   }
-  else if(cmd.type==='Manufacture'||cmd.type==='Build')toast('Production started at '+sites(cmd.regionId)+'.');
+  else if(cmd.type==='Manufacture'||cmd.type==='Build'){audio('hammer');toast('Production started at '+sites(cmd.regionId)+'.')}
   else if(cmd.type==='Equip'){u.gearSlot=cmd.item;audio('caps')}
   else if(cmd.type==='Gift')audio('caps');
   autosave();render();return result;
 }
 function change(field,v){
+  if(field==='dest'||field==='band')u.road='';
   if(field==='group'){u.page=0;u.preview='';u.query=''}
   if(field==='band'){
     selectBand(v,false);
@@ -370,6 +386,7 @@ window.addEventListener('resize',()=>{
 });
 function act(id,initial=''){
   if(!id)return;
+  if(id==='radio'){radio.open();return}
   if(u.lesson){if(id.startsWith('learn:'))lessonAction(id.slice(6));return}
   if(s&&id.startsWith('guide:')){coachAction(id);return}
   if(!s&&id==='learn'){
@@ -403,7 +420,7 @@ function act(id,initial=''){
   if(id==='continue'&&recent){start(recent,false);return}
   if(id==='roll'){u.seed=crypto.getRandomValues(new Uint32Array(1))[0];render();return}
   if(id==='audio'||id==='crt'||id==='pauseOrder'){
-    const k=id==='audio'?'muted':id;u[k]=!u[k];applyPrefs();render();if(id==='audio')audio('stop');return;
+    const k=id==='audio'?'muted':id;u[k]=!u[k];applyPrefs();if(id==='audio')radio.muteChanged();render();if(id==='audio')audio('stop');return;
   }
   if(id.startsWith('scout:')&&u.modal==='briefing'){
     const target=id.slice(6);
@@ -499,7 +516,7 @@ function act(id,initial=''){
   if(id==='day'){setSpeed(0);oneDay();return}
   if(id==='north'){scene.cam.north();return}
   if(id==='overview'||id==='home'||id==='photo')u.tools=false;
-  if(id==='photo'){setSpeed(0);u.photo=!u.photo;u.clean=false;render();return}
+  if(id==='photo'){setSpeed(0);u.photo=!u.photo;u.clean=false;u.lensOpen=false;u.sky='';u.still=false;render();return}
   if(u.photo&&photoAction(id,s,u,scene,render))return;
   if(id==='home'){
     scene.cam.north();
@@ -562,6 +579,9 @@ $('upload').addEventListener('change',async e=>{
 });
 document.addEventListener('keydown',e=>{
   if(document.querySelector('dialog[open]'))return;
+  if(e.code==='KeyT'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&!e.repeat&&!e.target.closest('textarea,input,select,[contenteditable]')){
+    e.preventDefault();audio('key');radio.open();return;
+  }
   if(u.lesson){
     if(e.key==='Escape'){e.preventDefault();lessonAction('exit')}
     if(e.key==='Enter'&&!e.repeat&&!e.target.closest('button')&&main.querySelector('[data-do="learn:day"]')){
@@ -616,7 +636,7 @@ document.addEventListener('keydown',e=>{
       }
     }
   }
-  if(e.key==='Escape'){e.preventDefault();if(u.photo)act('photo');else if(u.modal)close();else if(u.intel)act('intel');else if(u.tray)act('fold');else if(u.tools)act('tools');else if(u.review)act('verdict');else open('settings');return}
+  if(e.key==='Escape'){e.preventDefault();if(u.photo)act(u.lensOpen&&!u.clean?'lens':'photo');else if(u.modal)close();else if(u.intel)act('intel');else if(u.tray)act('fold');else if(u.tools)act('tools');else if(u.review)act('verdict');else open('settings');return}
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&s){e.preventDefault();act('saveLocal');return}
   if(e.ctrlKey||e.altKey||e.metaKey||u.modal||e.repeat)return;
@@ -644,7 +664,7 @@ window.addEventListener('pagehide',autosave);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();setSpeed(0);autosave();toast('WebGL context lost. The game is paused.',10000)});
 canvas.addEventListener('webglcontextrestored',()=>{render();toast('Tabletop restored.')});
 setInterval(()=>{
-  if(!s||u.modal||!u.speed||s.result||document.hidden)return;
+  if(!s||u.modal||radio.opened||!u.speed||s.result||document.hidden)return;
   const now=performance.now(),interval=DAY_MS/u.speed;
   if(now-lastTick>=interval){lastTick=now;oneDay()}
 },50);
@@ -652,9 +672,10 @@ setInterval(()=>{
 window.__OWB_3D__=Object.freeze({
   state:()=>s?structuredClone(s):null,ui:()=>structuredClone(u),hash:()=>s?stateHash(s):null,
   snapshot:()=>s?serialize(s):null,stats:()=>scene?.stats(),screen:id=>scene?.screen(id),
+  audio:()=>({...deskStatus(),radio:radio.snapshot()}),
   figure:()=>studio?.stats(),site:()=>shed?.stats(),unitScreen:id=>scene?.unitScreen(id),
   command:c=>s&&!u.lesson?execute(c):{ok:false,reason:'Start a campaign first.'},
-  explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&!u.lesson&&oneDay()
+  explain:c=>s?explain(s,c):'No campaign',step:()=>!u.modal&&!u.lesson&&!radio.opened&&oneDay()
 });
 function cycleNation(delta){
   if(s||u.modal||started)return;

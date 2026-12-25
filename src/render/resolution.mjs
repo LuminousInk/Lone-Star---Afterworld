@@ -31,22 +31,30 @@ export function displayRatio({width,height,ratio,mode},software){
 // resolution for still frames. Ignore long pauses and never interpret
 // reduced-motion or battery frame limits as a slow GPU.
 export function resolution(software){
-  let cost=0,count=0;
+  // Only full-size stable frames are comparable. A median window rejects
+  // one-off stalls, with separate entry and recovery thresholds per tier.
+  let tier=0,view='';
+  const samples=[];
+  const downs=[28,48,85],ups=[23,40,72],ratios=[1,.8,.69,.58];
   function choose({width,height,ratio,elapsed,mode,moving,measure}){
     const native=displayRatio({width,height,ratio,mode},software);
+    const key=width+'x'+height+'/'+native+'/'+mode;
+    if(key!==view){samples.length=0;tier=0;view=key}
     if(mode==='full')return native;
     if(mode==='battery')return moving?native*.7:native;
-    if(!software&&measure&&elapsed>0&&elapsed<2000){
-      const ms=Math.min(130,elapsed);
-      cost=count?.78*cost+.22*ms:ms;
-      count=Math.min(16,count+1);
+    if(!software&&!moving&&measure&&elapsed>0&&elapsed<250){
+      samples.push(elapsed);
+      if(samples.length===6){
+        samples.sort((a,b)=>a-b);
+        const median=.5*(samples[2]+samples[3]);
+        if(tier<3&&median>downs[tier])tier++;
+        else if(tier>0&&median<ups[tier-1])tier--;
+        samples.length=0;
+      }
     }
     if(!moving)return native;
-    // A small number of discrete ratios avoids resizing every frame.
-    // Hardware estimates are collected at full resolution only.
     if(software)return native*(width*height>480000?.5:.7);
-    if(count<4||cost<28)return native;
-    return native*(cost<48?.8:cost<85?.69:.58);
+    return native*ratios[tier];
   }
   return choose;
 }

@@ -28,6 +28,13 @@ export function equipmentFinish(illustrated=false,surface=abrasion){
       vec3 p=vLocal*.0271;
       vec4 grit=texture2D(patina,p.zy)*blend.x+texture2D(patina,p.xz)*blend.y+texture2D(patina,p.xy)*blend.z;
       float strength=vFinish.z;
+      float dermis=(1.-smoothstep(.036,.066,vFinish.y))*(1.-smoothstep(.17,.192,vFinish.z))
+        *smoothstep(.57,.7,vFinish.x)*closeUp;
+      vec4 skinGrain=vec4(.5);
+      if(dermis>.01){
+        vec3 q=vLocal*.1273;
+        skinGrain=texture2D(patina,q.zy)*blend.x+texture2D(patina,q.xz)*blend.y+texture2D(patina,q.xy)*blend.z;
+      }
       float cleanGlass=1.-smoothstep(.005,.12,vFinish.w);
       float alloy=smoothstep(.13,.42,vFinish.y)*smoothstep(.14,.54,vFinish.z)*cleanGlass;
       // Velvet, leather and coarse linen wear back to pale fibers.
@@ -70,8 +77,12 @@ export function equipmentFinish(illustrated=false,surface=abrasion){
       vec3 sand=vec3(.31,.221,.129);
       float coat=pow(max(N.y,0.),2.)*strength*(1.-cavity)*smoothstep(.45,.73,grit.r);
       diffuseColor.rgb=mix(diffuseColor.rgb,sand,coat*.165);
+      float pigment=dermis*smoothstep(.61,.823,.45*grit.g+.28*grit.r+.46*skinGrain.r);
+      float follicles=dermis*smoothstep(.54,.78,skinGrain.g+.074*(grit.b-.5));
+      diffuseColor.rgb*=1.+dermis*((skinGrain.g-.5)*.554+(grit.r-.5)*.511+(grit.b-.5)*.427)-.29*follicles;
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.102,.034,.017),pigment*.578);
       totalEmissiveRadiance+=vColor.rgb*vFinish.w;`)
-      .replace('#include <roughnessmap_fragment>',`float roughnessFactor=clamp(vFinish.x+strength*(.51-grit.g)*.31+.26*oxidized+.148*scratch-exposed*.225-.29*chafe+.074*fuzz+.16*soil+.1*coat,.115,.99);`)
+      .replace('#include <roughnessmap_fragment>',`float roughnessFactor=clamp(vFinish.x+strength*(.51-grit.g)*.31+.26*oxidized+.148*scratch-exposed*.225-.29*chafe+.074*fuzz+.16*soil+.1*coat+.09*follicles-.052*dermis,.115,.99);`)
       .replace('#include <metalnessmap_fragment>',`float metalnessFactor=clamp(vFinish.y+.36*exposed-.43*oxidized-.17*scratch-.13*soil-.075*coat,0.,.955);`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         // The derivative of height follows the tilted surface in camera
@@ -86,7 +97,8 @@ export function equipmentFinish(illustrated=false,surface=abrasion){
         // manufactured surfaces far smoother than corroded cavities.
         float bump=strength*(grit.r*.051+grit.g*.022+grit.b*.0056)
           +oxidized*.012-exposed*.004-scratch*.019+lip*alloy*strength*.006
-          +leather*(.011*grit.b+.021*grit.g)+linen*(.0031*weave+.017*grit.b);
+          +leather*(.011*grit.b+.021*grit.g)+linen*(.0031*weave+.017*grit.b)
+          +dermis*(.009*skinGrain.g+.011*grit.b-.005*follicles);
         vec3 slope=sign(det)*(dFdx(bump)*cx+dFdy(bump)*cy)/max(abs(det),.000001);
         float steep=.14+oxidized*.105+scratch*.114;
         normal=normalize(normal-slope*min(1.,steep/max(.00001,length(slope))));`)
@@ -99,6 +111,6 @@ export function equipmentFinish(illustrated=false,surface=abrasion){
         outgoingLight+=vec3(.21,.174,.128)*rim*(.21+vFinish.y);
         #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey=()=> 'TexasEquipment3'+(illustrated?'Ink':'Metal');
+  mat.customProgramCacheKey=()=> 'TexasEquipment4'+(illustrated?'Ink':'Metal');
   return mat;
 }

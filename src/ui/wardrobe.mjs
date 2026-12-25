@@ -6,7 +6,7 @@ const notes={
   mohawk:['Ridge gunner','Armored sleeves and a raised crest frame the respirator. The induction rifle rests across both hands.'],
   rose:['Rose Assaultron','A rose sits below the single optic. Each claw has three hinged fingers. Choose Art to return to the illustrated pose.'],
   halo:['Halo commander','A spiked brass frame follows the collar of the powered suit. A wax seal holds a strip of weathered parchment to the shoulder.'],
-  oracle:['Signal mystic','A copper veil and an openwork crown conceal the eyes. The cabled staff moves with the gauntlet.'],
+  oracle:['Signal mystic','A red hood frames Iris’s pleated veil. Turn her sideways to see the fork that holds the orb on her backpack.'],
   t51:['T-51 pilot','A mint shell with a striped shoulder guard. The brass knee hubs turn with the greaves and the rear pistons slide as the pilot walks.'],
   patrol:['Patrol armor','An enamel star marks the breastplate. Turn the frame to inspect the cooling grille behind the harness.'],
   foundry:['Foundry armor','Heat shields protect the upper arms. The orange paint carries warning stripes on the visor and collar.'],

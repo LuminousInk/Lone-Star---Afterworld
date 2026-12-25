@@ -28,9 +28,10 @@ test('All 39 covers carry the correct nation, position and untruncated seed',()=
       assert.ok(sheet.includes('aria-label="Change nation · '+esc(o.name)+' · '+FACTIONS.length+' playable nations"'));
       assert.equal(sheet.match(/id="select-origin"/g).length,1);
       assert.ok(sheet.includes('class="station-number">'+String(i+1).padStart(2,'0')+'</span>'));
-      assert.equal(sheet.match(/<button/g).length,7);
+      assert.equal(sheet.match(/<button/g).length,8);
+      assert.equal(sheet.match(/data-do="radio"/g).length,1);
       assert.equal(sheet.match(/class="plunger"/g).length,4);
-      assert.equal(titleScreen(ui,{day:39}).match(/<button/g).length,8);
+      assert.equal(titleScreen(ui,{day:39}).match(/<button/g).length,9);
       const shown=sheet.match(/class="counter">([^]*?)<\/span>/)[1].replace(/<\/?i>/g,'');
       assert.equal(shown,String(seed).padStart(4,'0'));
     }

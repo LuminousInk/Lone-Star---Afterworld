@@ -1,7 +1,13 @@
 import {ORIGINS} from '../sim/canon_texas.mjs';
 import {source} from '../assets/symbols.mjs';
 const paths={
+  elevation:'M4 12h16M6 8l6-5 6 5M6 16l6 5 6-5',
   cube:'M12 2 21 7 21 17 12 22 3 17 3 7ZM3 7 12 12 21 7M12 12V22M7.5 4.5 16.5 9.5',
+  receiver:'M3 8h18v12H3zM4 8l14-5M6 12h5M6 15h5M6 18h5M19 14a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',
+  playlist:'M4 6h16M4 12h8M4 18h8M16 10l5 4-5 4z',
+  previousRecord:'M5 5v14M19 5L8 12l11 7z',
+  nextRecord:'M19 5v14M5 5l11 7-11 7z',
+  reel:'M2 5h20v14H2zM5 5v14M19 5v14M2 9h3m14 0h3M2 15h3m14 0h3M10 9l5 3-5 3z',
   sound:'M3 9h4l5-4v14l-5-4H3z M16 8a6 6 0 0 1 0 8 M19 5a10 10 0 0 1 0 14',
   mute:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',
   settings:'M3 6h8m4 0h6M3 12h3m4 0h11M3 18h12m4 0h2 M11 4h4v4h-4zM6 10h4v4H6zM15 16h4v4h-4z',

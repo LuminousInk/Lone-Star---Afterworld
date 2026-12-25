@@ -1,3 +1,4 @@
+import {press} from './audio/press.mjs';
 import {tabIcon} from './tab-icon.mjs';
 import {terminalSkin,portraits as roster} from './terminal/resources.mjs';
 import {inline} from './bundle.mjs';
@@ -27,7 +28,7 @@ const portraits=await Promise.all(castFiles.map(async file=>{
   if(!/^[a-z0-9_-]+\.webp$/.test(file))throw Error('Unexpected cast artwork '+file);
   return '[data-portrait="'+file.slice(0,-5)+'"]{background-image:url('+await data(castDirectory+'/'+file,'image/webp')+')}';
 }));
-const prologue=await readFile('src/ui/prologue.css','utf8');
+const prologue=await readFile('src/ui/prologue.css','utf8')+await readFile('src/ui/receiver.css','utf8');
 const js=await inline('src/ui/main.mjs');
 const html=`<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -44,7 +45,7 @@ ${tabIcon}
 <input type="file" id="upload" accept=".json,application/json" hidden>
 <noscript>Enable JavaScript and WebGL2 to play this local campaign.</noscript>
 <script type="text/plain" id="third-party-notices">${notices.replaceAll('<','&lt;')}</script>
-<script>${js}</script>
+${await press()}<script>${js}</script>
 </body></html>`;
 await mkdir(dirname(target),{recursive:true});await writeFile(target,html);
 console.log(target+' · '+Buffer.byteLength(html).toLocaleString('en-US')+' bytes · offline');

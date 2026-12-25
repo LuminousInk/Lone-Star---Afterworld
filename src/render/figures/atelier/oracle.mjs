@@ -1,6 +1,6 @@
 import {PI,sin,cos,both,skin,bronze,metal,satin,chrome,leather,cloth,hide,brass,bronzite,steel,iron,black,jet,
   coffee,tar} from './forge.mjs';
-import {oracleHead} from './reliquary.mjs';
+import {oracleHead} from './hood.mjs';
 import {swathe,linen,shade,pale,brandy} from './swathe.mjs';
 import {pilgrimage} from './pilgrim.mjs';
 import {veil} from './veil.mjs';
@@ -96,7 +96,7 @@ function bronzePaint(i){return i<2?iron:bronzite}
 export function oracle(r){
   pilgrimage(r);veil(r);
   r.sculpt('Spine',swathe,'Folded linen');
-  r.sculpt('Head',oracleHead,'Braided crown');
+  r.sculpt('Head',oracleHead,'Scarlet hood and veil');
   r.sculpt('Pelvis',waist,'Crossed girdle');
   for(const s of both){
     const suffix=s<0?'.R':'.L';

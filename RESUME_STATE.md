@@ -983,3 +983,261 @@ A second pass across the 39 starts used seeds at the high and low ends of the 32
 - The seven travelers produced 672 frames and the four suits produced 384. With the first five figures, all 1,536 original frames passed the geometry, pose, camera coverage and source file checks. The sixteen figures have two shots each, starting with a close view before a full walking cycle repeats twice.
 - Compared all ten standard H.264 files and five contact sheets with their saved digests. The extra 64-second phone copy has sixteen chapters and takes 3,575,296 bytes. Decoded all 1,536 frames and compared each one with the master resized to 384 × 512. The mean structural similarity was 0.97533 and the lowest frame scored 0.94378.
 - The chapter records and portrait sheet are in MODELS.md. Delivered the MP4 files separately. No game, editor, guide or studio HTML changed for these supplemental films.
+
+## Iris Venn · hood, eye veil and signal pack
+
+- Replaced the red locks with two sewn panels, a lined opening, temple fasteners and a pleated red veil. The three-lens sphere, aerial, fork, cables and twin tanks now share a backpack joint on the spine. The head can turn beneath them.
+- Sampled the first visible surface across the face and the separation between the head and orb at map and inspection detail, with 49 poses in each clip. Both tests passed. The usual pose check also passed for all five original models.
+- Updated the inspection cameras, title rendering, ambient shadows, portrait atlas and both character sheets. The 15 other portrait sources were byte-identical. No campaign rules or save fields changed.
+
+## Iris Venn · editable rigs and textured exports
+
+- Validated the 23-joint, 552,268-triangle GLB with the Khronos validator and imported Watch and March into Blender 4.3 and 5.3. The two round trips returned to their starting poses with zero measured drift.
+- Rebuilt both texture editions, the five-character GLB set and the shared-map pack. Verified the material and animation records and checked all 95 editor files against their recorded checksums and channels.
+
+## Iris Venn · paired title and nation dial
+
+- In the first Dallas and Eden title tests, Iris’s staff covered part of the second survivor’s face. The companion now shifts with the size of the staff. When Iris stands in the rear, the glass also gives her hood clearance above the wordmark.
+- Compared the custom outfit on the title and dial with both formation orders. Checked phone, tablet, landscape and desktop framing including 390 × 844, 768 × 1024, 844 × 390 and 1366 × 768. The other outfits keep their previous alignment.
+- Added an Iris assignment and reload to the browser trial. The previous-save test can also validate the signed-off public version 9 alongside version 8.
+
+## Iris Venn · build and annual simulation checks
+
+- All 232 tests passed, including the close-up and map geometry tests. Two builds produced identical game, studio, register, flag editor and first patrol files. The game is 24,815,038 bytes.
+- Replayed two independent sets of 50 campaign years at 365 days each. The first verdict and year-end state agreed for every seed. The slowest campaigns took 214.138 and 261.446 ms. No government won more than 36% of the sample.
+- Kept the earlier timing misses in the shared log. Three of 50 measurements on the first concurrent render exceeded 300 ms. The following 150 stayed below that mark. Added a four-angle sheet taken from the WebGL model.
+
+## Iris Venn · offline release and compatibility
+
+- Rebuilt all five files from a clean extraction of the committed sources with the pinned dependencies. Each digest matched. The standalone game has SHA-256 62ddbf655ad63d8a2ccbb69f5ffda7917979c1f28eb1f38b353f333ad37c2e7c.
+- Played the game from a new temporary directory with no network. All 50 Dallas checkpoints, six late saves and the storage-denied fallback passed. Captured 26 PNGs at 1366 × 768 and checked 1,133 controls across 67 screens. Recorded zero overflows, script or graphics errors, warnings or external requests.
+- Checked all 16 field outfits and 1,824 fitting layouts, restored Iris in a Dallas save and followed the links between the studio, collection, patrols and game. Replayed the version 8 and 9 saves for all 39 nations through local, manual and text imports.
+
+## Iris Venn · public version 10
+
+- Published the tested game, studio, model collection and field guide on the existing public site. The hosting service confirmed version 10, the expected source revision and a successful public deployment. The standalone flag editor remains a download.
+- The direct link to Iris is https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#oracle. The saved file digests are in artifacts/phases/p7/register/site.json.
+
+## Iris Venn · release timing log
+
+- Added the four new trials to the offline release notes. Checked each of the 17 published table rows against the individual measurements and compared both final sets of 50 timings with their source reports. All 24 sets in the log share the same simulation digest.
+
+## Iris Venn · direct access and solo viewer
+
+- Added the direct outfit link and the recruitment options to the model guide. Rebuilt the standalone viewer for Iris alone and tested eleven views including Watch, March, close-up, pack, portrait, landscape and a 320 × 568 reload. All retained 23 joints, 552,304 triangles and zero WebGL errors or control overflow.
+
+## Iris Venn · three-browser studio and patrol guide
+
+- Chromium 141, Firefox 142 and WebKit 26 rendered 26 studio captures apiece. Each reported 552,304 triangles and 23 joints for Iris. The 1,824 game fitting layouts per browser had no failures.
+- Built the 39-nation patrol handbook again, replayed its destinations and checked its controls in all three browsers. The local ZIP passed both checksums and all 40 links point to the adjacent game. Opened Eden from the extracted guide.
+
+## Iris Venn · nation selection and collection navigation
+
+- Each browser checked 2,385 title and selector states at 15 screen sizes. All 27,890 control measurements per browser passed. The model register showed 23 subjects at 24 layouts without errors.
+- The four files referenced by the public navigation checks matched the deployed digests. Firefox, WebKit and Chromium all restored the dressed Dallas band with hash b0385578d5c7c3f7 and preserved the separate Eden practice slot.
+
+## Iris Venn · advisor inspection
+
+- Opened the Works profile and switched to Iris’s veil in the campaign viewer. The test checks the description, the active camera button and the shared WebGL context. Added the profile and close-up captures to the release notes.
+- Opening and closing the inspector left Eden at 1f600c58ee5ca3a9. Chromium, Firefox and WebKit agreed on all 22 advisor states and the reload at bcc4d23a61875e7f. Replayed every state through the ordinary campaign commands.
+
+## Iris Venn · formation and selector replay
+
+- Captured and checked the two starting bands for all 39 nations, with a separate visible region for each. The 39 default company photographs kept their previous checksums.
+- Replayed 109 selector views and 49 rig checks in three browsers. Matched 28 desktop and phone captures to the Chromium record, then checked the images and ZIP manifests for all 39 pairs and both finishes of the campaign insignia.
+
+## Iris Venn · previous edition saves
+
+- The read-only release check now replays all 39 origins against both sets of old saves. Repeated the full imports with each original source tree. Both produced byte-identical reports for 156 slot loads, 156 file imports and 156 text imports per version.
+
+## Airwaves · record library
+
+- Catalogued eight complete National Jukebox sides from 1912–1925. Kept recording dates, matrix and take numbers, performer credits and transfer digests.
+- Restored and encoded 26 min 3.312 s. All eight decoded masters measured −17.8 to −17.5 LUFS, with true peaks of −2.7 dBTP or below. The build-time disc and level checks passed.
+- Next wire the receiver, then test playback in the browser and share a field recording.
+
+## Airwaves · Outlaw Trail
+
+- Replaced the 1916 duet and ragtime picks after the listening review. Outlaw Trail now includes both sides of Carl T. Sprague’s Victor 19747, New River Train and two licensed contemporary Western instrumentals published in 2009 and 2019.
+- Verified nine final masters and generated their source and credit lists. The new radio runs 1,570.296 seconds before looping. All masters measured between −17.9 and −17.5 LUFS.
+- The new film direction uses the licensed 2019 Markus Lindner theme.
+
+## Airwaves · Receiver and field sound
+
+- Implemented AM tuning, per-station resume, seek, play order and automatic record changes, with separate film, music, ambience and effects levels. The panel opens from the title or HUD and responds to T. No audio starts without interaction.
+- Restored 24 CC0 effects from seven contributors’ recordings and layered them with the terrain, mechanical controls, movement and events. Level adjustments, switching and muting leave the campaign state intact.
+- Verified in clean Chromium, Firefox and WebKit sessions on the isolated 37,670,849-byte development build (SHA-256 5fd893b15d6b40d0c60142cd6f359fef373be1df9c861ecc07e1fb3445129bba). All nine songs produced a measured signal on the Web Audio bus. Ran the panel, mix and track list on eight viewports from 320×568 to 1366×768, checked reload and four field beds, and observed no console errors, warnings or remote requests. Campaign hash stayed 98981acb5588d1e8 on each engine. The Firefox reload assertion now uses the record playing at power-off even when a track ends during layout testing.
+- Audio and terminal unit tests passed. This is an intermediate offline build. The release file and site still need the film, additional casting and new selector.
+
+## Airwaves · First Light photography and mixing
+
+- Built an offline Embree photography tool, original 19-shot screenplay and 24 fps timeline with captions, 3D vehicles with independent axles, animated cloth and a bridge to the campaign’s skeletal figures. Added the first nine setups through Dallas. No change to the in-browser renderer in this step.
+- Reviewed sampled frames of all nine setups. Checked the rifle grip from a second angle and attached the flash to the moving weapon. Fixed a floating lamp bracket and added a continuous floor under the city. The full frame sequences are still rendering.
+- Mixed the 69-second stereo soundtrack from the licensed Western theme, recorded effects, original designed effects and an original synthetic voice reading. The revised development mix measured −17.7 LUFS and −2.3 dB true peak. Auditioned the timing around the ambush and corrected the masking of the last word. Verified an H.264 and AAC excerpt from the first shot.
+- Two timeline and rig tests passed, including cloth length and fixed attachment points, exact caption transcript and 1,656 total frames. Still to do are the last ten shots, encode, in-game controls, cast and front end.
+
+## Airwaves · Armory, Austin and the first synced print
+
+- Built the mission exterior, ammunition case, latches, gauntlet, political podium, election posters and patrol for shots 10–13. Refined the live guard rig, helmet and armor fittings for close shots.
+- Rendered review frames from each setup. All six cinematography and figure tests passed. Conformed the first three completed rolls to the soundtrack and checked the resulting 310-frame, 12.917-second proof by sight and ear. This is a partial film proof.
+
+## Airwaves · Fort Stockton and CALIX
+
+- Built a convoy entrance with 63 marching troops sharing three independent patrol cycles, a pair of faction standards, flare stacks, a mechanical iris and a curved phosphor screen. Timed the surrender order to the four groups of teletype sounds.
+- Inspected CPU renders from each setup. Reframed the marching line and iris, cleared the trucks’ path and replaced a moving reveal panel that leaked glyphs with separate curved masks. Full rolls still pending.
+
+## Airwaves · Final road sequence and logo
+
+- Staged two separate truck starts at Lone Star, the rising gate, a matching road pass and a beveled title cast from the bundled font outlines. Linked tyre rotation to integrated travel distance during acceleration.
+- Every one of the 19 shot setups has rendered frames for inspection. Rechecked sign clearance and headlight timing. Three cinematography tests passed, including the staggered headlight test. The long render is still in progress.
+
+## Frontier · Vault 25 and canopy
+
+- Replaced the two Junction signs and sprout with a nine-tooth, rail-mounted pressure door. The two cast digits are consistent across near and distant models. SOURCES records 25 as the scenario designation.
+- Added the merged metalwork material, cavity shading, actuators, vines and a tiered jungle. A closer opening and a smooth height correction frame settlement roofs as the player zooms in.
+- Three geometry tests passed, including matrix equality of every plant in all five recovery states. Chromium rendered the first new seal in the offline game at 1366×768 with no errors, warnings or requests. Sun, moon and canopy studies passed separately. Recheck the reduced distant view and final camera during release.
+
+## Frontier · Texas landmarks
+
+- Model the Alamo facade and the pink granite Capitol with modeled stonework, dome, lantern and portico. Give entrances individual watch posts and remove redundant place names from the set dressing.
+- Adjust sun, sky, camera clearance and horizon. Reviewed angled, close and night shots in the local render harness, including dome2 and earthbound. These are development shots. The public build remains unchanged.
+
+## Frontier · At ground level
+
+- Remove the band bases and repeated flags. Follow the surface with four short selection marks for the active band. Reduce the painted 25 to about 14 percent of the wheel diameter.
+- Eight targeted checks passed. Inspected Eden, Austin, San Antonio and Dallas in Chromium with no reported warnings.
+
+## Frontier · Shattered highway surfaces
+
+- Weather the pavement with two scales of branching fissures, raised rims, lost lane paint and sand drifts. Share each impact between the terrain shader and 3D rubble. Keep all simulation rolls unchanged.
+- Three repeatability and mask checks passed. Five development shots in Chromium, including a roadside close-up, reported no warnings. The latter also exposed a longstanding conflict between the line to Dallas and the grain elevators at Waxahachie.
+
+## Frontier · Clear approaches
+
+- Survey bypasses for twelve highway segments. Convoy placement, steering, suspension, roadside alignment, scorch marks and road paint follow the same centerline. Remove generic name signs over field sites.
+- Ten tests passed including a 193-point clearance survey along each highway segment and both travel directions. Five no-warning Chromium views confirm the road curves around the bins at Waxahachie. The new bends leave space for 67 fixed impacts.
+
+## Frontier · Outside the walls
+
+- Build persistent ruins from 24 Texas city plans. Add shear failures, open elevator shafts, fire escapes, blast-damaged mills, vacant lots, wrecks and shop fronts with interrupted roofs. Give Dallas a severed multilevel freeway and Fort Worth a recessed regional office. Lower the remaining four caravan forts off their display discs.
+- The desktop harness drew 422 structures and lots in this revision. Two placement tests passed. Reviewed Austin, San Antonio, Houston, Fort Worth and Dallas from the road and overhead in Chromium. Updated the broken span supports after review.
+
+## Frontier · Boots and contact
+
+- Remove the studio pedestals, using a transparent shadow receiver shared by both characters. Extend the six close contacts for tires and escorts with dynamic grounding for the nearest four standing bands. Preserve the invisible and raised-foot cases.
+- Three analytical tests passed. A new offline file built successfully and the first nation title opened without overflow. The rest of the full-UI browser run continues.
+
+## Frontier · Fort Stockton
+
+- Replace the near-view stock tanks with welded vessels, cables, valves and working fill gauges. Model the optical assembly in the switch room, a moving travelling hoist and a separate time-driven WebGL material for both pools. These animations do not run the game clock.
+- Inspected five Chromium renders in noon, evening and moonlight including the close optical assembly. No shader warnings or GL errors were reported.
+
+## Airwaves · The Houston terraces
+
+- Houston's surviving turnstiles, torn roof, stepped stands, orbital crest and repaired floodlights connect the sports and space economy in the Houston Rockets history, revision 24908. The stadium design is original. It stays on the board if the owner changes.
+- Captured three angles and a night pass in Chromium WebGL2 in the Houston start, including views over the broken roof. All four reported zero GL errors. The new distant silhouette represents the same structure.
+
+## Airwaves · Clear Lake
+
+- The old orbital exhibit has a new inland footing, with exposed exhaust bells, four tail fins, a damaged service tower and a tracking dish over the control room. This is a visual interpretation of the Houston/JSC connection, not a claimed historical reconstruction.
+- Checked the exhibit from the city, the shoreline, above the forecourt and at night in Chromium WebGL2. Moved the eastern paving back from the surf and checked all low mesh vertices against the coastal polygon. Eight targeted tests passed including deterministic dish motion and highway clearance.
+
+## Airwaves · Skyline clearance
+
+- Capital pins now project surveyed spires and rooflines from the current orbit. Labels respect the top rail, ease back into place at distance and stay hidden on undiscovered sites.
+- Two projection tests passed, including 16 orbits around Dallas. At 1366×768 the Dallas opener and first zoom both cleared the tower and reported zero layout issues.
+
+## Airwaves · Galveston Petro-Docks
+
+- Shortened the loading derrick below Clear Lake’s roofline from the Houston approaches. The grounded tanker lists alongside a piled wharf with cracked storage tanks, refinery piping and a damaged distillation tower.
+- Captured the pier, tanker, adjoining rocket park and view across the bay in WebGL2. All four reported zero GL errors.
+
+## Airwaves · More ruined city blocks
+
+- Added broken urban street grids, sidewalks, lamps, hydrants, office blocks subsiding over crushed floors and smashed shop canopies. Each ruin checks its corners and the length of each edge against the shoreline.
+- Twenty targeted renderer tests passed. The city renderer built 401 dry lots and 480 sidewalk sections. Chromium returned no GL errors on five development views including the Galveston inlet and a close look at the crushed office floors.
+
+## Airwaves · The approaches
+
+- Built low suburban lots with collapsed roofs, fireplace stacks and short foundation walls, preserving the sight lines to nearby groups. Vary the way floors tear off each apartment block, from bare steel to sections of hanging slab.
+- Five street and footprint tests passed. Six camera views in WebGL2 showed 451 lots including 50 new homes, 42 high-rise ruins and 474 remaining curb segments. No GL errors.
+
+## Airwaves · Reunion Tower
+
+- Made the observation deck, glazing, stepped core and broken geodesic crown part of the Dallas skyline. Dusk brings up the remaining bulbs, with less bloom on radio beacons and the road lights.
+- Seven 3D closeups across Dallas, Austin, Eden and Fort Stockton ran without warnings. Checked the deck by day and the Capitol at night.
+
+## Airwaves · Camera height
+
+- Added a physical rise and drop control for inspecting the street and the roofs in close view. Keyboard and mouse alternatives use Page Up, Page Down and Shift with the wheel. Refocusing restores automatic height.
+- Corrected a long patrol name that clipped a button. The real camera strip fit six desktop and mobile sizes and all moves preserved the same simulation hash.
+
+## Airwaves · The grain belt
+
+- Rebuilt the corrugated grain bins, screw housing, access ladders, patched farm roofs and tied sacking. Only a repaired drive runs. Picking a site clean removes the chute and scraps its hatches.
+- Captured five daylight views across the elevator, Dallas and Abilene. Checked the final sacks at ground level and stripped bins by moonlight. All eight WebGL views completed without warnings. Restored and stripped appearances were staged for these inspections.
+
+## Airwaves · Lone Star exchange
+
+- Modelled Abilene’s trading house with a folded brass star, timber fronts, lit market, traders, grain bins, working wind pump and torn awnings. Kept the line of foot traffic outside each stall.
+- Reviewed six Abilene camera angles, then checked the repainted facade, distressed awning and star at night and during the day in the browser.
+
+## Airwaves · Road fires
+
+- Added a ring of fieldstones and charred logs around camp fires. Burn barrels now have rolled edges, ventilation and visible coals. The shader gives the flame a hotter core and broken edges as it blows downwind.
+- Six daytime and moonlight captures including street level inspections of a brazier and a fire pit. Chromium reported no GL errors or warnings.
+
+## Airwaves · Military salvage
+
+- Replaced the three close military sets with a damaged motor pool at Fort Hood, broken jet and control tower at Dyess, and the Fort Sam Houston medical depot with exposed floors and an ambulance. These are new scene models for the existing encounters. No new lore or free equipment.
+- Reviewed daylit ground, flank and overhead views. Corrected the thrown track, wing marking and misplaced rocks. The four final browser views ran without GL or network failures. All 23 focused geometry, contact and road tests passed.
+
+## First Light · Eden and the road
+
+- Reframe the ambush around the driver's mirror, the broken star, an unmarked ridge and a gloved handprint. In the red jungle the smaller 25 is built with the same casting as the campaign door. The ordinal is a player request for this scenario.
+- Rebuilt the lid, cornea, canopy reflection and scar at macro scale. Subdivided the warlord's face for the close lens and track his eye from the rig after each step. Ember light and the equipment identify the combatants.
+- Checked the new Eden, CALIX, storm front, Shale, Hand Gang, cab and falling-star angles in Embree. The two camera rolls resumed. The last crossing, music edit and final playback tests remain in production.
+
+## Airwaves · the faces at the crossing
+
+- Rebuilt the mutant skull from the shared base mesh. Shale has a compressed brow, old wounds, a broken nose, a handmade eyepatch and an uneven bite. The Austin guard keeps both eyes and a different dental arc. Both wear an open sewn collar.
+- The temple, brow, eyes, lip and jaw have separate skin weights. The film applies a second surface refinement and rebinds those same joints. A close look in Chromium covered four views of the veteran, guard and night scout with no browser or WebGL errors. All 33 tests across mutant expressions, grips, equipment and crowds passed.
+- The commander's turn is staged for the new jaw and averted gaze. The full opening reel and the public release are still in progress.
+
+## Airwaves · Shared facial sculpt
+
+- Replaced the earlier brow and band on both named mutants. The middle study guides the bare crown, three incisions above the right eye, the visible eyes, the heavy jaw and the lower lip. Reused the sections at distance and in the film.
+- 33 tests passed across actors, grips, crowd and facial bindings. Inspected both profiles, the two lighting conditions in WebGL and ten frames at Fort Stockton and Sweetwater. This is a cast check, ahead of the final film print.
+
+## Airwaves · First Light picture and sound edit
+
+- Replaced the earlier faction tour with 24 shots. The dispatcher and the chipped star carry the story, from the missing trucks to a near miss at Sweetwater and two staggered starts. The same skinned cast appears in the scope, in a curved visor and beside the overturned cab. A close-up hand rig handles the metal prop.
+- Fixed the edit at 1,865 frames and 48 kHz stereo. Six cinematography tests passed, including release timing, captions, suspension of dialogue and coupled hands. Checked the impact proof through frame 513 and listened to the edited mix at −19 LUFS integrated, −2.3 dB true peak. Verified solo camera frames for the remaining shots. Full rendering and conform are in progress.
+
+## Airwaves · Open visors and walking faces
+
+- Raised the iron foundry visor on its pivot, fitted a full three-scar face beneath it and lifted the crowns clear of the incisions. Matched the distant crew. No mutant wears head straps.
+- Blend independent expressions for the four-second watch and 1.2-second march. Keep longer, uninterrupted glances in filmed takes. Rebuilt eight founding characters for Austin, Stockton, Crusher and the Ironmongers.
+- Ten portrait and crowd tests passed. All seven exposed or formerly masked mutants have moving eyes, brow, lip and jaw, with continuous pose and walk loops. Khronos validation of eight GLBs and eight retextured glTFs reported zero errors or warnings. The measured largest grip displacement in the portrait poses was below 1e-12 cm.
+
+## Airwaves · A closed bite
+
+- Replaced the single projecting row with two shallow, irregular arcs of eight worn crowns. Fixed the uppers to the palate and tied the lower incisors to a tighter mandible. Both arches have a contact bevel at tabletop and film resolution. The distant crowd has two separate enamel bands.
+- Sixteen cinematography, crowd and rig tests passed, including sampling seven sections of the bite in both tense and relaxed poses, testing the watch and march seam on the seven starting mutant models and checking the distant mesh budget for the full roster.
+- Retired the earlier Shale and reflection takes. The new camera passes include the exposed guard, the visor reversal and the distant Stockton column. The finished negative and the refreshed selector images are still in progress.
+
+## Blueprint Bin · Roads
+Started feature/blueprint-fieldwork at the Airwaves gameplay commit 4cd4a9c, leaving the separate film worktree untouched. Added optional surveyed itineraries and a round-trip convoy risk comparison. Both new dispatch and fog tests and all six journey tests passed. Existing commands keep their original route unless the player explicitly picks another.
+
+## Blueprint Bin · Weather and field camera
+
+The standalone game at ce83410 includes animated weather, surface and water shading, a moving cloud field, adaptive motion rendering and three camera memories per nation. Lighting and weather previews stay outside campaign saves. The hosted page and script fit the static asset limit and can be joined back into the exact offline file. The Sites service saved version 11. Its preview relay timed out.
+
+The 50-seed sweep passed all balance and deterministic replay checks over 18,250 simulated days. An independent route search on the fully surveyed map matched the best round-trip survival estimates from Dallas to all 125 other locations. The three road tests and the camera memory and render quality tests passed.
+
+## Blueprint Bin · Browser verification and publication
+
+- The clean standalone HTML passed 271 tests on the rerun. The first run had a timeout in the six-nation UI test under concurrent software rendering.
+- Chrome for Testing 141 on SwiftShader passed the offline campaign check at 1366×768 with 67 screens, 1,195 controls, 26 pictures and 50 state comparisons. No overflow, external requests, GL errors, console errors or warnings. Quick save, export and manual reload kept hash 5955f6c92bca2ec8 on day 9 with a convoy in transit and three Custom offers.
+- The separate camera check held the same frame through a storm and drought, restored a tracked view, measured the controls at three narrow sizes and returned to an unchanged campaign. The journey check confirmed the closed market at Fort Stockton and dispatched supplies to Austin via Killeen on the selected 19-day route. The first attempt to send to the closed market timed out as expected for a disabled control. The updated test explicitly checks this refusal before dispatching to Austin.
+- See artifacts/fieldwork for the balance report, full campaign, camera and convoy screenshots. SHA-256 of dist/owb-texas-3d.html is 961426d44afb64ccd0bfb94779d63b0cd0c08575095723d0f271558e27ba42b0. The public Sites deployment of version 11 succeeded. Hosted browser testing remains unconfirmed after the preview timeout.

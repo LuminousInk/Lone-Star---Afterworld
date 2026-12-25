@@ -24,3 +24,6 @@
  .journey{overflow:auto}
  .pack-preview{flex-wrap:wrap;gap:11px}
 }
+
+.road-menu{margin-top:6px;min-width:0}
+.road-menu select{width:100%;max-width:100%;color:var(--accent);text-overflow:ellipsis}

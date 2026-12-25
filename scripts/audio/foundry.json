@@ -1,0 +1,227 @@
+[
+  {
+    "author": "rubberduck",
+    "page": "https://opengameart.org/content/100-cc0-sfx",
+    "samples": [
+      {
+        "name": "cc1.zip",
+        "source": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+        "sha256": "a5c135878c132f1c59cca54e60061c296cd0ac27ad031ca2c41b8cd5cab3c706",
+        "cuts": [
+          [
+            "key",
+            "switch_01.ogg",
+            0.116
+          ],
+          [
+            "switch",
+            "switch_02.ogg",
+            0.151
+          ],
+          [
+            "slider",
+            "tools_01.ogg",
+            0.342
+          ],
+          [
+            "pawl",
+            "tools_03.ogg",
+            0.252
+          ],
+          [
+            "thud",
+            "door_close_03.ogg",
+            0.214
+          ],
+          [
+            "latch",
+            "slam_06.ogg",
+            0.264
+          ],
+          [
+            "door",
+            "slam_05.ogg",
+            0.303
+          ],
+          [
+            "slam",
+            "slam_07.ogg",
+            0.33
+          ],
+          [
+            "hammer",
+            "metal_06.ogg",
+            0.46
+          ],
+          [
+            "ring",
+            "metal_11.ogg",
+            0.336
+          ],
+          [
+            "lock",
+            "metal_09.ogg",
+            0.387
+          ],
+          [
+            "paper",
+            "paper_01.ogg",
+            0.373
+          ],
+          [
+            "pen",
+            "paper_03.ogg",
+            0.354
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "author": "artisticdude",
+    "page": "https://opengameart.org/content/rpg-sound-pack",
+    "samples": [
+      {
+        "name": "cc3.zip",
+        "source": "https://opengameart.org/sites/default/files/rpg_sound_pack.zip",
+        "sha256": "f80754a9c04854e30c9da89d0186540ad097309d98b41387b6e83029e2601421",
+        "cuts": [
+          [
+            "coin",
+            "RPG Sound Pack/inventory/coin.wav",
+            0.522
+          ],
+          [
+            "armor",
+            "RPG Sound Pack/inventory/armor-light.wav",
+            0.496
+          ],
+          [
+            "cloth",
+            "RPG Sound Pack/inventory/cloth-heavy.wav",
+            0.35
+          ],
+          [
+            "chain",
+            "RPG Sound Pack/inventory/chainmail2.wav",
+            0.48
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "author": "GboxMikeFozzy",
+    "page": "https://opengameart.org/content/footsteps-0",
+    "samples": [
+      {
+        "name": "cc7.ogg",
+        "source": "https://opengameart.org/sites/default/files/01-footstep_0.ogg",
+        "sha256": "33c9bef5e8aeb1069455699a34a0c5e1ef1787fd3f61594b0859d7e6bb9f9dec",
+        "cuts": [
+          [
+            "left",
+            "",
+            0.186
+          ]
+        ]
+      },
+      {
+        "name": "cc7-1.ogg",
+        "source": "https://opengameart.org/sites/default/files/02-footstep.ogg",
+        "sha256": "f05396c807eb8eaecffb2a1ead611ec971c5a7914d1d081c91d7796e852692a2",
+        "cuts": [
+          [
+            "right",
+            "",
+            0.19
+          ]
+        ]
+      },
+      {
+        "name": "cc7-2.ogg",
+        "source": "https://opengameart.org/sites/default/files/03-footstep.ogg",
+        "sha256": "9817cc93897ed1de5da87675b26be4196bfda3daa6f1de9dc4398a68d250cdb9",
+        "cuts": [
+          [
+            "gravel",
+            "",
+            0.32
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "author": "kurt",
+    "page": "https://opengameart.org/content/gunshots",
+    "samples": [
+      {
+        "name": "fx18-2.wav",
+        "source": "https://opengameart.org/sites/default/files/Black%20Powder.wav",
+        "sha256": "495eadf1c1e41a1264ff75f08a58de9004b3f9792391a174d70fc5c796c41744",
+        "cuts": [
+          [
+            "rifle",
+            "",
+            0.436
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "author": "looneybits",
+    "page": "https://opengameart.org/content/car-engine-start-01",
+    "samples": [
+      {
+        "name": "car1-0.wav",
+        "source": "https://opengameart.org/sites/default/files/generic_car_startengine.wav",
+        "sha256": "fa9c199daf6b06a53267f32d764fb19522fc364304ad009bf8b6e392adbe5654",
+        "cuts": [
+          [
+            "starter",
+            "",
+            1.57
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "author": "domasx2",
+    "page": "https://opengameart.org/content/racing-car-engine-sound-loops",
+    "samples": [
+      {
+        "name": "car6-1.wav",
+        "source": "https://opengameart.org/sites/default/files/loop_1_0.wav",
+        "sha256": "0bc6bf7e1ad33d347ed805b4f2b55d1f79e38f892006f98acbe85a3177ff77a2",
+        "cuts": [
+          [
+            "motor",
+            "",
+            0.666
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "author": "IgnasD",
+    "page": "https://opengameart.org/content/wind",
+    "samples": [
+      {
+        "name": "fx15-0.zip",
+        "source": "https://opengameart.org/sites/default/files/wind.zip",
+        "sha256": "8f6185f6eb836a5c35c492e8dabd276e507ba3e4dca0e7d551d04c689d0c0d63",
+        "cuts": [
+          [
+            "wind",
+            "wind/Wind2.ogg",
+            6.64
+          ]
+        ]
+      }
+    ]
+  }
+]

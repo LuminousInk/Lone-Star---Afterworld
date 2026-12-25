@@ -20,21 +20,38 @@ const types=Object.values(substrates).map(colors=>colors.map(c=>{
   return 'sameColor(instanceColor,vec3('+col.toArray().map(v=>v.toFixed(6)).join(',')+'))';
 }).join('+'));
 let maps;
+// Reduce apparent bulb brightness under a bright sky. This is the same
+// exposure switch used by the rest of the photographic lighting rig.
+export const bulbExposure={value:.56};
 function tile(url){
   const t=images.load(url);
-  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;
+  t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=8;
   return {value:t};
 }
 const channels='varying vec3 pos;varying vec3 axis;varying vec2 seam;varying vec4 kind;varying float offset;varying float canvasPart;\n';
 export function primeSurfaces(){
   return maps??={oxide:tile(oxide),erosion:tile(normal),cement:pavement(),tooling:{value:abrasion()}};
 }
-export function weatheredMetal(){
-  const mat=new T.MeshStandardMaterial({roughness:.74,metalness:.16});
+// Baked landmark meshes supply physically distinct materials at each vertex.
+// The regular yard kit instead carries the palette on individual instances.
+export function weatheredMetal(authored=false){
+  const mat=new T.MeshStandardMaterial({roughness:.74,metalness:.16,vertexColors:authored});
+  const vs=authored?'attribute vec4 finish;attribute float cavity;attribute float grain;varying vec4 properties;varying float darken;\n':'';
+  const fs=authored?'uniform float bulbExposure;varying vec4 properties;varying float darken;\n':'';
   mat.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,primeSurfaces());
-    shader.vertexShader=channels+'float sameColor(vec3 a,vec3 b){return 1.-step(.00015,length(a-b));}\n'+shader.vertexShader.replace(
-      '#include <begin_vertex>',`#include <begin_vertex>
+    if(authored)shader.uniforms.bulbExposure=bulbExposure;
+    shader.vertexShader=vs+channels+'float sameColor(vec3 a,vec3 b){return 1.-step(.00015,length(a-b));}\n'+shader.vertexShader.replace(
+      '#include <begin_vertex>',authored?`#include <begin_vertex>
+      pos=position;
+      axis=normal;
+      seam=uv;
+      properties=finish;
+      darken=cavity;
+      offset=grain;
+      float glazing=1.-smoothstep(.17,.23,finish.x);
+      kind=vec4(glazing,step(.73,finish.x)*(1.-step(.41,finish.z)),step(.8,finish.x)*step(.47,finish.z),smoothstep(.57,.75,finish.y));
+      canvasPart=0.;`:`#include <begin_vertex>
       pos=(instanceMatrix*vec4(position,1.)).xyz;
       mat3 basis=mat3(instanceMatrix);
       vec3 sq=vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2]));
@@ -43,7 +60,7 @@ export function weatheredMetal(){
       kind=vec4(${types.slice(0,4).join(',')});
       canvasPart=${types[4]};
       offset=fract(dot(instanceMatrix[3].xyz,vec3(234.48,129.27,67.82))); `);
-    shader.fragmentShader=channels+`uniform sampler2D oxide,erosion,cement,tooling;
+    shader.fragmentShader=fs+channels+`uniform sampler2D oxide,erosion,cement,tooling;
       vec2 projection(vec3 p,vec3 a){
         return a.y>max(a.x,a.z)?p.xz:a.x>a.z?p.zy:p.xy;
       }
@@ -98,12 +115,22 @@ export function weatheredMetal(){
         substrate=mix(substrate,vec3(.36,.307,.211)*(.65+soot),scraped*.68);
         substrate*=.71+.29*smoothstep(.0,.067,pos.y);
         diffuseColor.rgb=mix(substrate,diffuseColor.rgb*(.53+.61*flakes.r),glass);
+        ${authored?`
+        float stock=clamp(properties.z,.015,1.);
+        float protection=(1.-stock)*.82;
+        diffuseColor.rgb=mix(diffuseColor.rgb,vColor.rgb*(1.+.22*grit+.25*(mark.g-.5)*sharp),protection);
+        diffuseColor.rgb*=1.-.75*darken;
+        float lit=smoothstep(.04,.9,properties.w);
+        diffuseColor.rgb*=1.-lit*.67;
+        totalEmissiveRadiance+=vColor.rgb*properties.w*bulbExposure;`:''}
         `)
       .replace('#include <roughnessmap_fragment>',`
         float roughnessFactor=clamp(.563+.26*decay+.12*salt-.32*steel+.16*wall+.296*tire-.48*glass-.28*scraped+.11*grit+.19*redScale+.21*canvasPart+.085*trench,.072,.983);
+        ${authored?'roughnessFactor=clamp(properties.x*.76+.24*roughnessFactor+.17*redScale+.09*darken+.067*grit-.21*scraped,.07,.98);':''}
       `)
       .replace('#include <metalnessmap_fragment>',`
         float metalnessFactor=clamp((.26*paint+.77*steel)*(1.-.77*decay)+.21*glass+.54*scraped-.17*redScale,.0,.97);
+        ${authored?'metalnessFactor=clamp(properties.y*(1.-.6*decay*properties.z)+scraped*.33-.17*redScale,0.,.99);':''}
       `)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         // Carry the scan normal through the view-space tangent frame.
@@ -133,6 +160,6 @@ export function weatheredMetal(){
         }
         #include <opaque_fragment>`);
   };
-  mat.customProgramCacheKey=()=> 'TexasOxide3';
+  mat.customProgramCacheKey=()=> authored?'TexasSteel2':'TexasOxide4';
   return mat;
 }

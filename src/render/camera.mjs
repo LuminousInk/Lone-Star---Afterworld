@@ -1,14 +1,30 @@
 import * as T from '../../vendor/three.module.min.js';
+import {validView} from './views.mjs';
 import {orderFrame} from './order-frame.mjs';
 import {boardGestures} from './gestures.mjs';
-import {ground,berths} from './geo.mjs';
+import {ground,berths,townScale} from './geo.mjs';
 import {chest,cameraRange} from './approach.mjs';
 import {regionAt,onLand,worldPoint,centers} from './texas_mesh.mjs';
+
+const landmarks=Object.entries(centers).map(([id,[x,z]])=>{
+  const mass={junction:.113,dallas:.168,houston:.176,austin:.143,abilene:.124,
+    san_antonio:.104,stockton:.123,space:.138,hood:.1,galveston:.103};
+  return [x,z,(mass[id]??.071)*townScale[id]];
+});
+function landmarkLift(targ,zoom){
+  if(zoom<.128||zoom>3.56)return 0;
+  let lift=0;
+  for(const [x,z,level] of landmarks){
+    const d2=(targ.x-x)**2+(targ.z-z)**2;
+    if(d2<.173)lift=Math.max(lift,level*(1-T.MathUtils.smoothstep(Math.sqrt(d2),.077,.416)));
+  }
+  return lift*T.MathUtils.smoothstep(zoom,.128,.47)*(1-T.MathUtils.smoothstep(zoom,1.3,3.56));
+}
 
 export function tabletop(canvas,terrain,handlers){
   const camera=new T.PerspectiveCamera(36,innerWidth/innerHeight,.035,80);
   const focus=new T.Vector3(),dest=new T.Vector3(),lock=new T.Vector3();
-  let tracking=null,trackAngle=0;
+  let tracking=null,trackAngle=0,rise=0;
   const aim=new T.Vector2(),drift=new T.Vector2();
   let distance=18.8,zoom=18.8,pitch=62,tilt=62,yaw=0,azimuth=0,atOverview=false,multi=null;
   const held=new Set(),ray=new T.Raycaster(),pointer=new T.Vector2();
@@ -46,15 +62,38 @@ export function tabletop(canvas,terrain,handlers){
         trackAngle=d.angle;
       }
       dest.copy(tracking.position);dest.y+=tracking.userData.axles?.087:chest(zoom);
-    }else dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom)+.016*(1-T.MathUtils.smoothstep(zoom,.12,.55));
+    }else{
+      // Follow the centre of a landmark as we approach it. A ground-level
+      // target at this range cuts the building and its upper silhouette off.
+      const lift=landmarkLift(dest,zoom);
+      dest.y=ground(dest.x,dest.z)*Math.min(1,6/zoom)+.016*(1-T.MathUtils.smoothstep(zoom,.12,.55))+lift;
+    }
+    if(zoom>4.5)rise=0;
+    if(rise){
+      const altitude=ground(dest.x,dest.z);
+      const offset=tracking?T.MathUtils.clamp(rise,-chest(zoom)*.74,zoom*.247):rise;
+      dest.y=Math.max(altitude+.006,dest.y+offset*(1-T.MathUtils.smoothstep(zoom,3.56,4.5)));
+    }
     tilt=T.MathUtils.clamp(tilt,1.5,73);
+  }
+  function riseBy(delta){
+    if(zoom>4.5)return;
+    rise=T.MathUtils.clamp(rise+delta,-.256,.407);
+    clamp();
+  }
+  // One switch cycles through roof, street and automatic framing. Leave
+  // dedicated tracking intact when adjusting a portrait with the keyboard.
+  function cycleHeight(id){
+    if(tracking||zoom>3.56)center(id,1.04);
+    rise=rise>.065?-.219:rise<-.051?0:.151;
+    clamp();
   }
   function north(){
     // Set the nearest full turn, so resetting north never spins through a full circle.
     azimuth=Math.round(yaw/(Math.PI*2))*Math.PI*2;
   }
   function overview(immediate=false){
-    tracking=null;atOverview=true;north();
+    tracking=null;rise=0;atOverview=true;north();
     dest.set(0,0,.67);zoom=chartDistance();tilt=64;
     clamp();if(immediate){yaw=azimuth=0;focus.copy(dest);pitch=tilt;distance=zoom;update(0)}
   }
@@ -83,7 +122,7 @@ export function tabletop(canvas,terrain,handlers){
     return 43;
   }
   function center(id,d=4.7,immediate=false){
-    tracking=null;atOverview=false;
+    tracking=null;rise=0;atOverview=false;
     if(!centers[id])return;
     dest.copy(worldPoint(id));zoom=d;tilt=d<2?21:d<3.9?35:d<8?47:58;
     dest.x+=d*.01;dest.z+=d*.023;clamp();tilt=arrivalTilt(id,tilt);
@@ -93,12 +132,12 @@ export function tabletop(canvas,terrain,handlers){
     const shot=orderFrame({width:canvas.clientWidth,height:canvas.clientHeight,box,
       yaw:azimuth,fov:camera.fov,ground,from:worldPoint(from,.26),to:worldPoint(to,.105)});
     if(!shot)return;
-    tracking=null;atOverview=false;
+    tracking=null;rise=0;atOverview=false;
     dest.set(shot.x,0,shot.z);zoom=shot.distance;tilt=shot.tilt;clamp();
   }
   function follow(obj,immediate=false){
     if(!obj)return;
-    atOverview=false;tracking=obj;lock.copy(obj.position);zoom=cameraRange(obj,camera.aspect);tilt=obj.userData.axles?9.2:4.2;
+    atOverview=false;rise=0;tracking=obj;lock.copy(obj.position);zoom=cameraRange(obj,camera.aspect);tilt=obj.userData.axles?9.2:4.2;
     const angle=obj.userData.axles?.63:obj.userData.angle;
     trackAngle=angle;
     azimuth=angle+Math.round((yaw-angle)/(Math.PI*2))*Math.PI*2;
@@ -160,7 +199,9 @@ export function tabletop(canvas,terrain,handlers){
       // The marker at the centre is narrower than the town behind it.
       // Check both sides of an approaching city as well as the central ray.
       // Tracking a band retains its low sightline down the road.
-      const span=tracking?0:.26*T.MathUtils.smoothstep(distance,.31,.89);
+      const span=tracking?0:.308*T.MathUtils.smoothstep(distance,.29,.87);
+      const base=tracking?focus.y:Math.min(focus.y,ground(focus.x,focus.z)+.019);
+      const sight=T.MathUtils.lerp(focus.y,base,.864*T.MathUtils.smoothstep(distance,.32,.78));
       const ux=Math.cos(yaw)*span,uz=-Math.sin(yaw)*span;
       for(let i=2;i<=24;i++){
         const k=i/24,px=focus.x+dx*k,pz=focus.z+dz*k;
@@ -172,8 +213,8 @@ export function tabletop(canvas,terrain,handlers){
             surface=Math.max(surface,Math.min(h+.026*k,focus.y+distance*k*.81));
           }
         }
-        const y=surface+Math.min(.064,distance*.107)*k*k;
-        eye.y=Math.max(eye.y,focus.y+(y-focus.y)/k);
+        const y=surface+Math.min(tracking?.064:.096,distance*(tracking?.107:.158))*k*k;
+        eye.y=Math.max(eye.y,sight+(y-sight)/k);
       }
     }
     if(!tracking)aim.set(0,0);
@@ -200,6 +241,9 @@ export function tabletop(canvas,terrain,handlers){
   canvas.addEventListener('contextmenu',e=>e.preventDefault());
   canvas.addEventListener('wheel',e=>{
     e.preventDefault();if(!handlers.enabled())return;
+    if(e.shiftKey&&zoom<=4.5){
+      riseBy(-T.MathUtils.clamp(e.deltaY,-130,130)*Math.min(.000334,zoom*.00031));return;
+    }
     const point=cast(e,false)?.point;
     const before=zoom;changeZoom(Math.exp(T.MathUtils.clamp(e.deltaY,-190,190)*.0015));
     if(point&&!tracking)dest.lerp(point,1-zoom/before);
@@ -252,11 +296,32 @@ export function tabletop(canvas,terrain,handlers){
   canvas.addEventListener('dblclick',e=>{if(e.sourceCapabilities?.firesTouchEvents)return;const hit=cast(e,true);if(hit&&handlers.enabled()){if(hit.band)follow(handlers.track(hit.band));else center(hit.region,2.14)}});
   addEventListener('keydown',e=>{
     if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.ctrlKey||e.altKey||e.metaKey)return;
-    if(handlers.enabled())held.add(e.code);
+    if(!handlers.enabled())return;
+    if((e.code==='PageUp'||e.code==='PageDown')&&zoom<=4.5){
+      e.preventDefault();
+      riseBy((e.code==='PageUp'?1:-1)*Math.min(.032,zoom*.033));
+      return;
+    }
+    held.add(e.code);
   });
   addEventListener('keyup',e=>held.delete(e.code));
   addEventListener('blur',()=>held.clear());
   resize();overview(true);
   function following(id){return !!id&&tracking?.userData.band===id}
-  return {camera,update,screen,resize,interacting,moving,center,plan,compose,follow,following,overview,north,changeZoom,get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
+  function bookmark(){
+    return {x:dest.x,z:dest.z,zoom,tilt,rise,yaw:Math.atan2(Math.sin(azimuth),Math.cos(azimuth)),
+      band:tracking?.userData.band||''};
+  }
+  function recall(v){
+    if(!validView(v))return false;
+    const subject=v.band?handlers.track(v.band):null;
+    held.clear();atOverview=false;tracking=subject||null;
+    if(tracking){trackAngle=tracking.userData.angle;lock.copy(tracking.position)}
+    dest.set(v.x,0,v.z);rise=v.rise;zoom=v.zoom;tilt=v.tilt;
+    yaw=azimuth=v.yaw;
+    clamp();focus.copy(dest);distance=zoom;pitch=tilt;
+    aim.set(0,0);drift.copy(aim);update(0);
+    return true;
+  }
+  return {bookmark,recall,camera,update,screen,cycleHeight,resize,interacting,moving,center,plan,compose,follow,following,overview,north,changeZoom,get elevation(){return rise},get yaw(){return yaw},get distance(){return distance},get pitch(){return pitch}};
 }

@@ -25,8 +25,8 @@ export function recruitment(){
   const hashes=[],record=label=>hashes.push({day:s.day,label,hash:stateHash(s)});
   const send=cmd=>{apply(s,cmd);record(cmd.task||cmd.type)};
   const days=n=>{for(let i=0;i<n;i++)assert(tick(s));record('advance '+n)};
-  // Studying three models should have no effect on the actual campaign.
-  for(const label of ['start','inspect without equipping','reopen ranger','reopen rose'])record(label);
+  // Inspecting a legend without equipping the outfit must leave the campaign untouched.
+  for(const label of ['start','inspect without equipping','reopen ranger','reopen rose','reopen oracle'])record(label);
   send(move('brady'));days(2);
   send(order('hire',{terms:'oath'}));send(order('appoint'));
   send(move('ballinger'));days(2);
@@ -148,7 +148,7 @@ export async function checkAdvisors(sha256){
       if(v.width>=1000)assert.equal(v.internalScroll,0);
     }
   }
-  console.log('Replayed 21 advisor checkpoints and 31 practice steps, including separate saves in all three browsers.');
+  console.log('Replayed 22 advisor checkpoints and 31 practice steps, including separate saves in all three browsers.');
   const trial=await read('artifacts/frontier/advisors-sweep.json');
   assert.deepEqual(pairedTrial(50),trial);
   console.log('Matched 50 paired campaign years, including 50 saved advisor outcomes across',trial.report.nations,'nations.');

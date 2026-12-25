@@ -1,4 +1,6 @@
 import * as T from '../../vendor/three.module.min.js';
+import {centerLine,highwaySurvey} from './alignments.mjs';
+import {spalling,weatherField} from './fractures.mjs';
 import {clipGrid} from './patches.mjs';
 import {gulfShore} from './tideline.mjs';
 import {outskirts} from './horizon.mjs';
@@ -64,18 +66,24 @@ const interstates=[...Object.values(HIGHWAYS),'waco dallas denton'].map(path=>pa
 const roadKey=(a,b)=>a<b?a+'/'+b:b+'/'+a;
 const paved=new Set(interstates.flatMap(path=>path.slice(1).map((v,i)=>roadKey(path[i],v))));
 const tracks=REGION_IDS.flatMap(a=>REGIONS[a].links.filter(b=>a<b&&!paved.has(roadKey(a,b))).map(b=>[a,b]));
-export const highways=interstates.flatMap(path=>path.slice(1).map((v,i)=>[centers[path[i]],centers[v]]));
+export const arterials=interstates.flatMap(path=>path.slice(1).map((v,i)=>[centers[path[i]],centers[v]]));
 // One stable meander per unpaved connection, shared by ruts and vehicles.
 export function roadPoint(a,b,t){
   const reverse=a>b,key=roadKey(a,b);
   if(reverse){[a,b]=[b,a];t=1-t}
   const [x,z]=centers[a],[u,v]=centers[b],dx=u-x,dz=v-z;
-  if(paved.has(key))return [x+dx*t,z+dz*t];
+  if(paved.has(key))return centerLine(a,b,centers[a],centers[b],t);
   const angle=1.12*indexOf(a)+.337*indexOf(b);
   const k=Math.sin(Math.PI*t)*(.066*Math.cos(4*t+angle)+.032*Math.sin(9*t+angle))/
     Math.max(1,Math.hypot(dx,dz));
   return [x+dx*t+dz*k,z+dz*t-dx*k];
 }
+export const station=highwaySurvey(new Map(Object.entries(centers).map(([id,p])=>[p,id])));
+const lanes=interstates.flatMap(path=>path.slice(1).map((b,i)=>{
+  const a=path[i],n=64;
+  return Array.from({length:n+1},(_,j)=>roadPoint(a,b,j/n));
+}));
+export const highways=lanes.flatMap(list=>list.slice(1).map((p,i)=>[list[i],p]));
 const routes=tracks.map(([a,b])=>Array.from({length:19},(_,i)=>roadPoint(a,b,i/18)));
 export const dirtRoads=routes.flatMap(route=>route.slice(1).map((b,i)=>[route[i],b]));
 function roads(ctx,paths,passes){
@@ -91,7 +99,7 @@ function roads(ctx,paths,passes){
   }
   ctx.setLineDash([]);
 }
-function atlasTexture(){
+function atlasTexture(streets){
   const ctx=mapCanvas(3072);
   trace(ctx,boundary);ctx.fillStyle='black';ctx.fill();ctx.clip();
   ctx.lineJoin=ctx.lineCap='round';ctx.globalCompositeOperation='lighten';
@@ -107,8 +115,9 @@ function atlasTexture(){
     ctx.shadowBlur=0;ctx.lineWidth=.036;ctx.strokeStyle='#006268';ctx.stroke();
     ctx.lineWidth=.0235;ctx.strokeStyle='#008cff';ctx.stroke();
   }
+  roads(ctx,streets,[[.035,32],[.026,59],[.018,83],[.01,95]]);
   roads(ctx,routes,[[.041,14],[.027,26],[.019,32],[.009,21]]);
-  roads(ctx,interstates,[[.10,48],[.083,64],[.072,80],[.062,94],
+  roads(ctx,lanes,[[.10,48],[.083,64],[.072,80],[.062,94],
     [.052,108],[.034,116],[.019,128],[.005,252,[.028,.023]]]);
   return canvasTexture(ctx);
 }
@@ -121,7 +130,7 @@ function shoreline(){
   ctx.shadowBlur=0;ctx.shadowColor='transparent';ctx.fillStyle='#0000ff';ctx.fill();
   return canvasTexture(ctx);
 }
-function districtTexture(){
+function districtTexture(stamps){
   const size=1536,ctx=mapCanvas(size),edge=mapCanvas(size);
   for(const [i,id] of REGION_IDS.entries()){
     trace(ctx,cells[id]);ctx.fillStyle='rgb('+((i+1)*2)+',0,0)';ctx.fill();
@@ -138,10 +147,13 @@ function districtTexture(){
     }
     field.data[i+1]=Math.min(255,glow.data[i+1]*a*2.6);
     field.data[i+2]=glow.data[i+2]*a;
-    field.data[i+3]=255;
+    field.data[i+3]=0;
   }
-  ctx.putImageData(field,0,0);
-  return canvasTexture(ctx);
+  const pixels=new Uint8Array(field.data.buffer);
+  weatherField(pixels,size,SIDE,stamps);
+  const t=new T.DataTexture(pixels,size,size);
+  t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;
+  t.generateMipmaps=true;t.needsUpdate=true;return t;
 }
 function noiseMap(){
   const n=512,raw=new Uint8Array(n*n*4);
@@ -159,6 +171,7 @@ function noiseMap(){
     }
   }
   for(let i=0;i<n*n;i++)for(let c=0;c<2;c++)raw[i*4+c+1]=Math.min(255,Math.max(0,128+channels[c][i]*227));
+  spalling(raw,n);
   const t=new T.DataTexture(raw,n,n);
   t.wrapT=t.wrapS=T.RepeatWrapping;t.magFilter=T.LinearFilter;t.minFilter=T.LinearMipmapLinearFilter;
   t.generateMipmaps=true;t.needsUpdate=true;return t;
@@ -212,8 +225,8 @@ function rim(scene) {
   }));
   shadow.material.map.flipY=true;shadow.position.y=-.316;shadow.renderOrder=-3;scene.add(shadow);return brass;
 }
-export function makeMap(scene) {
-  const atlas=atlasTexture(),districts=districtTexture(),rough=noiseMap();
+export function makeMap(scene,stamps=[],streets=[]) {
+  const atlas=atlasTexture(streets),districts=districtTexture(stamps),rough=noiseMap();
   const previous=mapCanvas(768),current=mapCanvas(768);
   const ownership=new T.DataTexture(new Uint8Array(128*4),128,1);
   const uniforms={
@@ -255,8 +268,9 @@ export function makeMap(scene) {
     }
     uniforms.garden.value.z=f.seen.includes('junction')?(s.factions.eden?.eden||0):-1;
     uniforms.dust.value=(s.seed%193)*.31;
-    uniforms.weather.value=+(s.weather.type==='Rad-storm');
-    uniforms.parched.value=+(s.weather.type==='Drought');
+    const sky=ui.photo&&ui.sky||s.weather.type;
+    uniforms.weather.value=+(sky==='Rad-storm');
+    uniforms.parched.value=+(sky==='Drought');
     uniforms.selected.value=indexOf(ui.region);uniforms.political.value=+ui.political;
     uniforms.accent.value.set(...(ui.theme==='green'?[.12,1,.28]:ui.theme==='contrast'?[1,.94,.44]:[1,.71,.24]));
     const data=ownership.image.data;data.fill(0);

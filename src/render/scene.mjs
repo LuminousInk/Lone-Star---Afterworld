@@ -1,20 +1,26 @@
 import * as T from '../../vendor/three.module.min.js';
+import {precipitation} from './weather.mjs';
 import {nearbyNames} from './map-names.mjs';
 import {firstSurvey} from '../ui/first-orders.mjs';
 import {clearBoard} from './order-frame.mjs';
 import {graphicsDevice,displayRatio,resolution} from './resolution.mjs';
 import {photograph} from './print.mjs';
 import {lightRig} from './light.mjs';
+import {cityLimits} from './desolation.mjs';
+import {survey} from './backstreets.mjs';
+import {planRuins} from './burndown.mjs';
+import {damagedRoutes} from './fractures.mjs';
 import {oldRoads} from './roadside.mjs';
 import {fieldLens} from './finish.mjs';
 import {primeSurfaces} from './oxide.mjs';
 import {imagesReady} from './images.mjs';
-import {makeMap,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
-import {scatter} from './wilds.mjs';
+import {makeMap,arterials,station,worldPoint,centers,indexOf,anchors} from './texas_mesh.mjs';
+import {scatter,unoccupied,openSpace} from './wilds.mjs';
 import {wayside} from './wayside.mjs';
 import {makeEntities} from './entities3d.mjs';
 import {tabletop} from './camera.mjs';
-import {ground} from './geo.mjs';
+import {ground,townScale,onLand} from './geo.mjs';
+import {highPoints,clearLabel} from './label-height.mjs';
 import {icon} from '../ui/icons.mjs';
 import {REGIONS,ORIGINS,REGION_IDS,HOSTILES,factionName} from '../sim/canon_texas.mjs';
 import {bandById,townAt,frontier,explored} from '../sim/world.mjs';
@@ -71,7 +77,8 @@ function labels(container,cam,hooks){
       el.addEventListener('mouseleave',()=>hooks.hover(null));
       const p=worldPoint(id,t?.34:ruin?.233:.113);
       add(el,p,id===guide?126:selected?115:capital?110:own?94:known&&t?79:ruin?54:known?49:local.has(id)?39:band&&REGIONS[band.regionId].links.includes(id)?38:15,
-        {id,known,city:!!t,force:capital||selected||id===guide,base:worldPoint(id,.04)});
+        {id,known,city:!!t,force:capital||selected||id===guide,base:worldPoint(id,.04),
+          marks:known&&(t||ruin)?highPoints(id,worldPoint(id),townScale[id]):null});
       if(t&&ui.political){
         const [x,z]=anchors[id],banner=document.createElement('span');banner.className='faction-banner';
         banner.textContent=ORIGINS[t.owner]?.short||'Independent';banner.style.color=ORIGINS[t.owner]?.color||'#fff';
@@ -108,6 +115,7 @@ function labels(container,cam,hooks){
       if(m.note==='geo'&&dist<8||m.note==='river'&&dist>12||m.road&&(dist>16||dist<2.5||roads.has(m.road)))ok=false;
       let x=p.x,y=p.y-(m.city?15:0);
       const w=m.width/2+4,h=m.height/2+4;
+      if(ok&&m.marks)y=clearLabel(cam,m.marks,y,h);
       let dx=0,dy=0;
       if(ok){
         ok=false;
@@ -148,8 +156,15 @@ export function createScene(canvas,container,hooks) {
   renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
   const scene=new T.Scene();scene.background=new T.Color(0x0f1919);
   primeSurfaces();
-  const map=makeMap(scene),wilds=scatter(scene,map.uniforms.time,map.uniforms.scree);
-  const roads=oldRoads(scene);
+  const impacts=damagedRoutes(arterials,unoccupied,station);
+  const plan=planRuins(centers,openSpace,ground,onLand);
+  const streets=survey(plan.districts,unoccupied,ground);
+  const map=makeMap(scene,Array.from(impacts.values()).flat().concat(plan.stamps),streets);
+  const rain=precipitation(scene,map.uniforms);
+  let particles=0;
+  const districts=cityLimits(scene,plan);
+  const wilds=scatter(scene,map.uniforms.time,map.uniforms.scree,plan.occupied);
+  const roads=oldRoads(scene,impacts);
   const lights=lightRig(scene,map.uniforms),lens=fieldLens(renderer,map.uniforms,software);
   const entities=makeEntities(scene,map.uniforms),small=wayside(scene,map.uniforms.time);
   const events={...hooks,markers:container,pick:entities.pick,track:entities.track,hover(hit,e){
@@ -221,12 +236,13 @@ export function createScene(canvas,container,hooks) {
     // Freeze the diorama behind dialogs. The browser compositor can repaint
     // text and animated controls without paying for a hidden WebGL frame.
     if(!active||document.hidden||(slow&&!dirty)||!imagesReady()){measure=false;return}
-    const elapsed=now-last;
-    if(reduce.matches&&elapsed<115||mode==='battery'&&elapsed<32)return;
+    const elapsed=last?now-last:16;
+    if(last&&(reduce.matches&&elapsed<115||mode==='battery'&&elapsed<32))return;
     if(dirty)dirty--;
     const seconds=Math.min(.38,Math.max(.001,elapsed/1000)),dt=Math.min(.16,seconds);
     last=now;
-    entities.advance(dt,cam.distance);cam.update(dt,seconds);
+    const motion=ui.photo&&ui.still?0:dt;
+    entities.advance(motion,cam.distance);cam.update(dt,seconds);
     const moving=!slow&&cam.moving();
     const view={width:innerWidth,height:innerHeight,ratio:devicePixelRatio,elapsed,mode,moving,
       measure:measure&&!reduce.matches};
@@ -236,29 +252,33 @@ export function createScene(canvas,container,hooks) {
       if(display!==renderer.getPixelRatio())renderer.setPixelRatio(display);
       lens.resize(ratio);measure=false;
     }
-    wilds.update(cam);small.update(cam);roads.update(cam);
+    wilds.update(cam);small.update(cam);roads.update(cam);districts.update(cam);
     map.uniforms.range.value=cam.distance;
-    map.update(reduce.matches?dt*.18:dt,cam.camera);
-    entities.update(dt,cam.distance,cam.camera);
+    map.update(reduce.matches?motion*.18:motion,cam.camera);
+    entities.update(motion,cam.distance,cam.camera);
+    particles=rain(cam,mode,reduce.matches);
     lights.update(cam,entities.objects);
     pins.layout();
     draw();frames++;
     if(frames<=2)glError=glError||gl.getError();
   }
+  const resume=()=>{last=0;measure=false;dirty=2};
+  document.addEventListener('visibilitychange',resume);
   renderer.setAnimationLoop(frame);
-  const stats=()=>({frames,detail:mode,samples:lens.samples,pixelRatio:lens.ratio,renderWidth:lens.width,renderHeight:lens.height,lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
+  const stats=()=>({frames,particles,visualTime:map.uniforms.time.value,
+    sky:map.uniforms.weather.value?'Rad-storm':map.uniforms.parched.value?'Drought':'Clear',detail:mode,samples:lens.samples,pixelRatio:lens.ratio,renderWidth:lens.width,renderHeight:lens.height,lighting:lights.name,webgl2:gl instanceof WebGL2RenderingContext,adapter,revision:T.REVISION,glError:glError||gl.getError(),
     calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,
-    textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw},shaders:renderer.info.programs?.length,
-    programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,roads:roads.stats,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
+    textures:renderer.info.memory.textures,camera:{distance:cam.distance,pitch:cam.pitch,yaw:cam.yaw,elevation:cam.elevation},shaders:renderer.info.programs?.length,
+    programsOK:renderer.info.programs?.every(p=>!p.diagnostics||p.diagnostics.runnable),flora:wilds.counts,roads:roads.stats,districts:districts.stats,pieces:entities.objects.size,models:entities.metrics(),shroud:map.uniforms.blend.value,eden:map.uniforms.garden.value.z});
   function picture(){
     lights.update(cam,entities.objects);
     return photograph(renderer,lens,draw);
   }
   return {sync,cam,stats,picture,focusBand:(id,instant=false)=>cam.follow(entities.track(id),instant),
     unitScreen:id=>{const unit=entities.track(id);if(!unit)return null;const p=unit.position.clone();p.y+=unit.userData.level??.108;return cam.screen(p)},
-    active(v){active=v;if(v)dirty=2},dim(v){if(v&&!slow&&lens.ratio<renderer.getPixelRatio())dirty=1;slow=v},
+    active(v){if(active!==v)resume();active=v},dim(v){if(v&&!slow&&lens.ratio<renderer.getPixelRatio())dirty=1;slow=v},
     screen:id=>cam.screen(worldPoint(id,.005)),reveal:id=>cam.center(id),
-    dispose(){renderer.setAnimationLoop(null);removeEventListener('resize',resize);
+    dispose(){renderer.setAnimationLoop(null);document.removeEventListener('visibilitychange',resume);removeEventListener('resize',resize);
       scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose();if(o.isSkinnedMesh)o.skeleton.dispose()});
       for(const u of Object.values(map.uniforms))if(u.value?.isTexture)u.value.dispose();
       small.dispose();entities.dispose();wilds.dispose();lens.dispose();lights.dispose();renderer.dispose()}};

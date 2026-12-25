@@ -1,5 +1,6 @@
 import {PI,TAU,sin,cos,metal,copper,cloth,paint,rubber,leather,lamp,skin,scaleColor} from './sculpt.mjs';
 import {iron,steel,edge,brass,boot,wax,tan,ivory,oxide} from './kit.mjs';
+import {webbing} from './fieldcraft.mjs';
 import {fieldPocket} from './wardrobe.mjs';
 
 import {fieldTorso} from './atelier/power/field.mjs';
@@ -59,6 +60,38 @@ function badge(k,s){
     k.bolt([0,0,1.13],.92,brass);
   }
 }
+// The mutant's jaw rests on a hollow wrapped collar. End caps on
+// sloped loops cross the throat, so close every fold on its inner wall.
+function mantle(k,s){
+  const col=s.scarf;
+  const fold=(a,n)=>{
+    const front=Math.max(0,cos(a+.196))**3,w=15.189-.83*n;
+    const dent=.173*sin(a*12+.641*n)+.237*cos(a*6+n*.911);
+    return [w+.24*sin(a*5+n),145.91+n*3.17-10.641*front-1.093*sin(3*a+n)+dent,
+      w*.86+.957,1.261+3.164*front*(1-.097*n)+dent];
+  };
+  for(let n=0;n<3;n++){
+    const shape=[[0,.63],[.5,.993],[1.4,1.137],[2.65,1.409],[3.78,.621],[4.255,-.76],
+      [4.18,-2.14],[3.6,-4.97],[.6,-5.24],[0,.63]];
+    k.form(scaleColor(col,.76+.162*n),cloth,shape.map(([h])=>[h,1,1]),.92,(p,a,i)=>{
+      const [w,y,d,z]=fold(a,n),r=shape[i][1];
+      p[0]*=w+r;p[1]+=y;p[2]=p[2]*(d+r)+z;
+    },k.fine?64:20,false);
+    if(!k.fine)continue;
+    const trail=(a,h,r)=>{
+      const [w,y,d,z]=fold(a,n);
+      const ellipse=f=>Math.sign(f)*Math.abs(f)**.92;
+      return [(w+r)*ellipse(sin(a)),y+h,(d+r)*ellipse(cos(a))+z];
+    };
+    const path=Array.from({length:43},(_,i)=>trail(i*.081-1.66,2.211,1.403));
+    k.curve(scaleColor(col,.64),cloth,path,.104,64,5);
+    for(let l=-19;l<19;l++){
+      const a=.0795*l;
+      k.tube(scaleColor(col,l%7?1.81:1.226),cloth,trail(a,2.35,1.534),trail(a+.031,2.383,1.51),.056,.046,4);
+    }
+  }
+}
+
 function jacket(k,s){
   k.form(s.linen,cloth,[[98.58,19.9,14.73],[103.3,20,14.42],[106.81,18.43,13.72,.51],[111.47,18.37,13.1],
     [120.1,19.35,13.25],[128.3,21.28,14.47],[135.49,21.91,15.4],[143.55,22.37,13.42],[149.1,18.31,11.6],[153,11.55,10.4]],.83,
@@ -82,9 +115,11 @@ export function torso(k,s){
   if(s.heavy)return fieldTorso(k,s);
   k.tube(s.skinTone,skin,[0,145,1],[0,163,2],8.65,6.4,22);
   jacket(k,s);
+  webbing(k,s);
   pack(k,s);
   // A rolled collar, with folds around the back, gathered under the chin.
-  for(let n=0;n<3;n++){
+  if(s.mutant)mantle(k,s);
+  else for(let n=0;n<3;n++){
     const y=148.8+3.4*n,w=14.88-n*.94,d=w*.82+.5;
     k.form(scaleColor(s.scarf,.79+.115*n),cloth,[[y,w-.9,d-.3,1],[y+1.45,w+.28,d+.46,1],
       [y+3.83,w,d+1.19,1],[y+5.11,w-2,d-.16,1]],.92,(p,a)=>{

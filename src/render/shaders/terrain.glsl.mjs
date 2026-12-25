@@ -137,33 +137,51 @@ void main() {
   vec3 water=stream(p,time,tex.b);
   color=mix(color,vec3(.212,.232,.163),smoothstep(.0,.3,tex.b)*.64);
   color=mix(color,water,river);
+  float damage=texture2D(districts,uv+(tiny.gb-.5)*.00089).a;
+  float soot=smoothstep(.005,.19,damage);
+  color*=1.-soot*(.122+.27*damage-.106*(tiny.b-.5));
+  // Tire tracks survive across the gullies even when a fragment of the
+  // highway falls away. Work in metres on the terrain, independently of
+  // camera bearing. The two fault fields break both paint and aggregate.
   float road=tex.r;
   if(road>.012){
+    vec4 fault=texture2D(rough,p*1.94+(tiny.gb-.5)*.012);
+    vec4 chips=texture2D(rough,turn*p*3.67+(fault.gb-.5)*.015+vec2(.19,.73));
     float fleck=texture2D(rough,p*6.8).b;
-    float coarse=texture2D(rough,p*1.8).r;
-    float gritline=.57*coarse+.43*fleck;
     float chip=texture2D(roadbed,turn*p*4.67+vec2(.09,.43)).g-.334;
-    float seal=texture2D(roadbed,p*1.12+(grit.rg-.5)*.024).g-.334;
-    float chipped=road+(.054*(gritline-.5)+.176*chip+.119*seal)*(.72+.28*closeView);
-    float tracks=smoothstep(.024,.113,chipped);
-    vec3 dirt=mix(vec3(.628,.483,.337),vec3(.31,.214,.141),smoothstep(.063,.139,chipped));
-    color=mix(color,dirt+bedrock*.62+seal*.48,tracks*(.239+.55*vis)*(.79+.21*closeView)*(1.-.64*smoothstep(4.,14.,range)));
-    float shoulder=smoothstep(.153,.252,chipped);
-    float paving=smoothstep(.256,.342,chipped);
-    color=mix(color,vec3(.676,.531,.379)+bedrock*.35+seal*.65,shoulder*.69);
-    vec3 asphalt=mix(vec3(.253,.229,.207),vec3(.278,.261,.241),closeView);
-    float patchy=texture2D(rough,p*.665).g;
-    float broken=smoothstep(.517,.786,patchy-.52*seal+.124*(coarse-.49));
-    asphalt=mix(asphalt,vec3(.419,.346,.279),broken*.9);
-    asphalt+=closeView*((fleck-.5)*.069+(coarse-.5)*.091)+.143*(red-.224)+chip*.715+seal*.832;
-    float worn=smoothstep(.333,.399,chipped)*(1.-smoothstep(.415,.47,chipped));
-    asphalt*=1.-.19*worn;
-    // Road paint wears through at the fractures. Dark fissures run across
-    // the dashes and the shoulder instead of stopping at the paint line.
-    color=mix(color,asphalt,paving*.941);
-    float paint=smoothstep(.574,.899,chipped)*(.76-.41*broken-.37*closeView*smoothstep(.556,.758,fleck));
-    color=mix(color,vec3(.868,.719,.492)+chip*.86+seal*.65,paint);
-    color*=1.-.44*(1.-smoothstep(-.097,-.039,min(seal,chip)))*shoulder;
+    float seal=texture2D(roadbed,p*1.12+(grit.gb-.5)*.024).g-.334;
+    float cracks=1.-smoothstep(.195,.494,min(fault.a,chips.a*.83+.091));
+    float lip=smoothstep(.51,.94,max(fault.a,chips.a*.84+.077))*(1.-cracks);
+    float wash=texture2D(rough,turn*p*.634).g;
+    float tail=.462*wash+.281*fault.g+.257*chips.g-.264*seal+.186*(fleck-.5);
+    float buried=smoothstep(.528,.666,tail+.119*cracks-.052*lip);
+    float grain=(fault.r-.5)*.034+(chips.r-.5)*.06+seal*.679+chip*.448;
+    float fade=smoothstep(.012,.064,road);
+    float ragged=road+fade*(grain*.43-.077*cracks-.23*(tail-.5));
+    float tracks=smoothstep(.024,.105,ragged);
+    vec3 land=color;
+    vec3 dirt=mix(vec3(.596,.452,.311),vec3(.285,.197,.13),smoothstep(.058,.145,ragged));
+    color=mix(land,dirt+bedrock*.61+grain*.73,tracks*(.239+.55*vis)*(.79+.21*closeView)*(1.-.64*smoothstep(4.,14.,range)));
+    // Subgrade, cracked edge and tar. Let the land through toward the verge.
+    float shoulder=smoothstep(.136,.236,ragged);
+    float paving=smoothstep(.218,.364,ragged);
+    vec3 base=mix(land,vec3(.431,.337,.248)+bedrock*.51+grain,.683-.448*buried);
+    color=mix(color,base,shoulder);
+    vec3 tar=mix(vec3(.224,.209,.188),vec3(.313,.295,.264),smoothstep(.31,.56,wash));
+    tar+=grain+.177*(red-.224)+.128*(fleck-.5)+.14*(chips.g-.5);
+    float ruts=smoothstep(.311,.392,ragged)*(1.-smoothstep(.405,.483,ragged));
+    tar*=1.-.162*ruts;
+    float stain=clamp(1.-1.13*buried-.43*cracks+.19*lip,0.,1.);
+    float flecking=smoothstep(.337,.577,.53*fault.b+.47*chips.g+grain);
+    float paint=smoothstep(.563,.872,ragged)*(.19+.724*flecking)*stain*(1.-cracks);
+    tar=mix(tar,vec3(.822,.658,.395)+grain,paint);
+    color=mix(color,tar,paving*(.077+.92*stain));
+    color+=shoulder*(1.-buried)*(.171*lip*vec3(.973,.875,.741)-color*cracks*.631);
+    float pit=smoothstep(.24,.62,damage+.16*(chips.b-.5)+.161*cracks);
+    vec3 clinkers=(.67+.28*fault.b)*base+.56*grain+.251*(red-.24);
+    color=mix(color,clinkers*(1.-damage*.63),pit);
+    color*=1.-.24*soot*(1.-pit);
+    road*=(1.-.76*buried)*(1.-pit);
   }
   // At boot level, the large scale albedo alone would cover a whole
   // screen with a few gravel stones. Retain the region's painted palette
@@ -189,6 +207,18 @@ void main() {
     weathered+=fine*vec3(.959,.884,.77)+(.335-.18*paving)*(beads-vec3(.53,.445,.318));
     weathered=mix(weathered,color+fine*.46,smoothstep(.55,.95,road));
     color=mix(color,weathered,boots*(1.-river));
+  }
+  if(weather>.0&&range<6.){
+    // Shallow rain pools collect in depressions and worn road seams.
+    float flatness=1.-smoothstep(.008,.096,slope);
+    float pool=flatness*smoothstep(.44,.68,.65*grit.g+.35*pattern.g+.129*road);
+    vec3 V=normalize(cameraPosition-w);
+    vec3 N=normalize(vec3(.09*normalDetail.x,1.,.09*normalDetail.y));
+    float fresnel=pow(1.-clamp(dot(V,N),0.,1.),3.);
+    float spec=pow(max(0.,dot(reflect(-V,N),sun)),56.);
+    vec3 sheen=mix(vec3(.41,.51,.57),vec3(.72,.51,.28),evening);
+    vec3 soaked=color*.77+pool*(sheen*(.14+.68*fresnel)+.49*spec);
+    color=mix(color,soaked,(1.-river)*(1.-smoothstep(2.5,6.,range)));
   }
   if(night>.01){
     vec3 albedo=color;
@@ -224,7 +254,7 @@ void main() {
   color+=lineColor.rgb*(bevel*.292+outline*.84)*marks;
   color+=vec3(.26,.23,.19)*outline*lineColor.a*marks;
   color*=mix(vec3(.57,.627,.688),vec3(1.),getShadowMask());
-  if(range<1.54)color*=contact(p);
+  if(range<3.38)color*=contact(p);
   color=mix(color,color*vec3(.858,.964,.74)+.024,weather);
   gl_FragColor=sRGBTransferEOTF(vec4(color,1.));
 }`;

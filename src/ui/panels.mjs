@@ -1,3 +1,4 @@
+import {roadOptions} from '../sim/roads.mjs';
 import {equipment} from './armory.mjs';
 import {advisors,advisorHelp} from './advisors.mjs';
 import {researchFee} from '../sim/legends.mjs';
@@ -116,11 +117,15 @@ function journey(s,u,explore=false){
   const cache=dest&&!to&&s.regions[destination].cache;
   const contents=cache?STOCK.filter(k=>cache[k]>0):[];
   const type=explore?'Move':migrate?'Migrate':'Convoy';
+  const roads=dest?roadOptions(s,b,destination,type):[];
+  const road=roads.find(o=>o.key===u.road)||roads[0];
+  const menu=roads.length>1?choice('road',roads.map(r=>[r.key,r.label+' · '+r.days+'d'+(r.risk?' · '+r.risk+' ambush':'')]),road.key,'Road itinerary'):'';
   const options=choices.map(x=>[x.id,x.label]);
   const name=explore?'Choose destination':'Convoys & migration';
   const amount=u.amount||10;
   const buy=market&&cargo==='caps'?u.purchase:null;
   const cmd={type,bandId:b.id,targetRegionId:destination,...(explore?{}:collect?{collect:true}:migrate?{makeCapital:u.relocate,abandon:!!u.abandon}:{item:cargo,amount,purchase:buy,...(to?{}:{leaveCache:u.leaveCache!==false})})};
+  if(road&&road!==roads[0])cmd.road=road.path;
   let trade='';
   if(market&&!migrate&&!explore&&!collect&&cargo!=='scrap'){
     const load=inventory();load[cargo]=amount*(cargo==='ammo'?1:10);
@@ -128,7 +133,7 @@ function journey(s,u,explore=false){
     trade=(buy?'Buy up to '+q.quantity+' for '+fmt(q.cost)+' caps.':cargo==='caps'?'Give '+amount+' caps to the traders.':'Earn up to '+fmt(q.revenue)+' caps.')+' Completed trades earn 25 reputation. Cargo and stock can change en route.';
   }
   const reason=dest?explain(s,cmd):'Explore a second region before sending a convoy.';
-  const {plan,supply}=legSummary(s,b,dest?.path,cmd);
+  const {plan,supply}=legSummary(s,b,road?.path,cmd);
   const stock=t?.owner===s.player?t.stock:s.regions[origin].cache;
   return shell(name,'From '+sites(origin),explore?'map':'truck',`
     ${!explore?tabs([['ship','Supply convoy'],['collect','Collect cache'],['migrate','Band migration']],migrate?'migrate':collect?'collect':'ship'):''}
@@ -136,8 +141,9 @@ function journey(s,u,explore=false){
     <div>${sub('Departure')}${line('Band',esc(b.name))}${line('From',sites(origin))}
       ${sub('Destination')}
       ${choices.length?choice('dest',options,destination,'Destination'):'<p>Survey another region first.</p>'}
-      ${dest?`<div class="route-track">${icon('map')}<span>${[origin,...dest.path].map(sites).join(' → ')}</span></div>
-      ${plan}`:''}
+      ${menu?'<div class="road-menu">'+menu+'</div>':''}
+      ${dest?`<div class="route-track">${icon('map')}<span>${[origin,...road.path].map(sites).join(' → ')}</span></div>
+      ${plan}${road.risk?line('Trip ambush chance',esc(road.risk)):''}`:''}
       ${sub('Local supplies')}${cargoList(stock)}
     </div>
     <div class="dispatch-card">
@@ -279,10 +285,10 @@ function settings(s,u){
     ${tabs([['amber','New Vegas Amber'],['green','Pip-Boy Green'],['contrast','High contrast']],u.theme,'theme')}
     ${sub('3D map resolution')}
     ${tabs([['auto','Adaptive'],['full','Full'],['battery','Battery saver']],u.detail||'auto','detail')}
-    <div class="setting">${rocker('audio','Interface audio',!u.muted)}
+    <div class="setting">${rocker('audio','All sound',!u.muted)}
     ${rocker('crt','CRT scanlines',u.crt)}
     ${rocker('pauseOrder','Pause on band arrival',u.pauseOrder)}</div>
-    <div class="button-row">${btn('help','Field manual','book-cover')}${btn('save','Campaign files','save')}</div>
+    <div class="button-row">${btn('radio','Radio','receiver','','Texas Radio · T')}${btn('help','Manual','book-cover')}${btn('save','Files','save')}</div>
     ${s?btn('menu','Return to title','home','full') : ''}
     ${btn('archive','Texas field archive','book-cover','full')}
     <div class="bottom-row"><small>Afterworld × OWB Texas · TX-77</small>${btn('credits','Credits','star','link')}</div>`,'small-panel');
@@ -292,7 +298,7 @@ const manual=[
   ['Bands','Keep people fed','A band at home draws water and rations from local stores. In the field it forages, draws from the local cache and uses its pack. Refill before a long trip. A drought cuts pump output to a quarter. Build cisterns and brahmin pens early.','Hear a leader','B opens Bands. Inspect a need to see how it affects motivation. R brings leaders to council. Their values and memories shape their proposals. Use L for laws. Coercion raises mutiny risk. Open Manage → Advisors (N) to recruit travelers, agree on terms and fill three posts.','Earn Customs','Working, exploring and guarding earn Pride. At 100, pick one of three weighted Customs. Repeat a specialty up to level III. Research new Ideas with I after encounters and disasters.'],
   ['Supply','Carry or cache','Scavenge ruins for equipment. Away from home the band carries its gear, while excess supplies wait in the field cache. Send a convoy from home to collect them. G opens equipment transfers.','Convoys and migration','C opens logistics. Dispatch caps to trade for gear. A convoy comes back, a migration stays. Settle empty surveyed land for 20 scrap. Mark it as your new capital to move your seat of government.','Fight with supplies','Rifles need ammunition. Armor needs fuel. Battles consume up to four ammo and two fuel, and bikes burn one fuel per leg. Manufacture gear at your workshop. Open J to review dispatches, decisions and battles.'],
   ['Routes','Read the forecast','Open Orders and choose a destination. The forecast shows how long the route takes, including the return for a convoy. Check pack space, bike fuel and the first day without supplies before confirming.','Work a site','Send a band to a rural site and open its field report. Restore equipment for a continuing benefit or strip it for a single haul. A depot can supply travelers. Bring a convoy to drop off goods or collect the cache.','Sign a charter','Open Campaign objectives and pick a market. Survey each unknown leg, then sell surplus or buy supplies to gain reputation. Research Chartered Brahmin Convoys and send a band to sign. Keep enough caps at your capital. Only one society can hold the charter.'],
-  ['Camera','On a touchscreen','Open Map for all labels, borders, photo mode or zoom. Drag to pan. Pinch to zoom, twist to turn and slide two fingers up or down to tilt. Select a band and tap Follow to reach the ground. Drag with one finger to circle it.','Take a photograph','V enters photo mode. F finds your band. Choose noon, sunset or moonlight. H hides the controls. P takes a picture you can save as a JPG. Press V or Escape to return. In the model viewer, Art restores the illustrated pose.','Map resolution','Adaptive lowers resolution during movement on slower devices. Full keeps the same resolution in motion and smooths edges on displays up to two megapixels. Battery saver limits resolution and frame rate. All three use the same photograph settings.'],
+  ['Camera','On a touchscreen','Open Map for all labels, borders, photo mode or zoom. Drag to pan. Pinch to zoom, twist to turn and slide two fingers up or down to tilt. Select a band and tap Follow to reach the ground. Drag with one finger to circle it.','Take a photograph','V enters photo mode. F finds your band. Choose noon, sunset or moonlight. Use the height arrows to move between the roof, street and automatic view. At close range, Page Up and Page Down adjust the height. H hides the controls. P takes a picture you can save as a JPG. Press V or Escape to return. In the model viewer, Art restores the illustrated pose.','Map resolution','Adaptive lowers resolution during movement on slower devices. Full keeps the same resolution in motion and smooths edges on displays up to two megapixels. Battery saver limits resolution and frame rate. All three use the same photograph settings.'],
   ['Victory','Unite three nodes','Hold or charter three of five trade nodes. Stay independent with average motivation of at least 60 for 30 straight days. A foreign charter requires research, 25 reputation, a visit and a fee.','Take the enemy seat','Between days 90 and 150, Shale and CALIX demand tribute. Take Fort Stockton after mobilization. As Shale, face Rusk’s coalition and take Dallas instead. End payments in Goals to resume the war.','Lead on day 365','If the war and the council remain undecided, the highest leadership score wins. Trade, survivors, victories, towns, knowledge and morale matter. All bands or all towns lost means defeat.']
 ];
 function help(s,u){
@@ -308,6 +314,8 @@ function credits(){
   return shell('Credits','Afterworld × OWB Texas','star',`
     <p>Original strategy game based on the supplied Texas scenario. The scenario and OWB Wiki supply the faction histories. The paintings depict anonymous field personnel and imagined events.</p>
     ${sub('Technology')}<p>Three.js r170 · Polylabel · tinyqueue · TopoJSON · ZzFX by Frank Force.</p>
+    ${sub('Sound')}
+    <p>Opening music by Markus Lindner · Spaghetti Western Theme (Orchestral) · CC BY 4.0, edited. Radio recordings courtesy of Library of Congress, National Jukebox, Internet Archive and OpenGameArt. Press T to tune in. Full credits are included in this file.</p>
     ${sub('Cartography')}<p>US Census via US Atlas · Natural Earth · Mapzen Terrain Tiles, USGS and contributing sources.</p>
     ${sub('Artwork & typography')}<p>Original illustrations generated with OpenAI. Sixteen playable models based on supplied artwork. The thirteen recruitable advisors are original guests. Heads use CC0 MakeHuman meshes. Terrain uses CC0 Poly Haven scans by Rob Tuytel. Game-icons.net glyphs by Lorc, Delapouite, sbed and Skoll under CC BY 3.0. Anton, Barlow, IBM Plex Mono and Tomorrow under the SIL Open Font License.</p>
     <small>Full license texts are embedded in this HTML file.</small>`,'small-panel');

@@ -1,0 +1,44 @@
+{
+  "original": "98981acb5588d1e8",
+  "photos": {
+    "weather": {
+      "width": 1366,
+      "height": 768,
+      "colors": 28966,
+      "sha256": "db2cabc8dfa8ba8e4b6616bd2d7d60ddfcd14e6fcbc72ac4e1766610d77d6503",
+      "sky": "Rad-storm",
+      "time": 2.5825999999999985,
+      "particles": 3600
+    },
+    "rain": {
+      "width": 1366,
+      "height": 768,
+      "colors": 31446,
+      "sha256": "400cb3e0929cb81e4279df56fe068a69e2f4ec9c98acd9df448d2c2759e13303",
+      "sky": "Rad-storm",
+      "time": 2.5825999999999985,
+      "particles": 3600
+    },
+    "drought": {
+      "width": 1366,
+      "height": 768,
+      "colors": 34513,
+      "sha256": "cba088a95386e25658cc40bf33744fa6411de72c9669260e681b0b9e0df4a768",
+      "sky": "Drought",
+      "time": 2.5825999999999985,
+      "particles": 760
+    },
+    "dallas": {
+      "width": 1366,
+      "height": 768,
+      "colors": 13245,
+      "sha256": "a5cd698097703741def2b48140c91aea69b635b07baeb1d5b76966389f55793f",
+      "sky": "Clear",
+      "time": 4.855900000000163,
+      "particles": 0
+    }
+  },
+  "errors": [],
+  "warnings": [],
+  "requests": []
+}

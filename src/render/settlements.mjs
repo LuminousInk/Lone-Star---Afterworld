@@ -203,18 +203,6 @@ function dome(k){
   }
   for(let j=0;j<4;j++)box(stone,0,27+4*j,72-j*6,153-j*6,5,7);
 }
-function vault(k){
-  const {box,shaft}=hardware(k);
-  for(let i=0;i<12;i++){
-    const a=i*tau/12;
-    box(i%2?steel:brass,99*sin(a),125+98*cos(a),81,14,18,16,[0,0,-a]);
-  }
-  for(const j of [-1,1]){
-    box(iron,108*j,82,63,14,104,28);
-    shaft(steel,108*j,103,81,7,78);
-    for(const y of [66,90,138])shaft(brass,108*j,y,81,8.4,5);
-  }
-}
 function mill(k){
   const {box,shaft,strut}=hardware(k);
   for(const x of [43,116]){
@@ -228,6 +216,6 @@ function mill(k){
   for(const x of [-43,9])shaft(iron,x,50,170,2.2,49);
 }
 export function localDetails(k,id){
-  const plan=({stockton:vats,san_antonio:theAlamo,austin:dome,abilene:mill,junction:vault})[id];
+  const plan=({stockton:vats,san_antonio:theAlamo,austin:dome,abilene:mill})[id];
   if(plan)plan(k);
 }

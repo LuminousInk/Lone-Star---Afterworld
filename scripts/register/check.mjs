@@ -85,12 +85,12 @@ export async function checkAssignments(sha256){
     assert(issue(s,{type:'SetLook',bandId:'tex_bos-1',look:id,ink:false}).ok);
     assert.equal(hash,stateHash(s));
     assert(id?model.endsWith('@'+id):!model.includes('@'));assert(triangles>10000);
-    if(id==='warden'||Object.hasOwn(suits,id))reloaded.push({id,hash});
+    if(id==='oracle'||id==='warden'||Object.hasOwn(suits,id))reloaded.push({id,hash});
   }
   assert.equal(stateHash(s),records.baseline);
   assert.deepEqual(records.reloaded,reloaded);
-  assert.deepEqual(records.pictures.map(p=>p.id),['t51','recon','marshal','warden']);
-  console.log('Replayed sixteen outfit changes, all four armor reloads and the return to standard kit.');
+  assert.deepEqual(records.pictures.map(p=>p.id),['oracle','t51','recon','marshal','warden']);
+  console.log('Replayed sixteen outfit changes, six reloads including Iris and all four suits, and the return to standard kit.');
 }
 // The two states are the opening menu and the longest band label in use.
 // Restore the layout coverage without including a browser in the download.

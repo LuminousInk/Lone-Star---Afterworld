@@ -72,3 +72,15 @@ The last column links to the 39 file records I checked on 23 December 2026. The 
 | TRK | [The Final Feast](https://oldworldblues.wiki.gg/wiki/The_Final_Feast?oldid=11880) | Cranberry | Turkey | Custom rule | [File](https://oldworldblues.wiki.gg/wiki/File:The_Final_Feast.png) |
 | TUB | [Tubeheads](https://oldworldblues.wiki.gg/wiki/Tubeheads?oldid=25159) | Mr. Entertainment | KXII Station | Opening | [File](https://oldworldblues.wiki.gg/wiki/File:Tubeheads.png) |
 | UOA | [Unity of Austin](https://oldworldblues.wiki.gg/wiki/Unity_of_Austin?oldid=24906) | Mayor Keats | Austin | Opening | [File](https://oldworldblues.wiki.gg/wiki/File:Unity_of_Austin.png) |
+
+## Airwaves
+
+Two stations play nine full tracks. Outlaw Trail features both sides of Carl T. Sprague’s 1925 [Victor 19747](https://www.78discography.com/vic19500.html) and two modern Western instrumentals. Five of the 78s came from the [Library of Congress National Jukebox](https://www.loc.gov/collections/national-jukebox/about-this-collection/rights-and-access/). See `vendor/licenses/radio.txt` for titles, musicians, licenses and source links. It ships inside the game. The film uses a recut of Markus Lindner’s [Spaghetti Western Theme (Orchestral)](https://opengameart.org/content/spaghetti-western-theme-orchestral), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The dates are recording dates. For the country side, the [Kelly Harrell discography](https://www.honkingduck.com/discography/artist/kelly_harrell) distinguishes Victor 19596A (take 2, 1925) from 20171B (take 6, 1926). The former is on this station. Other checks include the [Victor 19000](https://www.78discography.com/vic19000.html), [Columbia A3500](https://www.78discography.com/COLA3500.htm) and [Columbia 14000-D](https://www.78discography.com/COL14000D.htm) listings. The rights basis is US publication history. Copyright terms can vary elsewhere.
+
+For archival work, `scripts/audio/discs.json` contains transfer URLs and checksums. To remaster from the original transfers use `python scripts/audio/restore.py --fetch` and `node scripts/audio/press.mjs`. A normal game build uses the checked-in MP3s and never contacts the archive.
+
+### The number on Eden’s door
+
+[The Vault of Eden](https://oldworldblues.wiki.gg/wiki/Eden?oldid=25014) and [Eden’s focus descriptions](https://oldworldblues.wiki.gg/wiki/Eden_national_focus_tree/scriptoutput?oldid=21793) describe the settlement and the Scarlet infestation. The brass **25** on its door is a visual choice for this campaign. Those sources give no vault number. The underlying map state number 936 identifies a location. The numbered vaults in the histories of [Abilene](https://oldworldblues.wiki.gg/wiki/Lone_Star?oldid=24960) and [the coast](https://oldworldblues.wiki.gg/wiki/Unity_of_Austin_(Unity_in_Texas)_events/scriptoutput?oldid=22484) are separate sites.

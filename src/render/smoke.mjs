@@ -31,10 +31,11 @@ void main(){
   vec3 v=position;
   float lateral=age*(.15*sin(phi+4.*age)+wind*age);
   float swirl=.18*sin(7.*age+phi)+.109*sin(clock*1.14+position.x*57.);
+  if(fire)lateral+=.361*sin(phi+age*6.231)*(.68+.32*age);
   v+=params.y*up*vec3(lateral*(fire?.38:.72),.89*age+.11*fraction,age*swirl+.153*lateral);
   vec4 eye=modelViewMatrix*vec4(v,1.);
   gl_Position=projectionMatrix*eye;
-  float w=ember?.0024:fire?.020-.012*age:.032+.211*age;
+  float w=ember?.0024:fire?.017-.009*age:.032+.211*age;
   float size=w*params.y*length(modelMatrix[0].xyz)*resolution/max(-eye.z,.001);
   gl_PointSize=clamp(size,1.,207.);
   plume=vec4(age,kind,seed,params.w);
@@ -42,7 +43,7 @@ void main(){
 }`;
 const fragmentShader=/* glsl */`
 uniform sampler2D sandstorm;
-uniform float night;
+uniform float night,clock;
 varying vec4 plume;
 varying float fade;
 void main(){
@@ -67,10 +68,21 @@ void main(){
   soot*=mix(vec3(1.),vec3(.157,.221,.32),night);
   float a=.48*cover*(1.-smoothstep(.217,1.,age));
   if(kind>.5){
-    vec3 orange=mix(vec3(1.,.82,.242),vec3(1.,.111,.007),smoothstep(.16,.8,age));
-    soot=mix(orange,vec3(1.,.049,.003),smoothstep(.15,.46,edge));
-    a=(.72+.62*cover)*(1.-smoothstep(.077,.96,age));
-    if(kind>1.5)a=smoothstep(.0,.21,age)*(1.-smoothstep(.31,.871,age));
+    // Each tongue curls as it rises. Separate the hot, short lived
+    // core from the cooler curls so a barrel does not glow as one orb.
+    float warp=plume.w*19.+clock*4.61+plume.z*10.+age*3.4;
+    vec2 sk=vec2(p.x+(.11+.173*age)*p.y*sin(warp+p.y*7.1),p.y);
+    vec2 st=sk*vec2(.213,.091)+.042*d.rb+vec2(plume.z,clock*.123);
+    vec2 fuel=texture2D(sandstorm,st).gb;
+    float r=length(sk*vec2(1.33,.779))+.189*(.493-fuel.x)+.092*(.47-b.g);
+    float heat=(1.-smoothstep(.073,.421,r))*(1.-.713*age);
+    soot=mix(vec3(.695,.052,.006),vec3(1.,.434,.048),smoothstep(.0,.537,heat));
+    soot=mix(soot,vec3(1.,.917,.453),smoothstep(.494,1.,heat));
+    a=(.326+.689*cover)*smoothstep(.06,.61,heat)*(1.-smoothstep(.231,.941,age));
+    if(kind>1.5) {
+      soot=vec3(1.,.484,.096);
+      a=smoothstep(.0,.094,age)*(1.-smoothstep(.52,.917,age));
+    }
   }
   gl_FragColor=vec4(soot,min(1.,a*fade*dissolve));
 }`;

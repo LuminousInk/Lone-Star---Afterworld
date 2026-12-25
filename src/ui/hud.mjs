@@ -176,7 +176,7 @@ export function hud(s,u){
     </button>
     ${iconBtn('zoomOut','minus','Zoom out')}${iconBtn('zoomIn','plus','Zoom in')}
     </div></div></div>
-    ${iconBtn('save','save','Save and load')}${iconBtn('settings','settings','Game menu')}
+    ${iconBtn('radio','receiver','Texas Radio · T')}${iconBtn('save','save','Save and load')}${iconBtn('settings','settings','Game menu')}
     </div>
   </header>
   <aside id="bands-drawer" class="hud-left ${u.tray==='bands'?'drawn':''}">${drawerTitle('Bands')}${bandRail(s,u)}${mandate(s)}</aside>

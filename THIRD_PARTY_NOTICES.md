@@ -7,7 +7,9 @@ This standalone scenario uses the supplied brief and the credited OWB Wiki pages
 - Three.js r170, MIT. Original npm package three@0.170.0, build/three.module.min.js.
 - topojson-client 3.1.0, ISC, used to extract the Texas feature from the us-atlas 3.0.1 states-10m topology (ISC, derived from US Census geographic data). The map is stored as GeoJSON.
 - Polylabel 1.1.0 by Mapbox, ISC. Its module header uses a local ES import of tinyqueue 2.0.3, ISC.
-- ZzFXMicro 1.4.0 by Frank Force, MIT. Converted to an ES module with lazy AudioContext creation for offline playback.
+- ZzFXMicro 1.4.0 by Frank Force, MIT. Converted to an ES module exposing samples to one shared mixer for offline playback.
+- Texas Radio uses historical US public domain recordings and licensed instrumentals by Markus Lindner and shalpin. Full attribution, original sources, license versions and edits are in vendor/licenses/radio.txt.
+- CC0 effects by rubberduck, artisticdude, GboxMikeFozzy, kurt, looneybits, domasx2 and IgnasD. Sources and cuts are listed in vendor/licenses/sound-effects.txt.
 - Full license texts are in vendor/licenses and embedded in the playable HTML.
 
 ## Geography
