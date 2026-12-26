@@ -1,0 +1,20 @@
+exec(open('base.py').read())
+g=group("Unity • left shoulder")
+s.world.color=rgb('554338')
+cloth=mat("344533",grain=.7);gold=mat("d4be77",grain=.5);brass=mat("967042",.4)
+ball(g,(0,7.7,-4),(12,9,18),cloth,n=45)
+rot=(P/2,0,0);cyl(g,(0,-1.25,0),4.8,1.25,mat('1b302b',grain=.8),rot,n=72)
+for rad,width,m in [(4.8,.13,brass),(4.55,.05,gold),(2.7,.06,brass)]:ring(g,(0,-1.94,0),rad,width,m,rot)
+for i in range(78):
+ a=i*T/78;rod(g,(4.26*cos(a),-1.94,4.26*sin(a)),(4.44*cos(a+.02),-1.94,4.44*sin(a+.02)),.035,gold)
+text(g,(0,-2.05,-3.18),'A U S T I N',.85,gold)
+text(g,(0,-2.05,3.15),'U N I T Y',.81,gold)
+for i in range(5):
+ def q(k):return (cos(P*.5+P*.2*k)*(1 if k%2 else 2.52),-2.02,sin(P*.5+P*.2*k)*(1 if k%2 else 2.52))
+ mesh('Embroidered star',[q(i*2-1),q(i*2),q(i*2+1),(0,-2.28,0)],[(0,1,3),(1,2,3)],gold,par=g)
+for i in (-1,1):
+ for z in (-.66,0,.66):box(g,(i*3.48,-2,z),(.91,.14,.25),gold)
+lamp((-28,-53,45),Z,5,33,'ffc279');lamp((35,-18,24),Z,2,20,'91bfff')
+key(g,114.75,(0,0,-.5),(.08,-.1,.03));key(g,115.35,(0,0,.38),(.01,.07,.14));key(g,115.92,(0,0,-.2),(.04,.02,.17))
+shot('Under one flag',[(114.75,(12,-49,2),(0,0,0),60),(115.92,(-2,-39,2),(0,0,0),62)])
+save('Austin',114.75,115.92)
