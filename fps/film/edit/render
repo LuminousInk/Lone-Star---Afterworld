@@ -1,0 +1,5 @@
+set -eo pipefail
+cd "$(dirname "$0")"
+python edit.py
+python picture.py 2>frames.log | ffmpeg -loglevel error -y -f rawvideo -video_size 864x362 -framerate 24 -pixel_format bgr24 -i - -vf 'scale=960:402:flags=lanczos:out_color_matrix=bt709,format=yuv420p,setsar=1' -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:v libx264 -preset veryfast -crf 14 -threads 3 master.mp4
+ffmpeg -loglevel error -y -i master.mp4 -i mix.wav -vf "pad=960:540:0:69,subtitles=film.srt:force_style='FontName=DejaVu Sans,Fontsize=12,Outline=0,Shadow=0,MarginV=7,PrimaryColour=&H00E6F5FE'" -c:v libx264 -preset fast -crf 21 -maxrate 1080k -bufsize 1450k -threads 3 -c:a aac -b:a 112k -movflags +faststart final.mp4
