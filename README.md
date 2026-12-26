@@ -1,4 +1,6 @@
 # Afterworld × OWB Texas
+**[Open the Texas FPS asset library](fps/README.md)** · [GLB inventory](fps/models.csv) · [Cinematic](fps/film)
+
 
 **[Play in your browser](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/)** · [Turn the nation dial](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#nations) · [First week in Eden](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/#learn) · [Browse the models](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/models.html) · [Standalone character studio](https://afterworld-owb-texas.diego-diaz-2882.chatgpt.site/studio.html#marshal)
 
