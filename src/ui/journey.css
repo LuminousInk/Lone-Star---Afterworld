@@ -27,3 +27,20 @@
 
 .road-menu{margin-top:6px;min-width:0}
 .road-menu select{width:100%;max-width:100%;color:var(--accent);text-overflow:ellipsis}
+.road-book{border-top:1px solid var(--rule);margin-top:8px;font:500 15px var(--body)}
+.road-book summary{cursor:pointer;padding:8px 3px;color:var(--accent)}
+.road-book>div{max-height:180px;overflow:auto}
+.road-book table{width:100%;text-align:left;border-collapse:collapse}
+.road-book :is(td,th){padding:5px;border-bottom:1px solid var(--rule);white-space:nowrap}
+.road-book th{position:sticky;top:0;background:var(--base)}
+.road-book small{display:block;margin-top:6px}
+.road-book+.pack-preview{margin-top:0}
+.journey:has(.road-book[open]){overflow:auto;overscroll-behavior:contain}
+.journey:has(.road-book[open]) .journey-grid{display:none}
+.road-book[open]>div{max-height:min(38dvh,315px)}
+.road-book[open] small{padding-bottom:10px}
+@media(min-width:851px) and (min-height:691px){
+ .journey:has(.road-book) .journey-grid .sub{margin-block:7px 4px}
+ .journey:has(.road-book) .journey-grid .info-line{min-height:24px}
+ .journey:has(.road-book) .tabs+.journey-grid{margin-top:13px}
+}

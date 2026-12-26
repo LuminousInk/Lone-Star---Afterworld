@@ -35,3 +35,12 @@ export function legSummary(s,b,path,cmd){
       ${command(s,{type:'Supply',bandId:b.id},'Fill packs','wheat','tiny','Draw up to 21 water and 21 rations from local stock.')}
     </div>`};
 }
+
+export function roadBook(trip){
+ const n=first(trip.danger);
+ const hit=trip.legs.find(l=>l.day>=n);
+ return `<details class="road-book"><summary>Road book · ${esc(sites(trip.legs.find(l=>l.day===trip.outbound).to))} · ${trip.legs.length} legs${hit?' · Shortage '+(hit.returning?'returning to ':'toward ')+esc(sites(hit.to)):''}</summary>
+ <div><table><thead><tr><th>Day</th><th>Stop</th><th>Travel</th><th>Risk</th><th>Food</th><th>Water</th></tr></thead><tbody>
+ ${trip.legs.map(l=>`<tr class="${l===hit?'bad':''}"><td>${l.day}</td><td>${l.returning?'↩':'→'} ${esc(sites(l.to))}</td><td>${l.fuel?'Bike':'Foot'}</td><td>${l.risk}%</td><td>${fmt(l.pack.rations)}</td><td>${fmt(l.pack.water)}</td></tr>`).join('')}
+ </tbody></table></div><small>Travel days and remaining supplies before restocking. Ambush odds use current threats at each stop.</small></details>`;
+}

@@ -28,7 +28,7 @@ import {production,forecast,price,marketQuote} from '../sim/economy.mjs';
 import {power,defenses,shortages} from '../sim/combat.mjs';
 import {TRIGGERS} from '../sim/ideas.mjs';
 import {explain} from '../sim/commands.mjs';
-import {legSummary} from './journey.mjs';
+import {legSummary,roadBook} from './journey.mjs';
 import {read,memoryOnly,encodeCampaign} from './storage.mjs';
 import {esc,pad,title,pct,sub,command,meter,mini,art,portrait,btn,iconBtn,hint,chosen,resLabel,value,resIcon,signed,choice,bname} from './common.mjs';
 
@@ -133,7 +133,7 @@ function journey(s,u,explore=false){
     trade=(buy?'Buy up to '+q.quantity+' for '+fmt(q.cost)+' caps.':cargo==='caps'?'Give '+amount+' caps to the traders.':'Earn up to '+fmt(q.revenue)+' caps.')+' Completed trades earn 25 reputation. Cargo and stock can change en route.';
   }
   const reason=dest?explain(s,cmd):'Explore a second region before sending a convoy.';
-  const {plan,supply}=legSummary(s,b,road?.path,cmd);
+  const {trip,plan,supply}=legSummary(s,b,road?.path,cmd);
   const stock=t?.owner===s.player?t.stock:s.regions[origin].cache;
   return shell(name,'From '+sites(origin),explore?'map':'truck',`
     ${!explore?tabs([['ship','Supply convoy'],['collect','Collect cache'],['migrate','Band migration']],migrate?'migrate':collect?'collect':'ship'):''}
@@ -165,6 +165,7 @@ function journey(s,u,explore=false){
       </div>
     </div>
     </div>
+    ${type==='Convoy'&&trip?roadBook(trip):''}
     ${supply}
     <div class="bottom-row"><small>${esc(reason||'Each leg advances with the campaign clock.')}</small>
     ${dest?command(s,cmd,explore?'Set out':migrate?'Migrate':collect?'Collect goods':'Send convoy',explore?'footsteps':'truck','primary'):btn('route','Explore','map','primary')}</div>`,

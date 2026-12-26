@@ -40,7 +40,7 @@ export function planJourney(s,b,path,cmd){
   const known=explored(f,end),town=known&&townAt(s,end);
   for(const leg of trip.legs){
     if(shipping&&explored(f,leg.to)){
-      const risk=ambushRisk(s,b,leg.to);
+      const risk=ambushRisk(s,b,leg.to);leg.risk=risk;
       if(risk>highest){highest=risk;atRisk=leg.to}
     }
     for(let t=1;t<=leg.length;t++){
@@ -68,6 +68,7 @@ export function planJourney(s,b,path,cmd){
         }
       }
       if(day===trip.outbound)arrival={...pack};
+      if(t===leg.length){leg.day=day;leg.pack={...pack}}
     }
   }
   return {...trip,highest,atRisk,short,danger,pack,arrival,known};

@@ -38,7 +38,12 @@ async function check(name,itinerary){
   return t;
 }
 try{
-  await page.locator('[data-do=begin]').click();await page.locator('[data-do=dismiss]').click();
+  await page.locator('[data-do=begin]').click();
+  if(await page.locator('#screening[open]').count()){
+    await page.waitForFunction(()=>document.querySelector('#screening video').currentTime>0);
+    await page.keyboard.press('Escape');
+  }
+  await page.locator('[data-do=dismiss]').click();
   await page.evaluate(()=>{
     const game=window.__OWB_3D__;
     function choice(){
@@ -58,6 +63,11 @@ try{
   await page.locator('[data-band="tex_bos-2"]').click();
   report.before=await hash();await page.keyboard.press('c');
   await page.locator('[data-field="dest"]').selectOption('stockton');
+  await page.locator('.road-book summary').click();
+  assert.equal(await page.locator('.road-book tbody tr').count(),8);
+  await page.screenshot({path:join(out,'book.png')});
+  await page.locator('.road-book summary').click();
+  assert.equal(report.before,await hash());
   const a=await check('low');assert.equal(report.before,await hash());
   assert.ok(a.danger.rations&&report.checks[0].alert.includes('day '+a.danger.rations));
   const stock=(await state()).towns.find(t=>t.regionId==='dallas').stock;
